@@ -42,6 +42,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import fr.ph1lou.werewolfplugin.utils.Episodes;
 
 @Role(key = RoleBase.RENEGADE,
         category = Category.NEUTRAL,
@@ -167,7 +168,7 @@ public class Renegade extends RoleNeutral implements IPower {
             setPower(true);
         }
 
-        if (event.getNumber() >= game.getConfig().getValue(IntValueBase.RENEGADE_FORCED_JOIN_EPISODE)) {
+        if (event.getNumber() >= Episodes.firstCycleOf(game.getConfig().getValue(IntValueBase.RENEGADE_FORCED_JOIN_EPISODE))) {
             if (this.balance >= 0.5f) {
                 joinCamp(this.blueIsVillage ? Camp.VILLAGER : Camp.WEREWOLF);
             } else {

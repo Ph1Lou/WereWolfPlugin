@@ -36,7 +36,7 @@ import org.jetbrains.annotations.NotNull;
                 @IntValue(key = IntValueBase.RABBIT_HIGH_HEALTH,
                         defaultValue = 12, meetUpValue = 12, step = 1, item = UniversalMaterial.GOLDEN_APPLE),
                 @IntValue(key = IntValueBase.RABBIT_ALLY_RANGE,
-                        defaultValue = 20, meetUpValue = 20, step = 1, item = UniversalMaterial.COMPASS),
+                        defaultValue = 15, meetUpValue = 15, step = 1, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.RABBIT_ALLY_REDUCTION,
                         defaultValue = 10, meetUpValue = 10, step = 5, item = UniversalMaterial.SHIELD),
                 @IntValue(key = IntValueBase.RABBIT_LOW_SPEED,

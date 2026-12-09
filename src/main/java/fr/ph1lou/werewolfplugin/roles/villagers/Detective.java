@@ -27,6 +27,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import fr.ph1lou.werewolfplugin.utils.Episodes;
 
 
 @Role(key = RoleBase.DETECTIVE,
@@ -77,7 +78,7 @@ public class Detective extends RoleWithLimitedSelectionDuration implements IAffe
     @EventHandler
     public void onDay(DayEvent event) {
 
-        if (event.getNumber() < game.getConfig().getValue(IntValueBase.DETECTIVE_FIRST_EPISODE)) {
+        if (event.getNumber() < Episodes.firstCycleOf(game.getConfig().getValue(IntValueBase.DETECTIVE_FIRST_EPISODE))) {
             return;
         }
 
@@ -115,7 +116,7 @@ public class Detective extends RoleWithLimitedSelectionDuration implements IAffe
     }
 
     public void onInvestigated() {
-        this.canGuess = this.dayNumber >= game.getConfig().getValue(IntValueBase.DETECTIVE_GUESS_EPISODE);
+        this.canGuess = Episodes.episodeOf(this.dayNumber) >= game.getConfig().getValue(IntValueBase.DETECTIVE_GUESS_EPISODE);
     }
 
     public boolean canGuess() {
