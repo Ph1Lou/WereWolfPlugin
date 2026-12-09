@@ -1397,6 +1397,7 @@
       },
       "scape_goat": {
         "display": "Bouc émissaire",
+        "urn_tie": "Vote tie between §b&players&§f: you become the target of the vote.",
         "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous recevez §b1§f pomme en or et obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
         "select": "§l§bCliquez§f§r ici pour votez pour §b&player&§f",
         "command_name": "scape_command",
@@ -2327,6 +2328,7 @@
         "urn_menu": "Urna di voto",
         "urn_full": "Questa urna è §cpiena",
         "urn_already_voted_against": "Avete già votato contro un giocatore",
+        "urn_blank_only": "You can only cast a blank vote",
         "urn_nothing": "Non depositare nulla",
         "urn_vote_against": "§cVotare contro un giocatore",
         "urn_vote_blank": "Depositare una §fscheda bianca",
