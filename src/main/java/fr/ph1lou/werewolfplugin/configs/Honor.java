@@ -103,19 +103,24 @@ public class Honor extends ListenerWerewolf {
 
         if (!playerWW.getRole().isCamp(Camp.VILLAGER)) return;
 
+        // Spec : +3 vote doublé ; +2 doublé à 50 % ; +1 doublé à 20 % ; 0 et moins jamais.
+        boolean doubled;
         switch (playerWW.getHonor()) {
-            case -1:
-            case -2:
-            case -3:
-                return;
-            case 1:
-                if (getGame().getRandom().nextInt(5) > 0) {
-                    return;
-                }
+            case 3:
+                doubled = true;
+                break;
             case 2:
-                if (getGame().getRandom().nextBoolean()) {
-                    return;
-                }
+                doubled = getGame().getRandom().nextBoolean();
+                break;
+            case 1:
+                doubled = getGame().getRandom().nextInt(5) == 0;
+                break;
+            default:
+                doubled = false;
+                break;
+        }
+        if (!doubled) {
+            return;
         }
         IVoteManager voteManager = getGame().getVoteManager();
         voteManager.setVotes(event.getTargetWW(), 1 + voteManager.getVotes(event.getTargetWW()));
@@ -162,9 +167,10 @@ public class Honor extends ListenerWerewolf {
             return;
         }
 
+        // Spec : -1 → nom brouillé à 25 % ; -2 → nom brouillé à 50 % ; -3 → mort invisible.
         if (playerWW.getHonor() == -1) {
-            if (getGame().getRandom().nextFloat() > 0.5) {
-                event.setRole("werewolf.configurations.hidden_roles.magic");
+            if (getGame().getRandom().nextInt(4) == 0) {
+                event.setPlayerName(getGame().translate("werewolf.configurations.hidden_roles.magic"));
             }
             return;
         }
@@ -232,7 +238,9 @@ public class Honor extends ListenerWerewolf {
             return;
         }
 
-        if (playerWW.getHonor() == -3) {
+        // Spec : seul un villageois à -3 d'Honneur ne peut pas être ressuscité.
+        // On saute alors Second/ThirdDeathEvent (Garde, Ancien, Sorcière, Infect...).
+        if (playerWW.getHonor() != -3) {
             return;
         }
 
