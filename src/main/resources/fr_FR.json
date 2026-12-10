@@ -1350,7 +1350,7 @@
         "display": "Loup Sanguinaire",
         "description_command": "/ww traquer",
         "command": "traquer",
-        "description": "Vous pouvez traquer des joueurs avec §c/ww traquer§f. Vous obtenez §b&speed&%§f de speed supplémentaire lorsque vous vous dirigez vers le joueur traqué. Vous pouvez traquer un nouveau joueur §b&time&§r après la mort de votre cible précédente. \nA partir du jour &damage_day& et tous les deux jours, vous perdez 4 coeurs si vous n'avez pas infligé de dégat à un joueur non loup durant les 2 jours précédents. \nA partir du jour &list_day& et tous les deux jours, vous recevez une liste contenant tous les joueurs ayant moins de §b&number&%§f de leur vie maximale.",
+        "description": "Vous voyez des particules rouges au sol là où passent les joueurs qui ont des plaies récentes. Une plaie cicatrise avec le temps et laisse de moins en moins de traces. Avec §c/ww traquer <joueur>§f, les traces de ce joueur sont mises en évidence et restent plus longtemps. Vous pouvez traquer un nouveau joueur §b&time&§f après la mort de votre cible précédente.",
         "power_enable": "Vous pouvez traquer un joueur",
         "power_disable": "Vous ne pouvez pas traquer de joueur pour le moment",
         "power_already_used": "Vous traquez déjà le joueur §b&player&§f",
