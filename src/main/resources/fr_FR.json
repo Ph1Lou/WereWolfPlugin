@@ -1062,7 +1062,7 @@
       },
       "occultist": {
         "display": "Occultiste",
-        "description": "Tous les 4 décès, vous voyez les dernières volontés des précédents défunts et celle du Trublion si il l'a modifié entre temps. À votre mort, votre dernière volonté est révélée",
+        "description": "Vous ne voyez que les rôles des morts ayant une aura §8Obscure§f ou tués par un joueur à aura §8Obscure§f (sans pourcentage de chances lié à l'Honneur). À chaque kill, des particules noires émanent du tueur et se répandent aux joueurs qu'il croise, puis à ceux qu'ils croisent, etc. Vous les voyez de §b1§f à §b5§f minutes après la mort.",
         "last_wishes": "Voici les volontés des 4 derniers morts",
         "self_death": "L'Occultiste est mort sa dernière volonté était : &wish&",
         "command": "L'Occultiste est présent dans la partie, vous pouvez faire §b/ww volonte§f pour écrire votre dernière volontée."

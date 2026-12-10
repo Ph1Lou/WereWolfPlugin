@@ -1062,7 +1062,7 @@
       },
       "occultist": {
         "display": "Occultist",
-        "description": "Every 4 years, you see the last wills of the deceased and that of the Troublemakers if it has changed it in the meantime. After your death, your last wish is shown",
+        "description": "You only see the roles of dead players with a §8Dark§f aura or killed by a player with a §8Dark§f aura (no Honor-based chance). On each kill, black particles come out of the killer and spread to the players they meet, then to the players those meet, and so on. You see them from §b1§f to §b5§f minutes after the death.",
         "last_wishes": "Here are the wills of the last 4 dead",
         "self_death": "The Occultist died his last will: &wish&",
         "command": "The Occultist is present in the game, you can do §b/ww will§f to write your last will."
