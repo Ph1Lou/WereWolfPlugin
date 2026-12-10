@@ -1,57 +1,75 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
-import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
-import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
-import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
+import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.gravedigger.CreateGravediggerClueEvent;
-import fr.ph1lou.werewolfapi.events.roles.gravedigger.GravediggerDirectionEvent;
 import fr.ph1lou.werewolfapi.events.roles.gravedigger.TriggerGravediggerClueEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.Location;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.Map;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * @author havwila
+ * Spec Fossoyeur (https://doc.uhcworld.fr/loup-garou/roles/villageois/fossoyeur/) :
+ * - en restant 10 s sur le lieu de mort d'un joueur, il obtient des informations sur les
+ *   6 derniers joueurs que le mort a croisés ;
+ * - le cadavre change d'état toutes les 7 min : 0 = 2/3 des joueurs + véritable rôle,
+ *   1 = 2/3 des joueurs, 2 = 1/3 des joueurs, 3 = rien ;
+ * - une fois par épisode, /lg fossoyer : il traque le prochain mort annoncé. La traque est
+ *   imprécise au début et se précise à mesure que le cadavre se décompose ; sur place, il obtient
+ *   1/3 des joueurs en plus.
  */
 @Role(key = RoleBase.GRAVEDIGGER,
         defaultAura = Aura.DARK,
         category = Category.VILLAGER,
-        attribute = RoleAttribute.MINOR_INFORMATION,
-        configValues = { @IntValue(key = IntValueBase.GRAVEDIGGER_DISTANCE,
-                defaultValue = 70, meetUpValue = 30, step = 5, item = UniversalMaterial.BIRCH_LEAVES) })
-public class Gravedigger extends RoleImpl implements IAffectedPlayers {
+        attribute = RoleAttribute.MINOR_INFORMATION)
+public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
+
+    private static final int MAX_CROSSED = 6;
+    /** Distance à partir de laquelle deux joueurs sont considérés comme s'étant croisés. */
+    private static final double CROSS_DISTANCE = 8;
+    private static final double INVESTIGATE_DISTANCE = 3;
+    private static final int INVESTIGATE_SECONDS = 10;
+    private static final int DECOMPOSITION_STEP = 7 * 60;
+    private static final int LAST_STATE = 3;
+    /** Erreur maximale de la flèche de traque selon l'état du cadavre (en degrés). */
+    private static final double[] TRACKING_ERROR = {90, 45, 20, 0};
+    private static final int TRACKING_PERIOD = 5;
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
-    private final List<GravediggerClue> clues = new ArrayList<>();
-    private int secondsCount = 0;
+    private final List<Corpse> corpses = new ArrayList<>();
+    /** Pour chaque joueur, les derniers joueurs croisés (le plus récent en tête). */
+    private final Map<UUID, LinkedList<UUID>> crossed = new HashMap<>();
+    private boolean power = false;
+    private boolean pendingTracking = false;
+    private int seconds = 0;
 
     public Gravedigger(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
@@ -60,259 +78,239 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers {
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
-                .setDescription(game.translate("werewolf.roles.gravedigger.description",
-                        Formatter.number(game.getConfig().getValue(IntValueBase.GRAVEDIGGER_DISTANCE))))
+                .setDescription(game.translate("werewolf.roles.gravedigger.description"))
+                .setCommand(game.translate("werewolf.roles.gravedigger.description_command"))
                 .build();
     }
 
     @Override
     public void recoverPower() {
+    }
 
+    @Override
+    public void setPower(boolean power) {
+        this.power = power;
+    }
+
+    @Override
+    public boolean hasPower() {
+        return this.power;
     }
 
     @Override
     public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.add(iPlayerWW);
+        this.affectedPlayers.add(iPlayerWW);
     }
 
     @Override
     public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.remove(iPlayerWW);
+        this.affectedPlayers.remove(iPlayerWW);
     }
 
     @Override
     public void clearAffectedPlayer() {
-        affectedPlayers.clear();
+        this.affectedPlayers.clear();
     }
 
     @Override
     public List<? extends IPlayerWW> getAffectedPlayers() {
-        return affectedPlayers;
+        return this.affectedPlayers;
     }
 
+    /**
+     * Une traque par épisode (un épisode = deux cycles, il commence aux jours impairs).
+     */
     @EventHandler
+    public void onDay(DayEvent event) {
+        if (event.getNumber() % 2 == 1 && this.getPlayerWW().isState(StatePlayer.ALIVE)) {
+            this.setPower(true);
+        }
+    }
+
+    /**
+     * Appelée par la commande /lg fossoyer.
+     *
+     * @return faux si une traque est déjà en attente
+     */
+    public boolean startTracking() {
+        if (this.pendingTracking) {
+            return false;
+        }
+        this.pendingTracking = true;
+        this.setPower(false);
+        return true;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onFinalDeathEvent(FinalDeathEvent event) {
 
-        IPlayerWW playerWW = event.getPlayerWW();
+        IPlayerWW dead = event.getPlayerWW();
 
-        if (playerWW.equals(this.getPlayerWW())) {
-            return;
-        }
+        if (dead.equals(this.getPlayerWW())) return;
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        if (getPlayerWW().isState(StatePlayer.DEATH)) {
-            return;
-        }
+        Location deathLocation = dead.getDeathLocation();
+        if (deathLocation == null || deathLocation.getWorld() == null) return;
 
-        Location deathLocation = playerWW.isState(StatePlayer.ALIVE) ? playerWW.getLocation() : playerWW.getDeathLocation();
-
-        Set<IPlayerWW> nearbyPlayers = Bukkit.getOnlinePlayers()
+        List<IPlayerWW> lastCrossed = this.crossed.getOrDefault(dead.getUUID(), new LinkedList<>())
                 .stream()
-                .filter(player -> {
-                    try {
-                        return deathLocation.distance(player.getLocation()) < game.getConfig()
-                                .getValue(IntValueBase.GRAVEDIGGER_DISTANCE);
-                    } catch (Exception ignored) {
-                        return false;
-                    }
-                })
-                .map(Entity::getUniqueId)
                 .map(game::getPlayerWW)
-                .filter(Objects::nonNull)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .filter(player -> player.isState(StatePlayer.ALIVE))
-                .filter(player -> !player.equals(playerWW))
-                .collect(Collectors.toSet());
-        String key = playerWW.getRole().getDisplayRole();
+                .filter(java.util.Optional::isPresent)
+                .map(java.util.Optional::get)
+                .collect(Collectors.toList());
 
-        CreateGravediggerClueEvent clueEvent = new CreateGravediggerClueEvent(this.getPlayerWW(), playerWW, deathLocation, nearbyPlayers, key);
+        CreateGravediggerClueEvent clueEvent = new CreateGravediggerClueEvent(this.getPlayerWW(), dead,
+                deathLocation.clone(), new LinkedHashSet<>(lastCrossed), dead.getRole().getKey());
         Bukkit.getPluginManager().callEvent(clueEvent);
 
-        if (!event.isCancelled()) {
-            clues.add(new GravediggerClue(clueEvent.getPlayerWW(), clueEvent.getDeathLocation(), clueEvent.getNearbyPlayers(), clueEvent.getRoleKey()));
+        if (clueEvent.isCancelled()) return;
+
+        Corpse corpse = new Corpse(clueEvent.getPlayerWW(), clueEvent.getDeathLocation(),
+                game.getTimer(), new ArrayList<>(clueEvent.getNearbyPlayers()), clueEvent.getRoleKey());
+
+        if (this.pendingTracking) {
+            this.pendingTracking = false;
+            corpse.tracked = true;
+            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.tracking_started",
+                    Formatter.player(dead.getName()));
         }
 
-        if (!isAbilityEnabled()) {
-            return;
-        }
-
-        double angle;
-        Location playerLocation = getPlayerWW().getLocation();
-        if (playerWW.getRole().getCamp() != Camp.VILLAGER) {
-            angle = game.getRandom().nextDouble() * 2 * Math.PI;
-        } else {
-            angle = Utils.getAngle(playerLocation, deathLocation);
-        }
-        GravediggerDirectionEvent directionEvent = new GravediggerDirectionEvent(angle, getPlayerWW(), playerWW);
-        Bukkit.getPluginManager().callEvent(directionEvent);
-
-        if (directionEvent.isCancelled()) {
-            return;
-        }
-        angle = directionEvent.getAngle();
-
-        Player player = Bukkit.getPlayer(getPlayerUUID());
-
-        if (player == null) {
-            return;
-        }
-
-        Utils.sendParticleArrow(player.getLocation(), player, angle, 20);
+        this.corpses.add(corpse);
     }
 
     @Override
     public void second() {
-        if (!(++secondsCount % 10 == 0)) {
-            return;
-        }
-        secondsCount = 0;
-        if (!getPlayerWW().isState(StatePlayer.ALIVE)) {
-            return;
-        }
-        if (!isAbilityEnabled()) return;
 
-        Location location = getPlayerWW().getLocation();
-        double distanceOrigin = location.length();
-        clues.forEach(clue -> {
-            //double comparisons are faster than Location comparisons
-            if (clue.getDistanceToOrigin() + 20 < distanceOrigin || clue.getDistanceToOrigin() - 20 > distanceOrigin) {
-                return;
-            }
-            if (clue.getDeathLocation().distance(location) > 20) {
-                return;
-            }
-            clue.incrementCount();
-            switch (clue.getCount()) {
-                case 6:
-                    affectedPlayers.add(clue.getPlayerWW());
-                    TriggerGravediggerClueEvent event1 = new TriggerGravediggerClueEvent(this.getPlayerWW(),
-                            clue.getPlayerWW(),
-                            1,
-                            clue.getDeathLocation(),
-                            clue.getNearbyPlayers().size(),
-                            clue.getNamesList(),
-                            clue.getRoleKey());
-                    Bukkit.getPluginManager().callEvent(event1);
-                    if (event1.isCancelled()) {
-                        return;
-                    }
-                    getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.clue_player", Formatter.format("&player&", clue.getPlayerWW().getName()),
-                            Formatter.format("&number&", Integer.toString(event1.getNumNearbyPlayers())));
-                    return;
-                case 12:
-                    TriggerGravediggerClueEvent event2 = new TriggerGravediggerClueEvent(this.getPlayerWW(),
-                            clue.getPlayerWW(),
-                            2,
-                            clue.getDeathLocation(),
-                            clue.getNearbyPlayers().size(),
-                            clue.getNamesList(),
-                            clue.getRoleKey());
-                    Bukkit.getPluginManager().callEvent(event2);
-                    if (event2.isCancelled()) {
-                        return;
-                    }
-                    getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.clue_role", Formatter.format("&victim&", clue.getPlayerWW().getName()),
-                            Formatter.format("&role&", game.translate(clue.getRoleKey())),
-                            Formatter.format("&players&", buildNamesString(event2.getPlayerNames(), 1)));
-                    return;
-                case 18:
-                    TriggerGravediggerClueEvent event3 = new TriggerGravediggerClueEvent(this.getPlayerWW(),
-                            clue.getPlayerWW(),
-                            3,
-                            clue.getDeathLocation(),
-                            clue.getNearbyPlayers().size(),
-                            clue.getNamesList(),
-                            clue.getRoleKey());
-                    Bukkit.getPluginManager().callEvent(event3);
-                    if (event3.isCancelled()) {
-                        return;
-                    }
-                    getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.clue_nearby", Formatter.format("&players&", buildNamesString(event3.getPlayerNames(), 2)),
-                            Formatter.format("&victim&", clue.getPlayerWW().getName()));
-                case 24:
-                    TriggerGravediggerClueEvent event4 = new TriggerGravediggerClueEvent(this.getPlayerWW(),
-                            clue.getPlayerWW(),
-                            4,
-                            clue.getDeathLocation(),
-                            clue.getNearbyPlayers().size(),
-                            clue.getNamesList(),
-                            clue.getRoleKey());
-                    Bukkit.getPluginManager().callEvent(event4);
-                    if (event4.isCancelled()) {
-                        return;
-                    }
-                    getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.clue_nearby", Formatter.format("&players&", buildNamesString(event4.getPlayerNames(), 3)),
-                            Formatter.format("&victim&", clue.getPlayerWW().getName()));
-                    clues.remove(clue);
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
+
+        this.updateCrossed();
+
+        if (!this.isAbilityEnabled()) return;
+
+        this.seconds++;
+        Location location = this.getPlayerWW().getLocation();
+        int now = game.getTimer();
+
+        for (Corpse corpse : new ArrayList<>(this.corpses)) {
+
+            boolean sameWorld = corpse.location.getWorld() == location.getWorld();
+
+            if (corpse.tracked && sameWorld && this.seconds % TRACKING_PERIOD == 0) {
+                this.showTracking(corpse, location, now);
             }
 
-        });
-    }
-
-    private String buildNamesString(List<String> names, int thirds) {
-        int nReadable = names.size() * thirds / 3;
-        List<String> list = new ArrayList<>();
-        for (int i = 0; i < names.size(); i++) {
-            if (i < nReadable) {
-                list.add(names.get(i));
+            if (sameWorld && corpse.location.distance(location) <= INVESTIGATE_DISTANCE) {
+                corpse.stay++;
             } else {
-                list.add(ChatColor.MAGIC + " Coucou");
+                corpse.stay = 0;
+            }
+
+            if (corpse.stay >= INVESTIGATE_SECONDS) {
+                this.corpses.remove(corpse);
+                this.investigate(corpse, now);
             }
         }
-        return list.toString();
     }
 
-    private static class GravediggerClue {
+    private void updateCrossed() {
+        List<IPlayerWW> alive = new ArrayList<>(game.getAlivePlayersWW());
+        for (int i = 0; i < alive.size(); i++) {
+            for (int j = i + 1; j < alive.size(); j++) {
+                IPlayerWW first = alive.get(i);
+                IPlayerWW second = alive.get(j);
+                if (first.distance(second) > CROSS_DISTANCE) continue;
+                this.remember(first, second);
+                this.remember(second, first);
+            }
+        }
+    }
 
-        private final IPlayerWW playerWW;
-        private final Location deathLocation;
-        private final double distanceToOrigin;
-        private final Set<IPlayerWW> nearbyPlayers;
-        private final List<String> playerNames;
+    private void remember(IPlayerWW playerWW, IPlayerWW other) {
+        LinkedList<UUID> list = this.crossed.computeIfAbsent(playerWW.getUUID(), uuid -> new LinkedList<>());
+        list.remove(other.getUUID());
+        list.addFirst(other.getUUID());
+        while (list.size() > MAX_CROSSED) {
+            list.removeLast();
+        }
+    }
+
+    private int getState(Corpse corpse, int now) {
+        return Math.min(LAST_STATE, Math.max(0, (now - corpse.deathTime) / DECOMPOSITION_STEP));
+    }
+
+    private void showTracking(Corpse corpse, Location location, int now) {
+        Player player = Bukkit.getPlayer(this.getPlayerUUID());
+        if (player == null) return;
+        double error = Math.toRadians(TRACKING_ERROR[this.getState(corpse, now)]);
+        double angle = Utils.getAngle(location, corpse.location)
+                       + (game.getRandom().nextDouble() * 2 - 1) * error;
+        Utils.sendParticleArrow(player.getLocation(), player, angle, 20);
+    }
+
+    private void investigate(Corpse corpse, int now) {
+
+        int state = this.getState(corpse, now);
+        // En tiers : état 0 et 1 → 2/3, état 2 → 1/3, état 3 → rien ; +1/3 si le cadavre était traqué.
+        int thirds = state <= 1 ? 2 : state == 2 ? 1 : 0;
+        if (corpse.tracked) {
+            thirds++;
+        }
+        int count = Math.min(corpse.lastCrossed.size(),
+                (int) Math.round(corpse.lastCrossed.size() * thirds / 3.0));
+
+        List<IPlayerWW> shuffled = new ArrayList<>(corpse.lastCrossed);
+        Collections.shuffle(shuffled, game.getRandom());
+        List<String> names = shuffled.stream()
+                .limit(count)
+                .map(IPlayerWW::getName)
+                .collect(Collectors.toList());
+
+        String roleKey = state == 0 ? corpse.roleKey : null;
+
+        TriggerGravediggerClueEvent clueEvent = new TriggerGravediggerClueEvent(this.getPlayerWW(),
+                corpse.dead, state, corpse.location, corpse.lastCrossed.size(), names, roleKey);
+        Bukkit.getPluginManager().callEvent(clueEvent);
+
+        if (clueEvent.isCancelled()) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+            return;
+        }
+
+        this.affectedPlayers.add(corpse.dead);
+
+        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.state",
+                Formatter.player(corpse.dead.getName()),
+                Formatter.number(state));
+
+        if (clueEvent.getPlayerNames().isEmpty()) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.no_information");
+        } else {
+            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.crossed",
+                    Formatter.format("&players&", String.join(", ", clueEvent.getPlayerNames())));
+        }
+
+        if (clueEvent.getRoleKey() != null) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.true_role",
+                    Formatter.role(game.translate(clueEvent.getRoleKey())));
+        }
+    }
+
+    private static final class Corpse {
+
+        private final IPlayerWW dead;
+        private final Location location;
+        private final int deathTime;
+        private final List<IPlayerWW> lastCrossed;
         private final String roleKey;
-        private int count;
+        private boolean tracked = false;
+        private int stay = 0;
 
-        private GravediggerClue(IPlayerWW playerWW, Location deathLocation, Set<IPlayerWW> nearbyPlayers, String roleKey) {
-            this.playerWW = playerWW;
-            this.deathLocation = deathLocation;
-            this.distanceToOrigin = deathLocation.length();
-            this.nearbyPlayers = nearbyPlayers;
-            this.playerNames = nearbyPlayers.stream().map(IPlayerWW::getName).collect(Collectors.toList());
-            Collections.shuffle(playerNames);
-            this.count = 0;
+        private Corpse(IPlayerWW dead, Location location, int deathTime, List<IPlayerWW> lastCrossed, String roleKey) {
+            this.dead = dead;
+            this.location = location;
+            this.deathTime = deathTime;
+            this.lastCrossed = lastCrossed;
             this.roleKey = roleKey;
-        }
-
-        public int getCount() {
-            return count;
-        }
-
-        public void incrementCount() {
-            count++;
-        }
-
-        public IPlayerWW getPlayerWW() {
-            return playerWW;
-        }
-
-        public Location getDeathLocation() {
-            return deathLocation;
-        }
-
-        public double getDistanceToOrigin() {
-            return distanceToOrigin;
-        }
-
-        public Set<IPlayerWW> getNearbyPlayers() {
-            return nearbyPlayers;
-        }
-
-        public List<String> getNamesList() {
-            return playerNames;
-        }
-
-        public String getRoleKey() {
-            return roleKey;
         }
     }
 }
