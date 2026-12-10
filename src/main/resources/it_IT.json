@@ -1006,7 +1006,7 @@
       },
       "occultist": {
         "display": "Occulista",
-        "description": "Tutti i 4 morti, vedete le ultime volontà degli altro precedenti morti e quella del piantagrane se lo ha modificato in mezzo. Alla vostra morte la vostra ultima volontà è rivelata",
+        "description": "You only see the roles of dead players with a §8Dark§f aura or killed by a player with a §8Dark§f aura (no Honor-based chance). On each kill, black particles come out of the killer and spread to the players they meet, then to the players those meet, and so on. You see them from §b1§f to §b5§f minutes after the death.",
         "last_wishes": "Ecco le volontà dei 4 ultimi morti",
         "self_death": "L'Occulista è morto la sua ultima volontà era : &wish&",
         "command": "L'Occulista è presente nella partita, potete fare §b/ww volontà§f per scrivere la vostra ultima volontà."
