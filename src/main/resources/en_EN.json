@@ -1351,7 +1351,7 @@
         "display": "Bloodthirsty Werewolf",
         "description_command": "/ww track",
         "command": "track",
-        "description": "You can track players with §c/ww tracking§f. You get §b&speed&%§f extra speed when you go to the tracked player. You can track down a new player §b&time&§r after the death of your previous target. \nFrom day &damage_day& and every two days, you lose 4 hearts if you did not charge a non-wolf player for the last 2 days. \nFrom day &list_day& and every two days, you receive a list containing all players with less than §b&number&%§f of their maximum life.",
+        "description": "You see red particles on the ground where players with recent wounds walk. A wound heals over time and leaves fewer and fewer traces. With §c/ww track <player>§f, that player's traces are highlighted and last longer. You can track a new player §b&time&§f after your previous target dies.",
         "power_enable": "You can track a player",
         "power_disable": "You cannot track players at the moment",
         "power_already_used": "You are already tracking player §b&player&§f",
