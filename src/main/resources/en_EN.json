@@ -1374,6 +1374,7 @@
       },
       "scape_goat": {
         "display": "Scape Goat",
+        "urn_tie": "Vote tie between §b&players&§f: you become the target of the vote.",
         "description": "You must choose the player that will be assigned when a match occurs, otherwise you will be assigned to its place. In case there is no egalitarian, you receive §b1§f gold apple and get the role of a live random player that is §4NOT§f the player assigned by votes.",
         "select": "§l§bClick§r here to vote for §b&player&§f",
         "command_name": "scape_command",
@@ -2268,6 +2269,7 @@
         "urn_menu": "Ballot Box",
         "urn_full": "This ballot box is §cfull",
         "urn_already_voted_against": "You have already voted against a player",
+        "urn_blank_only": "You can only cast a blank vote",
         "urn_nothing": "Deposit nothing",
         "urn_vote_against": "§cVote against a player",
         "urn_vote_blank": "Cast a §fblank vote",

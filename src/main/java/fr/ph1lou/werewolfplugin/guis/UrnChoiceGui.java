@@ -81,10 +81,16 @@ public class UrnChoiceGui implements InventoryProvider {
             return;
         }
 
-        contents.set(1, 2, ClickableItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
-                        .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_against"))
-                        .build(),
-                e -> UrnTargetGui.getInventory(office).open(player)));
+        if (urn.canVoteAgainst(playerWW.get())) {
+            contents.set(1, 2, ClickableItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
+                            .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_against"))
+                            .build(),
+                    e -> UrnTargetGui.getInventory(office).open(player)));
+        } else {
+            contents.set(1, 2, ClickableItem.empty(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+                    .setDisplayName(game.translate("werewolf.configurations.buildings.urn_blank_only"))
+                    .build()));
+        }
 
         contents.set(1, 6, ClickableItem.of(new ItemBuilder(UniversalMaterial.WHITE_WOOL.getStack())
                         .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_blank"))
