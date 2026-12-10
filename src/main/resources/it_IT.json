@@ -2251,6 +2251,15 @@
       "double_troll": {
         "name": "Doppio Troll"
       },
+      "new_pack": {
+        "name": "New Pack",
+        "description": "A Werewolf's Strength decreases with the number of wolves\nwithin §b20§f blocks, and becomes very weak for a full pack.\nA wolf with no ally within §b80§f blocks keeps its Strength\nwhatever its Honor.",
+        "pack_radius": "Pack radius §b&number&",
+        "lone_radius": "Isolation radius §b&number&",
+        "full_pack_size": "Full pack size §b&number&",
+        "malus_per_ally": "Strength removed per ally (%) §b&number&",
+        "full_pack_percent": "Strength left in a full pack (%) §b&number&"
+      },
       "lone_wolf": {
         "name": "Lupo Solitario",
         "message": "Diventate §0Lupo Solitario§f. Da ora in poi, dovete §ctradire il vostro campo§f e vincere §cda soli§f. Per questo, avete §b14 cuori permanenti§f."
