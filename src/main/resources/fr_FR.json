@@ -2392,6 +2392,15 @@
       "double_troll": {
         "name": "Double Troll"
       },
+      "new_pack": {
+        "name": "Nouvelle Meute",
+        "description": "La Force d'un Loup-Garou diminue avec le nombre de loups\nà moins de §b20§f blocs, et devient très faible pour une meute complète.\nUn loup sans allié à moins de §b80§f blocs garde sa Force\nquel que soit son Honneur.",
+        "pack_radius": "Rayon de la meute §b&number&",
+        "lone_radius": "Rayon d'isolement §b&number&",
+        "full_pack_size": "Taille d'une meute complète §b&number&",
+        "malus_per_ally": "Force retirée par allié (%) §b&number&",
+        "full_pack_percent": "Force restante en meute complète (%) §b&number&"
+      },
       "lone_wolf": {
         "name": "Loup-Garou Solitaire",
         "message": "Vous devenez §0Loup-Garou Solitaire§f. A partir de maintenant, vous devez §ctrahir votre camp§f et remporter la partie §cseul§f. Pour cela, vous disposez de §b14 coeurs permanents§f."
