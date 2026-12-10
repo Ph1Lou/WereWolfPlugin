@@ -25,6 +25,7 @@ import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import fr.ph1lou.werewolfplugin.utils.Episodes;
 
 @RandomEvent(key = EventBase.NIGHT_ASSEMBLY, loreKey = "werewolf.random_events.night_assembly.description")
 public class NightAssembly extends ListenerWerewolf {
@@ -61,7 +62,9 @@ public class NightAssembly extends ListenerWerewolf {
         }
 
         if (triggered) return;
-        if (event.getNumber() < MIN_EPISODE) return;
+        // Spec : première nuit d'un épisode, à partir de l'épisode 3.
+        if (!Episodes.isFirstCycleOfEpisode(event.getNumber())) return;
+        if (Episodes.episodeOf(event.getNumber()) < MIN_EPISODE) return;
 
         if (game.getRandom().nextBoolean()) {
             startAssembly();

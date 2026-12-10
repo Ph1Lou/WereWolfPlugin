@@ -173,7 +173,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers {
 
         Location location = getPlayerWW().getLocation();
         double distanceOrigin = location.length();
-        clues.forEach(clue -> {
+        new ArrayList<>(clues).forEach(clue -> {
             //double comparisons are faster than Location comparisons
             if (clue.getDistanceToOrigin() + 20 < distanceOrigin || clue.getDistanceToOrigin() - 20 > distanceOrigin) {
                 return;
@@ -229,6 +229,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers {
                     }
                     getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.gravedigger.clue_nearby", Formatter.format("&players&", buildNamesString(event3.getPlayerNames(), 2)),
                             Formatter.format("&victim&", clue.getPlayerWW().getName()));
+                    return;
                 case 24:
                     TriggerGravediggerClueEvent event4 = new TriggerGravediggerClueEvent(this.getPlayerWW(),
                             clue.getPlayerWW(),
