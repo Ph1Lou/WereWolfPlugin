@@ -54,6 +54,7 @@ public class Occultist extends Villager {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onAnnouncementOriginal(AnnouncementDeathEvent event) {
         if (!event.getTargetPlayer().equals(this.getPlayerWW())) return;
+        if (!this.isAbilityEnabled()) return;
         this.originalRoles.put(event.getPlayerWW().getUUID(), event.getRole());
     }
 
