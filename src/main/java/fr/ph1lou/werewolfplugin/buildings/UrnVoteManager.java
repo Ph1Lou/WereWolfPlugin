@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.buildings;
 
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.buildings.IBuildingsManager;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVoteCastEvent;
@@ -38,6 +39,8 @@ public class UrnVoteManager implements IUrnVoteManager {
     private final Map<IPlayerWW, Set<Location>> blankVotedUrns = new HashMap<>();
     private final Set<IPlayerWW> electedPlayers = new HashSet<>();
     private final Map<IPlayerWW, Integer> remoteVotesAgainst = new HashMap<>();
+    /** Voix supplémentaires dues à l'Honneur (vote doublé), hors capacité des bureaux. */
+    private final Map<IPlayerWW, Integer> honorVotesAgainst = new HashMap<>();
     private final Map<IPlayerWW, Integer> ballotDiscardedForSession = new HashMap<>();
 
     public UrnVoteManager(IBuildingsManager buildingsManager, WereWolfAPI game) {
@@ -106,6 +109,22 @@ public class UrnVoteManager implements IUrnVoteManager {
         return voter.getHonor() > -3;
     }
 
+    private boolean isVoteDoubledByHonor(IPlayerWW voter) {
+        if (!voter.getRole().isCamp(Camp.VILLAGER)) {
+            return false;
+        }
+        switch (voter.getHonor()) {
+            case 3:
+                return true;
+            case 2:
+                return game.getRandom().nextBoolean();
+            case 1:
+                return game.getRandom().nextInt(5) == 0;
+            default:
+                return false;
+        }
+    }
+
     public CastResult castVoteAgainst(IPlayerWW voter, IPlayerWW target, IVoteOffice office) {
 
         if (!active) return CastResult.REJECTED;
@@ -121,6 +140,10 @@ public class UrnVoteManager implements IUrnVoteManager {
                 office.recordVoteAgainst(target);
             } else {
                 remoteVotesAgainst.merge(target, 1, Integer::sum);
+            }
+            // Spec (Honneur, Villageois) : vote doublé à +3, à 50 % à +2, à 20 % à +1.
+            if (isVoteDoubledByHonor(voter)) {
+                honorVotesAgainst.merge(target, 1, Integer::sum);
             }
         } else {
             ballotDiscardedForSession.remove(voter);
@@ -151,6 +174,7 @@ public class UrnVoteManager implements IUrnVoteManager {
         votedBlankOnce.clear();
         blankVotedUrns.clear();
         remoteVotesAgainst.clear();
+        honorVotesAgainst.clear();
 
         for (IVoteOffice office : buildingsManager.getVoteOffices()) {
             office.resetSession();
@@ -188,6 +212,16 @@ public class UrnVoteManager implements IUrnVoteManager {
             if (e.getKey() == null) continue;
             totals.merge(e.getKey(), e.getValue(), Integer::sum);
         }
+        for (Map.Entry<IPlayerWW, Integer> e : honorVotesAgainst.entrySet()) {
+            if (e.getKey() == null) continue;
+            totals.merge(e.getKey(), e.getValue(), Integer::sum);
+        }
+        // Spec (Honneur, Villageois) : à -2 et -3, 1 vote contre soi à chaque vote.
+        game.getAlivePlayersWW().stream()
+                .filter(playerWW -> playerWW.getRole().isCamp(Camp.VILLAGER))
+                .filter(playerWW -> playerWW.getHonor() <= -2)
+                .filter(playerWW -> !isElected(playerWW))
+                .forEach(playerWW -> totals.merge(playerWW, 1, Integer::sum));
 
         int max = 0;
         List<IPlayerWW> tied = new ArrayList<>();
