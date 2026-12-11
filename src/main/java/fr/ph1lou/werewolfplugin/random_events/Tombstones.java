@@ -5,6 +5,8 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
+import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -12,6 +14,7 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -89,6 +92,23 @@ public class Tombstones extends ListenerWerewolf {
             target.sendSound(Sound.AMBIENCE_THUNDER);
         });
 
+        event.setCancelled(true);
+    }
+
+    /**
+     * La composition ne doit pas trahir une mort encore cachée : on retient la mise à jour
+     * et on la rejoue à l'annonce.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onComposition(UpdateCompositionEvent event) {
+
+        if (event.getReason() != UpdateCompositionReason.DEATH) return;
+        if (event.getPlayerWW() == null) return;
+
+        Tombstone tombstone = this.tombstones.get(event.getPlayerWW().getUUID());
+        if (tombstone == null || tombstone.isPlaced() || tombstone.messages.isEmpty()) return;
+
+        tombstone.compositionKey = event.getKey();
         event.setCancelled(true);
     }
 
@@ -202,6 +222,15 @@ public class Tombstones extends ListenerWerewolf {
             ((GameManager) game).setPlayerSize(game.getPlayersCount() - 1);
         }
 
+        if (tombstone.compositionKey != null) {
+            UpdateCompositionEvent compositionEvent = new UpdateCompositionEvent(tombstone.dead,
+                    tombstone.compositionKey, UpdateCompositionReason.DEATH, -1);
+            Bukkit.getPluginManager().callEvent(compositionEvent);
+            if (!compositionEvent.isCancelled()) {
+                game.getConfig().removeOneRole(tombstone.compositionKey);
+            }
+        }
+
         if (tombstone.block != null) {
             tombstone.block.getBlock().setType(Material.AIR, false);
         }
@@ -230,6 +259,8 @@ public class Tombstones extends ListenerWerewolf {
         private final Map<IPlayerWW, Runnable> messages = new LinkedHashMap<>();
         private final Set<UUID> passers = new HashSet<>();
         private boolean scrambled = false;
+        @Nullable
+        private String compositionKey;
         @Nullable
         private Location block;
         @Nullable
