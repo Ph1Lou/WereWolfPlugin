@@ -2398,6 +2398,40 @@
       }
     },
     "random_events": {
+      "aurora_borealis": {
+        "name": "Aurora Borealis",
+        "description": "After the first vote, three pairs of players\nsharing the same aura are announced in the chat.\nThe three auras are not necessarily all represented.",
+        "message": "[§bAurora Borealis§r] The sky lights up, these players share the same aura:",
+        "pair": "  §b&player1&§f and §b&player2&"
+      },
+      "tombstones": {
+        "name": "Tombstones",
+        "description": "All deaths are hidden.\nThe dead leave a tombstone with their name\n(unless their Honor scrambles it).\nWhen approaching, you learn how many players\nwalked past without announcing it.\nClicking the tombstone announces the death.",
+        "near": "A tombstone stands here. §b&number&§f player(s) already walked past without announcing it. §7(Right-click to announce the death)",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "Reverse Exposed",
+        "description": "Once per game, five players have their name\nshown in the chat next to a role,\nwhich belongs to one of them.",
+        "message": "[§5Reverse Exposed§r] The role §b&role&§f belongs to one of these players: §b&players&",
+        "timer_start": "Trigger start (§b&timer&§f)",
+        "period": "Event trigger period (§b&timer&§f)"
+      },
+      "campfire": {
+        "name": "Campfire",
+        "description": "For the last vote, votes take place in urns\naround a campfire spawned within\n50 blocks of the center (0 0), not in the vote offices.",
+        "message": "[§6Campfire§r] The last vote takes place around a campfire at §bx=&x& z=&z&§f. The vote offices are closed.",
+        "old_urn": "This office is closed: the last vote takes place around the campfire."
+      },
+      "not_all_villagers": {
+        "name": "Not All Villagers",
+        "description": "When a Villager camp player dies\n(except Hybrids), the displayed role is\n\"Simple Villager\"."
+      },
+      "grumpy_bear": {
+        "name": "Grumpy Bear",
+        "description": "Requires the Bear Trainer.\nThe Bear growls once more or once less\nthan expected, drawn at random each episode."
+      },
       "exposed": {
         "name": "Exposed",
         "message": "[§5Exposed§r] §b&player&§f's role is among the following §b&role1& §f&role2& §b&role3&",

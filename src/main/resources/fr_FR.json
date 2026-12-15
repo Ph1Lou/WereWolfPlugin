@@ -2588,6 +2588,40 @@
       }
     },
     "random_events": {
+      "aurora_borealis": {
+        "name": "Aurore Boréale",
+        "description": "Après le premier vote, trois duos de joueurs\nayant la même aura sont annoncés dans le chat.\nLes trois auras ne sont pas forcément représentées.",
+        "message": "[§bAurore Boréale§r] Le ciel s'illumine, ces joueurs partagent la même aura :",
+        "pair": "  §b&player1&§f et §b&player2&"
+      },
+      "tombstones": {
+        "name": "Pierres tombales",
+        "description": "Toutes les morts sont cachées.\nLe mort laisse une pierre tombale à son nom\n(sauf si son Honneur brouille son nom).\nEn approchant, on apprend combien de joueurs\nsont passés devant sans l'annoncer.\nUn clic sur la pierre annonce la mort.",
+        "near": "Une pierre tombale se dresse ici. §b&number&§f joueur(s) sont déjà passés devant sans l'annoncer. §7(Clic droit pour annoncer la mort)",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "Exposed Inversé",
+        "description": "Une fois dans la partie, cinq joueurs voient\nleur pseudo affiché dans le chat à côté d'un rôle,\nqui est celui de l'un d'entre eux.",
+        "message": "[§5Exposed Inversé§r] Le rôle §b&role&§f appartient à l'un de ces joueurs : §b&players&",
+        "timer_start": "Début du déclenchement (§b&timer&§f)",
+        "period": "Période de déclenchement de l'event (§b&timer&§f)"
+      },
+      "campfire": {
+        "name": "Feu de Camp",
+        "description": "Au dernier vote, les votes ont lieu dans des urnes\nautour d'un feu de camp apparu à moins de\n50 blocs du centre (0 0), et non dans les bureaux de vote.",
+        "message": "[§6Feu de Camp§r] Le dernier vote a lieu autour d'un feu de camp en §bx=&x& z=&z&§f. Les bureaux de vote sont fermés.",
+        "old_urn": "Ce bureau est fermé : le dernier vote a lieu autour du feu de camp."
+      },
+      "not_all_villagers": {
+        "name": "Not All Villagers",
+        "description": "À la mort d'un joueur du camp des Villageois\n(hors Hybrides), le rôle affiché est\n« Simple Villageois »."
+      },
+      "grumpy_bear": {
+        "name": "Ours mal léché",
+        "description": "Nécessite le Montreur d'Ours.\nL'Ours grogne une fois de plus ou une fois de moins\nque prévu, tiré au sort à chaque épisode."
+      },
       "exposed": {
         "name": "Exposed",
         "message": "[§5Exposed§r] Le rôle de §b&player&§f se trouve dans la liste suivante §b&role1&, §f&role2& et §b&role3&",
