@@ -65,7 +65,7 @@ import java.util.stream.Collectors;
         sharpnessIronModifier = 1,
         configValues = { @IntValue(key = IntValueBase.WILL_O_THE_WISP_DISTANCE,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.YELLOW_WOOL) },
-        timers = { @Timer(key = TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS, defaultValue = 45, meetUpValue = 45),
+        timers = { @Timer(key = TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS, defaultValue = 60, meetUpValue = 60),
                 @Timer(key = TimerBase.WILL_O_THE_WISP_COOLDOWN_INCENDIARY_MADNESS, defaultValue = 10 * 60, meetUpValue = 5 * 60),
                 @Timer(key = TimerBase.WILL_O_THE_WISP_COOLDOWN_TP, defaultValue = 10 * 60, meetUpValue = 5 * 60) })
 public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse, IPower {

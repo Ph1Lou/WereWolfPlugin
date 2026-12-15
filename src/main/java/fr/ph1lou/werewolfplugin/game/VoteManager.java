@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 
 public class VoteManager implements Listener, IVoteManager {
     private static final Integer MIN_VOTE = 3;
-    private static final int POISON_SECONDS = 13;
+    private static final int POISON_SECONDS = 15;
     private final WereWolfAPI game;
     private final Set<IPlayerWW> tempPlayers = new HashSet<>();
     private final Map<IPlayerWW, Integer> votes = new HashMap<>();

@@ -119,6 +119,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
                     .filter(playerWW1 -> !playerWW1.equals(this.getPlayerWW()))
                     .filter(playerWW1 -> !playerWW1.equals(playerWW))
                     .map(IPlayerWW::getRole)
+                    .filter(iRole -> !iRole.isWereWolf())
                     .map(IRole::getPlayerWW)
                     .collect(Collectors.toList());
 
