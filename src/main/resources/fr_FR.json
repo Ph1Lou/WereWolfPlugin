@@ -1373,6 +1373,7 @@
       },
       "scape_goat": {
         "display": "Bouc émissaire",
+        "urn_tie": "Égalité au vote entre §b&players&§f : vous devenez la victime du vote.",
         "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous recevez §b1§f pomme en or et obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
         "select": "§l§bCliquez§f§r ici pour votez pour §b&player&§f",
         "command_name": "scape_command",
@@ -2458,6 +2459,7 @@
         "urn_menu": "Urne de vote",
         "urn_full": "Cette urne est §cpleine",
         "urn_already_voted_against": "Vous avez déjà voté contre un joueur",
+        "urn_blank_only": "Vous ne pouvez voter que blanc",
         "urn_nothing": "Ne rien déposer",
         "urn_vote_against": "§cVoter contre un joueur",
         "urn_vote_blank": "Déposer un §fvote blanc",
