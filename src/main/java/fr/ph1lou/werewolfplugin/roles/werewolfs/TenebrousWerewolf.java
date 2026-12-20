@@ -30,9 +30,9 @@ import java.util.List;
         auraDescriptionSpecialUseCase = "werewolf.roles.tenebrous_werewolf.aura",
         category = Category.WEREWOLF,
         attribute = RoleAttribute.WEREWOLF,
-        timers = {@Timer(key = TimerBase.WEREWOLF_TENEBROUS_DURATION, defaultValue = 30, meetUpValue = 20)},
+        timers = {@Timer(key = TimerBase.WEREWOLF_TENEBROUS_DURATION, defaultValue = 15, meetUpValue = 15)},
         configValues = {@IntValue(key = IntValueBase.TENEBROUS_WEREWOLF_DISTANCE,
-                defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.BLACK_WOOL)})
+                defaultValue = 100, meetUpValue = 100, step = 5, item = UniversalMaterial.BLACK_WOOL)})
 public class TenebrousWerewolf extends RoleWereWolf implements IPower, IAffectedPlayers {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
