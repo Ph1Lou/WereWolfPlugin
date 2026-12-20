@@ -13,7 +13,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -62,15 +61,6 @@ public class CycleListener implements Listener {
         game.setDay(Day.NIGHT);
 
         if (game.isState(StateGame.END)) return;
-
-        if (event.getNumber() % 2 == 0) {
-            BukkitUtils.scheduleSyncDelayedTask(game, () -> {
-                String message = StatistiksUtils.getMessage();
-                if (!message.isEmpty()) {
-                    Bukkit.broadcastMessage(message);
-                }
-            }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 10L);
-        }
 
         game.getMapManager().getWorld().setTime(12000);
 

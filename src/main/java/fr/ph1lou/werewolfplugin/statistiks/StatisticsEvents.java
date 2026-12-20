@@ -118,7 +118,7 @@ public class StatisticsEvents implements Listener {
 
                                     if (eventClass.getClazz().isAssignableFrom(WinEvent.class)) {
                                         this.currentGameReview.end(main.getWereWolfAPI(), extraInfo, targetsWW);
-                                        StatistiksUtils.postGame(main, this.currentGameReview);
+                                        StatistiksUtils.saveGame(main, this.currentGameReview);
                                         this.currentGameReview = null;
                                     }
                                 }, main, true);
@@ -138,7 +138,7 @@ public class StatisticsEvents implements Listener {
 
         if (this.currentGameReview != null) {
             this.currentGameReview.end(event.getWereWolfAPI(), DEBUG, new HashSet<>());
-            StatistiksUtils.postGame(main, this.currentGameReview);
+            StatistiksUtils.saveGame(main, this.currentGameReview);
             this.currentGameReview = null;
         }
     }

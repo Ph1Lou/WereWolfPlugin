@@ -17,7 +17,6 @@ import fr.ph1lou.werewolfplugin.commands.Command;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.MapManager;
 import fr.ph1lou.werewolfplugin.statistiks.StatisticsEvents;
-import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.apache.commons.lang.NotImplementedException;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.PluginDescriptionFile;
@@ -87,7 +86,6 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
                         VersionUtils.getVersionUtils().sendActionBar(player, actionBarEvent.getActionBar().toString());
                     }), 0, 4);
         });
-        StatistiksUtils.loadContributors();
     }
 
     @Override
