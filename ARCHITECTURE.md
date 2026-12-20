@@ -6,10 +6,10 @@ modules/addons et événements de statistiques.
 
 Il couvre les deux projets :
 
-- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.12) — module *API pur* qui définit les **contrats** : annotations,
+- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.14) — module *API pur* qui définit les **contrats** : annotations,
   interfaces de registre, classes abstraites de base. Ne contient **aucune** classe annotée concrète (à l'exception de
   ses propres events de statistiques).
-- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.13.1) — plugin Minecraft (Spigot/Paper 1.21.4, Java 8) qui
+- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.14) — plugin Minecraft (Spigot/Paper 1.21.4, Java 8) qui
   **implémente** l'API : il fournit toutes les classes annotées concrètes (rôles, scénarios, etc.), le **scanning**
   du classpath et l'implémentation du registre.
 
@@ -108,11 +108,9 @@ register(GetWereWolfAPI .class, this,this,ServicePriority.Normal);
 est la classe centrale de l'enregistrement. Elle implémente l'interface
 `IRegisterManager` de l'API.
 
-**Étape 1 — `scanPlugins(Main)` (L59-97)** : itère sur **tous les plugins Bukkit chargés**
-(`Bukkit.getPluginManager().getPlugins()`), ne retient que ceux annotés `@ModuleWerewolf`. Vérifie que la `key` ne
-commence pas par
-`werewolf.` (préfixe réservé au plugin officiel) et que le préfixe avant le `.`
-est unique entre modules.
+**Étape 1 — `scanPlugins(Main)`** : itère sur **tous les plugins Bukkit chargés**, le plugin principal en premier
+(`Bukkit.getPluginManager().getPlugins()`), et ne retient que ceux annotés `@ModuleWerewolf`. Vérifie que le préfixe
+de la `key` (avant le premier `.`) n'est pas `werewolf` (réservé au plugin officiel) et qu'il est unique entre modules.
 
 **Étape 2 — `register(packageName, moduleWerewolf, plugin, prefix)` (L103-295)** :
 appelle `ReflectionUtils.findAllClasses(plugin, packageName)` puis, pour chaque classe, applique cet enchaînement
@@ -167,7 +165,7 @@ getAnnotation(StatisticsEvent .class) !=null)...
 
 **Deux conditions obligatoires** pour qu'une classe soit enregistrée :
 
-1. la `key` (ou `config().key()`) commence par le **préfixe du module** (sinon warning + skip) ;
+1. la `key` (ou `config().key()`) commence par le **préfixe du module suivi d'un point** (ex. `monaddon.`) (sinon warning + skip) ;
 2. la classe **implémente/étend le type attendu** (ex. `IRole` pour `@Role`,
    `ListenerWerewolf` pour `@Scenario`, `Event` pour `@StatisticsEvent`). Sinon : warning + skip.
 
@@ -1763,11 +1761,11 @@ donné en §8.6.
 
 ### 8.5 Créer un addon tiers (nouveau module)
 
-1. Créer un plugin Bukkit dépendant de `werewolfapi` (v1.12).
+1. Créer un plugin Bukkit dépendant de `werewolfapi` (v1.14).
 2. Annoter la classe principale avec `@ModuleWerewolf(key = "votreprefixe....",
    item = ..., defaultLanguage = ..., authors = @Author(...))`.
-3. La `key` **ne doit pas** commencer par `werewolf.` (réservé) et son préfixe (avant le premier `.`) doit être
-   **unique** parmi les modules chargés.
+3. Le préfixe de la `key` (avant le premier `.`) **ne doit pas** être `werewolf` (réservé) et doit être
+   **unique** parmi les modules chargés. Toutes les clés du module doivent commencer par `préfixe.`.
 4. Déposer les classes annotées dans le package du plugin ; au démarrage, le
    `Register` du plugin officiel scannera automatiquement le jar de l'addon et enregistrera ses rôles/scénarios/etc. au
    même titre que ceux du cœur.
@@ -1958,7 +1956,7 @@ Un loup consulte sa liste (/ww list)
 
 | Règle                                | Détail                                                                                                                                       |
 |--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| **Préfixe de clé**                   | Toute `key` doit commencer par le préfixe du module propriétaire ; `werewolf.` est réservé au plugin officiel.                               |
+| **Préfixe de clé**                   | Toute `key` doit commencer par `préfixe.` du module propriétaire ; le préfixe `werewolf` est réservé au plugin officiel.                     |
 | **Unicité du préfixe**               | Le préfixe (avant le premier `.`) d'un `@ModuleWerewolf` doit être unique entre modules.                                                     |
 | **Constructeur attendu**             | Rôles : `(WereWolfAPI, IPlayerWW)` — Scenario/Timer/Config/RandomEvent : `(WereWolfAPI)` — Commandes : sans argument.                        |
 | **Type attendu**                     | La classe annotée doit implémenter/étendre le bon type (`IRole`, `ListenerWerewolf`, `Event`, `ICommand`…), sinon skip silencieux + warning. |

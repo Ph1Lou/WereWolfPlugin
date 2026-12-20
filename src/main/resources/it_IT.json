@@ -2662,6 +2662,8 @@
       }
     },
     "check": {
+      "death": "Dovete essere in vita per farlo",
+      "distance": "Dovete essere a meno di §b&number&§r blocchi dal giocatore",
       "state_player": "Non potete accedere a questo commando in questo stato",
       "game_in_progress": "La partita è in gioco",
       "not_in_game": "Non siete nella partita",

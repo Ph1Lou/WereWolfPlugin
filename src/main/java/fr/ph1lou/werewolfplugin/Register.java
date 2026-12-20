@@ -27,12 +27,15 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.logging.Level;
 
 @SuppressWarnings({ "unchecked" })
 public class Register implements IRegisterManager {
@@ -58,18 +61,27 @@ public class Register implements IRegisterManager {
 
     private void scanPlugins(Main main) {
 
-        for (Plugin plugin : Bukkit.getPluginManager().getPlugins()) {
+        // Le plugin principal est scanné en premier : son préfixe "werewolf" ne peut pas être pris par un addon.
+        List<Plugin> plugins = new ArrayList<>();
+        plugins.add(main);
+        Arrays.stream(Bukkit.getPluginManager().getPlugins())
+                .filter(plugin -> !plugin.equals(main))
+                .forEach(plugins::add);
+
+        String mainPrefix = Main.KEY.split("\\.")[0];
+
+        for (Plugin plugin : plugins) {
 
             ModuleWerewolf moduleWerewolf = plugin.getClass().getAnnotation(ModuleWerewolf.class);
 
             if (moduleWerewolf != null) {
 
-                if (moduleWerewolf.key().startsWith("werewolf.") && !plugin.equals(main)) {
-                    Bukkit.getLogger().severe(String.format("Addon keys %s can't start with 'werewolf.'", moduleWerewolf.key()));
+                String prefix = moduleWerewolf.key().split("\\.")[0];
+
+                if (!plugin.equals(main) && prefix.equals(mainPrefix)) {
+                    Bukkit.getLogger().severe(String.format("Addon keys %s can't start with '%s'", moduleWerewolf.key(), mainPrefix));
                     continue;
                 }
-
-                String prefix = moduleWerewolf.key().split("\\.")[0];
 
                 if (this.modules.stream().anyMatch(javaPluginModuleWerewolfWrapper -> javaPluginModuleWerewolfWrapper.getAddonKey().split("\\.")[0]
                         .equals(prefix))) {
@@ -96,6 +108,14 @@ public class Register implements IRegisterManager {
         }
     }
 
+    /**
+     * Une clé appartient à un module si elle commence par "préfixe." (point inclus) :
+     * un addon de préfixe "were" ne doit pas pouvoir déclarer des clés "werewolf.*".
+     */
+    private static boolean hasPrefix(String key, String prefix) {
+        return key.startsWith(prefix + ".");
+    }
+
     public static Register get() {
         return INSTANCE;
     }
@@ -105,6 +125,7 @@ public class Register implements IRegisterManager {
         try {
             ReflectionUtils.findAllClasses(plugin, packageName)
                     .forEach(clazz -> {
+                        try {
 
                         if (clazz.getAnnotation(DisableAutoLoad.class) != null) {
                             if (clazz.getAnnotation(DisableAutoLoad.class).isDisable()) {
@@ -118,7 +139,7 @@ public class Register implements IRegisterManager {
 
                             if (IRole.class.isAssignableFrom(clazz)) {
 
-                                if (role.key().startsWith(prefix)) {
+                                if (hasPrefix(role.key(), prefix)) {
                                     this.roles.add(new Wrapper<>((Class<IRole>) clazz,
                                             role,
                                             addon.key()));
@@ -137,7 +158,7 @@ public class Register implements IRegisterManager {
 
                             if (ListenerWerewolf.class.isAssignableFrom(clazz)) {
 
-                                if (scenario.key().startsWith(prefix)) {
+                                if (hasPrefix(scenario.key(), prefix)) {
                                     this.scenarios.add(new Wrapper<>((Class<ListenerWerewolf>) clazz,
                                             scenario,
                                             addon.key()));
@@ -156,7 +177,7 @@ public class Register implements IRegisterManager {
 
                             if (ListenerWerewolf.class.isAssignableFrom(clazz)) {
 
-                                if (event.key().startsWith(prefix)) {
+                                if (hasPrefix(event.key(), prefix)) {
                                     this.randomEvents.add(new Wrapper<>((Class<ListenerWerewolf>) clazz,
                                             event,
                                             addon.key()));
@@ -172,7 +193,7 @@ public class Register implements IRegisterManager {
 
                             Configuration configuration = clazz.getAnnotation(Configuration.class);
 
-                            if (configuration.config().key().startsWith(prefix)) {
+                            if (hasPrefix(configuration.config().key(), prefix)) {
                                 this.configurations.add(new Wrapper<>((Class<ICommand>) clazz,
                                         configuration,
                                         addon.key()));
@@ -185,7 +206,7 @@ public class Register implements IRegisterManager {
 
                             Timer timer = clazz.getAnnotation(Timer.class);
 
-                            if (timer.key().startsWith(prefix)) {
+                            if (hasPrefix(timer.key(), prefix)) {
                                 this.timers.add(new Wrapper<>((Class<ICommand>) clazz,
                                         timer,
                                         addon.key()));
@@ -200,7 +221,7 @@ public class Register implements IRegisterManager {
 
                             if (ICommand.class.isAssignableFrom(clazz)) {
 
-                                if (playerCommand.key().startsWith(prefix)) {
+                                if (hasPrefix(playerCommand.key(), prefix)) {
                                     this.commands.add(new Wrapper<>((Class<ICommand>) clazz,
                                             playerCommand,
                                             addon.key()));
@@ -218,7 +239,7 @@ public class Register implements IRegisterManager {
 
                             if (ICommandRole.class.isAssignableFrom(clazz)) {
 
-                                if (roleCommand.key().startsWith(prefix)) {
+                                if (hasPrefix(roleCommand.key(), prefix)) {
                                     this.roleCommands.add(new Wrapper<>((Class<ICommandRole>) clazz,
                                             roleCommand,
                                             addon.key()));
@@ -236,7 +257,7 @@ public class Register implements IRegisterManager {
 
                             if (ICommand.class.isAssignableFrom(clazz)) {
 
-                                if (adminCommand.key().startsWith(prefix)) {
+                                if (hasPrefix(adminCommand.key(), prefix)) {
                                     this.adminCommands.add(new Wrapper<>((Class<ICommand>) clazz,
                                             adminCommand,
                                             addon.key()));
@@ -254,7 +275,7 @@ public class Register implements IRegisterManager {
 
                             if (ILover.class.isAssignableFrom(clazz)) {
 
-                                if (lover.key().startsWith(prefix)) {
+                                if (hasPrefix(lover.key(), prefix)) {
                                     this.lovers.add(new Wrapper<>((Class<ILover>) clazz,
                                             lover,
                                             addon.key()));
@@ -272,7 +293,7 @@ public class Register implements IRegisterManager {
 
                             if (Event.class.isAssignableFrom(clazz)) {
 
-                                if (statisticsEvent.key().startsWith(prefix)) {
+                                if (hasPrefix(statisticsEvent.key(), prefix)) {
                                     this.statisticsEvents.add(new Wrapper<>((Class<Event>) clazz,
                                             statisticsEvent,
                                             addon.key()));
@@ -288,9 +309,15 @@ public class Register implements IRegisterManager {
                             }
 
                         }
+                        } catch (RuntimeException | LinkageError exception) {
+                            // Une classe cassée (dépendance absente, annotation illisible…) ne doit pas
+                            // empêcher l'enregistrement du reste du module.
+                            Bukkit.getLogger().log(Level.WARNING, String.format("[WereWolfPlugin] Skipping class %s of %s",
+                                    clazz.getName(), addon.key()), exception);
+                        }
                     });
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
+        } catch (IOException e) {
+            Bukkit.getLogger().log(Level.SEVERE, String.format("[WereWolfPlugin] Failed to scan module %s", addon.key()), e);
         }
     }
 

@@ -43,6 +43,7 @@
     },
     "lovers": {
       "lover": {
+        "polygamy": "En raison du trop faible nombre de joueurs par rapport au nombre de couples, la polygamie est activée",
         "display": "Couple",
         "color": "§d",
         "random": " Aléatoire",
@@ -2793,6 +2794,8 @@
       }
     },
     "check": {
+      "death": "Vous devez être en vie pour faire cela",
+      "distance": "Vous devez être à moins de §b&number&§r blocs du joueur",
       "state_player": "Vous ne pouvez pas accéder à cette commande dans cet état",
       "game_in_progress": "La partie est en cours",
       "not_in_game": "Vous n'êtes pas dans la partie",

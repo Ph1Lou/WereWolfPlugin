@@ -118,12 +118,12 @@ public class StatisticsEvents implements Listener {
 
                                     if (eventClass.getClazz().isAssignableFrom(WinEvent.class)) {
                                         this.currentGameReview.end(main.getWereWolfAPI(), extraInfo, targetsWW);
-                                        StatistiksUtils.postGame(main, this.currentGameReview);
+                                        StatistiksUtils.saveGame(main, this.currentGameReview);
                                         this.currentGameReview = null;
                                     }
                                 }, main, true);
                     } catch (Exception exception) {
-                        Bukkit.getLogger().log(Level.ALL, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
+                        Bukkit.getLogger().log(Level.SEVERE, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
                     }
                 });
     }
@@ -138,7 +138,7 @@ public class StatisticsEvents implements Listener {
 
         if (this.currentGameReview != null) {
             this.currentGameReview.end(event.getWereWolfAPI(), DEBUG, new HashSet<>());
-            StatistiksUtils.postGame(main, this.currentGameReview);
+            StatistiksUtils.saveGame(main, this.currentGameReview);
             this.currentGameReview = null;
         }
     }

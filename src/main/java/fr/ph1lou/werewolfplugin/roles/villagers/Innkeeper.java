@@ -187,7 +187,7 @@ public class Innkeeper extends RoleImpl implements IPower {
                             .forEach(clientData.seenPlayers::add);
                 }
             }
-        }.runTaskTimerAsynchronously(JavaPlugin.getPlugin(Main.class), 0, 20 * 5));
+        }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 0, 20 * 5)); // thread principal : lit les positions et modifie seenPlayers
     }
 
     @EventHandler
