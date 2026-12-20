@@ -64,7 +64,6 @@ public class GameManager implements WereWolfAPI {
     private int groupSize = 5;
     private int playerSize = 0;
     private int timer = 0;
-    private boolean crack = false;
     private int totalRoles = 0;
     private final List<Integer> scheduleId = new ArrayList<>();
 
@@ -444,13 +443,5 @@ public class GameManager implements WereWolfAPI {
     @Override
     public IScoreboard getScoreboard() {
         return this.score;
-    }
-
-    public boolean isCrack() {
-        return crack;
-    }
-
-    public void setCrack() {
-        this.crack = true;
     }
 }

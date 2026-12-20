@@ -6,10 +6,10 @@ modules/addons et événements de statistiques.
 
 Il couvre les deux projets :
 
-- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.12) — module *API pur* qui définit les **contrats** : annotations,
+- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.14) — module *API pur* qui définit les **contrats** : annotations,
   interfaces de registre, classes abstraites de base. Ne contient **aucune** classe annotée concrète (à l'exception de
   ses propres events de statistiques).
-- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.13.1) — plugin Minecraft (Spigot/Paper 1.21.4, Java 8) qui
+- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.14) — plugin Minecraft (Spigot/Paper 1.21.4, Java 8) qui
   **implémente** l'API : il fournit toutes les classes annotées concrètes (rôles, scénarios, etc.), le **scanning**
   du classpath et l'implémentation du registre.
 
@@ -1761,7 +1761,7 @@ donné en §8.6.
 
 ### 8.5 Créer un addon tiers (nouveau module)
 
-1. Créer un plugin Bukkit dépendant de `werewolfapi` (v1.12).
+1. Créer un plugin Bukkit dépendant de `werewolfapi` (v1.14).
 2. Annoter la classe principale avec `@ModuleWerewolf(key = "votreprefixe....",
    item = ..., defaultLanguage = ..., authors = @Author(...))`.
 3. Le préfixe de la `key` (avant le premier `.`) **ne doit pas** être `werewolf` (réservé) et doit être

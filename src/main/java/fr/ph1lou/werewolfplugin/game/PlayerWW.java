@@ -103,13 +103,7 @@ public class PlayerWW implements IPlayerWW {
                 try {
                     resolved = fetchMojangUUID(name);
                 } catch (IOException | RuntimeException exception) {
-                    // Keep the original behavior: an unresolved Mojang profile flags
-                    // the game as cracked, without blocking the player join thread.
-                    if (plugin.isEnabled()) {
-                        Bukkit.getScheduler().runTask(plugin, () -> {
-                            this.game.setCrack();
-                        });
-                    }
+                    // Profil Mojang introuvable : les stats utiliseront l'UUID du serveur.
                     return;
                 }
 
