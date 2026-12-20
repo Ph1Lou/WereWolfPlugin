@@ -43,6 +43,7 @@
     },
     "lovers": {
       "lover": {
+        "polygamy": "Due to the low number of players compared to the number of couples, polygamy is enabled",
         "display": "Lovers",
         "color": "§d",
         "random": " Random",
@@ -2603,6 +2604,8 @@
       }
     },
     "check": {
+      "death": "You must be alive to do this",
+      "distance": "You must be less than §b&number&§r blocks away from the player",
       "state_player": "You cannot access this command in this state",
       "game_in_progress": "The game is in progress",
       "not_in_game": "You are not in the game",
