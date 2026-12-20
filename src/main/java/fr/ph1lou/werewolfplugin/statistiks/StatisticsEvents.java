@@ -123,7 +123,7 @@ public class StatisticsEvents implements Listener {
                                     }
                                 }, main, true);
                     } catch (Exception exception) {
-                        Bukkit.getLogger().log(Level.ALL, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
+                        Bukkit.getLogger().log(Level.SEVERE, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
                     }
                 });
     }
