@@ -4,10 +4,13 @@ import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.HandUtils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
 import fr.ph1lou.werewolfplugin.buildings.VoteOffice;
 import fr.ph1lou.werewolfplugin.game.GameManager;
@@ -66,7 +69,11 @@ public class Campfire extends ListenerWerewolf {
         int x = (int) Math.round(Math.cos(angle) * distance);
         int z = (int) Math.round(Math.sin(angle) * distance);
 
-        Location fire = this.placeOnGround(world, x, z, Material.CAMPFIRE);
+        Location fire = this.placeOnGround(world, x, z, UniversalMaterial.CAMPFIRE.getType());
+        if (UniversalMaterial.CAMPFIRE.getType() == Material.NETHERRACK) {
+            // Avant la 1.14 : pas de bloc feu de camp, un feu sur de la netherrack le remplace.
+            fire.clone().add(0, 1, 0).getBlock().setType(Material.FIRE, false);
+        }
         Location chest = this.placeOnGround(world, x + 2, z + 2, Material.CHEST);
 
         int capacity = game.getAlivePlayersWW().size() + 1;
@@ -108,6 +115,7 @@ public class Campfire extends ListenerWerewolf {
         if (block == null || block.getType() != Material.JUKEBOX) return;
         if (!contains(this.oldUrns, block.getLocation())) return;
         event.setCancelled(true);
+        if (HandUtils.isOffHand(event)) return; // un seul message par clic
         event.getPlayer().sendMessage(this.getGame().translate(Prefix.RED,
                 "werewolf.random_events.campfire.old_urn"));
     }
@@ -125,7 +133,7 @@ public class Campfire extends ListenerWerewolf {
     }
 
     private Location placeOnGround(World world, int x, int z, Material material) {
-        int y = world.getHighestBlockYAt(x, z) + 1;
+        int y = VersionUtils.getVersionUtils().getFirstFreeY(world, x, z);
         Block block = world.getBlockAt(x, y, z);
         block.setType(material, false);
         Location location = block.getLocation();

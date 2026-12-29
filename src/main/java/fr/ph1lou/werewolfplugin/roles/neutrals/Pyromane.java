@@ -20,6 +20,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
+import fr.ph1lou.werewolfapi.enums.UniversalParticle;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneCoverEvent;
 import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneIgniteEvent;
@@ -32,6 +33,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -41,8 +43,8 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.HashSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -253,6 +255,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
         double cz = this.fireLocation.getZ();
         Location base = new Location(w, cx, cy, cz);
         double t = game.getTimer();
+        VersionUtils versionUtils = VersionUtils.getVersionUtils();
 
         for (Player online : Bukkit.getOnlinePlayers()) {
             if (online.getLocation().getWorld() != w) continue;
@@ -262,8 +265,8 @@ public class Pyromane extends RoleNeutral implements IPowers {
                 continue;
             }
 
-            online.spawnParticle(org.bukkit.Particle.FLAME, base.clone().add(0, 1.5, 0), 60, 5.0, 3.0, 5.0, 0.02);
-            online.spawnParticle(org.bukkit.Particle.FLAME, base.clone().add(0, 3.0, 0), 40, 3.5, 2.0, 3.5, 0.01);
+            versionUtils.spawnParticle(online, UniversalParticle.FLAME, base.clone().add(0, 1.5, 0), 60, 5.0, 3.0, 5.0, 0.02);
+            versionUtils.spawnParticle(online, UniversalParticle.FLAME, base.clone().add(0, 3.0, 0), 40, 3.5, 2.0, 3.5, 0.01);
 
             double[] radii = {2.0, 4.0, 6.0};
             for (int r = 0; r < radii.length; r++) {
@@ -272,12 +275,12 @@ public class Pyromane extends RoleNeutral implements IPowers {
                 for (int i = 0; i < count; i++) {
                     double angle = (Math.PI * 2 * i) / count + t * 0.15 * (r + 1);
                     Location loc = new Location(w, cx + Math.cos(angle) * radius, cy + 0.8 + r * 0.6, cz + Math.sin(angle) * radius);
-                    online.spawnParticle(org.bukkit.Particle.FLAME, loc, 2, 0.15, 0.15, 0.15, 0.01);
+                    versionUtils.spawnParticle(online, UniversalParticle.FLAME, loc, 2, 0.15, 0.15, 0.15, 0.01);
                 }
             }
 
-            online.spawnParticle(org.bukkit.Particle.LAVA, base, 8, 4.0, 0.8, 4.0);
-            online.spawnParticle(org.bukkit.Particle.LAVA, base.clone().add(0, 1.5, 0), 5, 2.5, 0.5, 2.5);
+            versionUtils.spawnParticle(online, UniversalParticle.LAVA, base, 8, 4.0, 0.8, 4.0, 1.0);
+            versionUtils.spawnParticle(online, UniversalParticle.LAVA, base.clone().add(0, 1.5, 0), 5, 2.5, 0.5, 2.5, 1.0);
         }
     }
 

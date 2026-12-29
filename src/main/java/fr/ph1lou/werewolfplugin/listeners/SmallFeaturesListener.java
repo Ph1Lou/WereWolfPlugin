@@ -80,8 +80,8 @@ public class SmallFeaturesListener implements Listener {
         Action action = event.getAction();
         if (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK) {
 
-            if (VersionUtils.getVersionUtils()
-                    .getItemInHand(event.getPlayer()).getType() == Material.MILK_BUCKET) {
+            // getItem() est l'item de la main qui interagit, main secondaire comprise.
+            if (event.getItem() != null && event.getItem().getType() == Material.MILK_BUCKET) {
                 event.setCancelled(true);
             }
         }
@@ -119,21 +119,15 @@ public class SmallFeaturesListener implements Listener {
         } else if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
 
             event.setCancelled(true);
-            player.setFoodLevel(player.getFoodLevel() + 4);
-            player.setSaturation(player.getSaturation() + 9.6f);
 
-            ItemStack itemStack1 = VersionUtils.getVersionUtils().getItemInHand(player);
-
-            if (itemStack1.getType() != Material.GOLDEN_APPLE) {
+            // La pomme peut être mangée depuis la main secondaire : sans pomme consommée, aucun effet.
+            if (!VersionUtils.getVersionUtils().consumeItemInHand(player, itemStack)) {
                 return;
             }
 
-            if (itemStack.getAmount() > 1) {
-                itemStack.setAmount(itemStack.getAmount() - 1);
-                VersionUtils.getVersionUtils().setItemInHand(player, itemStack);
-            } else {
-                VersionUtils.getVersionUtils().setItemInHand(player, null);
-            }
+            player.setFoodLevel(player.getFoodLevel() + 4);
+            player.setSaturation(player.getSaturation() + 9.6f);
+
             if (game.getConfig().getGoldenAppleParticles() == 2) {
                 this.addGoldenPotionEffectsWithParticles(player);
             } else if (game.getConfig().getGoldenAppleParticles() == 1) {

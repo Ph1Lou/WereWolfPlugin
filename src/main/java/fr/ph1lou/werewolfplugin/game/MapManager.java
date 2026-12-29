@@ -27,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Level;
 
 
 public class MapManager implements IMapManager {
@@ -99,7 +100,8 @@ public class MapManager implements IMapManager {
             try {
                 FileUtils.copyDirectory(map, werewolfWorld);
                 createMap(false);
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to copy map " + map.getName(), e);
                 this.createMap();
             }
         } else {

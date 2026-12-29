@@ -49,12 +49,11 @@ public class DiamondLimit extends ListenerWerewolf {
                 block.getLocation().getBlockY() + 0.5,
                 block.getLocation().getBlockZ() + 0.5);
 
-        if (!VersionUtils.getVersionUtils()
-                .getItemInHand(event.getPlayer())
-                .getType().equals(Material.DIAMOND_PICKAXE) &&
-            !VersionUtils.getVersionUtils()
-                    .getItemInHand(event.getPlayer())
-                    .getType().equals(Material.IRON_PICKAXE)) {
+        Material tool = VersionUtils.getVersionUtils().getItemInHand(event.getPlayer()).getType();
+
+        if (tool != Material.DIAMOND_PICKAXE &&
+            tool != Material.IRON_PICKAXE &&
+            tool != UniversalMaterial.NETHERITE_PICKAXE.getType()) {
             return;
         }
         if (diamondPerPlayer.getOrDefault(playerName, 0) >=

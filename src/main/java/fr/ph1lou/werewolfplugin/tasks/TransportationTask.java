@@ -215,7 +215,7 @@ public class TransportationTask implements Listener {
         int x = (int) (Math.round(wb.getSize() / 3 * Math.cos(a) + world.getSpawnLocation().getX()));
         int z = (int) (Math.round(wb.getSize() / 3 * Math.sin(a) + world.getSpawnLocation().getZ()));
         Location spawn = new Location(world, x, world.getHighestBlockYAt(x, z) + 100, z);
-        world.getChunkAt(x, z).load(true);
+        spawn.getChunk().load(true);
         spawns.add(spawn);
         createStructure(Material.BARRIER, spawn);
     }

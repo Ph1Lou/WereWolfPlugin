@@ -1,11 +1,19 @@
 package fr.ph1lou.werewolfplugin;
 
+import org.bukkit.Bukkit;
 import com.pieterdebot.biomemapping.Biome;
 import com.pieterdebot.biomemapping.BiomeMappingAPI;
 
 public class Replacer {
     public static void replaceBiomes() {
-        BiomeMappingAPI biome = new BiomeMappingAPI();
+        BiomeMappingAPI biome;
+        try {
+            biome = new BiomeMappingAPI();
+        } catch (RuntimeException | LinkageError e) {
+            // BiomeMapping s'arrête à la 1.19.4 : au-delà, la carte garde ses biomes d'origine (océans compris).
+            Bukkit.getLogger().info("[WereWolfPlugin] Biome replacement is not available on this server version");
+            return;
+        }
         replaceBiome(biome, Biome.BEACH, Biome.FOREST);
         replaceBiome(biome, Biome.WOODED_HILLS, Biome.PLAINS);
         replaceBiome(biome, Biome.BAMBOO_JUNGLE, Biome.FOREST);
@@ -47,7 +55,7 @@ public class Replacer {
                 biome.replaceBiomes(initial, finalBiome);
             }
 
-        } catch (Exception e) {
+        } catch (Exception | LinkageError e) {
             e.printStackTrace();
         }
     }

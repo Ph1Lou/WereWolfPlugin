@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
@@ -24,13 +25,14 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -41,7 +43,6 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -87,14 +88,7 @@ public class DeathListener implements Listener {
             playerWW.setState(StatePlayer.JUDGEMENT);
             ((PlayerWW) playerWW).setDeathTime(game.getTimer());
 
-            List<ItemStack> items = new ArrayList<>();
-            for (int i = 0; i < 40; i++) {
-                ItemStack item = player.getInventory().getItem(i);
-                if (item != null) {
-                    items.add(item);
-                }
-            }
-            playerWW.setItemDeath(items);
+            playerWW.setItemDeath(getInventoryItems(player));
 
             player.setGameMode(GameMode.ADVENTURE);
             player.sendMessage(game.translate(Prefix.ORANGE, "werewolf.announcement.potential_revive"));
@@ -171,14 +165,7 @@ public class DeathListener implements Listener {
             if (player != null) {
                 playerWW.setDeathLocation(player.getLocation());
 
-                List<ItemStack> items = new ArrayList<>();
-                for (int i = 0; i < 40; i++) {
-                    ItemStack item = player.getInventory().getItem(i);
-                    if (item != null) {
-                        items.add(item);
-                    }
-                }
-                playerWW.setItemDeath(items);
+                playerWW.setItemDeath(getInventoryItems(player));
             }
             playerWW.setDeathTime(game.getTimer());
         }
@@ -195,11 +182,11 @@ public class DeathListener implements Listener {
 
             if (!announcementDeathEvent.isCancelled()) {
                 deathAnnounced = true;
-                Formatter[] formatters = (Formatter[]) ArrayUtils.addAll(announcementDeathEvent.getFormatters().toArray(new Formatter[0]),
-                        new Formatter[]{Formatter.player(announcementDeathEvent.getPlayerName()),
-                                Formatter.role(game.translate(announcementDeathEvent.getRole()))});
+                List<Formatter> formatters = new ArrayList<>(announcementDeathEvent.getFormatters());
+                formatters.add(Formatter.player(announcementDeathEvent.getPlayerName()));
+                formatters.add(Formatter.role(game.translate(announcementDeathEvent.getRole())));
                 announcementDeathEvent.getTargetPlayer().sendMessageWithKey("werewolf.utils.bar");
-                announcementDeathEvent.getTargetPlayer().sendMessageWithKey(Prefix.RED, announcementDeathEvent.getFormat(), formatters);
+                announcementDeathEvent.getTargetPlayer().sendMessageWithKey(Prefix.RED, announcementDeathEvent.getFormat(), formatters.toArray(new Formatter[0]));
                 announcementDeathEvent.getTargetPlayer().sendMessageWithKey("werewolf.utils.bar");
                 announcementDeathEvent.getTargetPlayer().sendSound(Sound.AMBIENCE_THUNDER);
             }
@@ -260,6 +247,24 @@ public class DeathListener implements Listener {
             Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
         }
         BukkitUtils.scheduleSyncDelayedTask(game, game::checkVictory);
+    }
+
+    /**
+     * Inventaire, armure et main secondaire (1.9+).
+     */
+    private static List<ItemStack> getInventoryItems(Player player) {
+        List<ItemStack> items = new ArrayList<>();
+        for (int i = 0; i < 40; i++) {
+            ItemStack item = player.getInventory().getItem(i);
+            if (item != null) {
+                items.add(item);
+            }
+        }
+        ItemStack offHand = VersionUtils.getVersionUtils().getItemInOffHand(player);
+        if (offHand != null && offHand.getType() != Material.AIR) {
+            items.add(offHand);
+        }
+        return items;
     }
 
     private String sendOriginalDeathMessage(IPlayerWW playerWW) {

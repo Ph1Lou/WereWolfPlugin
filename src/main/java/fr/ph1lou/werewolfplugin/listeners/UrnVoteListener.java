@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.guis.UrnChoiceGui;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
 import org.bukkit.Material;
@@ -44,6 +45,12 @@ public class UrnVoteListener implements Listener {
         }
         IVoteOffice office = manager.getVoteOffice(block.getLocation());
         if (office == null) {
+            return;
+        }
+
+        if (HandUtils.isOffHand(event)) {
+            // Même clic, déjà traité avec la main principale : bloquer sans rejouer les effets.
+            event.setCancelled(true);
             return;
         }
 

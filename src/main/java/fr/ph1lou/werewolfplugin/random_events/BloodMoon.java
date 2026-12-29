@@ -19,7 +19,6 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Effect;
 import org.bukkit.Material;
@@ -128,9 +127,10 @@ public class BloodMoon extends ListenerWerewolf {
                 .forEach(uuid -> ((GameManager) getGame()).setPlayerSize(getGame().getPlayersCount() - 1));
 
         this.announcementDeathEvents.forEach(announcementDeathEvent -> {
-            Formatter[] formatters = (Formatter[]) ArrayUtils.addAll(announcementDeathEvent.getFormatters().toArray(new Formatter[0]),
-                    new Formatter[] { Formatter.player(announcementDeathEvent.getPlayerName()),
-                            Formatter.role(this.getGame().translate(announcementDeathEvent.getRole())) });
+            List<Formatter> formatterList = new ArrayList<>(announcementDeathEvent.getFormatters());
+            formatterList.add(Formatter.player(announcementDeathEvent.getPlayerName()));
+            formatterList.add(Formatter.role(this.getGame().translate(announcementDeathEvent.getRole())));
+            Formatter[] formatters = formatterList.toArray(new Formatter[0]);
 
             if (this.loversList.stream()
                     .anyMatch(announcementLoverDeathEvent -> announcementLoverDeathEvent

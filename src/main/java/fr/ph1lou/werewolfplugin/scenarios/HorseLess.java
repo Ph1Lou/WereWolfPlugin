@@ -4,16 +4,17 @@ import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
+import org.bukkit.event.EventException;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.plugin.java.JavaPlugin;
-import java.lang.reflect.InvocationTargetException;
-import static org.bukkit.Bukkit.getServer;
+import org.jetbrains.annotations.Nullable;
 
 @Scenario(key = ScenarioBase.HORSE_LESS, defaultValue = true, meetUpValue = true)
 public class HorseLess extends ListenerWerewolf {
@@ -36,31 +37,44 @@ public class HorseLess extends ListenerWerewolf {
             this.register = false;
         }
     }
-    private void registerListener(){
-        try{
-            int version = BukkitUtils.loadServerVersion();
-            String className;
-            if(version >= 21){
-                className = "org.bukkit.event.entity.EntityMountEvent";
-            }
-            else {
-                className = "org.spigotmc.event.entity.EntityMountEvent";
-            }
 
-            Class<? extends Event> oldEvent = Class.forName(className).asSubclass(Event.class);
-            getServer().getPluginManager().registerEvent(oldEvent, this, EventPriority.NORMAL, (ignored, event) -> {
+    private void registerListener() {
 
-                try {
-                    if (oldEvent.getMethod("getEntity").invoke(event) instanceof Player) {
-                        if (oldEvent.getMethod("getMount").invoke(event) instanceof Horse) {
-                            oldEvent.getMethod("setCancelled", boolean.class).invoke(event, true);
-                        }
-                    }
-                } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                    throw new RuntimeException(e);
-                }
-            }, JavaPlugin.getPlugin(Main.class));
-        } catch (ClassNotFoundException | ClassCastException ignored){
+        Class<? extends Event> mountEvent = findMountEvent();
+
+        if (mountEvent == null) {
+            Bukkit.getLogger().warning("[WereWolfPlugin] HorseLess: no mount event on this server version");
+            return;
         }
+
+        Bukkit.getPluginManager().registerEvent(mountEvent, this, EventPriority.NORMAL, (ignored, event) -> {
+
+            if (!mountEvent.isInstance(event)) return;
+
+            try {
+                if (mountEvent.getMethod("getEntity").invoke(event) instanceof Player
+                        && mountEvent.getMethod("getMount").invoke(event) instanceof Horse) {
+                    ((Cancellable) event).setCancelled(true);
+                }
+            } catch (ReflectiveOperationException e) {
+                throw new EventException(e);
+            }
+        }, JavaPlugin.getPlugin(Main.class));
+    }
+
+    /**
+     * L'événement est passé de Spigot à Bukkit en 1.20.3 : c'est la présence de la classe qui fait foi.
+     */
+    @Nullable
+    private static Class<? extends Event> findMountEvent() {
+        for (String className : new String[]{"org.bukkit.event.entity.EntityMountEvent",
+                "org.spigotmc.event.entity.EntityMountEvent"}) {
+            try {
+                return Class.forName(className).asSubclass(Event.class);
+            } catch (ClassNotFoundException ignored) {
+                // autre version
+            }
+        }
+        return null;
     }
 }

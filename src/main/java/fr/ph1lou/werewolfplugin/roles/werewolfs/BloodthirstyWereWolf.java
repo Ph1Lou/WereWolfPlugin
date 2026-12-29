@@ -19,10 +19,10 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
-import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -180,8 +180,8 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
             if (trace.location.getWorld() != location.getWorld()) continue;
             if (trace.location.distance(location) > VIEW_DISTANCE) continue;
             float size = trace.tracked ? 2.0f : 1.0f;
-            player.spawnParticle(Particle.DUST, trace.location, trace.tracked ? 4 : 2,
-                    0.15, 0.0, 0.15, 0.0, new Particle.DustOptions(Color.RED, size));
+            VersionUtils.getVersionUtils().spawnColoredParticle(player, trace.location, Color.RED,
+                    trace.tracked ? 4 : 2, 0.15, size);
         }
     }
 
