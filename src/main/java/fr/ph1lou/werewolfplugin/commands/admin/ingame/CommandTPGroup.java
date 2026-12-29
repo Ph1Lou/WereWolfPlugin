@@ -33,6 +33,11 @@ public class CommandTPGroup implements IParameterizedCommand {
         Player playerArg = Bukkit.getPlayer(playerWW.getUUID());
         String playerName = player.getName();
 
+        if (playerArg == null) {
+            player.sendMessage(game.translate(Prefix.RED, "werewolf.check.offline_player"));
+            return;
+        }
+
         int d = ctx.has(1) ? ctx.intValue(1) : 20;
         int size = game.getGroup();
         double r = Math.random() * 2 * Math.PI;

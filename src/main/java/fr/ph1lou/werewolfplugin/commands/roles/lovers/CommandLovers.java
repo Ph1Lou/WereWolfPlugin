@@ -124,6 +124,11 @@ public class CommandLovers implements IParameterizedCommand {
             IPlayerWW playerWW1 = ctx.player(1);
             Player playerCouple = Bukkit.getPlayer(playerWW1.getUUID());
 
+            if (playerCouple == null) {
+                playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.offline_player");
+                return;
+            }
+
             double don = player.getHealth() * heart / 100f;
 
             Optional<? extends ILover> iLover = playerWW.getLovers().stream()

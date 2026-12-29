@@ -37,6 +37,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
@@ -58,13 +59,13 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-import java.util.Set;
-import java.util.Arrays;
 import java.util.Objects;
+import java.util.Set;
 
 @Role(key = RoleBase.FLUTE_PLAYER,
         category = Category.NEUTRAL,
@@ -466,6 +467,10 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
 
     @EventHandler
     public void onInteraction(PlayerInteractAtEntityEvent event) {
+
+        if (HandUtils.isOffHand(event)) {
+            return; // l'événement arrive une fois par main depuis la 1.9
+        }
 
         if (!this.hasOwnFlute) {
             return;

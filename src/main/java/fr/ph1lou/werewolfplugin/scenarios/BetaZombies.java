@@ -28,12 +28,12 @@ public class BetaZombies extends ListenerWerewolf {
         for (int i = loots.size() - 1; i >= 0; --i) {
             ItemStack is = loots.get(i);
             if (is == null) {
-                return;
+                continue;
             }
 
             if (is.getType() == Material.ROTTEN_FLESH) {
                 loots.remove(i);
-                loots.add(new ItemStack(UniversalMaterial.FEATHER.getStack()));
+                loots.add(UniversalMaterial.FEATHER.getStack(is.getAmount()));
             }
         }
     }

@@ -203,6 +203,9 @@ public class VoteManager implements Listener, IVoteManager {
                 Formatter.number(vote == 0 ? MIN_VOTE : vote)));
 
         game.getAlivePlayersWW()
+                .stream()
+                // distance() lève une exception entre deux mondes, ce qui bloquerait les votes suivants.
+                .filter(playerWW1 -> playerWW1.getLocation().getWorld() == playerWW.getLocation().getWorld())
                 .forEach(playerWW1 -> playerWW1.sendMessageWithKey(Prefix.YELLOW,
                         "werewolf.configurations.vote.distance_voted",
                         Formatter.number(((int) playerWW1.getLocation().distance(playerWW.getLocation())) / 100 * 100 + 100)));

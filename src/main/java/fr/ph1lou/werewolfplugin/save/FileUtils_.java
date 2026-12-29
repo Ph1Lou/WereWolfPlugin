@@ -6,7 +6,6 @@ import org.bukkit.Bukkit;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -42,7 +41,8 @@ public class FileUtils_ {
         }
 
 
-        try (final FileWriter fw = new FileWriter(file)) {
+        // Relu en UTF-8 par loadContent : ne pas dépendre de l'encodage du système (Windows).
+        try (final Writer fw = new OutputStreamWriter(Files.newOutputStream(file.toPath()), StandardCharsets.UTF_8)) {
             fw.write(text);
             fw.flush();
 
@@ -73,7 +73,7 @@ public class FileUtils_ {
 
         if (source == null) return;
 
-        Bukkit.getLogger().info("[WereWolfPlugin] Copying ->" + source + "\n\tto ->" + destination);
+        Bukkit.getLogger().info("[WereWolfPlugin] Copying default file to " + destination);
         File file = new File(destination);
 
         try {
