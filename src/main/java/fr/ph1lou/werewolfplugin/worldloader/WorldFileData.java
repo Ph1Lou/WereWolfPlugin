@@ -178,8 +178,8 @@ public class WorldFileData {
             if (coord == null || !coord.equals(region))
                 continue;
 
-            try {
-                RandomAccessFile regionData = new RandomAccessFile(this.regionFile(i), "r");
+            // Toujours refermer le fichier : sous Windows, un fichier resté ouvert empêche de supprimer la carte.
+            try (RandomAccessFile regionData = new RandomAccessFile(this.regionFile(i), "r")) {
 
                 // Use of ByteBuffer+IntBuffer for reading file headers to improve performance, as suggested by aikar, reference:
                 // https://github.com/PaperMC/Paper/blob/b62dfa0bf95ac27ba0fbb3fae18c064e4bb61d50/Spigot-Server-Patches/0086-Reduce-IO-ops-opening-a-new-region-file.patch
@@ -203,7 +203,8 @@ public class WorldFileData {
                     if ((headerAsInts.get() == 0) && data.get(j))
                         data.set(j, false);
                 }
-                regionData.close();
+            } catch (EOFException ignored) {
+                // Fichier que le serveur vient de créer et n'a pas encore rempli : aucun chunk généré.
             } catch (FileNotFoundException ex) {
                 sendMessage("Error! Could not open region file to find generated chunks: " + this.regionFile(i).getName());
             } catch (IOException ex) {
