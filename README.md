@@ -21,7 +21,6 @@ utiliser directement une constante ou une méthode Bukkit absente de la 1.8.8.
 Limites connues :
 
 - avant la 1.14, le feu de camp est remplacé par un feu sur de la netherrack ;
-- 26.x : adapté d'après la documentation de Spigot, pas encore essayé sur un vrai serveur ;
 - si l'enclume de saisie (AnvilGUI) ne gère pas encore une version, la sauvegarde reçoit un nom daté.
 
 # Découvrez l'API du plugin ici
