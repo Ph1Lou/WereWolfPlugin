@@ -59,7 +59,6 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
         this.invManager.init();
 
         Bukkit.getScheduler().scheduleSyncDelayedTask(this, () -> {
-            Replacer.installTerrain(this);
             this.registerManager = new Register(this); //to do before all things who need register
             this.statisticsEvents = new StatisticsEvents(this);
             BukkitUtils.registerListener(this.statisticsEvents);
