@@ -16,3 +16,6 @@ default_lobby: true
 server_uuid:
 debug: false
 
+# 26.x only: replace oceans and mountains by forests although it is untested there.
+# If the server no longer starts, delete the folder world/datapacks/werewolf-terrain
+force_terrain: false
