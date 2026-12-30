@@ -77,27 +77,62 @@ public class ForestTerrain {
 
     private void scaleNoise(Object registry, String name, double factor) throws ReflectiveOperationException {
         Object noise = getValue(registry, name);
+        Constructor<?> constructor;
+        try {
+            constructor = noise.getClass().getConstructor(int.class, List.class);
+        } catch (NoSuchMethodException e) {
+            replaceValue(registry, name, scaleBaseAmplitude(noise, factor));
+            return;
+        }
         int firstOctave = 0;
-        List<?> amplitudes = null;
-        for (Field field : noise.getClass().getDeclaredFields()) {
-            if (Modifier.isStatic(field.getModifiers())) {
-                continue;
-            }
-            field.setAccessible(true);
+        List<?> amplitudes = Collections.emptyList();
+        for (Field field : getInstanceFields(noise.getClass())) {
             if (field.getType() == int.class) {
                 firstOctave = field.getInt(noise);
             } else if (List.class.isAssignableFrom(field.getType())) {
                 amplitudes = (List<?>) field.get(noise);
             }
         }
-        if (amplitudes == null) {
-            throw new NoSuchElementInServerException("amplitudes of " + name);
-        }
         List<Double> scaled = new ArrayList<>();
         amplitudes.forEach(amplitude -> scaled.add(((Number) amplitude).doubleValue() * factor));
-
-        Constructor<?> constructor = noise.getClass().getConstructor(int.class, List.class);
         replaceValue(registry, name, constructor.newInstance(firstOctave, scaled));
+    }
+
+    /**
+     * 26.3+ : le bruit est construit à partir d'un record de paramètres, dont le seul double est l'amplitude de base.
+     */
+    private Object scaleBaseAmplitude(Object noise, double factor) throws ReflectiveOperationException {
+        for (Field field : getInstanceFields(noise.getClass())) {
+            Class<?> parametersClass = field.getType();
+            if (parametersClass.getEnclosingClass() != noise.getClass()) {
+                continue;
+            }
+            Object parameters = field.get(noise);
+            List<Object> values = new ArrayList<>();
+            List<Class<?>> types = new ArrayList<>();
+            for (Field component : getInstanceFields(parametersClass)) {
+                Object value = component.get(parameters);
+                types.add(component.getType());
+                values.add(component.getType() == double.class ? (Object) ((double) value * factor) : value);
+            }
+            Constructor<?> parametersConstructor = parametersClass.getDeclaredConstructor(types.toArray(new Class<?>[0]));
+            parametersConstructor.setAccessible(true);
+            Constructor<?> constructor = noise.getClass().getDeclaredConstructor(parametersClass);
+            constructor.setAccessible(true);
+            return constructor.newInstance(parametersConstructor.newInstance(values.toArray()));
+        }
+        throw new NoSuchElementInServerException("noise parameters");
+    }
+
+    private List<Field> getInstanceFields(Class<?> type) {
+        List<Field> fields = new ArrayList<>();
+        for (Field field : type.getDeclaredFields()) {
+            if (!Modifier.isStatic(field.getModifiers())) {
+                field.setAccessible(true);
+                fields.add(field);
+            }
+        }
+        return fields;
     }
 
     /**
@@ -107,6 +142,9 @@ public class ForestTerrain {
         String name = "overworld/ridges";
         Object ridges = getValue(registry, name);
         Class<?> functions = ridges.getClass().getEnclosingClass();
+        if (functions == null) { // 26.3+
+            functions = Class.forName("net.minecraft.world.level.levelgen.densityfunction.DensityFunctions");
+        }
         Method constant = null;
         Method rangeChoice = null;
 
@@ -116,9 +154,9 @@ public class ForestTerrain {
             if (!Modifier.isStatic(method.getModifiers()) || !function.isInterface() || !function.isInstance(ridges)) {
                 continue;
             }
-            if (types.length == 1 && types[0] == double.class) {
+            if (types.length == 1 && isDecimal(types[0])) {
                 constant = method;
-            } else if (types.length == 5 && types[0] == function && types[1] == double.class && types[2] == double.class
+            } else if (types.length == 5 && types[0] == function && isDecimal(types[1]) && isDecimal(types[2])
                        && types[3] == function && types[4] == function) {
                 rangeChoice = method;
             }
@@ -128,8 +166,21 @@ public class ForestTerrain {
         }
         constant.setAccessible(true);
         rangeChoice.setAccessible(true);
-        replaceValue(registry, name, rangeChoice.invoke(null, ridges, -RIVER_WIDTH, RIVER_WIDTH,
-                constant.invoke(null, RIVER_WIDTH), ridges));
+        Class<?> decimal = constant.getParameterTypes()[0];
+        Object min = toDecimal(-RIVER_WIDTH, decimal);
+        Object max = toDecimal(RIVER_WIDTH, decimal);
+        replaceValue(registry, name, rangeChoice.invoke(null, ridges, min, max, constant.invoke(null, max), ridges));
+    }
+
+    private boolean isDecimal(Class<?> type) {
+        return type == double.class || type == float.class; // float à partir de la 26.3
+    }
+
+    private Object toDecimal(double value, Class<?> type) {
+        if (type == float.class) {
+            return (float) value;
+        }
+        return value;
     }
 
     private Object getRegistries() throws ReflectiveOperationException {
