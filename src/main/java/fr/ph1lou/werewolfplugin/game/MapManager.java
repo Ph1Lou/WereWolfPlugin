@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.Replacer;
 import fr.ph1lou.werewolfplugin.worldloader.WorldFillTask;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
@@ -27,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.logging.Level;
 
 
@@ -51,6 +53,10 @@ public class MapManager implements IMapManager {
 
     public void init() {
         setLobbyWorld();
+        if (Replacer.isMapOutdated()) {
+            this.world = getMapCreator().createWorld();
+            deleteMap();
+        }
         createMap(true);
     }
 
@@ -78,11 +84,14 @@ public class MapManager implements IMapManager {
 
     public void createMap(boolean roofed) {
         Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.commands.admin.preview.create"));
-        WorldCreator wc = new WorldCreator("werewolf_map");
-        wc.environment(World.Environment.NORMAL);
-        wc.type(WorldType.NORMAL);
-        this.world = wc.createWorld();
+        this.world = getMapCreator().createWorld();
         setWorld(roofed);
+    }
+
+    private WorldCreator getMapCreator() {
+        return new WorldCreator("werewolf_map")
+                .environment(World.Environment.NORMAL)
+                .type(WorldType.NORMAL);
     }
 
     @Override
@@ -124,7 +133,7 @@ public class MapManager implements IMapManager {
 
         World lobby = Bukkit.getWorlds().get(0);
 
-        Bukkit.getOnlinePlayers()
+        new ArrayList<>(Bukkit.getOnlinePlayers())
                 .stream()
                 .filter(player -> player.getWorld().equals(world))
                 .forEach(player -> player.teleport(lobby.getSpawnLocation()));

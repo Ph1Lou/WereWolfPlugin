@@ -219,7 +219,8 @@ public class GameManager implements WereWolfAPI {
             }
         }, 10);
 
-        Bukkit.getOnlinePlayers()
+        // Copie : une téléportation peut modifier la liste des joueurs connectés pendant le parcours.
+        new ArrayList<>(Bukkit.getOnlinePlayers())
                 .stream()
                 .filter(player -> player.getWorld().equals(this.mapManager.getWorld()))
                 .forEach(player -> player.teleport(Bukkit.getWorlds().get(0).getSpawnLocation()));
