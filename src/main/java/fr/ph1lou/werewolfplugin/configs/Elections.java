@@ -87,10 +87,12 @@ public class Elections extends ListenerWerewolf {
     }
 
     public void setMayor(@Nullable IPlayerWW mayor) {
-        if (this.mayor != null) {
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.mayor));
-        }
+        IPlayerWW previousMayor = this.mayor;
+        // Changer de maire avant de rafraîchir les pseudos, sinon l'ancien garde son étoile.
         this.mayor = mayor;
+        if (previousMayor != null) {
+            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(previousMayor));
+        }
         if (mayor != null) {
             Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(mayor));
         }

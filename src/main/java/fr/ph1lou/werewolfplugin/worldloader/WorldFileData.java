@@ -34,45 +34,71 @@ public class WorldFileData {
         this.world = world.getWorldFolder();
     }
 
-    // Use this static method to create a new instance of this class. If null is returned, there was a problem so any process relying on this should be cancelled.
+    /**
+     * Repère les chunks déjà générés à partir des fichiers de région.
+     *
+     * <p>Cette lecture n'est qu'une optimisation : si aucun fichier n'est trouvé (monde tout neuf, ou
+     * emplacement inconnu), la carte est simplement considérée comme vide et entièrement parcourue.
+     */
     public static WorldFileData create(World world) {
         WorldFileData newData = new WorldFileData(world);
 
-        newData.regionFolder = new File(newData.world, "region");
-        if (!newData.regionFolder.exists() || !newData.regionFolder.isDirectory()) {
-            // check for region folder inside a DIM* folder (DIM-1 for nether, DIM1 for end, DIMwhatever for custom world types)
-            File[] possibleDimFolders = newData.world.listFiles(new DimFolderFileFilter());
-            if (possibleDimFolders != null) {
-                for (File possibleDimFolder : possibleDimFolders) {
-                    File possible = new File(newData.world, possibleDimFolder.getName() + File.separator + "region");
-                    if (possible.exists() && possible.isDirectory()) {
-                        newData.regionFolder = possible;
-                        break;
-                    }
-                }
-            }
-            if (!newData.regionFolder.exists() || !newData.regionFolder.isDirectory()) {
-                newData.sendMessage("Could not validate folder for world's region files. Looked in " + newData.world.getPath() + " for valid DIM* folder with a region folder in it.");
-                return null;
-            }
+        newData.regionFolder = findRegionFolder(newData.world);
+        if (newData.regionFolder != null) {
+            newData.regionFiles = newData.regionFolder.listFiles(new ExtFileFilter(".MCA"));
         }
 
-        // Accepted region file formats: MCR is from late beta versions through 1.1, MCA is from 1.2+
-        newData.regionFiles = newData.regionFolder.listFiles(new ExtFileFilter(".MCA"));
-        if (newData.regionFiles == null || newData.regionFiles.length == 0) {
-            newData.regionFiles = newData.regionFolder.listFiles(new ExtFileFilter(".MCR"));
-            if (newData.regionFiles == null || newData.regionFiles.length == 0) {
-                newData.sendMessage("Could not find any region files. Looked in: " + newData.regionFolder.getPath());
-                return null;
-            }
+        if (newData.regionFiles == null) {
+            newData.sendMessage("No region file found in " + newData.world.getPath() + ", the whole map will be checked.");
+            newData.regionFiles = new File[0];
         }
 
         return newData;
     }
 
+    /**
+     * Emplacements possibles : region, DIM-1/region (Nether, End) et, depuis la 26.1,
+     * dimensions/(espace de noms)/(dimension)/region.
+     */
+    private static File findRegionFolder(File worldFolder) {
+        File region = new File(worldFolder, "region");
+        if (region.isDirectory()) {
+            return region;
+        }
+
+        File[] children = worldFolder.listFiles(new DimFolderFileFilter());
+        if (children != null) {
+            for (File dimFolder : children) {
+                region = new File(dimFolder, "region");
+                if (region.isDirectory()) {
+                    return region;
+                }
+            }
+        }
+
+        List<File> found = new ArrayList<>();
+        File[] namespaces = new File(worldFolder, "dimensions").listFiles(File::isDirectory);
+        if (namespaces != null) {
+            for (File namespace : namespaces) {
+                File[] dimensions = namespace.listFiles(File::isDirectory);
+                if (dimensions == null) {
+                    continue;
+                }
+                for (File dimension : dimensions) {
+                    region = new File(dimension, "region");
+                    if (region.isDirectory()) {
+                        found.add(region);
+                    }
+                }
+            }
+        }
+        // Plusieurs dimensions : impossible de savoir laquelle est la bonne, mieux vaut tout vérifier.
+        return found.size() == 1 ? found.get(0) : null;
+    }
+
     // return a region file by index
     public File regionFile(int index) {
-        if (regionFiles.length < index)
+        if (index >= regionFiles.length)
             return null;
         return regionFiles[index];
     }
@@ -149,11 +175,11 @@ public class WorldFileData {
         for (int i = 0; i < regionFiles.length; i++) {
             CoordXZ coord = regionFileCoordinates(i);
             // is this region file the one we're looking for?
-            if (!coord.equals(region))
+            if (coord == null || !coord.equals(region))
                 continue;
 
-            try {
-                RandomAccessFile regionData = new RandomAccessFile(this.regionFile(i), "r");
+            // Toujours refermer le fichier : sous Windows, un fichier resté ouvert empêche de supprimer la carte.
+            try (RandomAccessFile regionData = new RandomAccessFile(this.regionFile(i), "r")) {
 
                 // Use of ByteBuffer+IntBuffer for reading file headers to improve performance, as suggested by aikar, reference:
                 // https://github.com/PaperMC/Paper/blob/b62dfa0bf95ac27ba0fbb3fae18c064e4bb61d50/Spigot-Server-Patches/0086-Reduce-IO-ops-opening-a-new-region-file.patch
@@ -177,7 +203,8 @@ public class WorldFileData {
                     if ((headerAsInts.get() == 0) && data.get(j))
                         data.set(j, false);
                 }
-                regionData.close();
+            } catch (EOFException ignored) {
+                // Fichier que le serveur vient de créer et n'a pas encore rempli : aucun chunk généré.
             } catch (FileNotFoundException ex) {
                 sendMessage("Error! Could not open region file to find generated chunks: " + this.regionFile(i).getName());
             } catch (IOException ex) {

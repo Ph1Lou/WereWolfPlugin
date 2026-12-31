@@ -7,13 +7,14 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalParticle;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -115,8 +116,8 @@ public class Occultist extends Villager {
             Player carrier = Bukkit.getPlayer(uuid);
             if (carrier == null || carrier.getWorld() != occultist.getWorld()) return;
             if (!game.getPlayerWW(uuid).map(playerWW -> playerWW.isState(StatePlayer.ALIVE)).orElse(false)) return;
-            occultist.spawnParticle(Particle.SQUID_INK, carrier.getLocation().add(0, 1.0, 0),
-                    6, 0.3, 0.5, 0.3, 0.0);
+            VersionUtils.getVersionUtils().spawnParticle(occultist, UniversalParticle.SQUID_INK,
+                    carrier.getLocation().add(0, 1.0, 0), 6, 0.3, 0.5, 0.3, 0.0);
         });
     }
 

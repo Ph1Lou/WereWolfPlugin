@@ -66,35 +66,35 @@ public class CutClean extends ListenerWerewolf {
         for (int i = loots.size() - 1; i >= 0; --i) {
             ItemStack is = loots.get(i);
             if (is == null) {
-                return;
+                continue;
             }
             UniversalMaterial material = UniversalMaterial.ofType(is.getType());
-            if (material == null) return;
+            if (material == null) continue;
 
             switch (material) {
                 case RAW_BEEF:
                     loots.remove(i);
-                    loots.add(new ItemStack(UniversalMaterial.COOKED_BEEF.getType()));
+                    loots.add(UniversalMaterial.COOKED_BEEF.getStack(is.getAmount()));
                     break;
 
                 case RAW_PORK:
                     loots.remove(i);
-                    loots.add(new ItemStack(UniversalMaterial.COOKED_PORKCHOP.getType()));
+                    loots.add(UniversalMaterial.COOKED_PORKCHOP.getStack(is.getAmount()));
                     break;
 
                 case RAW_CHICKEN:
                     loots.remove(i);
-                    loots.add(new ItemStack(UniversalMaterial.COOKED_CHICKEN.getType()));
+                    loots.add(UniversalMaterial.COOKED_CHICKEN.getStack(is.getAmount()));
                     break;
 
                 case RAW_MUTTON:
                     loots.remove(i);
-                    loots.add(new ItemStack(UniversalMaterial.COOKED_MUTTON.getType()));
+                    loots.add(UniversalMaterial.COOKED_MUTTON.getStack(is.getAmount()));
                     break;
 
                 case RAW_RABBIT:
                     loots.remove(i);
-                    loots.add(new ItemStack(UniversalMaterial.COOKED_RABBIT.getType()));
+                    loots.add(UniversalMaterial.COOKED_RABBIT.getStack(is.getAmount()));
                     break;
                 default:
 

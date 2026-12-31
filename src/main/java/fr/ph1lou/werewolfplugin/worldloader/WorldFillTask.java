@@ -320,6 +320,13 @@ public class WorldFillTask implements Runnable {
             server.getScheduler().cancelTask(taskID);
         }
         server = null;
+        // Chunks encore en attente : les libérer dès qu'ils sont prêts, sinon ils restent chargés jusqu'à l'arrêt du serveur.
+        if (pendingChunks != null) {
+            World filledWorld = world;
+            pendingChunks.forEach((future, chunk) -> future.thenRun(() ->
+                    VersionUtils.getVersionUtils().setChunkForceLoaded(filledWorld, chunk.x, chunk.z, false)));
+            pendingChunks.clear();
+        }
         // go ahead and unload any chunks we still have loaded
         // Set preventUnload to empty first so the ChunkUnloadEvent Listener
         // doesn't get in our way

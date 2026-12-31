@@ -6,10 +6,10 @@ modules/addons et événements de statistiques.
 
 Il couvre les deux projets :
 
-- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.14) — module *API pur* qui définit les **contrats** : annotations,
+- **WereWolfAPI** (`fr.ph1lou.werewolfapi`, v1.15) — module *API pur* qui définit les **contrats** : annotations,
   interfaces de registre, classes abstraites de base. Ne contient **aucune** classe annotée concrète (à l'exception de
   ses propres events de statistiques).
-- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.14) — plugin Minecraft (Spigot/Paper 1.21.4, Java 8) qui
+- **WereWolfPlugin** (`fr.ph1lou.werewolfplugin`, v1.14) — plugin Minecraft (Spigot 1.8.8 à 26.x, compilé avec Spigot 1.21.4 en Java 8) qui
   **implémente** l'API : il fournit toutes les classes annotées concrètes (rôles, scénarios, etc.), le **scanning**
   du classpath et l'implémentation du registre.
 

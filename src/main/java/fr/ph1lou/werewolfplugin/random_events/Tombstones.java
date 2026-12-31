@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -190,10 +192,10 @@ public class Tombstones extends ListenerWerewolf {
         if (world == null) return;
 
         Block block = death.getBlock();
-        for (int i = 0; i < MAX_CLIMB && !block.getType().isAir(); i++) {
+        for (int i = 0; i < MAX_CLIMB && !UniversalMaterial.isAir(block.getType()); i++) {
             block = block.getRelative(0, 1, 0);
         }
-        block.setType(Material.MOSSY_STONE_BRICK_WALL, false);
+        block.setType(UniversalMaterial.MOSSY_STONE_BRICK_WALL.getType(), false);
         tombstone.block = block.getLocation();
 
         String name = tombstone.scrambled
@@ -204,7 +206,9 @@ public class Tombstones extends ListenerWerewolf {
         stand.setVisible(false);
         stand.setGravity(false);
         stand.setMarker(true);
-        stand.setInvulnerable(true);
+        if (BukkitUtils.loadServerVersion() >= 9) { // absent en 1.8, où un marqueur n'a de toute façon pas de hitbox
+            stand.setInvulnerable(true);
+        }
         stand.setCustomName(this.getGame().translate("werewolf.random_events.tombstones.label",
                 Formatter.player(name)));
         stand.setCustomNameVisible(true);

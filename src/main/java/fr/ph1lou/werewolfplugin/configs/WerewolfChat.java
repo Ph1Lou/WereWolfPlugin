@@ -22,10 +22,12 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.apache.commons.lang.ArrayUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.WEREWOLF_CHAT,
         defaultValue = true,
@@ -86,11 +88,10 @@ public class WerewolfChat extends ListenerWerewolf {
 
         Bukkit.getPluginManager().callEvent(event1);
 
-        Formatter[] formatters = (Formatter[]) ArrayUtils.addAll(
-                event1.getFormatters().toArray(new Formatter[0]),
-                new Formatter[]{Formatter.format("&message&", event.getMessage())});
+        List<Formatter> formatters = new ArrayList<>(event1.getFormatters());
+        formatters.add(Formatter.format("&message&", event.getMessage()));
 
-        event.getTargetWW().sendMessageWithKey(event1.getPrefix(), formatters);
+        event.getTargetWW().sendMessageWithKey(event1.getPrefix(), formatters.toArray(new Formatter[0]));
     }
 
     @EventHandler(priority = EventPriority.LOWEST)

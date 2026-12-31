@@ -81,7 +81,7 @@ public class WolfFleas extends ListenerWerewolf {
                            && player.getInventory().getLeggings() == null
                            && player.getInventory().getBoots() == null;
                 })
-                .filter(p -> p.getEyeLocation().getBlock().getType() == Material.WATER)
+                .filter(p -> UniversalMaterial.isWater(p.getEyeLocation().getBlock().getType()))
                 .forEach(p -> {
                     p.sendMessageWithKey(Prefix.GREEN, "werewolf.random_events.wolf_fleas.cleaned");
                     this.fleas.remove(p);

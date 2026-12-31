@@ -577,8 +577,12 @@ public class PlayerWW implements IPlayerWW {
 
         this.decoItems.forEach(this::addItem);
 
-        addPlayerMaxHealth(this.disconnectedChangeMaxHealth);
-        addPlayerHealth(this.disconnectedChangeHealth);
+        // this.maxHealth tient déjà compte des changements faits hors ligne : seul le joueur est à mettre à jour.
+        double newMaxHealth = Math.max(2, VersionUtils.getVersionUtils().getPlayerMaxHealth(player) + this.disconnectedChangeMaxHealth);
+        VersionUtils.getVersionUtils().setPlayerMaxHealth(player, newMaxHealth);
+        if (player.getHealth() > 0) {
+            player.setHealth(Math.max(0.01, Math.min(newMaxHealth, player.getHealth() + this.disconnectedChangeHealth)));
+        }
 
         this.updatePotionEffects(player);
 

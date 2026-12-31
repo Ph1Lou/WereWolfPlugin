@@ -34,9 +34,10 @@ public class Villager extends RoleImpl {
     public Villager(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
 
-        if (!game.isState(StateGame.GAME)) return;
-
+        // Toujours tiré : PlayerWW crée un villageois avant la partie, et ce rôle peut déjà être décrit.
         villagerKit = VillagerKit.values()[(int) Math.floor(game.getRandom().nextFloat() * VillagerKit.values().length)];
+
+        if (!game.isState(StateGame.GAME)) return;
 
         if (game.getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) return;
 

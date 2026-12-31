@@ -6,7 +6,10 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfplugin.Main;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.block.Furnace;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -14,8 +17,14 @@ import org.bukkit.event.inventory.FurnaceBurnEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Scenario(key = ScenarioBase.FAST_SMELTING, defaultValue = true)
 public class FastSmelting extends ListenerWerewolf {
+
+    private static final int COOK_TIME = 200;
+    private final Set<Location> activeFurnaces = new HashSet<>();
 
     public FastSmelting(WereWolfAPI main) {
         super(main);
@@ -37,20 +46,39 @@ public class FastSmelting extends ListenerWerewolf {
     @EventHandler
     public void onBurn(FurnaceBurnEvent event) {
 
-        Furnace block = (Furnace) event.getBlock().getState();
+        Block block = event.getBlock();
 
-        if(block.getType().name().contains("BLAST_FURNACE")){
+        if (block.getType().name().contains("BLAST_FURNACE")) {
+            return;
+        }
+
+        // Une seule tâche par four, sinon l'accélération se cumule à chaque nouveau combustible.
+        if (!this.activeFurnaces.add(block.getLocation())) {
             return;
         }
 
         new BukkitRunnable() {
             public void run() {
-                if (block.getCookTime() > 0 || block.getBurnTime() > 0) {
-                    block.setCookTime((short) (block.getCookTime() + 8));
-                    block.update();
-                } else {
-                    this.cancel();
+                // L'état est une copie figée depuis la 1.12 : le relire à chaque tick, sinon update()
+                // remet en place l'ancien contenu du four.
+                BlockState state = block.getState();
+                if (!(state instanceof Furnace)) {
+                    this.stop();
+                    return;
                 }
+                Furnace furnace = (Furnace) state;
+                if (furnace.getCookTime() > 0) {
+                    // Rester sous la fin de cuisson : c'est le serveur qui termine et produit l'item.
+                    furnace.setCookTime((short) Math.min(COOK_TIME - 1, furnace.getCookTime() + 8));
+                    furnace.update();
+                } else if (furnace.getBurnTime() <= 0) {
+                    this.stop();
+                }
+            }
+
+            private void stop() {
+                activeFurnaces.remove(block.getLocation());
+                this.cancel();
             }
         }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 1L, 1L);
     }

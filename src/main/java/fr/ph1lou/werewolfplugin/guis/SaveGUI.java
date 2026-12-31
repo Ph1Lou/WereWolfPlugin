@@ -21,7 +21,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
 import java.util.Collections;
+import java.util.Date;
+import java.util.logging.Level;
 
 public class SaveGUI implements InventoryProvider {
 
@@ -57,17 +60,7 @@ public class SaveGUI implements InventoryProvider {
 
         contents.set(2, 0, ClickableItem.of(
                 (new ItemBuilder(Material.EMERALD_BLOCK).setDisplayName(game.translate("werewolf.menus.save.new")).build())
-                , e -> new AnvilGUI.Builder()
-                        .text(game.translate("werewolf.menus.save.save_name"))
-                        .onClick((integer, stateSnapshot) -> {
-                            save(main, stateSnapshot.getText().replace("/", "-"), player);
-                            return Collections.singletonList(AnvilGUI.ResponseAction.close());
-                        })
-                        .itemLeft(UniversalMaterial.FEATHER.getStack())
-                        .onClose((player2) -> BukkitUtils.scheduleSyncDelayedTask(game, () -> SaveGUI.INVENTORY.open(player2.getPlayer())))
-                        .title(game.translate("werewolf.menus.save.save_menu"))
-                        .plugin(main)
-                        .open(player)));
+                , e -> askSaveName(main, game, player)));
 
         if (files == null) return;
 
@@ -123,6 +116,34 @@ public class SaveGUI implements InventoryProvider {
         }
     }
 
+
+    private void askSaveName(Main main, WereWolfAPI game, Player player) {
+        try {
+            new AnvilGUI.Builder()
+                    .text(game.translate("werewolf.menus.save.save_name"))
+                    .onClick((integer, stateSnapshot) -> {
+                        save(main, cleanSaveName(game, stateSnapshot.getText()), player);
+                        return Collections.singletonList(AnvilGUI.ResponseAction.close());
+                    })
+                    .itemLeft(UniversalMaterial.FEATHER.getStack())
+                    .onClose((player2) -> BukkitUtils.scheduleSyncDelayedTask(game, () -> SaveGUI.INVENTORY.open(player2.getPlayer())))
+                    .title(game.translate("werewolf.menus.save.save_menu"))
+                    .plugin(main)
+                    .open(player);
+        } catch (RuntimeException | LinkageError exception) {
+            // L'enclume dépend du code interne du serveur : sur une version trop récente, le nom est généré.
+            main.getLogger().log(Level.WARNING, "Anvil input is not available on this server version", exception);
+            save(main, cleanSaveName(game, "") + new SimpleDateFormat("-yyyy-MM-dd_HH-mm-ss").format(new Date()), player);
+        }
+    }
+
+    /**
+     * Le nom devient un nom de fichier : ni séparateur de dossier, ni caractère interdit sous Windows.
+     */
+    private static String cleanSaveName(WereWolfAPI game, String text) {
+        String name = text == null ? "" : text.replaceAll("[^\\p{L}\\p{N} _.-]", "-").replaceAll("^[ .]+|[ .]+$", "");
+        return name.isEmpty() ? game.translate("werewolf.menus.save.save_name") : name;
+    }
 
     public void load(Main main) {
         WereWolfAPI game = main.getWereWolfAPI();

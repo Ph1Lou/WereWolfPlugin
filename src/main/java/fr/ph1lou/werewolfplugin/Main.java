@@ -17,14 +17,10 @@ import fr.ph1lou.werewolfplugin.commands.Command;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.MapManager;
 import fr.ph1lou.werewolfplugin.statistiks.StatisticsEvents;
-import org.apache.commons.lang.NotImplementedException;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.plugin.java.JavaPluginLoader;
 
-import java.io.File;
 import java.util.List;
 import java.util.Objects;
 
@@ -42,14 +38,6 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     private Register registerManager;
     private StatisticsEvents statisticsEvents;
 
-    public Main() {
-        super();
-    }
-
-    protected Main(JavaPluginLoader loader, PluginDescriptionFile description, File dataFolder, File file) {
-        super(loader, description, dataFolder, file);
-    }
-
     @Override
     public InventoryManager getInvManager() {
         return invManager;
@@ -57,7 +45,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
 
     @Override
     public List<GameReview> loadPreviousGames() {
-        throw new NotImplementedException();
+        throw new UnsupportedOperationException();
     }
 
     @Override

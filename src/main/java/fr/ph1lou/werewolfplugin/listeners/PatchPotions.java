@@ -75,10 +75,11 @@ public class PatchPotions implements Listener {
                 .map(Optional::get)
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
                 .forEach(playerWW -> event.getPotion().getEffects().forEach(potionEffect -> {
-                    if (potionEffect.getDuration() != 1) { // !Instant splash potion
+                    UniversalPotionEffectType type = UniversalPotionEffectType.getUniversalPotionEffectType(potionEffect.getType());
+                    if (type != null && potionEffect.getDuration() != 1) { // !Instant splash potion
                         event.setCancelled(true);
                         playerWW.addPotionModifier(PotionModifier.add(
-                                UniversalPotionEffectType.getUniversalPotionEffectType(potionEffect.getType()),
+                                type,
                                 potionEffect.getDuration(),
                                 potionEffect.getAmplifier(),
                                 "splash_potion"));
@@ -100,25 +101,28 @@ public class PatchPotions implements Listener {
             event.setCancelled(true);
             BukkitUtils.scheduleSyncDelayedTask(game, () ->
             {
-                ItemStack itemStack1 = VersionUtils.getVersionUtils().getItemInHand(player);
-
-                if (itemStack1.getAmount() > 1) {
-                    itemStack1.setAmount(itemStack1.getAmount() - 1);
-                    VersionUtils.getVersionUtils().setItemInHand(player, itemStack1);
-                } else {
-                    VersionUtils.getVersionUtils().setItemInHand(player, null);
+                // Retirer la potion de la main qui la tenait, sans toucher à l'item de l'autre main.
+                if (VersionUtils.getVersionUtils().consumeItemInHand(player, itemStack)) {
+                    player.getInventory().addItem(new ItemStack(Material.GLASS_BOTTLE));
                 }
-                player.getInventory().addItem(new ItemStack(Material.GLASS_BOTTLE));
             });
 
             game.getPlayerWW(player.getUniqueId())
                     .ifPresent(playerWW -> potionEffectList
-                            .forEach(potionEffect -> playerWW.addPotionModifier(
-                                    PotionModifier.add(
-                                            UniversalPotionEffectType.getUniversalPotionEffectType(potionEffect.getType()),
-                                            potionEffect.getDuration(),
-                                            potionEffect.getAmplifier(),
-                                            "potion_drink"))));
+                            .forEach(potionEffect -> {
+                                UniversalPotionEffectType type = UniversalPotionEffectType
+                                        .getUniversalPotionEffectType(potionEffect.getType());
+                                if (type == null) { // effet inconnu de l'API : comportement normal du jeu
+                                    player.addPotionEffect(potionEffect);
+                                    return;
+                                }
+                                playerWW.addPotionModifier(
+                                        PotionModifier.add(
+                                                type,
+                                                potionEffect.getDuration(),
+                                                potionEffect.getAmplifier(),
+                                                "potion_drink"));
+                            }));
         }
     }
 }

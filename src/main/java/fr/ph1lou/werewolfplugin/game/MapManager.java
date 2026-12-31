@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.worldloader.ForestTerrain;
 import fr.ph1lou.werewolfplugin.worldloader.WorldFillTask;
 import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
@@ -27,6 +28,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.logging.Level;
 
 
 public class MapManager implements IMapManager {
@@ -80,7 +83,7 @@ public class MapManager implements IMapManager {
         WorldCreator wc = new WorldCreator("werewolf_map");
         wc.environment(World.Environment.NORMAL);
         wc.type(WorldType.NORMAL);
-        this.world = wc.createWorld();
+        this.world = ForestTerrain.createWorld(wc);
         setWorld(roofed);
     }
 
@@ -99,7 +102,8 @@ public class MapManager implements IMapManager {
             try {
                 FileUtils.copyDirectory(map, werewolfWorld);
                 createMap(false);
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to copy map " + map.getName(), e);
                 this.createMap();
             }
         } else {
@@ -122,7 +126,7 @@ public class MapManager implements IMapManager {
 
         World lobby = Bukkit.getWorlds().get(0);
 
-        Bukkit.getOnlinePlayers()
+        new ArrayList<>(Bukkit.getOnlinePlayers())
                 .stream()
                 .filter(player -> player.getWorld().equals(world))
                 .forEach(player -> player.teleport(lobby.getSpawnLocation()));

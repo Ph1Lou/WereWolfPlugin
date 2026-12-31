@@ -41,6 +41,8 @@ import java.util.stream.Collectors;
 public class GameManager implements WereWolfAPI {
 
     private final Main main;
+    // Avant listenersManager : des événements aléatoires tirent au sort dès leur construction.
+    private final Random r = new Random(System.currentTimeMillis());
     private final Map<UUID, FastBoard> boards = new HashMap<>();
     private final Map<UUID, IPlayerWW> playersWW = new HashMap<>();
     private final ScoreBoard score = new ScoreBoard(this);
@@ -53,7 +55,6 @@ public class GameManager implements WereWolfAPI {
     private final LanguageManager languageManager = new LanguageManager(this);
     private final ListenersManager listenersManager = new ListenersManager(this);
     private final BuildingsManager buildingsManager = new BuildingsManager(this);
-    private final Random r = new Random(System.currentTimeMillis());
     private final UUID gameUUID = UUID.randomUUID();
     private StateGame state;
     private Day day;
@@ -218,7 +219,8 @@ public class GameManager implements WereWolfAPI {
             }
         }, 10);
 
-        Bukkit.getOnlinePlayers()
+        // Copie : une téléportation peut modifier la liste des joueurs connectés pendant le parcours.
+        new ArrayList<>(Bukkit.getOnlinePlayers())
                 .stream()
                 .filter(player -> player.getWorld().equals(this.mapManager.getWorld()))
                 .forEach(player -> player.teleport(Bukkit.getWorlds().get(0).getSpawnLocation()));

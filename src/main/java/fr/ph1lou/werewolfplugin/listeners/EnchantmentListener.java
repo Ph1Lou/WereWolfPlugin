@@ -112,10 +112,18 @@ public class EnchantmentListener implements Listener {
         EnchantmentEvent enchantEvent = new EnchantmentEvent(playerWW, result, UniversalEnchantment.getUniversalEnchantment(enchant), UniversalEnchantment.getUniversalEnchantment(tempEnchant));
         Bukkit.getPluginManager().callEvent(enchantEvent);
 
+        // Le résultat décidé par les listeners (NoFireWeapon, rôles invisibles, Trublion…) fait foi.
+        tempEnchant.keySet().removeIf(enchantment -> UniversalEnchantment.getUniversalEnchantment(enchantment) != null);
+        enchantEvent.getFinalEnchants().forEach((enchantment, level) -> {
+            if (enchantment.isSupported()) {
+                tempEnchant.put(enchantment.getEnchantment(), level);
+            }
+        });
+        tempEnchant.values().removeIf(level -> level <= 0);
+
         if (!result.getType().equals(Material.ENCHANTED_BOOK) && !result.getType().equals(Material.BOOK)) {
             result.addUnsafeEnchantments(tempEnchant);
         } else {
-            tempEnchant.entrySet().removeIf(enchantmentIntegerEntry -> enchantmentIntegerEntry.getValue() == 0);
             if (!tempEnchant.isEmpty()) {
                 result = new ItemStack(Material.ENCHANTED_BOOK);
                 EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();

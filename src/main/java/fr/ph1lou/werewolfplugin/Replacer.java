@@ -2,10 +2,28 @@ package fr.ph1lou.werewolfplugin;
 
 import com.pieterdebot.biomemapping.Biome;
 import com.pieterdebot.biomemapping.BiomeMappingAPI;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import org.bukkit.Bukkit;
+
 
 public class Replacer {
+
+    private static final int FIRST_VERSION_WITHOUT_BIOME_TERRAIN = 18;
+
+    /**
+     * Jusqu'à la 1.17. Au-delà, voir {@link fr.ph1lou.werewolfplugin.worldloader.ForestTerrain}.
+     */
     public static void replaceBiomes() {
-        BiomeMappingAPI biome = new BiomeMappingAPI();
+        if (BukkitUtils.loadServerVersion() >= FIRST_VERSION_WITHOUT_BIOME_TERRAIN) {
+            return;
+        }
+        BiomeMappingAPI biome;
+        try {
+            biome = new BiomeMappingAPI();
+        } catch (RuntimeException | LinkageError e) {
+            Bukkit.getLogger().info("[WereWolfPlugin] Biome replacement is not available on this server version");
+            return;
+        }
         replaceBiome(biome, Biome.BEACH, Biome.FOREST);
         replaceBiome(biome, Biome.WOODED_HILLS, Biome.PLAINS);
         replaceBiome(biome, Biome.BAMBOO_JUNGLE, Biome.FOREST);
@@ -47,7 +65,7 @@ public class Replacer {
                 biome.replaceBiomes(initial, finalBiome);
             }
 
-        } catch (Exception e) {
+        } catch (Exception | LinkageError e) {
             e.printStackTrace();
         }
     }

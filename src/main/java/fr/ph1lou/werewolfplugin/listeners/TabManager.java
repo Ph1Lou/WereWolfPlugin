@@ -176,7 +176,7 @@ public class TabManager implements Listener {
                 pastille.set("");
                 visibility = true;
             }
-            team.setSuffix(suffix.substring(0, Math.min(16, suffix.length())));
+            team.setSuffix(suffix.substring(0, Math.min(VersionUtils.getVersionUtils().getTeamTextLimit(), suffix.length())));
             VersionUtils.getVersionUtils().setPrefixAndColor(team, prefix2, chatColor.get());
             VersionUtils.getVersionUtils().setTeamNameTagVisibility(team, visibility);
         }

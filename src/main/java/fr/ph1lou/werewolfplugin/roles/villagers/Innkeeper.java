@@ -29,6 +29,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -197,8 +198,12 @@ public class Innkeeper extends RoleImpl implements IPower {
             return;
         }
 
-        if (event.getPlayer()
-                    .getUniqueId() != getPlayerUUID() || !this.getPlayerWW()
+        if (HandUtils.isOffHand(event)) {
+            return; // l'événement arrive une fois par main depuis la 1.9
+        }
+
+        // equals : après une reconnexion, l'UUID est une autre instance.
+        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID()) || !this.getPlayerWW()
                 .isState(StatePlayer.ALIVE)) {
             return;
         }

@@ -21,6 +21,7 @@ import java.util.*;
 
 public class BuildingsManager implements IBuildingsManager {
 
+    private static final int BORDER_MARGIN = 16;
     public static final int COUNCIL_MAX_USES = 3;
     public static final int COUNCIL_COOLDOWN = 10 * 60;
     public static final int SANCTUARY_VISIT_SECONDS = 10;
@@ -102,7 +103,7 @@ public class BuildingsManager implements IBuildingsManager {
 
         Location spawn = world.getSpawnLocation();
         Random random = game.getRandom();
-        int radius = game.getConfig().getValue(IntValueBase.BUILDINGS_RADIUS);
+        int radius = getUsableRadius(world);
 
         if (game.getConfig().isConfigActive(ConfigBase.URN_VOTE)) {
             int count = game.getConfig().getValue(IntValueBase.BUILDINGS_VOTE_OFFICE_COUNT);
@@ -137,7 +138,7 @@ public class BuildingsManager implements IBuildingsManager {
 
         Location spawn = world.getSpawnLocation();
         Random random = game.getRandom();
-        int radius = game.getConfig().getValue(IntValueBase.BUILDINGS_RADIUS);
+        int radius = getUsableRadius(world);
 
         DyeColor[] colors = {DyeColor.RED, DyeColor.BLUE, DyeColor.GREEN, DyeColor.YELLOW};
         Color[] particleColors = {Color.RED, Color.BLUE, Color.GREEN, Color.YELLOW};
@@ -406,6 +407,15 @@ public class BuildingsManager implements IBuildingsManager {
         return a.compareTo(b) < 0 ? a + ":" + b : b + ":" + a;
     }
 
+    /**
+     * Rayon configuré, limité à la bordure : au-delà, les bâtiments seraient inaccessibles
+     * et le serveur se figerait en générant les chunks manquants.
+     */
+    private int getUsableRadius(World world) {
+        int borderRadius = (int) (world.getWorldBorder().getSize() / 2) - BORDER_MARGIN;
+        return Math.max(1, Math.min(game.getConfig().getValue(IntValueBase.BUILDINGS_RADIUS), borderRadius));
+    }
+
     private void generateType(World world, Location spawn, Random random, int radius,
                               BuildingType type, int count, DyeColor bannerColor, int urnCapacity) {
         List<BuildingDefinition> definitions = loader.getDefinitions(type);
@@ -419,7 +429,8 @@ public class BuildingsManager implements IBuildingsManager {
         while (placed < count && attempts < count * 20) {
             attempts++;
             double angle = random.nextDouble() * Math.PI * 2;
-            int distance = 50 + random.nextInt(Math.max(1, radius - 50));
+            int minDistance = Math.min(50, radius / 2);
+            int distance = minDistance + random.nextInt(Math.max(1, radius - minDistance));
             int x = spawn.getBlockX() + (int) Math.round(distance * Math.cos(angle));
             int z = spawn.getBlockZ() + (int) Math.round(distance * Math.sin(angle));
 
