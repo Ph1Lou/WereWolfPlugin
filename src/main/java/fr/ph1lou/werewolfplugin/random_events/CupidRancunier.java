@@ -26,7 +26,9 @@ import java.util.List;
         loreKey = "werewolf.random_events.cupid_rancunier.description")
 public class CupidRancunier extends ListenerWerewolf {
 
-    private static final int MIN_DAY = 5;
+    /** Premier jour de l'épisode 5 de la spec : un épisode dure deux jours. */
+    private static final int MIN_DAY = 9;
+    private static final int MIN_DAY_MEET_UP = 5;
 
     private int day = 0;
 
@@ -53,7 +55,7 @@ public class CupidRancunier extends ListenerWerewolf {
 
         WereWolfAPI game = this.getGame();
 
-        if (this.day < MIN_DAY) {
+        if (this.day < (game.getConfig().isMeetUp() ? MIN_DAY_MEET_UP : MIN_DAY)) {
             return;
         }
 

@@ -86,9 +86,25 @@ public class CycleListener implements Listener {
         BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new DayEvent(event.getNumber() + 1)), (duration + 30) * 20);
     }
 
+    /**
+     * Spec : groupes de 5 au-dessus de 18 joueurs en vie, de 4 entre 18 et 12, de 3 en dessous de 12.
+     *
+     * @return le nombre de joueurs en vie à partir duquel la taille des groupes diminue
+     */
+    private static int getGroupLimit(int group) {
+        switch (group) {
+            case 5:
+                return 18;
+            case 4:
+                return 11;
+            default:
+                return group * 3;
+        }
+    }
+
     public void groupSizeChange() {
 
-        if (game.getPlayersCount() <= game.getGroup() * 3 && game.getGroup() > 3) {
+        if (game.getGroup() > 3 && game.getPlayersCount() <= getGroupLimit(game.getGroup())) {
             game.setGroup(game.getGroup() - 1);
 
             Bukkit.getOnlinePlayers()

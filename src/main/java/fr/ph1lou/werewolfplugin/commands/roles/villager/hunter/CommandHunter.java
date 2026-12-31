@@ -42,7 +42,8 @@ public class CommandHunter implements IParameterizedCommandRole {
 
         playerWW.getRole().addAuraModifier(new AuraModifier(playerWW.getRole().getKey(), Aura.DARK, 1, false));
 
-        event.getTargetWW().removePlayerHealth(10);
+        // 6♥ en moins, sans descendre sous 1♥
+        event.getTargetWW().removePlayerHealth(Math.max(0, Math.min(12, event.getTargetWW().getHealth() - 2)));
         Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.roles.hunter.success", Formatter.format("&target&",
                 event.getTargetWW().getName())));
     }

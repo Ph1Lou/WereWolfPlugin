@@ -39,8 +39,8 @@ import java.util.UUID;
 //todo configurer la distance dans le gui
 @Lover(
         key = LoverBase.AMNESIAC_LOVER, color = AmnesiacLover.COLOR, configValues = @IntValue(key = IntValueBase.AMNESIAC_LOVER_DISTANCE,
-        defaultValue = 15,
-        meetUpValue = 15,
+        defaultValue = 40,
+        meetUpValue = 40,
         step = 2,
         item = UniversalMaterial.PINK_WOOL
 ))

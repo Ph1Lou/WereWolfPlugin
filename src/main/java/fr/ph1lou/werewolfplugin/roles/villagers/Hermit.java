@@ -25,6 +25,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.EventHandler;
@@ -40,6 +41,8 @@ import java.util.Optional;
         configValues = @IntValue(key = IntValueBase.HERMIT_DISTANCE, defaultValue = 20,
                 meetUpValue = 20, step = 4, item = UniversalMaterial.WHITE_WOOL))
 public class Hermit extends RoleImpl {
+
+    private final HalfSpeed halfSpeed = new HalfSpeed();
 
     public Hermit(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
@@ -62,9 +65,7 @@ public class Hermit extends RoleImpl {
     @Override
     public void disableAbilitiesRole() {
 
-        this.getPlayerWW()
-                .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED,
-                        this.getKey(), 0));
+        this.halfSpeed.update(this.getPlayerWW(), false);
         this.getPlayerWW()
                 .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH,
                         this.getKey(), 0));
@@ -165,15 +166,7 @@ public class Hermit extends RoleImpl {
                 .filter(iPlayerWW -> getPlayerWW().distance(iPlayerWW) < game.getConfig().getValue(IntValueBase.HERMIT_DISTANCE))
                 .count();
 
-        if (number == 0) {
-            this.getPlayerWW()
-                    .addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED,
-                            this.getKey()));
-        } else {
-            this.getPlayerWW()
-                    .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED,
-                            this.getKey(), 0));
-        }
+        this.halfSpeed.update(this.getPlayerWW(), number == 0);
 
         if (number >= 4) {
             this.getPlayerWW()

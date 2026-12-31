@@ -227,9 +227,11 @@ Commande `CommandShaman` (CommandShaman.java:32, `autoCompletion=false`, `byUuid
 
 `onWerewolfKillEvent` (Hunter.java:110-115) : si le Chasseur est la victime d'un `WereWolfKillEvent`, **annule** l'événement (immunisé aux attaques de loups la nuit).
 
-Commande `/ww hunter <cible>` (CommandHunter.java) : `requiredPower=true`, `statesPlayer=DEATH` (utilisable mort). Interdit de cibler son propre tueur (`getLastKiller()`). Tire `HunterShotEvent`, inflige `-10` PV à la cible (`removePlayerHealth(10)`), broadcast global.
+Commande `/ww hunter <cible>` (CommandHunter.java) : `requiredPower=true`, `statesPlayer=DEATH` (utilisable mort). Interdit de cibler son propre tueur (`getLastKiller()`). Tire `HunterShotEvent`, inflige `-12` PV à la cible, sans descendre sous 1 cœur, broadcast global.
 
 Pas de `recoverPotionEffect` redéfini. `defaultAura=NEUTRAL`. Pas de condition de victoire perso.
+
+La Force contre les loups est plafonnée à Force I. Le tir est actif par défaut (`HUNTER_CAN_SHOOT`). Livre Power IV au départ.
 
 ### Chien Loup
 
@@ -325,14 +327,12 @@ Aucun effet de potion, aucune commande dédiée, aucune condition de victoire pe
 - **Classe :** `Raven` (extends `RoleImpl`) · **Marqueurs :** aucun
 - **Camp :** Villageois · **Aura :** Obscure · **Attribut :** Villageois
 
-Rôle centré sur le **vote à urne** (`ConfigBase.URN_VOTE`, mutuellement exclusif avec `ConfigBase.VOTE`). `defaultAura=DARK`, `attribute=VILLAGER`. Mémorise `ravenVote` (cible votée ce tour).
-`getPlayersMet()` (Raven.java) : retourne tous les joueurs sauf lui-même → le Corbeau peut voter pour n'importe qui.
-Vote à distance via `CommandVote` (`/lg vote [Pseudo]`) : en mode urne, seul le Corbeau peut utiliser la commande ; `UrnVoteManager.castVoteAgainst(raven, target, null)` enregistre le bulletin dans `remoteVotesAgainst` (compté au dépouillement via `endSession`).
-`onUrnVoteCast` (`UrnVoteCastEvent`) : si le votant est le Corbeau et vote non blanc → `ravenVote = target`.
-`onUrnVoteResult` (`UrnVoteResultEvent`, HIGHEST, skip si annulé) : si l'élu == `ravenVote` :
-  - session < 3 → `UrnVoteManager.markBallotDiscarded(élu, session+1)` : au prochain dépouillement, le bulletin de l'élu est consommé mais non compté (`castVoteAgainst` renvoie `DISCARDED`, message `urn_ballot_discarded`).
-  - session 3 (dernier vote) → l'élu reçoit **WEAKNESS I (10 min, amplifier 0)** + message.
-  - puis `ravenVote = null`.
+Rôle centré sur le vote à urne (`ConfigBase.URN_VOTE`).
+
+- `/lg vote [Pseudo]` : vote à distance, contre n'importe quel joueur, même jamais croisé.
+- Son vote compte triple au dépouillement (`extraVotesAgainst`), mais n'occupe qu'une place dans l'urne.
+- `onUrnVoteCast` : le joueur visé subit Faiblesse I pendant 10 minutes (durée non précisée par la spec).
+- `onUrnVoteResult` : si ce joueur est désigné, son bulletin suivant n'est pas compté.
 
 ### Croupier
 
@@ -567,24 +567,13 @@ Commande `/ww inquisitor <cible>` (CommandInquisitor.java) : `requiredPower=true
 - **Classe :** `Interpreter` (extends `RoleImpl`) · **Marqueurs :** IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
-Réglage `interpreter_every_other_day` (actif par défaut) : les rôles sont proposés la nuit qui précède un jour impair, et le rôle choisi dure deux cycles, jusqu'à la proposition suivante. Désactivé : proposition chaque nuit, rôle pour un cycle.
+Réglage `interpreter_every_other_day` (actif par défaut) : les rôles sont proposés la nuit qui précède un jour impair, et le rôle choisi dure jusqu'à la proposition suivante. Désactivé : proposition chaque nuit, rôle pour un cycle.
 
-Constructeur (Interpreter.java:52-106) : sélectionne **3 rôles** absents de la config (`getRoleCount(key)==0`), non `requireDouble`, non `INTERPRETER` :
-1. Un rôle `category=VILLAGER` + `attribute=INFORMATION`.
-2. Un rôle `attribute=VILLAGER` (non déjà sélectionné).
-3. Un rôle `category=VILLAGER` avec `attribute` ≠ `INFORMATION` et ≠ `HYBRID`.
+Constructeur : 4 rôles du Village absents de la composition, dont 1 à informations majeures, 1 à informations mineures et 2 autres (ni hybrides, ni à informations).
 
-`onNight` (Interpreter.java:119-138, LOWEST) : après `DAY_DURATION * 4/5` ticks (80% de la durée du jour), si `isAbilityEnabled()` et vivant : `setPower(true)`, envoie un texte cliquable pour chacun des 3 rôles. Le clic exécute `/ww <command> <roleKey>`.
+`onNight` : aux 3/5 de la nuit (2 minutes avant le matin), messages cliquables pour les rôles disponibles. Un rôle joué redevient disponible après 2 épisodes pleins.
 
-`onDay` (Interpreter.java:161-184, LOWEST) : si toujours Interprète, `isAbilityEnabled()`, vivant, et `hasPower()` : envoie "fin de sélection", `setPower(false)`.
-
-Commande `/ww interpreter <roleKey>` (CommandInterpreter.java) : `requiredPower=true`, `autoCompletion=false`. Valide le roleKey, `setPower(false)`, tire `InterpreterEvent`, appelle `activateRole(roleKey)`.
-
-`activateRole` (Interpreter.java:191-257) : instancie le rôle choisi par réflexion (`getConstructor(WereWolfAPI, IPlayerWW).newInstance`). Si l'Interprète est infecté → `role.setInfected()`. Si neutre → `role.setTransformedToNeutral(true)`. Appelle `recoverPotionEffects()`, enregistre le listener du nouveau rôle, désenregistre le listener de l'Interprète, `setRole(role)`, ajoute la clé Interprète aux `deathRoles`. Après `DAY_DURATION * 2` ticks : si pas mort, **revient à l'Interprète** (désenregistre le rôle, clear effects, `setRole(this)`, retire la clé des deathRoles, message de fin).
-
-`onDeath` (FinalDeathEvent, Interpreter.java:140-159, LOWEST) : si l'Interprète meurt alors qu'il est transformé (`role != null`) : désenregistre le rôle, `role=null`, `setRole(this)` — redevient Interprète à la mort.
-
-Pas de timer/IntValue propre (utilise `DAY_DURATION`). Pas de condition de victoire perso.
+`activateRole` : l'instance du rôle est gardée (`playedRoles`) et reprise dans l'état où elle a été laissée. À la fin, `disableAbilitiesRole()` retire ses effets, puis l'Interprète redevient lui-même. S'il meurt pendant l'interprétation, il redevient Interprète.
 
 ### Jumeau
 
@@ -1101,23 +1090,13 @@ Effets passifs dynamiques via `second()` (FearFulWerewolf.java:141-208) : compte
 - **Classe :** `FalsifierWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** aucune
 - **Camp :** Loups-Garous · **Aura :** Lumineuse · **Attribut :** Loup-Garou
 
-Réglage `falsifier_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min.
+Réglage `falsifier_werewolf_every_other_day` (actif par défaut) : une proposition par épisode, sinon chaque nuit.
 
-Loup à aura LIGHT par défaut. `auraDescriptionSpecialUseCase` définie. Aucune config/timer. Aucune commande dédiée. Event dédié : `NewDisplayRole` (@StatisticsEvent, cancellable, expose `newDisplayRole`/`newDisplayCamp`).
+Aura Obscure au départ, affiché Simple Villageois jusqu'au premier choix.
 
-Constructeur (FalsifierWereWolf.java:36-40) : définir immédiatement `setDisplayCamp(Camp.VILLAGER)` et `setDisplayRole(RoleBase.VILLAGER)` — le Falsifier apparaît comme un simple Villageois dès le départ.
+`onNight` (nuits impaires) : 1 minute avant la fin de la nuit, soit 1 minute avant le milieu de l'épisode, 2 rôles non-loups encore en vie sont proposés en messages cliquables (`/ww facade <clé>`, `CommandFalsifier`). Le rôle écarté n'est plus jamais proposé. Au jour suivant, sans choix, l'un des deux est pris au hasard.
 
-Déguisement automatique : `onSelectionEnd(SelectionEndEvent)` (FalsifierWereWolf.java:42-84) — déclenché à la fin de la phase de sélection (attribution des rôles) :
-- Si pas ALIVE → return.
-- Si ability désactivée (`!isAbilityEnabled()`) : révèle sa vraie nature — `setDisplayCamp(WEREWOLF)`, `setDisplayRole(FALSIFIER_WEREWOLF)`, ajoute `AuraModifier` DARK.
-- Si ability activée : collecte tous les vivants non-loups, tire un rôle au hasard, fire `NewDisplayRole` (cancellable).
-  - Si annulé : révèle sa vraie nature (WEREWOLF/FALSIFIER, aura DARK).
-  - Sinon : `setDisplayRole` = rôle tiré, `setDisplayCamp` = camp de l'event, ajoute `AuraModifier` avec l'`getDefaultAura()` du rôle tiré (l'aura affichée correspond au déguisement).
-  - Envoie un message au Falsifier avec le rôle affiché.
-
-`getDescription()` (FalsifierWereWolf.java:87-96) : affiche une ligne supplémentaire avec le rôle actuellement affiché (`getDisplayRole()`).
-
-`recoverPower()` vide. Le déguisement est définitif (pas de reset dans la classe). Hérite de RoleWereWolf (Vision Nocturne + Force la nuit, mais son aura apparente est celle du déguisement).
+`chooseRole` : `NewDisplayRole` (annulable), puis rôle, camp et aura par défaut du rôle choisi. Si l'événement est annulé ou si le Feutré est muet, sa vraie nature est visible.
 
 ### Loup Garou Grimeur
 
@@ -1200,40 +1179,21 @@ Pas de commande dédiée, pas de timer/config/IntValue. `recoverPower()` vide.
 - **Classe :** `AvengerWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** IAffectedPlayers
 - **Camp :** Loups-Garous · **Aura :** Neutre · **Attribut :** Loup-Garou
 
-Loup à aura NEUTRAL par défaut. Config `IntValueBase.AVENGER_WEREWOLF_DISTANCE` (défaut 10, meetUp 10, step 2). `auraDescriptionSpecialUseCase` définie. Aucune commande dédiée (mécanique automatique). Events dédiés : `RegisterAvengerListEvent` et `DeathAvengerListEvent` (tous deux extends SelectionEvent, cancellables).
+`recoverPower()` : 7 cœurs au départ. `onFinalDeath` : chaque membre du camp des Loups-Garous qui meurt donne +1 cœur permanent, puis +0.5 à partir de 12 cœurs, sans avoir à le croiser (`DeathAvengerListEvent`, annulable). Aura Obscure au-dessus de 10 cœurs.
 
-`recoverPower()` (AvengerWereWolf.java:132-134) : `removePlayerMaxHealth(6)` → perd 3 cœurs (passe de 20 à 14 de vie max, soit 7 cœurs).
-
-Détection automatique via `second()` (AvengerWereWolf.java:96-128) : scanne les joueurs en ligne vivants, filtre ceux dont le rôle est un loup (`isWereWolf()`), à distance < `AVENGER_WEREWOLF_DISTANCE` et non déjà dans `affectedPlayers`. Pour chaque nouveau loup détecté, fire `RegisterAvengerListEvent` (cancellable) puis l'ajoute à `affectedPlayers` et notifie l'Avenger. Note : `second()` ne vérifie pas `isAbilityEnabled()`, uniquement `isState(ALIVE)`.
-
-Vengeance à la mort : `onFinalDeath(FinalDeathEvent)` (AvengerWereWolf.java:60-94) — si le mort est dans `affectedPlayers` et l'Avenger vivant : fire `DeathAvengerListEvent` (cancellable). Si non annulé : 
-- Si `maxHealth >= 24` : `addPlayerMaxHealth(1)` (demi-cœur).
-- Sinon : `addPlayerMaxHealth(2)` (1 cœur).
-- Si `maxHealth >= 20` après gain : ajoute un `AuraModifier` DARK (l'Avenger devient DARK une fois sa vie max restaurée à 20+).
-
-Progression : départ à 14 → +2 par mort de loup tracé → atteint 20 après 3 morts (aura DARK activée) → continue à +2 jusqu'à 24, puis +1 au-delà.
-
-Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
-
-### Loup Muselant
+### Loup-Garou Museleur
 
 - **Clé :** `silencer_werewolf`
-- **Classe :** `SilencerWerewolf` (extends `RoleWereWolf`) · **Marqueurs :** IPower, IGuesser, IAffectedPlayers
+- **Classe :** `SilencerWerewolf` (extends `RoleWereWolf`) · **Marqueurs :** IPower, IAffectedPlayers
 - **Camp :** Loups-Garous · **Aura :** Obscure · **Attribut :** Loup-Garou
 
-Réglage `silencer_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
+Réglage `silencer_werewolf_every_other_day` (actif par défaut) : un jour sur deux, soit une fois par épisode de 20 min.
 
-Loup natif, aura DARK. Pouvoir de devinette (`IGuesser`) limité à la catégorie `VILLAGER` (`getAvailableCategories()` retourne uniquement `Category.VILLAGER`).
+`/ww museler <joueur>` (`CommandSilencer`) : une fois par épisode. Tous les autres loups apprennent le nom de la cible.
 
-Activation nocturne : `onNight` (NightEvent, SilencerWerewolf.java:137) : variable locale `failedGuess=false` (toujours fausse — code mort), si `isAbilityEnabled()` → `power=true` + message "power". Le pouvoir se réarme donc **chaque nuit**.
+`second()` : tant que le Museleur est à moins de `SILENCER_WEREWOLF_DISTANCE` blocs (20) de sa cible, la progression monte de 1 par seconde, +0.5 par autre loup proche de la cible. À 300 (5 min) : `SilencerMuzzleEvent` (action racontable), puis la cible est retenue. La progression est perdue à la fin de l'épisode.
 
-Mécanisme de guess via commande partagée `CommandGuess` (CommandGuess.java:21, `roleKeys = {MASTERMIND, SILENCER_WEREWOLF}`, cible ALIVE ou JUDGEMENT) : appelle `canGuess(target)`, puis ouvre `GuessInventory` filtré sur les catégories disponibles. À la sélection d'un rôle dans le GUI → `resolveGuess(key, target)` + fire `GuessEvent`.
-
-`canGuess(target)` (SilencerWerewolf.java:86) : vérifie soi-même ALIVE, cible != soi, `power` vrai et `isAbilityEnabled()`. Garde supplémentaire : compte les vivants par camp ; si `nWW >= nVillagers` (loups >= villageois), refuse ("more_wolves").
-
-`resolveGuess(key, target)` (ligne 117) : `power=false` (consommé pour la nuit). Si la clé devinée == clé réelle de la cible → succès : ajoute la cible à `affectedPlayers`, appelle `target.getRole().disableAbilities()` (désactive les aptitudes de la cible), messages de succès (Silencer) et de désactivation (cible). Si échec → message d'échec et `this.disableAbilities()` (le Silencer **se désactive lui-même** définitivement ; dès lors `isAbilityEnabled()`=false et `onNight` ne réarme plus le pouvoir).
-
-`recoverPower()` vide. Pas de timer/config/IntValue. Aucun event dédié propre. La description inclut `setCommand` et `setPower` (effets de loup standards).
+`onDay` au début de l'épisode suivant : `disableAbilities()` sur la cible, et `enableAbilities()` un épisode plus tard. Un rôle déjà muet n'est pas touché, et le silence du troisième vote (`UrnVoteManager.isSilencedByVote`) n'est jamais levé. Une cible qui n'est pas du Village apprend le nom du Museleur. Le silence se termine normalement même si le Museleur est mort.
 
 ### Loup Sanguinaire
 
@@ -1298,10 +1258,10 @@ Pas d'effets passifs propres (hérite de RoleWereWolf : Vision Nocturne + Force 
 ### Loup-Garou Amnésique
 
 - **Clé :** `amnesiac_werewolf`
-- **Classe :** `AmnesicWerewolf` (extends `RoleWereWolf`) · **Marqueurs :** IPower
+- **Classe :** `AmnesicWerewolf` (extends `RoleWereWolf`) · **Marqueurs :** aucun
 - **Camp :** Loups-Garous · **Aura :** Obscure · **Attribut :** Loup-Garou
 
-Loup à aura DARK par défaut. Aucune config/timer. Constantes : `PROXIMITY_RANGE = 10`, `HOWLING_RANGE = 50`, `REVEAL_MIN = 4200` (70 min), `REVEAL_MAX = 5400` (90 min) (AmnesicWerewolf.java:30-33).
+Loup à aura DARK par défaut. Aucune config/timer. Constantes : `PROXIMITY_RANGE = 10`, `REVEAL_MIN = 4200` (70 min), `REVEAL_MAX = 5400` (90 min) (AmnesicWerewolf.java:30-33).
 
 `recoverPower()` (AmnesicWerewolf.java:44-47) : tire `revealTime` aléatoirement entre 70 et 90 minutes de jeu, et s'ajoute lui-même à `knownWolves`.
 
@@ -1311,7 +1271,7 @@ Visibilité dans la liste des loups : `onAppearInWereWolfList(AppearInWereWolfLi
 1. Si l'Amnesic est le viewer : un autre loup n'apparaît dans sa liste que s'il est dans `knownWolves`.
 2. Si l'Amnesic est la cible regardée par un autre loup ET que `game.getTimer() < revealTime` : `setAppear(false)` — l'Amnesic est caché de la liste des autres loups jusqu'à 70-90 min de jeu.
 
-Pouvoir actif unique via commande `/ww` (`CommandAmnesicHowl.java`, `requiredPower=true`, 0 arg) → appelle `howl()` (AmnesicWerewolf.java:86-107) : compte les loups vivants dans un rayon de 50 blocs, joue le son `WOLF_HOWL` à tous les joueurs vivants dans ce rayon, leur envoie un message d'avertissement, puis `setPower(false)` (pouvoir consommé définitivement, jamais réactivé dans la classe). Envoie à l'Amnesic le nombre de loups proches.
+Hurlement : le hurlement commun à tous les loups (`/ww hurler`, une fois par partie, `WerewolfHowling`). Il ne peut ni lire ni écrire dans le chat des loups.
 
 Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
 
@@ -1337,14 +1297,14 @@ Commande dédiée `/ww` sans arg (`CommandDisloyalNuire.java`, `requiredLimitedU
 ### Loup-Garou Faussaire
 
 - **Clé :** `counterfeiter_werewolf`
-- **Classe :** `CounterfeiterWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** IAffectedPlayers, IPower
+- **Classe :** `CounterfeiterWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** IAffectedPlayers
 - **Camp :** Loups-Garous · **Aura :** Neutre · **Attribut :** Loup-Garou
 
 Réglage `counterfeiter_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 Loup à aura NEUTRAL par défaut. `auraDescriptionSpecialUseCase` définie. Aucune config/timer. Constante `TWO_HEARTS = 4` (unités de vie). Events dédiés : `CounterfeiterFalsifyEvent` (@TellableStoryEvent, @StatisticsEvent, extends SelectionEvent, cancellable, expose `facadeRole`/`facadeCamp`/`facadeAura`).
 
-Deux commandes dédiées :
+Une commande dédiée :
 1. Falsification `/ww <joueur>` (`CommandCounterfeiterFalsify.java`, 1 arg, joueur vivant excluant self, `rejectIfAlreadyAffected=true`) → appelle `falsify(target)` (CounterfeiterWereWolf.java:76-134) :
    - Si cible déjà falsifiée → rejet.
    - Détermine `targetIsWolf` via `isWereWolf()`. Aura de façade : `LIGHT` si la cible est loup, `DARK` sinon.
@@ -1357,7 +1317,7 @@ Deux commandes dédiées :
    - Fire `UpdateNameTagEvent` pour rafraîchir le nametag.
    - Notifie le Counterfeiter. Une seule cible falsifiée à la fois, mais peut changer de cible librement (pas de `requiredPower`).
 
-2. Hurlement `/ww` sans arg (`CommandCounterfeiterHowl.java`, `requiredPower=true`, 0 arg) → compte les loups vivants dans un rayon de 50 blocs, joue `WOLF_HOWL` à tous les joueurs dans ce rayon, envoie un avertissement, `setPower(false)` (pouvoir consommé définitivement, jamais réactivé).
+Hurlement : le hurlement commun à tous les loups (`/ww hurler`, une fois par partie, `WerewolfHowling`).
 
 `restoreFacade()` (CounterfeiterWereWolf.java:136-144) : restaure le `displayRole`/`displayCamp` d'origine et retire l'`AuraModifier` de façade, puis fire `UpdateNameTagEvent`.
 
@@ -1367,7 +1327,7 @@ Deux commandes dédiées :
 
 `onAnnouncementDeath(AnnouncementDeathEvent, HIGHEST, ignoreCancelled=true)` (CounterfeiterWereWolf.java:177-182) : si la cible falsifiée meurt, l'annonce de mort affiche le rôle falsifié (`getDisplayRole()`) au lieu du vrai rôle.
 
-`recoverPower()` vide. `power` démarre à true. Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
+`recoverPower()` vide. Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
 
 ### Loup-Garou Mesquin
 
@@ -1460,6 +1420,8 @@ Hérite de tout le comportement de `Angel` en forme gardien :
 - Commande `werewolf.roles.guardian_angel.command` (CommandAngelRegen) : jusqu'à 3 Régénérations du protégé.
 - Pas de Resistance (réservée à FALLEN_ANGEL).
 
+Régénération : une fois par partie, Régénération I pendant 1 minute, seulement si le protégé a moins de 4 cœurs. À la mort du protégé : 12 cœurs et Faiblesse I permanente.
+
 ### Assassin
 
 - **Clé :** `assassin`
@@ -1535,7 +1497,7 @@ Rôle `sharpnessIron/DiamondModifier=1`. `@IntValue WILL_O_THE_WISP_DISTANCE` (5
 
 `second()` (WillOTheWisp.java:104) : si invisible, joue un `STEP_SOUND` (REDSTONE_BLOCK si l'autre invisible est loup, LAPIS_BLOCK sinon) à la position de chaque autre rôle `IInvisible` invisible → révèle les invisibles au WillOTheWisp.
 
-`onNight` (WillOTheWisp.java:146) : parmi les joueurs vivants à moins de `WILL_O_THE_WISP_DISTANCE`, en choisit un au hasard → `WillOTheWispRecoverRoleEvent` → révèle son `displayRole` au WillOTheWisp.
+`onRightClickPlayer` (PlayerInteractEntityEvent) : une fois par nuit, un clic droit sur un joueur en étant invisible révèle son `displayRole` (`WillOTheWispRecoverRoleEvent`).
 
 Commande `/ww` (CommandWillOTheWisp, `requiredPower`, 0 arg, « folie incendiaire ») : `setPower(false)`, cooldown `COOLDOWN_INCENDIARY_MADNESS`. `WillOTheWispIncendiaryMadnessEvent`. Accorde Speed pendant `DURATION_INCENDIARY_MADNESS` (clé `INCENDIARY_MADNESS`).
 
@@ -1634,11 +1596,11 @@ Commande de désactivation `/ww werewolf.roles.mastermind.command_disable <playe
 
 Mécanique de marquage passif (`second()`, Necromancer.java:159-219) :
 - Si pas de victime active (`playerWW == null`) et `health < 7` : marque tout joueur vivant à `< NECROMANCER_DISTANCE` (addAffectedPlayer, retrait auto après 5 min via `scheduleSyncDelayedTask 5*60*20`), fire `UpdateNameTagEvent`.
-- Si victime active vivante : `progress` augmente selon la distance (<15: +4, <45: +3, <75: +2, <100: +1). À `progress >= 600` → reset, `health++`, -2 cœurs à la victime, +2 cœurs au nécromancien (vol de vie). Plafonné à `health < 7`.
+- Si victime active vivante : `progress` augmente selon la distance (<15 : +4, <45 : +2, <75 : +1.5, <100 : +1, au-delà : +0.5). Seuil selon les cœurs déjà volés : 200, 250, 300, 400, 500, 600. Au seuil : -1 cœur à la victime, +1 au Nécromancien, 7 cœurs maximum.
 
 Affichage : `onNameTagUpdate` (UpdatePlayerNameTagEvent, HIGH, Necromancer.java:221-233) ajoute le suffixe `werewolf.roles.necromancer.mark` aux joueurs marqués vus par le nécromancien. `onActionBar` (Necromancer.java:236-261) affiche la `progress` courante.
 
-Résurrection (`OnFirstDeath`/SecondDeathEvent, NORMAL, ignoreCancelled, Necromancer.java:75-125) : si `isAbilityEnabled()`, vivant, pas de victime active, la victime est marquée (`getAffectedPlayers().contains`), et `deathLocation.distance(nécromancien) <= NECROMANCER_DISTANCE` → fire `NecromancerResurrectionEvent` ; si non annulé → `playerWW = victim`, `clearAffectedPlayer`, `event.setCancelled(true)`, `game.resurrection(victim)` (la victime ressuscite et devient la cible drainée).
+Résurrection (`OnFirstDeath`/SecondDeathEvent, NORMAL, ignoreCancelled, Necromancer.java:75-125) : si `isAbilityEnabled()`, vivant, pas de victime active, la victime est marquée (`getAffectedPlayers().contains`), quelle que soit la distance → fire `NecromancerResurrectionEvent` ; si non annulé → `playerWW = victim`, `clearAffectedPlayer`, `event.setCancelled(true)`, `game.resurrection(victim)` (la victime ressuscite et devient la cible drainée).
 
 Mort de la victime ressuscitée (`onDeadAliveDeath`/FinalDeathEvent, Necromancer.java:127-157) : si le tueur est le nécromancien → rien ; si tueur = autre joueur → `playerWW = killer` (nouvelle victime), message, `progress=0` ; si pas de tueur (PvE) → `playerWW = null`, message, `progress=0`.
 
@@ -1650,21 +1612,11 @@ Mort de la victime ressuscitée (`onDeadAliveDeath`/FinalDeathEvent, Necromancer
 - **Classe :** `Pyromane` (extends `RoleNeutral`) · **Marqueurs :** IPower
 - **Camp :** Neutres · **Aura :** Lumineuse · **Attribut :** Neutre
 
-`defaultAura = LIGHT`. sharpness fer/diamant +1. Constantes : `COVER_COOLDOWN=600s`, `HEART_LOSS_DURATION=600s`, `HEART_LOSS_AMOUNT=4`, `FIRE_DURATION=1200s`, `FIRE_PROXIMITY=15`, `BUILDING_PROXIMITY=15`, `MIN_BURN_RESISTANCE=-1.5f`.
+Réglage `pyromane_every_other_day` (actif par défaut) pour les pouvoirs 2 et 3.
 
-`recoverPower()` (Pyromane.java:268-272) : `setPower(false)` + `burnPower=false` (démarre sans pouvoirs ; activés au premier jour via `onDay`).
-
-Trois pouvoirs journaliers (`onDay`, Pyromane.java:234-240, si vivant et abilityEnabled) : `setPower(true)` (ignite) + `burnPower=true` (burn).
-
-1. Cover (`/ww werewolf.roles.pyromane.cover_command <p1> <p2>`, 2 cibles ALIVE/JUDGEMENT excludeSelf, CommandPyromaneCover.java) : cooldown `canCover()` = 600s depuis `lastCoverTimer`. Les deux cibles doivent avoir été « rencontrées » (`hasMet` = présentes dans `getPlayerWW().getPlayersMet()`) et distinctes. Pour chaque cible → fire `PyromaneCoverEvent`, puis `cover()` (ajout à `coveredPlayers`, notifie la cible). `onCovered()` met à jour `lastCoverTimer`.
-
-2. Ignite (`/ww werewolf.roles.pyromane.ignite_command`, `requiredPower=true`, CommandPyromaneIgnite.java) : si `coveredPlayers` non vide → `ignite()` (Pyromane.java:95-140) : `setPower(false)`, fire `PyromaneIgniteEvent` ; si annulé → `setPower(true)`. Sinon, pour chaque cible coverée vivante : retire de `coveredPlayers`, `-4 cœurs` pendant 600s (rendus après via tâche différée), diminue `burnResistance` (-0.5 initial puis -0.25, plancher -1.5), notifie la cible.
-
-3. Burn building (`/ww werewolf.roles.pyromane.burn_command`, CommandPyromaneBurn.java) : si `canBurn()` → `findNearestBuilding()` (IVoteOffice/ICouncilChamber/ISanctuary à `< BUILDING_PROXIMITY=15` blocs). `burnBuilding()` (Pyromane.java:173-183) : `burnPower=false`, `burnPending=true`, délai aléatoire 3-6 min → `startFire()` (Pyromane.java:185-194) : `fireLocation`, `fireEndTimer = timer + FIRE_DURATION`. `second()` (Pyromane.java:208-232) : pendant le feu, joueurs vivants à `< FIRE_PROXIMITY=15` non déjà coverés → ajoutés à `coveredPlayers` (propagation par le feu). À `timer >= fireEndTimer` → `endFire()` (Pyromane.java:196-206) : si `IVoteOffice` → capacité divisée par 2 (`reduceCapacity`).
-
-Effet de combat (`onDamage`, HIGHEST, Pyromane.java:242-256) : si le pyromane frappe un joueur dont `burnResistance != 0` → `damage *= (1 - res*0.20)`. Une `burnResistance` négative augmente donc les dégâts infligés par le pyromane à cette cible (plus elle a été ignitée, plus elle est vulnérable).
-
-`hasPower()`/`setPower()` gèrent `ignitePower`. Pas de condition de victoire perso.
+1. `/ww recouvrir <p1> <p2>` : toutes les 10 minutes, sur deux joueurs déjà croisés, qui sont prévenus.
+2. `/ww enflammer` : les joueurs recouverts perdent 2 cœurs pendant 10 minutes et ont Resistance -0.75 face au Pyromane, puis -0.25 par brûlure suivante, minimum -1.5.
+3. `/ww pieger` : piège le bâtiment où il se trouve (`Building.isInside`) pendant 20 minutes. Le bâtiment s'enflamme dès qu'un autre joueur y entre et devient inutilisable jusqu'à la fin des 20 minutes. Tout joueur à moins de `PYROMANE_FIRE_PROXIMITY` blocs est recouvert d'essence. À la fin, la capacité d'un bureau de vote est divisée par 2. Un seul bâtiment piégé à la fois.
 
 ### Renégat
 
@@ -1845,23 +1797,9 @@ Donc le Thief vole le rôle de sa victime en portant le coup fatal (pouvoir uniq
 - **Classe :** `Thug` (extends `RoleNeutral`) · **Marqueurs :** IPower, IAffectedPlayers
 - **Camp :** Neutres · **Aura :** Neutre · **Attribut :** Neutre
 
-Rôle `defaultAura=NEUTRAL`, `sharpnessIron/DiamondModifier=1`. `@IntValue THUG_DISTANCE` (25, step 5). `probability` démarre à 10.
+`sharpnessIron/DiamondModifier=1`. `@IntValue THUG_DISTANCE` (25, step 5). `probability` démarre à 10.
 
-`onDay` (Thug.java:82) : `setPower(true)` chaque jour, rafraîchit le nametag de l'affecté, envoie `command_message`.
-
-`recoverPotionEffect` (Thug.java:102) : si `hasPower2()` → Resistance.
-
-Commande `/ww <cible>` (CommandThug, `requiredPower`, cible vivante, `rejectIfAlreadyAffected`) : `setPower(false)`, `ThugEvent`, ajoute la cible en `affectedPlayer` (single). La cible reçoit une alerte. `UpdateNameTagEvent`.
-
-`onUpdateNameTag` (Thug.java:277) : si le Thug a un affecté et `!hasPower()` (cible choisie) → cache le nametag de la cible (`setVisibility(false)`). Le Thug rend anonyme sa cible.
-
-`onPlayerDeath` (FinalDeathEvent, Thug.java:119) : si le Thug est le tueur :
-- Si `!hasPower2()` → `setPower2(true)` + Resistance (premier kill).
-- Si la victime a des kills → `+2 PV max` (+1 cœur).
-- `probability` % de chance → `ThugRevealEvent` → `deathPlayerWithRoleRevealed` = victime.
-
-`onAnnouncement` (AnnouncementDeathEvent HIGH, Thug.java:162) : si la victime est `deathPlayerWithRoleRevealed` → format `death_message` (rôle révélé dans l'annonce de mort).
-
-`onPlayerDeath` (DeathItemsEvent, Thug.java:170) : si la victime meurt à moins de 25 blocs du Thug et lâche >1 pomme dorée → `ThugRecoverGoldenAppleEvent`, vole la moitié des pommes dorées (convertit les drops en cobblestone), les donne au Thug. `probability += 10`.
-
-Donc le Thug : marque une cible (anonymise son pseudo), gagne Resistance au 1er kill, +1 cœur par kill (de joueurs avec kills), chance de révéler le rôle de la victime, et vole des pommes dorées sur les morts proches (augmente sa proba de révélation). Pas de `isWin` custom.
+- `/ww masquer <joueur>` : masque le nametag pendant 10 minutes, une seule fois par joueur, sans limite de joueurs.
+- Première victime : Résistance selon le nombre de joueurs qu'elle avait tués (4 ou plus : 1.25 ; 3 : I ; 2 : 0.75 ; 1 ou moins : 0.5), via `RequestResistanceRateEvent`.
+- +1 cœur permanent par joueur tué ayant lui-même tué.
+- À chaque meurtre, `probability` % de chances que le message de mort révèle le Voyou. À moins de 25 blocs d'un mort : +10 % et la moitié de ses pommes d'or.

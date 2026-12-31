@@ -38,7 +38,7 @@ import org.jetbrains.annotations.NotNull;
         category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER,
         powerModifier = 1,
-        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.HUNTER_CAN_SHOOT, meetUpValue = true)),
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.HUNTER_CAN_SHOOT, defaultValue = true, meetUpValue = true)),
         configValues = {@IntValue(key = IntValueBase.HUNTER_BASE_BONUS,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.GOLDEN_SWORD),
                 @IntValue(key = IntValueBase.HUNTER_BONUS_INCREMENT,
@@ -59,7 +59,7 @@ public class Hunter extends RoleImpl implements IPower {
         DescriptionBuilder descBuilder = new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.hunter.description"))
                 .setItems(game.translate("werewolf.roles.hunter.items"))
-                .setEffects(game.translate("werewolf.roles.hunter.effect", Formatter.format("&number&", game.getConfig().getValue(IntValueBase.HUNTER_BASE_BONUS) / 100.0 + damageBonus)));
+                .setEffects(game.translate("werewolf.roles.hunter.effect", Formatter.format("&number&", getStrengthLevel())));
         if (game.getConfig().isConfigActive(ConfigBase.HUNTER_CAN_SHOOT)) {
             descBuilder = descBuilder.addExtraLines(game.translate("werewolf.roles.hunter.description_shoot"));
         }
@@ -69,6 +69,12 @@ public class Hunter extends RoleImpl implements IPower {
     @Override
     public void recoverPower() {
 
+    }
+
+    /** Force contre les Loups-Garous, plafonnée à Force I. */
+    private double getStrengthLevel() {
+        double level = game.getConfig().getValue(IntValueBase.HUNTER_BASE_BONUS) / 100.0 + damageBonus;
+        return Math.min(1, Math.round(level * 100) / 100.0);
     }
 
     @EventHandler
@@ -117,7 +123,7 @@ public class Hunter extends RoleImpl implements IPower {
         IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
         if (targetWW == null || !targetWW.getRole().isWereWolf()) return;
 
-        event.setDamage(event.getDamage() * (1 + (game.getConfig().getStrengthRate() / 100f) * (game.getConfig().getValue(IntValueBase.HUNTER_BASE_BONUS) / 100.0 + damageBonus)));
+        event.setDamage(event.getDamage() * (1 + (game.getConfig().getStrengthRate() / 100f) * getStrengthLevel()));
     }
 
     @EventHandler

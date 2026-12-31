@@ -25,7 +25,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
@@ -46,13 +45,12 @@ import java.util.stream.Collectors;
         configValues = @IntValue(key = IntValueBase.COUNTERFEITER_HEART_LOSS,
                 defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true)))
-public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlayers, IPower {
+public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlayers {
 
     private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY);
 
     public static final String AURA_MODIFIER_NAME = "counterfeiter_werewolf_facade";
 
-    private boolean power = true;
     private IPlayerWW falsifiedTarget = null;
     private String savedDisplayRole = null;
     private String savedDisplayCamp = null;
@@ -66,23 +64,12 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.counterfeiter_werewolf.description"))
                 .setEffects(game.translate("werewolf.description.werewolf"))
-                .setPower(game.translate("werewolf.roles.counterfeiter_werewolf.power"))
                 .setCommand(game.translate("werewolf.roles.counterfeiter_werewolf.commands"))
                 .build();
     }
 
     @Override
     public void recoverPower() {
-    }
-
-    @Override
-    public void setPower(boolean power) {
-        this.power = power;
-    }
-
-    @Override
-    public boolean hasPower() {
-        return this.power;
     }
 
     public void falsify(IPlayerWW target) {

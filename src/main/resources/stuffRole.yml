@@ -178,7 +178,7 @@ werewolf.roles.hunter.display:
       ==: ItemMeta
       meta-type: ENCHANTED
       stored-enchants:
-        ARROW_DAMAGE: 3
+        ARROW_DAMAGE: 4
 werewolf.roles.will_o_the_wisp.display:
   0:
     ==: org.bukkit.inventory.ItemStack

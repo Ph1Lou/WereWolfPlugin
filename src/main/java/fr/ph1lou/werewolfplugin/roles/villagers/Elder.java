@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.elder.ElderResurrectionEvent;
+import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -20,6 +21,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -123,5 +125,13 @@ public class Elder extends RoleImpl implements IPower {
 
         this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE,
                 this.getKey(), 0));
+    }
+
+    /** Spec : Resistance 0.5 tant qu'il a sa seconde vie. */
+    @EventHandler
+    public void onRequestResistanceRate(RequestResistanceRateEvent event) {
+        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
+        if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;
+        event.setResistanceRate(event.getResistanceRate() / 2);
     }
 }

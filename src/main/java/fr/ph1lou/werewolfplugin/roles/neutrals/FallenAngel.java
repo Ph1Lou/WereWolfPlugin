@@ -13,7 +13,9 @@ import org.bukkit.Bukkit;
 
 @Role(key = RoleBase.FALLEN_ANGEL,
         category = Category.NEUTRAL,
-        attribute = RoleAttribute.NEUTRAL)
+        attribute = RoleAttribute.NEUTRAL,
+        sharpnessDiamondModifier = 1,
+        sharpnessIronModifier = 1)
 public class FallenAngel extends Angel {
 
     public FallenAngel(WereWolfAPI api, IPlayerWW playerWW) {

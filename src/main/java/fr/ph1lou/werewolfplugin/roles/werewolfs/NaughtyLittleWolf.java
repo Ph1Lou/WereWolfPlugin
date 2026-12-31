@@ -1,8 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
-
-import fr.ph1lou.werewolfapi.annotations.RequireAbility;
-import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -10,16 +7,16 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
+import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
+import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.jetbrains.annotations.NotNull;
 
 @Role(key = RoleBase.NAUGHTY_LITTLE_WOLF,
@@ -28,10 +25,11 @@ import org.jetbrains.annotations.NotNull;
         attribute = RoleAttribute.WEREWOLF)
 public class NaughtyLittleWolf extends RoleWereWolf {
 
+    private final HalfSpeed halfSpeed = new HalfSpeed();
+
     public NaughtyLittleWolf(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
     }
-
 
     @Override
     public @NotNull String getDescription() {
@@ -45,36 +43,23 @@ public class NaughtyLittleWolf extends RoleWereWolf {
 
     }
 
-
     @Override
-    public void recoverPotionEffect() {
-        if (game.isDay(Day.NIGHT)) {
-            this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
-        }
-    }
-
-    @EventHandler(priority = EventPriority.HIGH)
-    @RequireAbility
-    @RequireAlive
-    public void onNight(NightEvent event) {
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
-    }
-
-    @EventHandler(priority = EventPriority.HIGH)
-    public void onDay(DayEvent event) {
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
+    public void second() {
+        this.halfSpeed.update(this.getPlayerWW(), isAbilityEnabled()
+                && this.getPlayerWW().isState(StatePlayer.ALIVE)
+                && game.isDay(Day.NIGHT));
     }
 
     @Override
     public void disableAbilitiesRole() {
-
-        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
-            return;
-        }
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
+        this.halfSpeed.update(this.getPlayerWW(), false);
     }
 
-
+    /** Spec : Strength 0.5 la nuit, après la réduction due à l'Honneur et à la meute. */
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onRequestStrengthRate(RequestStrengthRateEvent event) {
+        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
+        if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.STRENGTH, RoleBase.WEREWOLF)) return;
+        event.setStrengthRate(event.getStrengthRate() / 2);
+    }
 }

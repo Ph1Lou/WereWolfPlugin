@@ -10,17 +10,16 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.DeathItemsEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.thug.ThugRecoverGoldenAppleEvent;
 import fr.ph1lou.werewolfapi.events.roles.thug.ThugRevealEvent;
+import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -29,6 +28,8 @@ import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
@@ -38,11 +39,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
-
 
 @Role(key = RoleBase.THUG,
         defaultAura = Aura.NEUTRAL,
@@ -55,13 +56,17 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
 
     private int probability = 10;
-    private boolean power = false;
+    /** Durée de masquage d'un nametag, en secondes. */
+    private static final int MASK_DURATION = 10 * 60;
+
+    private boolean power = true;
     private boolean power2 = false;
-    @Nullable
-    private IPlayerWW playerWW;
+    /** Niveau de Résistance en pourcentage, fixé par la première victime. */
+    private int resistanceLevel = 100;
+    /** Joueurs déjà masqués (une seule fois chacun) et fin de leur masquage. */
+    private final Map<IPlayerWW, Integer> maskedPlayers = new HashMap<>();
     @Nullable
     private IPlayerWW deathPlayerWithRoleRevealed;
-
 
     public Thug(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
@@ -78,27 +83,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
 
     @Override
     public void recoverPower() {
-
-    }
-
-    @EventHandler
-    public void onDay(DayEvent event) {
-
-        this.setPower(true);
-
-        if (this.playerWW != null) {
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.playerWW));
-        }
-
-        if (!this.isAbilityEnabled()) {
-            return;
-        }
-
-        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
-            return;
-        }
         this.getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.thug.command_message");
-
     }
 
     @Override
@@ -113,9 +98,8 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
         if (this.hasPower2()) {
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
         }
-        if (this.playerWW != null) {
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.playerWW));
-        }
+        this.maskedPlayers.keySet().forEach(masked ->
+                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(masked)));
     }
 
     @EventHandler
@@ -132,7 +116,9 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
 
                     if (!this.hasPower2()) {
                         this.setPower2(true);
-                        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thug.resistance");
+                        this.resistanceLevel = getResistanceLevel(event.getPlayerWW().getPlayersKills().size());
+                        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thug.resistance",
+                                Formatter.format("&number&", this.resistanceLevel / 100f));
                         this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.RESISTANCE, this.getKey()));
                     }
 
@@ -243,43 +229,62 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
 
     @Override
     public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.playerWW = playerWW;
+        this.maskedPlayers.put(playerWW, game.getTimer() + MASK_DURATION);
+        BukkitUtils.scheduleSyncDelayedTask(game,
+                () -> Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW)),
+                (MASK_DURATION + 1) * 20L);
     }
 
     @Override
     public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.playerWW = null;
+        this.maskedPlayers.remove(playerWW);
     }
 
     @Override
     public void clearAffectedPlayer() {
-        this.playerWW = null;
+        this.maskedPlayers.clear();
     }
 
     @Override
     public List<? extends IPlayerWW> getAffectedPlayers() {
-        if (playerWW == null) {
-            return new ArrayList<>();
-        }
-        return Collections.singletonList(this.playerWW);
+        return new ArrayList<>(this.maskedPlayers.keySet());
     }
 
     @EventHandler
     @RequireAbility
     @RequireAlive
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
-        if (this.playerWW == null) {
-            return;
-        }
 
-        if (!event.getPlayerUUID().equals(this.playerWW.getUUID())) {
-            return;
-        }
+        IPlayerWW target = game.getPlayerWW(event.getPlayerUUID()).orElse(null);
 
-        if (this.hasPower()) {
+        if (target == null || this.maskedPlayers.getOrDefault(target, 0) <= game.getTimer()) {
             return;
         }
 
         event.setVisibility(false);
+    }
+
+    /**
+     * Spec : Resistance 0.5, 0.75, 1 ou 1.25 selon le nombre de joueurs tués par la première victime.
+     */
+    private static int getResistanceLevel(int kills) {
+        if (kills >= 4) return 125;
+        if (kills == 3) return 100;
+        if (kills == 2) return 75;
+        return 50;
+    }
+
+    @EventHandler
+    public void onRequestResistanceRate(RequestResistanceRateEvent event) {
+
+        if (!event.getPlayerWW().equals(this.getPlayerWW()) || !this.hasPower2()) return;
+
+        // Une autre source donne au moins Résistance I
+        if (this.resistanceLevel < 100
+                && !PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) {
+            return;
+        }
+
+        event.setResistanceRate(event.getResistanceRate() * this.resistanceLevel / 100);
     }
 }

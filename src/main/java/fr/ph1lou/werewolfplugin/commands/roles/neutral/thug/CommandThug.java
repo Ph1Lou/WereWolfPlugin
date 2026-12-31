@@ -14,14 +14,12 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.thug.command",
         roleKeys = RoleBase.THUG,
         argNumbers = 1,
-        requiredPower = true,
         args = @Params(players = @PlayerArg(index = 0, states = { StatePlayer.ALIVE },
                 rejectIfAlreadyAffected = true)))
 public class CommandThug implements IParameterizedCommandRole {
@@ -34,8 +32,6 @@ public class CommandThug implements IParameterizedCommandRole {
         IPlayerWW playerWW1 = ctx.player(0);
 
 
-        ((IPower) thug).setPower(false);
-
         ThugEvent thugEvent = new ThugEvent(playerWW, playerWW1);
 
         Bukkit.getPluginManager().callEvent(thugEvent);
@@ -45,7 +41,6 @@ public class CommandThug implements IParameterizedCommandRole {
             return;
         }
 
-        ((IAffectedPlayers) thug).clearAffectedPlayer();
         ((IAffectedPlayers) thug).addAffectedPlayer(playerWW1);
 
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thug.perform", Formatter.player(playerWW1.getName()));

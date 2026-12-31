@@ -168,7 +168,9 @@ public class BuildingsManager implements IBuildingsManager {
                         y + definition.getHeight() - 1,
                         z + definition.getLength() - 1});
                 Location banner = paster.functionalLocation(definition, "banner", world, x, y, z);
-                sanctuaries.add(new Sanctuary(world, x, y, z, banner, dye, particle));
+                Sanctuary sanctuary = new Sanctuary(world, x, y, z, banner, dye, particle);
+                sanctuary.setSize(definition.getWidth(), definition.getHeight(), definition.getLength());
+                sanctuaries.add(sanctuary);
                 placedCenters.add(new Location(world, x, 0, z));
             } catch (Throwable t) {
                 Bukkit.getLogger().warning("[WereWolfPlugin] Failed to paste sanctuary: " + t.getMessage());
@@ -510,7 +512,9 @@ public class BuildingsManager implements IBuildingsManager {
                 if (urn == null) {
                     return;
                 }
-                voteOffices.add(new VoteOffice(world, x, y, z, banner, urn, chest, urnCapacity));
+                VoteOffice office = new VoteOffice(world, x, y, z, banner, urn, chest, urnCapacity);
+                office.setSize(definition.getWidth(), definition.getHeight(), definition.getLength());
+                voteOffices.add(office);
                 break;
             }
             case COUNCIL_CHAMBER: {
@@ -520,7 +524,9 @@ public class BuildingsManager implements IBuildingsManager {
                 if (plate1 == null || plate2 == null) {
                     return;
                 }
-                councilChambers.add(new CouncilChamber(world, x, y, z, banner, plate1, plate2, glass));
+                CouncilChamber chamber = new CouncilChamber(world, x, y, z, banner, plate1, plate2, glass);
+                chamber.setSize(definition.getWidth(), definition.getHeight(), definition.getLength());
+                councilChambers.add(chamber);
                 break;
             }
             case DECORATIVE:

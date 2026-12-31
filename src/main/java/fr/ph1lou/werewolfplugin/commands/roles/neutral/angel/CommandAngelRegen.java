@@ -21,7 +21,7 @@ import org.bukkit.entity.Player;
 @RoleCommand(key = "werewolf.roles.guardian_angel.command",
         roleKeys = {RoleBase.ANGEL, RoleBase.GUARDIAN_ANGEL},
         argNumbers = 0,
-        requiredLimitedUse = 3)
+        requiredLimitedUse = 1)
 public class CommandAngelRegen implements IParameterizedCommandRole {
 
     @Override
@@ -53,6 +53,12 @@ public class CommandAngelRegen implements IParameterizedCommandRole {
         }
 
 
+        // Spec : seulement si le protégé passe sous 4♥
+        if (playerWW1.getHealth() >= 8) {
+            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.guardian_angel.protege_healthy");
+            return;
+        }
+
         guardianAngel.setUse(guardianAngel.getUse() + 1);
 
         RegenerationEvent event = new RegenerationEvent(playerWW, ((IAffectedPlayers) guardianAngel)
@@ -66,13 +72,13 @@ public class CommandAngelRegen implements IParameterizedCommandRole {
         }
 
         playerWW1.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.REGENERATION,
-                400,
+                60 * 20,
                 0,
                 playerWW.getRole().getKey()));
 
         playerWW1.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.guardian_angel.get_regeneration");
         playerWW.sendMessageWithKey(
                 Prefix.GREEN, "werewolf.roles.guardian_angel.perform",
-                Formatter.number(3 - ((ILimitedUse) guardianAngel).getUse()));
+                Formatter.number(1 - ((ILimitedUse) guardianAngel).getUse()));
     }
 }

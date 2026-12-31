@@ -370,6 +370,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         } else if (isChoice(AngelForm.GUARDIAN_ANGEL)) {
             this.getPlayerWW().removePlayerMaxHealth(6);
+            // Spec : Weakness I permanent à la mort du protégé
+            this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WEAKNESS, this.getKey()));
 
             if (game.getConfig().isConfigActive(ConfigBase.SWEET_ANGEL)) {
                 this.getPlayerWW().sendMessageWithKey(

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.utils;
 
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.events.random_events.ExposedEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -10,7 +11,9 @@ import org.bukkit.Bukkit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public final class ExposedHelper {
@@ -18,43 +21,47 @@ public final class ExposedHelper {
     private ExposedHelper() {
     }
 
+    /**
+     * Affiche un joueur à côté de 4 rôles : le sien, un rôle d'un autre camp et deux rôles au hasard,
+     * dont au moins 2 rôles Villageois si la composition le permet.
+     */
     public static boolean expose(WereWolfAPI game, IPlayerWW playerWW) {
 
-        List<IRole> role1List = game.getAlivePlayersWW().stream()
-                .filter(p -> !p.equals(playerWW))
-                .map(IPlayerWW::getRole)
-                .filter(r -> !r.isKey(playerWW.getRole().getKey()))
+        List<IRole> others = distinctRoles(game, playerWW);
+
+        List<IRole> otherCamp = others.stream()
                 .filter(r -> !r.isCamp(playerWW.getRole().getCamp()))
                 .collect(Collectors.toList());
 
-        if (role1List.isEmpty()) {
+        if (otherCamp.isEmpty() || others.size() < 2) {
             return false;
         }
 
-        IRole role1 = role1List.get(game.getRandom().nextInt(role1List.size()));
+        List<IRole> chosen = new ArrayList<>();
+        chosen.add(otherCamp.get(0));
+        others.remove(otherCamp.get(0));
 
-        List<IRole> role2List = game.getAlivePlayersWW().stream()
-                .filter(p -> !p.equals(playerWW))
-                .map(IPlayerWW::getRole)
-                .filter(r -> !r.isKey(role1.getKey()))
-                .filter(r -> !r.isKey(playerWW.getRole().getKey()))
-                .collect(Collectors.toList());
+        // On complète d'abord avec des Villageois tant qu'il en manque, puis au hasard
+        int villagers = (Camp.VILLAGER.getKey().equals(playerWW.getRole().getDisplayCamp()) ? 1 : 0)
+                + (chosen.get(0).isCamp(Camp.VILLAGER) ? 1 : 0);
 
-        if (role2List.isEmpty()) {
-            return false;
+        while (chosen.size() < 3 && !others.isEmpty()) {
+            boolean needVillager = villagers < 2;
+            IRole role = others.stream()
+                    .filter(r -> needVillager && r.isCamp(Camp.VILLAGER))
+                    .findFirst()
+                    .orElse(others.get(0));
+            others.remove(role);
+            chosen.add(role);
+            if (role.isCamp(Camp.VILLAGER)) {
+                villagers++;
+            }
         }
 
-        IRole role2 = role2List.get(game.getRandom().nextInt(role2List.size()));
+        List<IPlayerWW> players = chosen.stream().map(IRole::getPlayerWW).collect(Collectors.toList());
+        players.add(playerWW);
 
-        List<String> roles = new ArrayList<>(Arrays.asList(
-                role1.getKey(),
-                role2.getKey(),
-                playerWW.getRole().getDisplayRole()));
-
-        Collections.shuffle(roles, game.getRandom());
-
-        ExposedEvent exposedEvent = new ExposedEvent(playerWW,
-                new ArrayList<>(Arrays.asList(role1.getPlayerWW(), role2.getPlayerWW(), playerWW)));
+        ExposedEvent exposedEvent = new ExposedEvent(playerWW, players);
 
         Bukkit.getPluginManager().callEvent(exposedEvent);
 
@@ -62,14 +69,33 @@ public final class ExposedHelper {
             return false;
         }
 
-        roles = roles.stream().map(game::translate).collect(Collectors.toList());
+        List<String> roles = chosen.stream().map(IRole::getKey).collect(Collectors.toList());
+        roles.add(playerWW.getRole().getDisplayRole());
+        Collections.shuffle(roles, game.getRandom());
 
         Bukkit.broadcastMessage(game.translate("werewolf.random_events.exposed.message",
                 Formatter.player(playerWW.getName()),
-                Formatter.format("&role1&", roles.get(0)),
-                Formatter.format("&role2&", roles.get(1)),
-                Formatter.format("&role3&", roles.get(2))));
+                Formatter.format("&roles&", roles.stream()
+                        .map(key -> game.translate(key))
+                        .collect(Collectors.joining("§f, §b")))));
 
         return true;
+    }
+
+    /**
+     * @return un rôle en vie par clé, dans un ordre aléatoire, sans celui du joueur
+     */
+    private static List<IRole> distinctRoles(WereWolfAPI game, IPlayerWW playerWW) {
+
+        List<IPlayerWW> players = new ArrayList<>(game.getAlivePlayersWW());
+        Collections.shuffle(players, game.getRandom());
+
+        Set<String> keys = new HashSet<>(Arrays.asList(playerWW.getRole().getKey(), playerWW.getRole().getDisplayRole()));
+
+        return players.stream()
+                .filter(p -> !p.equals(playerWW))
+                .map(IPlayerWW::getRole)
+                .filter(r -> keys.add(r.getKey()))
+                .collect(Collectors.toList());
     }
 }

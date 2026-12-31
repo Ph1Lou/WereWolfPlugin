@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.listeners;
 
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
@@ -59,10 +60,20 @@ public class PatchPotions implements Listener {
                                    (1 + requestStrengthRateEvent.getStrengthRate() / 100f));
         }
         if (player.hasPotionEffect(UniversalPotionEffectType.RESISTANCE.getPotionEffectType())) {
-            if (game.getConfig().getResistanceRate() >= 100) {
-                event.setCancelled(true);
+            int resistanceRate = game.getConfig().getResistanceRate();
+            IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
+
+            if (playerWW != null) {
+                RequestResistanceRateEvent requestResistanceRateEvent = new RequestResistanceRateEvent(playerWW, resistanceRate);
+                Bukkit.getPluginManager().callEvent(requestResistanceRateEvent);
+                resistanceRate = requestResistanceRateEvent.getResistanceRate();
             }
-            event.setDamage(event.getDamage() * (100 - game.getConfig().getResistanceRate()) / 80f);
+
+            if (resistanceRate >= 100) {
+                event.setCancelled(true);
+                return;
+            }
+            event.setDamage(event.getDamage() * (100 - resistanceRate) / 80f);
         }
     }
 
