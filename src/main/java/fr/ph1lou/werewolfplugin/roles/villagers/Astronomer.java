@@ -1,17 +1,14 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
@@ -28,7 +25,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-
 @Role(key = RoleBase.ASTRONOMER,
         category = Category.VILLAGER,
         defaultAura = Aura.DARK,
@@ -42,7 +38,6 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
     private Location targetLocation;
     @Nullable
     private Location playerLocation;
-
 
     public Astronomer(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
@@ -85,19 +80,12 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.astronomer.description"))
                 .setCommand(game.translate("werewolf.roles.astronomer.command_description"))
-                .setEffects(game.translate("werewolf.roles.astronomer.effect"))
                 .build();
     }
-
 
     @Override
     public void recoverPower() {
 
-    }
-
-    @Override
-    public void recoverPotionEffect() {
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.NIGHT_VISION, this.getKey()));
     }
 
     @Override

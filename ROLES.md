@@ -5,7 +5,7 @@ Ce document décrit le **comportement réel** de chacun des 99 rôles, établi e
 ## Légende
 
 - **Camp** : Village / Loups-Garous / Neutre (objectif propre). `getCamp()` est dérivé de `isNeutral()`/`isWereWolf()`.
-- **Aura** : Obscure (perçu Loup) / Lumineuse (perçu Villageois) / Neutre. `RoleWereWolf` donne automatiquement Vision Nocturne permanente + Force la nuit à tous les loups natifs.
+- **Aura** : Obscure (perçu Loup) / Lumineuse (perçu Villageois) / Neutre. `RoleWereWolf` donne automatiquement Force la nuit à tous les loups natifs.
 - **Attribut** : nature du rôle (Information, Information mineure, Hybride, Loup-Garou, Villageois, Neutre).
 - **Classe de base** : `RoleImpl` (villageois/infectable), `RoleWereWolf` (loup natif), `RoleNeutral` (neutre), `RoleWithLimitedSelectionDuration` (pouvoir à fenêtre de sélection).
 - **Marqueurs** : interfaces implémentées — `IPower` (pouvoir unique), `IAffectedPlayers` (cibles mémorisées), `ILimitedUse` (usages limités), `IProgress`, `ITransformed`, `IInvisible`, `IGuesser`.
@@ -38,7 +38,7 @@ Aucun effet passif, aucun `@EventHandler` dans la classe de rôle (toute la logi
 Pouvoir passif : tant que `power=true` et `isAbilityEnabled()`, l'Ancien reçoit **Resistance** permanente via `recoverPotionEffect()` (Elder.java:65-75). Le pouvoir est consommé (`setPower(false)`) à la première mort.
 
 `onSecondDeathEvent` (Elder.java:77-119, priority LOW, ignoreCancelled) : déclenché à la mort de l'Ancien. Si `hasPower()` et `isAbilityEnabled()`, tire `ElderResurrectionEvent` en déterminant si le tueur est un villageois (`killerWW.get().getRole().isCamp(Camp.VILLAGER)`), puis `setPower(false)` :
-- **Si le tueur est un villageois** (`isKillerAVillager()` true) : le tueur subit `-10` PV (`removePlayerHealth(10)`), ses capacités sont désactivées (`disableAbilities()`), et il reçoit un message d'avertissement. L'Ancien meurt normalement (résurrection annulée implicitement).
+- **Si le tueur est un villageois** (`isKillerAVillager()` true) : les capacités du tueur sont désactivées (`disableAbilities()`), et il reçoit un message d'avertissement. L'Ancien meurt normalement (résurrection annulée implicitement).
 - **Si le tueur est un loup-garou** : `event.setCancelled(true)`, l'Ancien est **ressuscité** (`game.resurrection()`), et ses capacités sont désactivées (`this.disableAbilities()`).
 - Si aucun tueur ou autre cas : le pouvoir est consommé sans effet spécial.
 
@@ -52,8 +52,6 @@ Pouvoir passif : tant que `power=true` et `isAbilityEnabled()`, l'Ancien reçoit
 
 `defaultAura=DARK` mais l'aura bascule à chaque cycle : `onDay` ajoute un `AuraModifier(DARK, overwrite=false)`, `onNight` ajoute `AuraModifier(LIGHT, overwrite=false)` (Astronomer.java:127-135).
 
-Effet passif : `recoverPotionEffect()` donne Vision Nocturne permanente (Astronomer.java:99-101).
-
 Commande `/ww command` (`requiredPower`, 0 arg) : uniquement la nuit (`game.isDay(Day.DAY)` → refus). Sélectionne aléatoirement un joueur vivant qui est neutre OU loup ET à plus de 20 blocs (CommandAstronomer.java:38-43). `setPower(false)`, déclenche `TrackEvent`, mémorise la cible (addAffectedPlayer stocke aussi `targetLocation` = position de la cible et `playerLocation` = position de l'astronome au moment du choix, Astronomer.java:62-66). Power restauré après 2 minutes (tâche différée 2*60*20 ticks, CommandAstronomer.java:67).
 
 `second()` : tant que le power est consommé, envoie chaque seconde une particule "flèche" (`Utils.sendParticleArrow`) depuis la position mémorisée du joueur vers l'angle de la position mémorisée de la cible (Astronomer.java:104-125). Les positions sont figées au moment de la sélection (ne se mettent pas à jour).
@@ -64,7 +62,7 @@ Commande `/ww command` (`requiredPower`, 0 arg) : uniquement la nuit (`game.isDa
 - **Classe :** `Innkeeper` (extends `RoleImpl`) · **Marqueurs :** IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
 
-IntValue `INNKEEPER_DETECTION_RADIUS` (default 10, meetUp 10, step 1). `availableRooms=3` (chambres), `defaultWalkSpeed=0.2f`.
+IntValue `INNKEEPER_DETECTION_RADIUS` (default 10, meetUp 10, step 1). `availableRooms=3` (chambres).
 
 Activation par **clic droit** sur un joueur (PlayerInteractAtEntityEvent, Innkeeper.java:187-262) : si jour, vivant, `isAbilityEnabled()`, `power=true`, et `availableRooms > 0` :
 - Si le joueur cliqué est un **ancien client** (`previousClientDatas`) : si `watching` et `seenPlayers` non vide : tire `InnkeeperInfoMeetEvent`, révèle un joueur vu aléatoire + le nombre de joueurs vus, met `watching=false`. Si pas de joueurs vus : message d'erreur.
@@ -76,7 +74,7 @@ Activation par **clic droit** sur un joueur (PlayerInteractAtEntityEvent, Innkee
 `onNight` (Innkeeper.java:160-185) : `power=false`. Pour chaque client actuel, lance une tâche asynchrone répétée toutes les `20*5` ticks (5s) qui ajoute à `seenPlayers` tous les joueurs vivants (hors aubergiste et hors client) à moins de `INNKEEPER_DETECTION_RADIUS` du client. S'annule au jour, si `watching=false`, ou fin de partie.
 
 `onKill` (FinalDeathEvent, Innkeeper.java:83-139) :
-- Si un **client meurt** : tire `ClientDeathEvent`, révèle le rôle du tueur au joueur (ou "pve"), `availableRooms--`, retire le client, met `watching=false`. Si `availableRooms == 0` : tire `InnkeeperSpeedEvent`, met `walkSpeed = 0.2 * 1.1` (+10%).
+- Si un **client meurt** : tire `ClientDeathEvent`, révèle le rôle du tueur au joueur (ou "pve"), `availableRooms--`, retire le client, met `watching=false`.
 - Si un **client est le tueur** de quelqu'un : tire `ClientKillEvent`, met `watching=false` pour tous les clients, vide `clientDatas`.
 
 `disableAbilitiesRole` (Innkeeper.java:141-144) : `power=false`. Pas de condition de victoire perso. `attribute=MINOR_INFORMATION`.
@@ -182,9 +180,9 @@ Aucun effet de potion. Pas de condition de victoire perso.
 
 `defaultAura=DARK`, `attribute=MINOR_INFORMATION`. `IAffectedPlayers` à un seul joueur (`playerWW`).
 `onMultiVoteResultEvent` (MultiVoteResultEvent, ScapeGoat.java:58) : lors d'une égalité de vote, si vivant : `setPower(true)`, envoie un message et un texte cliquable `/ww <command> <uuid>` pour chaque joueur à égalité. Planifie une tâche différée de `TimerBase.VOTE_WAITING` ticks : si un joueur a été sélectionné via la commande, déclenche `VoteResultEvent(selected)` ; sinon si la liste n'est pas vide, déclenche `VoteResultEvent(self)` (le ScapeGoat se sacrifie). Puis `setPower(false)`, `clearAffectedPlayer`.
-`onVoteResultEvent` (VoteResultEvent ignoreCancelled, ScapeGoat.java:95) : si vivant et `!hasPower()` : si aucun résultat (`getPlayerWW()==null`), envoie un message + donne une **Pomme Dorée**. Sinon, choisit un joueur vivant aléatoire ayant un rôle **différent** de celui du voté, révèle son rôle au ScapeGoat, et donne une **Pomme Dorée**.
+`onVoteResultEvent` (VoteResultEvent ignoreCancelled, ScapeGoat.java:95) : si vivant et `!hasPower()` : si aucun résultat (`getPlayerWW()==null`), envoie un message. Sinon, choisit un joueur vivant aléatoire ayant un rôle **différent** de celui du voté, révèle son rôle au ScapeGoat.
 Commande `CommandScapeGoat` (CommandScapeGoat.java:26, `autoCompletion=false`, `byUuid`) : déclenche `ScapeGoatEvent`, `clearAffectedPlayer` + `addAffectedPlayer(voteWW)`, message de confirmation.
-Le ScapeGoat brise donc les égalités de vote en choisissant qui est éliminé, et reçoit une Pomme Dorée + info de rôle lors d'un vote normal.
+Le ScapeGoat brise donc les égalités de vote en choisissant qui est éliminé, et reçoit une info de rôle lors d'un vote normal.
 
 ### Braconnier
 
@@ -352,7 +350,7 @@ Commande `/ww command <joueur>` (excludeSelf, rejectIfAlreadyAffected, `required
 - **Classe :** `Cupid` (extends `RoleImpl`) · **Marqueurs :** IAffectedPlayers, IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Hybride
 
-`attribute=HYBRID`, `powerModifier=1`. Configs `RANDOM_CUPID` et `AMNESIAC_LOVERS`.
+`attribute=HYBRID`. Configs `RANDOM_CUPID` et `AMNESIAC_LOVERS`.
 
 Commande `/ww command <p1> <p2>` ( ICommandRole legacy, `requiredPower`, 2 args) : si config `RANDOM_CUPID` active, refuse (amoureux tirés au sort). Les deux joueurs doivent être distincts, en ligne, vivants, et différents du cupidon. Ajoute les deux aux affectedPlayers, `setPower(false)`, déclenche `CupidLoversEvent` (CommandCupid.java:35-80). La description mentionne le timer `LOVER_DURATION` pour la fenêtre de désignation.
 
@@ -635,7 +633,7 @@ Pas de condition de victoire perso. `attribute=MINOR_INFORMATION`.
 IntValue `MIRE_DISTANCE` (default 60, meetUp 60, step 5). `attribute=MINOR_INFORMATION`.
 
 `playerDamage` (EntityDamageEvent, Mire.java:62-110) : si un joueur a **moins de 6 PV** (3 cœurs) après dégâts, en jeu, vivant :
-- **Si c'est la Mire elle-même** : tire `MireUnderThreeHeartsEvent`. Si non annulé : ajoute **Absorption** pendant `600` ticks (30s, amplifier 0). (Commentaire TODO dans le code : "FAIRE CONFIG POUR AJOUTER QU'UN COEUR".)
+- **Si c'est la Mire elle-même** : tire `MireUnderThreeHeartsEvent`. Si non annulé : +1 cœur d'Absorption, une seule fois à chaque passage sous 3 cœurs.
 - **Si c'est un autre joueur à moins de `MIRE_DISTANCE`** : tire `MireNearbyPlayerUnderThreeHeartEvent`. Si non annulé : envoie un message d'avertissement à la Mire.
 
 `eatGoldenApple` (PlayerItemConsumeEvent, Mire.java:112-143) : si la Mire mange une **Golden Apple** : trouve le joueur vivant avec le **plus faible ratio PV/PVmax** (`getHealth()/getMaxHealth()`), tire `MireNearbyPlayerUnderThreeHeartEvent`, envoie le nom à la Mire. Si aucun joueur : message "tout le monde est full".
@@ -678,7 +676,6 @@ Le pouvoir revient chaque jour (réglage « un jour sur deux » désactivé par 
 
 Pouvoir activé par commande `/ww`. `attribute=MINOR_INFORMATION`. Config booléenne `ConfigBase.ORACLE_EVERY_OTHER_DAY` (désactivée par défaut). Pouvoir à partir du jour 6 (1 en Meet-Up), jour fixe. `setPower(false)` à l'init, `dayNumber=-8`.
 `onDay` (Oracle.java:70) : si `ORACLE_EVERY_OTHER_DAY` actif ET `event.getNumber()==dayNumber+1`, on saute le jour (pouvoir un jour sur deux). Sinon `dayNumber=nombre`, `setPower(true)`, envoie un message avec le timer `POWER_DURATION`.
-`recoverPotionEffect` (Oracle.java:97) : Vision Nocturne permanente.
 Commande `CommandOracle` (CommandOracle.java:30) : cible un joueur vivant, lit son `getAura()`, déclenche `OracleEvent`, `setPower(false)`, `addAffectedPlayer`, envoie le nom + l'aura traduite du joueur. Révèle donc l'aura (camp apparent) d'un joueur par jour.
 
 ### Petite Fille
@@ -686,8 +683,6 @@ Commande `CommandOracle` (CommandOracle.java:30) : cible un joueur vivant, lit s
 - **Clé :** `little_girl`
 - **Classe :** `LittleGirl` (extends `RoleImpl`) · **Marqueurs :** IInvisible
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
-
-`recoverPotionEffect` (LittleGirl.java:185-188) : **Vision Nocturne** permanente.
 
 Invisibilité via `onCloseInvent` (InventoryCloseEvent, LittleGirl.java:190-238) : si nuit, en jeu, vivant, et les **4 slots d'armure** (36-39) sont vides :
 - Si pas invisible et `isAbilityEnabled()` : ajoute **Invisibility**, retire **Strength** du loup si infectée (`isInfected()`), `setInvisible(true)`, tire `InvisibleEvent(true)`, `UpdateNameTagEvent`.
@@ -968,21 +963,7 @@ Aucune commande dédiée, aucun effet de potion, aucune condition de victoire pe
 - **Classe :** `Villager` (extends `RoleImpl`) · **Marqueurs :** aucune
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
-Rôle villageois (attribute=VILLAGER). Aucune config/IntValue/timer annoté (mais utilise `ConfigBase.TROLL_ROLE`).
-
-Constructeur (Villager.java:34) : si la partie est en cours (`StateGame.GAME`), tire aléatoirement un `VillagerKit` parmi les 6 valeurs (GOLEM, MINER, ARCHER, PRIEST, BLACK_SMITH, BOOK_SELLER). Si `TROLL_ROLE` est inactif, déclenche `VillagerKitEvent` (annonçant le kit aux statistiques).
-
-`recoverPower()` (Villager.java:55) : si `TROLL_ROLE` inactif et `isAbilityEnabled()`, donne des objets selon le kit tiré :
-- `GOLEM` : 15 lingots de fer + 3 livres enchantés Solidité III.
-- `MINER` : pioche en diamant Efficacité II.
-- `ARCHER` : 64 flèches + 6 ficelles.
-- `PRIEST` : 3 pommes dorées.
-- `BLACK_SMITH` : 1 enclume + 10 flacons d'expérience.
-- `BOOK_SELLER` : 8 livres + 10 flacons d'expérience.
-
-`onEndPlayerMessage(EndPlayerMessageEvent)` (Villager.java:96) : ajoute le nom du kit au message de fin de partie du joueur.
-
-Aucun effet de potion, aucune condition de victoire perso.
+Aucun pouvoir et aucun objet, comme dans la spec (les kits aléatoires ont été retirés).
 
 ### Voyante
 
@@ -992,7 +973,6 @@ Aucun effet de potion, aucune condition de victoire perso.
 
 `attribute=INFORMATION`, `defaultAura=LIGHT`. Configs `SEER_EVERY_OTHER_DAY` et `CHATTY_SEER`. `setPower(false)` à l'init, `dayNumber=-8`.
 `onDay` (Seer.java:69) : si vivant, si `SEER_EVERY_OTHER_DAY` actif et `event.getNumber()==dayNumber+1` retour. Sinon `dayNumber=nombre`, `setPower(true)`, message avec `POWER_DURATION`.
-`recoverPotionEffect` (Seer.java:109) : Vision Nocturne permanente.
 Commande `CommandSeer` (CommandSeer.java:37) : cible un vivant, lit son `getDisplayCamp` (VILLAGER/NEUTRAL/WEREWOLF), déclenche `SeerEvent`, `setPower(false)`, `addAffectedPlayer`. Construit deux rôles : le `getDisplayRole` de la cible + un leurre (`pickDecoy`, CommandSeer.java:87 : rôle présent dans la config, de catégorie VILLAGER si la cible n'est pas villageoise). Ordre aléatoire, envoie les deux rôles. Si `CHATTY_SEER` actif, broadcaste les deux rôles à tout le monde. La Voyante sait donc qu'un des deux rôles est le vrai, l'autre est un faux.
 
 ## Camp : Loups-Garous
@@ -1014,7 +994,7 @@ Système de Force par paliers (`strengthLevel`, init à 2) :
 
 Logique des paliers : niveau 2 initial (Force pleine) → mort d'un loup → niveau 0 (pas de Force) → lendemain sans mort → niveau 1 (Force à moitié) → reste à 1 définitivement. Le niveau 2 n'est jamais récupéré après une première perte. `hasPower()`/`setPower()` existent mais le pouvoir n'est jamais consommé ni réinitialisé dans la classe (power reste true).
 
-Hérite de RoleWereWolf (Vision Nocturne + Force la nuit via clé WEREWOLF, en plus de sa propre Force).
+Hérite de RoleWereWolf (Force la nuit via clé WEREWOLF, en plus de sa propre Force).
 
 ### Infect Père des Loups
 
@@ -1042,7 +1022,7 @@ Commande dédiée `CommandInfect` (CommandInfect.java:24) : `requiredPower=true`
 
 Loup natif de base, aura DARK. Rôle le plus simple : aucun pouvoir actif, aucune commande dédiée, aucun @EventHandler, aucun timer/config/IntValue.
 
-Hérite uniquement du comportement de `RoleWereWolf` : `isWereWolf()=true`, et `recoverPotionEffect()` (de la classe mère) donne automatiquement Vision Nocturne permanente + Force la nuit à tous les loups. `recoverPower()` vide. La description n'affiche que les effets standards du loup (`werewolf.description.werewolf`).
+Hérite uniquement du comportement de `RoleWereWolf` : `isWereWolf()=true`, et `recoverPotionEffect()` (de la classe mère) donne automatiquement Force la nuit à tous les loups. `recoverPower()` vide. La description n'affiche que les effets standards du loup (`werewolf.description.werewolf`).
 
 ### Loup Garou Alpha
 
@@ -1056,7 +1036,7 @@ Effet passif nocturne : `recoverPotionEffect()` (AlphaWereWolf.java:44-53) ajout
 
 Préfixe de chat loup : `onChat(WereWolfChatPrefixEvent)` (AlphaWereWolf.java:64-74) — si l'émetteur est l'Alpha et que le demandeur est un loup, définit un préfixe personnalisé (`werewolf.roles.alpha_werewolf.prefix`) et ajoute un formatter `&alpha&` contenant le nom de l'Alpha. Cela marque visuellement ses messages dans le chat des loups.
 
-`recoverPower()` vide. Pas de condition de victoire perso. Hérite des effets RoleWereWolf (Vision Nocturne + Force la nuit).
+`recoverPower()` vide. Pas de condition de victoire perso. Hérite des effets RoleWereWolf (Force la nuit).
 
 ### Loup Garou Craintif
 
@@ -1082,7 +1062,7 @@ Effets passifs dynamiques via `second()` (FearFulWerewolf.java:141-208) : compte
 - `number` entre 2 et 3 : retire à la fois `STRENGTH` (clé WEREWOLF) et `RESISTANCE`.
 - Les effets SPEED/WEAKNESS utilisent la clé du FearFul ; STRENGTH/RESISTANCE alternent entre clé FearFul et clé WEREWOLF selon le contexte.
 
-`disableAbilitiesRole()` (FearFulWerewolf.java:210-222) : retire SPEED, RESISTANCE, WEAKNESS (clé FearFul). `recoverPower()` vide. Hérite de RoleWereWolf (Vision Nocturne + Force la nuit, mais la `second()` retire explicitement la Force du loup de base quand `number <= 1` le jour ou `number >= 2`).
+`disableAbilitiesRole()` (FearFulWerewolf.java:210-222) : retire SPEED, RESISTANCE, WEAKNESS (clé FearFul). `recoverPower()` vide. Hérite de RoleWereWolf (Force la nuit, mais la `second()` retire explicitement la Force du loup de base quand `number <= 1` le jour ou `number >= 2`).
 
 ### Loup Garou Feutré
 
@@ -1121,7 +1101,7 @@ Effets de masquage de rôle :
 - `onFinalDeath` (GrimyWereWolf.java:160) : à la mort du Grimy lui-même, si `power` encore vrai → retire 1 WEREWOLF de la compo ; sinon retire 1 du rôle de la première affectedPlayer et broadcast un message d'actualisation.
 - `onUpdate` (UpdatePlayerNameTagEvent, GrimyWereWolf.java:224) : pour les morts présents dans `affectedPlayer`, remplace le suffixe du nametag : si `SHOW_ROLE_TO_DEATH` actif, affiche `grimedRoleKey` ; si `SHOW_ROLE_CATEGORY_TO_DEATH` actif, affiche le camp WEREWOLF.
 
-Aucun timer/IntValue/config imbriqué. Pas d'effet de potion passif au-delà de ceux de RoleWereWolf (Vision Nocturne + Force la nuit).
+Aucun timer/IntValue/config imbriqué. Pas d'effet de potion passif au-delà de ceux de RoleWereWolf (Force la nuit).
 
 ### Loup Garou Hurleur
 
@@ -1217,7 +1197,7 @@ Vérification des dégâts : `checkDamage(DayEvent, NORMAL)` (BloodthirstyWereWo
 
 Détection de basse vie : `checkList(DayEvent, NORMAL)` (BloodthirstyWereWolf.java:236-271) — à partir de `BLOODTHIRSTY_MAX_LIFE_DETECT_DAY`, un jour sur deux (même parité) : liste les joueurs vivants dont le ratio `health/maxHealth` < `BLOODTHIRSTY_MAX_LIFE_DETECT/100` (défaut 80%). Fire `BloodthirstyWerewolfLifeDetectionEvent` (cancellable) par joueur, puis `BloodthirstyWereWolfLowLifeListDisplayEvent`. Envoie la liste au Bloodthirsty.
 
-Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
+Hérite de RoleWereWolf (Force la nuit).
 
 ### Loup Ténébreux
 
@@ -1253,7 +1233,7 @@ Suivi automatique via `second()` (AlerterWereWolf.java:68-86) : si une cible est
 
 Méthode `alert()` (AlerterWereWolf.java:88-123) : si la cible est elle-même un loup (`isWereWolf()`), ne fait rien (retour silencieux). Sinon, collecte tous les loups vivants (hors self), en choisit un au hasard, lui envoie un message contenant le nom de l'Alerter et le rôle affiché de la cible. Notifie l'Alerter du nom du loup alerté, et notifie le loup alerté qu'il a été contacté. Si aucun loup vivant n'est disponible, envoie un message d'échec à l'Alerter.
 
-Pas d'effets passifs propres (hérite de RoleWereWolf : Vision Nocturne + Force la nuit). Pas d'event dédié.
+Pas d'effets passifs propres (hérite de RoleWereWolf : Force la nuit). Pas d'event dédié.
 
 ### Loup-Garou Amnésique
 
@@ -1273,7 +1253,7 @@ Visibilité dans la liste des loups : `onAppearInWereWolfList(AppearInWereWolfLi
 
 Hurlement : le hurlement commun à tous les loups (`/ww hurler`, une fois par partie, `WerewolfHowling`). Il ne peut ni lire ni écrire dans le chat des loups.
 
-Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
+Hérite de RoleWereWolf (Force la nuit).
 
 ### Loup-Garou Déloyal
 
@@ -1292,7 +1272,7 @@ Commande dédiée `/ww` sans arg (`CommandDisloyalNuire.java`, `requiredLimitedU
 - `setUse(getUse() + 1)`.
 - Notifie le Disloyal du nombre de joueurs affectés.
 
-`recoverPower()` vide. `getDescription()` et `getUse()`/`setUse()` simples. Hérite de RoleWereWolf (Vision Nocturne + Force la nuit). Le rôle est minimaliste : tout le comportement actif est dans la commande.
+`recoverPower()` vide. `getDescription()` et `getUse()`/`setUse()` simples. Hérite de RoleWereWolf (Force la nuit). Le rôle est minimaliste : tout le comportement actif est dans la commande.
 
 ### Loup-Garou Faussaire
 
@@ -1327,7 +1307,7 @@ Hurlement : le hurlement commun à tous les loups (`/ww hurler`, une fois par pa
 
 `onAnnouncementDeath(AnnouncementDeathEvent, HIGHEST, ignoreCancelled=true)` (CounterfeiterWereWolf.java:177-182) : si la cible falsifiée meurt, l'annonce de mort affiche le rôle falsifié (`getDisplayRole()`) au lieu du vrai rôle.
 
-`recoverPower()` vide. Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
+`recoverPower()` vide. Hérite de RoleWereWolf (Force la nuit).
 
 ### Loup-Garou Mesquin
 
@@ -1401,6 +1381,8 @@ Hérite de tout le comportement de `Angel` :
 - `onNight` (HIGHEST) ajoute Resistance la nuit, `onDay` (LOWEST) la retire.
 - Si la cible meurt et que le FallenAngel est le tueur → `FallenAngelTargetDeathEvent` + +6 cœurs (cumulés aux +4 de base).
 
+Pas de Résistance la nuit : la spec ne lui donne que 12 cœurs, puis 15 s'il tue sa cible ou y contribue.
+
 ### Ange Gardien
 
 - **Clé :** `guardian_angel`
@@ -1428,7 +1410,7 @@ Régénération : une fois par partie, Régénération I pendant 1 minute, seule
 - **Classe :** `Assassin` (extends `RoleNeutral`) · **Marqueurs :** ILimitedUse
 - **Camp :** Neutres · **Aura :** Obscure · **Attribut :** Neutre
 
-Modificateurs `@Role` : sharpness fer/diamant +1, protection fer/diamant +1, powerModifier +1 ; `defaultAura = DARK`.
+Modificateurs `@Role` : sharpness fer/diamant +1, protection diamant +1, powerModifier +1 ; `defaultAura = DARK`.
 
 Effet passif : Force le jour uniquement. `recoverPotionEffect()` (Assassin.java:164-171) ajoute Strength si `!isDay(NIGHT)` et `isAbilityEnabled()`. `onDay` (Assassin.java:74-82) ajoute Strength, `onNight` (LOWEST, Assassin.java:66-72) la retire. `disableAbilitiesRole()` retire la Strength.
 
@@ -1524,8 +1506,6 @@ Pouvoir unique (`IPower`, 1 usage, automatique sur kill). `onFirstDeathEvent` (L
 
 `imitatorRecoverRole` (Imitator.java:137-198) : `setPower(false)`, clone le rôle de la victime (`role.publicClone()`), `HandlerList.unregisterAll(this)`, `setRole(roleClone)`, `BukkitUtils.registerListener(roleClone)`. Gère l'infection (propage `setInfected`) ou, si le rôle cloné est un loup natif, fire `NewWereWolfEvent`. `roleClone.setTransformedToNeutral(true)` (le rôle volé est forcé en camp NEUTRAL). `addDeathRole(IMITATOR)`. `clearPotionEffects(key)`, fire `StealEvent`. Si `isAbilityEnabled()==false` → `disableAbilities()`. `removeTemporaryAuras()`, `recoverPower()`/`recoverPotionEffects()` du clone. Gère `solitary` (si la victime était solitary, +cœurs jusqu'à 30 max 8). Swap des lovers (`lover.swap`). Fire `UpdateNameTagEvent`, puis `game.death(victim)` (la victime meurt réellement après le vol).
 
-`onPlayerDeath` (PlayerDeathEvent, Imitator.java:96-110) : si l'imitator est le killer → Speed pendant 1200 ticks.
-
 Pas de commande dédiée. `recoverPower()` vide. Pas de condition de victoire perso.
 
 ### Joueur de Flûte
@@ -1568,7 +1548,7 @@ Rôle `defaultAura=DARK`, `attribute=NEUTRAL`. Classe très simple, sans command
 
 `recoverPower()` (WhiteWereWolf.java:27) : `+10 PV max` (5 cœurs supplémentaires).
 
-`isWereWolf()` (WhiteWereWolf.java:43) = `true` (override dur) : apparaît comme loup, dans la liste/chat loup. **Attention** : étend `RoleNeutral` et non `RoleWereWolf`, donc ne reçoit **pas** la Vision Nocturne + Force nocturne automatique de `RoleWereWolf.recoverPotionEffects()`. Seul effet : +10 PV.
+`isWereWolf()` (WhiteWereWolf.java:43) = `true` (override dur) : apparaît comme loup, dans la liste/chat loup. **Attention** : étend `RoleNeutral` et non `RoleWereWolf`, donc ne reçoit **pas** la Force nocturne automatique de `RoleWereWolf.recoverPotionEffects()`. Seul effet : +10 PV.
 
 `isNeutral()` (WhiteWereWolf.java:48) = `true` : `getCamp()` → NEUTRAL. Pas de `isWin` custom dans cette classe (la condition de victoire solitaire, si elle existe, est gérée hors de cette classe). Pas d'évènement dédié.
 
@@ -1780,8 +1760,6 @@ Rôle `defaultAura=DARK`, `sharpnessIron/DiamondModifier=1`, `protectionIron/Dia
 Rôle `attribute=HYBRID`, `auraDescriptionSpecialUseCase`. Pas de timer/config dédiés.
 
 `recoverPotionEffect()` (Thief.java:100) : si `hasPower()` et ability enabled → Resistance permanente.
-
-`onPlayerDeath` (PlayerDeathEvent, Thief.java:110) : si le Thief est le tueur Bukkit → Speed pendant 1200 ticks (60s).
 
 Pouvoir — `onFirstDeathEvent` (LOWEST, ignoreCancelled, Thief.java:125) : si le Thief est le tueur de la victime et `hasPower()` → **annule la mort** (empêche le FinalDeath). Après un délai de 7 secondes (Thief.java:138), si toujours vivant et `hasPower()` → `thiefRecoverRole()` ; sinon re-déclenche `SecondDeathEvent`.
 

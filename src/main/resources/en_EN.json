@@ -87,9 +87,8 @@
     "roles": {
       "innkeeper": {
         "display": "Innkeeper",
-        "effect": "Speed while all rooms are closed",
         "available": "Your power is available again",
-        "description": "During the day, you may right-click a player to host him.\nOn the next day, you may again right-click them again to know how many players they met during the night, as well as the name of one of them.\nIf a hosted player performs a kill, you are informed of it, but all hosted players are thrown out.\nIf a hosted player dies, you obtain the killer's role and the room is closed.\nIf you do not have any available rooms left, you get Speed 0.5.",
+        "description": "During the day, you may right-click a player to host him.\nOn the next day, you may again right-click them again to know how many players they met during the night, as well as the name of one of them.\nIf a hosted player performs a kill, you are informed of it, but all hosted players are thrown out.\nIf a hosted player dies, you obtain the killer's role and the room is closed.",
         "available_room": "You have &number& room(s) available",
         "dead": "One of your hosted players died, his killer is a &role&",
         "kill": "One of your hosted players performed a kill, all hosted players are thrown out",
@@ -99,7 +98,6 @@
         "add_client": "You will host §b&player&§f",
         "no_more_room": "You do not have an available room, you cannot host this player",
         "list": "§bPlayer(s) hosted§6: &list&\n §bPlayers previously§f hosted : &list2&\n",
-        "speed": "You do not have any rooms left, you now have Speed 0.5",
         "already": "You already host this player",
         "configurations": {
           "detection_radius": "Detection radius for met players §b&number&§r"
@@ -108,7 +106,7 @@
       "mire": {
         "display": "Mire",
         "description": "When you eat a golden apple, you are given the name of the lowest health player (in % of his maximal life).\nYou are informed whenever a nearby player (less than &number& blocs) drops below 3 ♥.",
-        "effect": "2 ♥ of Absorption below 3 ♥",
+        "effect": "1 ♥ of Absorption when dropping below 3 ♥",
         "min_health": "The player &player& has the lowest % health",
         "all_full": "All players are full life or there are no nearby players (§b&number&§f blocs)",
         "warning_death": "A player less than &number& blocs away is close to death !",
@@ -219,7 +217,6 @@
         "potion_already_used": "You have §calready§f used this potion.",
         "himself": "You §acan§f bring yourself back to life",
         "not_himself": "You §ccannot§f bring yourself back to life",
-        "items": "one potion of healing, two potions of damage, one potion of regeneration and one potion of strength",
         "death_message": "§b&player&§r is dead. You have §b5sec§r to use a potion:",
         "death_message_unknown": "A player died far from you. You have §b5sec§r to use a potion:",
         "life_potion": " §a§l[Life Potion]§r ",
@@ -339,7 +336,6 @@
       },
       "fallen_angel": {
         "display": "Fallen Angel",
-        "effect": "Resistance during the Night",
         "wait": "You will know your target in §b&timer&§f",
         "power": "12 hearts, 15 if you kill your target.",
         "deadly_target": "You killed your target, you gain 3 extra hearts",
@@ -375,7 +371,6 @@
       },
       "rival": {
         "display": "Rival",
-        "item": "A compass (action bar) pointing to the Cupid, then to the Lovers after /ww deviner.",
         "description": "You must kill at least one of the two Lovers. If you succeed, choose a permanent bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I). The surviving Lover must then win alone.\nIf the Lovers die without you killing one, you lose §c&number&❤ permanent§f but regain §b&number1&❤ every &timer&§f.\nYou have a compass to the Cupid (if any), then to the Lovers after guessing the couple.",
         "power": "Kill a Lover → bonus. Otherwise −5❤ (regen 1❤/5min). Commands: analyser (3 players/15min), deviner (the couple/30min), isoler (cuts a Lover's life-gifts 3min), bonus.",
         "commands": "§b/ww analyser [P1] [P2] [P3]§f (15min) — §b/ww deviner [P1] [P2]§f (30min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
@@ -469,19 +464,6 @@
       },
       "villager": {
         "display": "Villager",
-        "kit": " Kit : &kit&",
-        "miner": "Miner",
-        "black_smith": "Blacksmith",
-        "book_seller": "Librarian",
-        "golem": "Golem",
-        "archer": "Bowman",
-        "priest": "Priest",
-        "miner_desc": "You have the §bMiner§f kit : a diamond pickaxe efficiency II",
-        "black_smith_desc": "You have the §bBlacksmith§f kit : an anvil and 10 bottles of xp",
-        "book_seller_desc": "You have the §bLibrarian§f kit : 8 books and 10 bottles of xp",
-        "golem_desc": "You have the §bGolem§f kit : 15 iron and 3 books Unbreaking III",
-        "archer_desc": "You have the §bBowman§f kit : 6 strings and 64 arrows",
-        "priest_desc": "You have the §bPriest§f kit : 3 golden apples",
         "description": "You do not have any powers"
       },
       "assassin": {
@@ -590,7 +572,7 @@
       },
       "naughty_little_wolf": {
         "display": "Naughty Little Wolf",
-        "effect": "Strength 0.5 and Speed 0.5 (during the night), Night Vision. 2 hearts of absorption after each kill"
+        "effect": "Strength 0.5 and Speed 0.5 (during the night). 2 hearts of absorption after each kill"
       },
       "chatty_seer": {
         "extra_description": " The message will be displayed in the global chat.",
@@ -598,7 +580,6 @@
       },
       "infect_father_of_the_wolves": {
         "display": "Infect Father of the Wolves",
-        "items": "Two splash potions of healing",
         "power_available": "You may §astill§f use your power",
         "power_not_available": "You have §calready§f used your power",
         "description": "You corrupt players within §b&distance& blocks§f (100% in §b&number&s§f alone, faster with nearby Werewolves). Once per game, you may infect a corrupted player killed by a Werewolf via a clickable message (5 sec). They resurrect with their powers and join the Werewolves. You may howl once per game via §b/ww hurler§r.",
@@ -617,7 +598,6 @@
       "seer": {
         "display": "Seer",
         "items": "4 blocks of Obsidian and 4Libraries",
-        "effect": "Night Vision",
         "disable": "You have spied on a Villager yesterday. Your power will be available again tomorrow",
         "description": "Once per episode, you may use §b/ww see§r [Player] to obtain two roles: the player's role as well as another role present in the composition. You get at least 1 village role each time.",
         "see_camp_message": "Discover a player's roles §b/ww see§r you have §b&timer&",
@@ -650,7 +630,6 @@
       "oracle": {
         "display": "Oracle",
         "description": "You may know the current aura of a player of your choice, from day §b&number&§f.",
-        "effect": "Night Vision",
         "command": "oracle",
         "perform": "Discover the current aura of a player with §b/ww oracle§r you have §b&timer&",
         "message": "The aura of §b&player&§r is &aura&",
@@ -663,7 +642,6 @@
       },
       "protector": {
         "display": "Protector",
-        "items": "Three splash potions of healing",
         "description": "Once per episode, you may protect a player until the end of the current episode via §b/ww protect§r [Player]. The protected player gains Resistance I as well as a 50% fall damage reduction. The protected player is not informed of this protection.",
         "protection_message": "Protect a player for the day §b/ww protect§r you have §b&timer&",
         "protection_perform": "You just protected §b&player&",
@@ -718,7 +696,7 @@
         "display": "Cupid",
         "lover": "§bLovers§f : &lovers&\n",
         "none": "§cNone§f, to make two people fall in love §b/ww lovers",
-        "items": "A Power II, Punch I Book, 64 arrows, 3 strings",
+        "items": "A Punch I book, 64 arrows, 3 strings",
         "description": "You have to win with your lovers. If the were to die, you win as a villager.",
         "lover_designation_message": "You have to designate two Lovers, §b/ww lovers§r, you have §b&timer&",
         "designation_perform": "Your chosen lovers are §b&player1&§r and §b&player2&",
@@ -754,7 +732,6 @@
       },
       "mischievous_werewolf": {
         "display": "Mischievous Wolf",
-        "items": "5 Tnt",
         "effect": "Invisibility and Strength by removing armor at night",
         "description": "While you are invisible, you leave a trace of red particles visible for the §bLittle Girl§f. Inversely, you can see them by the blue particles they leave behind."
       },
@@ -763,8 +740,8 @@
         "effect": "Resistance 0.5 while you haven't resurrected",
         "available": "You do §astill have§f your second life.",
         "not_available": "You do §cno longer§f have your second life.",
-        "description": "If a Werewolf kills you, you resurrect but lose your §bResistance§f. If a villager kills you, they lose their power and five hearts.",
-        "info_villager": "You killed the Elder. You lose 5 hearts and your powers"
+        "description": "If a Werewolf kills you, you resurrect but lose your §bResistance§f. If a villager kills you, they lose their power.",
+        "info_villager": "You killed the Elder. You lose your powers"
       },
       "flute_player": {
         "display": "Pied Piper",
@@ -834,7 +811,6 @@
         "display": "Astronomer",
         "description": "Once per night, you can create an infinite trajectory between you and a random player present in the game (more than 20 blocks from it) that does not belong to the Village Camp. \nThe trajectory between the player and the Astronoma lasts 2 minutes and does not refresh if the player moves. ",
         "command_description": "§b/ww telescope",
-        "effect": "Night Vision",
         "tracking_perform": "You are starting to track a player §cwho is not a Villager§f for 2 minutes",
         "command": "telescope",
         "aura": "the astronomer has a §2Luminous§r aura at night and §1Obscure§r on the day"
@@ -1083,7 +1059,7 @@
         "description": "Whenever you slay a wolf, the Wolves you inflict are definitely increased",
         "effect": "&number& forces against wolves",
         "description_shoot": "Upon your death, you can shoot a player of your choice other than your Slayer",
-        "items": "3 strings, 64 arrows, a power IV book",
+        "items": "64 arrows, a power IV book",
         "command": "shot",
         "perform": "You can shoot a player other than your killer to make them lose 6 hearts (they keep at least 1) with §b/ww shot§r. You have 30 seconds",
         "invalid_target": "You cannot shoot this target",
@@ -1399,12 +1375,12 @@
       "scape_goat": {
         "display": "Scape Goat",
         "urn_tie": "Vote tie between §b&players&§f: you become the target of the vote.",
-        "description": "You must choose the player that will be assigned when a match occurs, otherwise you will be assigned to its place. In case there is no egalitarian, you receive §b1§f gold apple and get the role of a live random player that is §4NOT§f the player assigned by votes.",
+        "description": "You must choose the player that will be assigned when a match occurs, otherwise you will be assigned to its place. In case there is no egalitarian, you get the role of a live random player that is §4NOT§f the player assigned by votes.",
         "select": "§l§bClick§r here to vote for §b&player&§f",
         "command_name": "scape_command",
         "multi_vote_equality": "People have the same number of votes, so you can decide:",
-        "vote_no_equality": "The vote was clear, you will not have to decide.\nYou receive §b1§f gold apple and the following information: \n the player assigned by vote is §cnot§f §b&role&",
-        "vote_no_result": "No player voted more than once, you won't have to decide. You receive §b1§f Golden Apple.",
+        "vote_no_equality": "The vote was clear, you will not have to decide.\nYou receive the following information: \n the player assigned by vote is §cnot§f §b&role&",
+        "vote_no_result": "No player voted more than once, you won't have to decide.",
         "perform": "You have selected for §b&player&",
         "voters": "These players voted against you: §b&players&",
         "no_voters": "No player voted against you"
@@ -2722,7 +2698,7 @@
       "no": "No",
       "yes": "Yes",
       "description_message": "&description&",
-      "werewolf": "Strength (during the night), Night Vision, 2 hearts of absorption and a minute of speed after every kill"
+      "werewolf": "Strength (during the night), 2 hearts of absorption and a minute of speed after every kill"
     },
     "statistics": {
       "message": "Discover the summary of the preceding game by §bClicking here"

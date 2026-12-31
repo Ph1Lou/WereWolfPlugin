@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -12,22 +11,18 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.event.EventHandler;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-
 
 @Role(key = RoleBase.SEER,
         category = Category.VILLAGER,
@@ -85,7 +80,6 @@ public class Seer extends RoleWithLimitedSelectionDuration implements IAffectedP
                 Formatter.timer(game, TimerBase.POWER_DURATION));
     }
 
-
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
@@ -93,20 +87,12 @@ public class Seer extends RoleWithLimitedSelectionDuration implements IAffectedP
                                 (this.game.getConfig().isConfigActive(ConfigBase.CHATTY_SEER) ?
                 game.translate("werewolf.roles.chatty_seer.extra_description") : ""))
                 .setItems(game.translate("werewolf.roles.seer.items"))
-                .setEffects(game.translate("werewolf.roles.seer.effect"))
                 .build();
     }
-
 
     @Override
     public void recoverPower() {
 
     }
 
-
-    @Override
-    public void recoverPotionEffect() {
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.NIGHT_VISION, this.getKey()));
-    }
 }

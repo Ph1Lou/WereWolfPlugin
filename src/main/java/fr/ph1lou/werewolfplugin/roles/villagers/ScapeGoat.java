@@ -8,8 +8,6 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
-import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.vote.MultiVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -89,7 +87,6 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
     }
 
-
     @EventHandler(ignoreCancelled = true)
     @RequireAlive
     public void onVoteResultEvent(VoteResultEvent voteResultEvent) {
@@ -100,7 +97,6 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
         if (voteResultEvent.getPlayerWW() == null) {
             this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.scape_goat.vote_no_result");
-            this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack());
             return;
         }
 
@@ -118,9 +114,7 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.scape_goat.vote_no_equality",
                 Formatter.role(game.translate(playerWW.getRole().getKey())));
-        this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack());
     }
-
 
     @Override
     public void setPower(boolean power) {

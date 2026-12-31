@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
-import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -26,16 +25,13 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
-import org.bukkit.event.entity.PlayerDeathEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
-
 
 @Role(key = RoleBase.IMITATOR,
         auraDescriptionSpecialUseCase = "werewolf.roles.imitator.aura",
@@ -61,7 +57,6 @@ public class Imitator extends RoleNeutral implements IAffectedPlayers, IPower {
                 .setEffects(game.translate("werewolf.roles.imitator.effect"))
                 .build();
     }
-
 
     @Override
     public void setPower(boolean power) {
@@ -93,24 +88,6 @@ public class Imitator extends RoleNeutral implements IAffectedPlayers, IPower {
         return (this.affectedPlayer);
     }
 
-
-    @EventHandler
-    @RequireAbility
-    private void onPlayerDeath(PlayerDeathEvent event) {
-
-        if (event.getEntity().getKiller() == null) return;
-        Player killer = event.getEntity().getKiller();
-
-        if (!killer.getUniqueId().equals(getPlayerUUID())) return;
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(
-                UniversalPotionEffectType.SPEED,
-                1200,
-                0,
-                this.getKey()));
-
-    }
-
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onFirstDeathEvent(FirstDeathEvent event) {
 
@@ -134,7 +111,6 @@ public class Imitator extends RoleNeutral implements IAffectedPlayers, IPower {
             }
         }, 7 * 20);
     }
-
 
     public void imitatorRecoverRole(IPlayerWW playerWW) {
 
@@ -198,7 +174,6 @@ public class Imitator extends RoleNeutral implements IAffectedPlayers, IPower {
         Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
         game.death(playerWW);
     }
-
 
     @Override
     public void recoverPower() {

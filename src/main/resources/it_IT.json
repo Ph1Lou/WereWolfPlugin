@@ -88,7 +88,7 @@
       "mire": {
         "display": "Modello di test",
         "description": "Quando mangiate una mela d'oro, conoscete il nome del giocatore con meno vita (in % alla sua vita massimale).\nQuando un giocatore vicino (a meno di &number& blocchi) passa sotto i 3 ♥, ricevete un messaggio.",
-        "effect": "2 ♥ di Assorbimento sotto i 3 ♥",
+        "effect": "1 ♥ di Assorbimento passando sotto i 3 ♥",
         "min_health": "Il giocatore &player& è il piu basso in vita.",
         "all_full": "Tutti i giocatori hanno la vita riempita o non c'è nessuno nelle vicinanze (§b&number&§f blocchi).",
         "warning_death": "Un giocatore a meno di &number& blocchi da voi è sul punto di morire !",
@@ -201,7 +201,6 @@
         "potion_already_used": "Avete §cgià§f usato questa pozione.",
         "himself": "§aPotete§f rinascervi voi stessi",
         "not_himself": "§cNon potete§f rinascervi voi stessi",
-        "items": "una pozione di Cura, due pozioni di Danno, una pozione di Rigenerazione e una pozione di Forza",
         "death_message": "§b&player&§r è morto. Avete §b5sec§r per usare una pozione:",
         "death_message_unknown": "Un giocatore è morto lontano da voi. Avete §b5sec§r per usare una pozione:",
         "life_potion": " §a§l[Pozione di vita]§r ",
@@ -321,7 +320,6 @@
       },
       "fallen_angel": {
         "display": "Angelo Caduto",
-        "effect": "Resistenza di notte",
         "wait": "Ottenete il vostro bersaglio tra §b&timer&§f",
         "power": "12 cuori poi 15 se uccidete il vostro bersaglio (o assist).",
         "deadly_target": "Avete ucciso il vostro bersaglio, guadagnate 3 cuori",
@@ -358,7 +356,6 @@
       "rival": {
         "display": "Rivale",
         "extra": "Avete diritto a un arco Potenza §b&number&",
-        "item": "Una bussola (nella action bar) che punta verso Cupido, poi verso gli Innamorati dopo /ww deviner.",
         "description": "Dovete uccidere almeno uno dei due Innamorati. Se ci riuscite, scegliete un bonus permanente con §b/ww bonus <1-4>§f (1: 25 mele d'oro, 2: Velocità II, 3: Forza I, 4: Rigenerazione I). L'Innamorato sopravvissuto dovrà allora vincere da solo.\nSe gli Innamorati muoiono senza che ne abbiate ucciso uno, perdete §c&number&❤ permanenti§f ma riguadagnate §b&number1&❤ ogni &timer&§f.\nAvete una bussola verso Cupido (se presente), poi verso gli Innamorati dopo aver indovinato la coppia.",
         "lover": "La coppia a voi associata è composta da un §b&role1&§f e un §b&role2&§f.",
         "error": "Nessuna coppia è stata trovata per il vostro ruolo (Rivale)",
@@ -455,19 +452,6 @@
       },
       "villager": {
         "display": "Abitante",
-        "kit": " Kit : &kit&",
-        "miner": "Minore",
-        "black_smith": "Fabbro",
-        "book_seller": "Librario",
-        "golem": "Golem",
-        "archer": "Archere",
-        "priest": "Prete",
-        "miner_desc": "Avete il kit §bMinore§f : un piccone di diamante efficiency II",
-        "black_smith_desc": "Avete il kit §bFabbro§f : un incudine e 10 bottiglie di Xp",
-        "book_seller_desc": "Avete il kit §bLibrario§f : 8 libbri e 10 bottiglie di Xp",
-        "golem_desc": "Avete il kit §bGolem§f : 15 ferro e 3 libbri Indistruggibilità III",
-        "archer_desc": "Avete il kit §bArchere§f : 6 fili e 64 frecce",
-        "priest_desc": "Avete il kit §bPrete§f : 3 mele d'oro",
         "description": "Non avete nessun potere"
       },
       "assassin": {
@@ -533,7 +517,7 @@
       },
       "naughty_little_wolf": {
         "display": "Piccolo Lupo Cattivo",
-        "effect": "Forza 0.5 e Velocità 0.5 (la notte), Visione Notturna. 2 cuori di assorbimento dopo ogni kill"
+        "effect": "Forza 0.5 e Velocità 0.5 (la notte). 2 cuori di assorbimento dopo ogni kill"
       },
       "chatty_seer": {
         "display": "Chiromante Chiacchierone",
@@ -543,7 +527,6 @@
       },
       "infect_father_of_the_wolves": {
         "display": "Infect Padre dei Lupi",
-        "items": "Due Pozioni Splash di Cura",
         "power_available": "Potete §aancora§f usare il vostro potere",
         "power_not_available": "Avete §cgià§f usato il vostro potere",
         "description": "Corrompete i giocatori a meno di §b&distance& blocs§f (100% in §b&number&s§f da soli, più velocemente con Lupi Mannari vicini). Una volta per partita, potete infettare un giocatore corrotto ucciso da un Lupo Mannaro tramite un messaggio cliccabile (5 sec). Risorge con i suoi poteri e si unisce ai Lupi Mannari. Potete ululare una volta per partita via §b/ww hurler§r.",
@@ -562,7 +545,6 @@
       "seer": {
         "display": "Chiromante",
         "items": "4 Ossidiana e 4 Bibliotece",
-        "effect": "Visione Notturna",
         "disable": "Avete spiato un Abitante l'ultima volta. Il vostro potere sarà riattivato per il prossimo ciclo",
         "description": "La Mattina, Potete conoscere il campo di un giocatore. Però se è un Abitante, perdete 3 cuori e non potete usare il vostro potere il giro seguente.",
         "see_camp_message": "Scoprite il campo di un giocatore §b/ww vedere§r avete §b&timer&",
@@ -595,7 +577,6 @@
       "oracle": {
         "display": "Oracolo",
         "description": "Potete conoscere l'aura di un giocatore di scelta vostra, a partire dal giorno §b&number&§f.",
-        "effect": "Visione notturna",
         "command": "oracolo",
         "perform": "Scoprite l'aura di un giocatore con §b/ww oracolo§r avete §b&timer&",
         "message": "L'aura di §b&player&§r è §b&aura&",
@@ -608,7 +589,6 @@
       },
       "protector": {
         "display": "Salvatore",
-        "items": "Tre pozioni Splash di Cura",
         "description": "Ogni mattina, potete decidere di proteggere un giocatore, riceverà gli effetti Resistenza e Nofall ogni mattina",
         "protection_message": "Proteggere un giocatore per la giornata §b/ww proteggere§r avete §b&timer&",
         "protection_perform": "Avete appena protetto §b&player&",
@@ -664,7 +644,7 @@
         "display": "Cupido",
         "lover": "§bCoppia§f : &lovers&\n",
         "none": "§cNessuno§f",
-        "items": "Un libbro Potenza II, Sciopero I, 64 frecce, 3 fili",
+        "items": "Un libro Punch I, 64 frecce, 3 fili",
         "description": "Dovete vincere con la vostra coppia poi con il Villaggio.",
         "extra": "Avete diritto a un arco Potenza §b&number&",
         "lover_designation_message": "Dovete designare una Coppia, §b/ww coppia§r, avete §b&timer&",
@@ -701,7 +681,6 @@
       },
       "mischievous_werewolf": {
         "display": "Lupo Mannaro Perfido",
-        "items": "5 Tnt",
         "effect": "Invisibilità togliendo la vostra armatura di Notte, Forza di notte senò",
         "description": "Quando siete invisibili, lasciate delle particole rosse dietro di voi visibili dalle §bPiccole Bambine§f. Inversamente, potete riperarle dalle loro particole blu."
       },
@@ -710,8 +689,8 @@
         "effect": "Resistenza 0.5 prima di rinascere",
         "available": "Avete §aancora§f la vostra seconda vita.",
         "not_available": "Non avete §cpiù§f la vostra seconda Vita.",
-        "description": "Se un Lupo Mannaro vi uccide, rinascete. Se è un Abitante che vi uccide, perderà il suo potere e cinque cuori.",
-        "info_villager": "Avete appena ucciso l'Anziano, perdete 5 cuori e il vostro potere"
+        "description": "Se un Lupo Mannaro vi uccide, rinascete. Se è un Abitante che vi uccide, perderà il suo potere.",
+        "info_villager": "Avete appena ucciso l'Anziano, perdete il vostro potere"
       },
       "flute_player": {
         "display": "Giocatore di Flauto",
@@ -1030,7 +1009,7 @@
         "description": "Ogni volta che ucciderete un lupo, i danni che farete ai Lupi sono definitivamente aumentati",
         "effect": "&number& forza contro i lupi",
         "description_shoot": "Alla vostra morte, potrete tirare su un giocatore di scelta vostra altro che il vostro assassino",
-        "items": "3 fili, 64 frecce, un libro potenza IV",
+        "items": "64 frecce, un libro potenza IV",
         "command": "tirare",
         "perform": "Potete tirare su un giocatore altro che il vostro assassino per fargli perdere 6 cuori (gliene resterà almeno 1) con §b/ww tirare§r. Avete 30 secondi",
         "invalid_target": "Non potete sparare su questa persona",
@@ -1199,9 +1178,8 @@
       },
       "innkeeper": {
         "display": "Aubergiste",
-        "effect": "Speed quand toutes les chambres sont fermées",
         "available": "Votre pouvoir est de nouveau disponible",
-        "description": "Le jour, vous pouvez clic-droit sur un joueur pour l’héberger.\nLe jour suivant, vous pouvez à nouveau clic-droit sur le client pour savoir le nombre de joueurs croisés pendant la nuit et le nom de l’un d’eux.\nSi un client a fait un kill, vous le savez mais tous les clients sont expulsés.\nSi un client meurt, vous obtenez le rôle du tueur et la chambre ferme.\nQuand vous n'avez plus de chambre, vous obtenez Speed 0.5.",
+        "description": "Le jour, vous pouvez clic-droit sur un joueur pour l’héberger.\nLe jour suivant, vous pouvez à nouveau clic-droit sur le client pour savoir le nombre de joueurs croisés pendant la nuit et le nom de l’un d’eux.\nSi un client a fait un kill, vous le savez mais tous les clients sont expulsés.\nSi un client meurt, vous obtenez le rôle du tueur et la chambre ferme.",
         "available_room": "Vous avez &number& chambre(s) disponible(s)",
         "dead": "Un de vos clients est mort, son tueur était &role&",
         "kill": "Un de vos clients a tué quelqu'un, tous vos clients sont éjectés",
@@ -1211,7 +1189,6 @@
         "add_client": "Vous allez héberger §b&player&§f",
         "no_more_room": "Vous n'avez plus de chambre, vous ne pouvez pas héberger ce client",
         "list": "§bJoueur(s) hébergé(s)§f : &list&\n §bJoueur(s) hébergé(s)§f précedemment : &list2&\n",
-        "speed": "Vous n'avez plus de chambre, vous avez maintenant la vitesse 0.5",
         "already": "Vous hébergez déjà ce client",
         "configurations": {
           "detection_radius": "Rayon de détection pour les joueurs rencontrés §b&number&§r"
@@ -1264,7 +1241,6 @@
         "display": "Astronome",
         "description": "Une fois par nuit, vous pouvez créer une trajectoire infinie entre vous et un joueur aléatoire présent dans la partie (se trouvant à plus de 20 blocs de lui) qui n'appartient pas au camp du Village. \nLa trajectoire entre le joueur et l'Astronome dure 2 minutes et ne s'actualise pas si le joueur se déplace. ",
         "command_description": "§b/ww telescope",
-        "effect": "Vision Nocturne",
         "tracking_perform": "Vous commencez à pister un joueur §cqui n'est pas Villageois§f pour 2 minutes",
         "command": "telescope",
         "aura": "l'Astronome a une aura §2Lumineuse§f la nuit et §1Obscure§f le jour"
@@ -1421,12 +1397,12 @@
       "scape_goat": {
         "display": "Bouc émissaire",
         "urn_tie": "Vote tie between §b&players&§f: you become the target of the vote.",
-        "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous recevez §b1§f pomme en or et obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
+        "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
         "select": "§l§bCliquez§f§r ici pour votez pour §b&player&§f",
         "command_name": "scape_command",
         "multi_vote_equality": "Des personnes ont le même nombre de votes, c'est à vous de trancher :",
-        "vote_no_equality": "Le vote a été clair, vous n'aurez pas à trancher.\nVous recever §b1§f pomme d'or et l'information suivante : \n le joueur désigné par le vote n'est §cpas§f §b&role&",
-        "vote_no_result": "Aucun joueur n'a été voté plus d'une fois, vous n'aurez pas à trancher. Vous recevez §b1§f pomme d'or.",
+        "vote_no_equality": "Le vote a été clair, vous n'aurez pas à trancher.\nVous recevez l'information suivante : \n le joueur désigné par le vote n'est §cpas§f §b&role&",
+        "vote_no_result": "Aucun joueur n'a été voté plus d'une fois, vous n'aurez pas à trancher.",
         "perform": "Vous avez tranché pour §b&player&",
         "voters": "Questi giocatori hanno votato contro di voi: §b&players&",
         "no_voters": "Nessun giocatore ha votato contro di voi"
@@ -2764,7 +2740,7 @@
       "no": "No",
       "yes": "Sì",
       "description_message": "&description&",
-      "werewolf": "Forza (di notte), Visione Notturna. 1 minuto di velocità e 2 cuori di assorbimento dopo ogni kill",
+      "werewolf": "Forza (di notte). 1 minuto di velocità e 2 cuori di assorbimento dopo ogni kill",
       "equipments_attribut": {
         "sharpness_iron": "Limite d'épée en fer (§b+&number&§f)",
         "sharpness_diamond": "Limite d'épée en diamant (§b+&number&§f)",

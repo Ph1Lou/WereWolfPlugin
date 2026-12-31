@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -25,7 +24,6 @@ import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
-
 
 @Role(key = RoleBase.ELDER, category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER, defaultAura = Aura.NEUTRAL)
@@ -56,12 +54,10 @@ public class Elder extends RoleImpl implements IPower {
                 .build();
     }
 
-
     @Override
     public void recoverPower() {
 
     }
-
 
     @Override
     public void recoverPotionEffect() {
@@ -89,7 +85,6 @@ public class Elder extends RoleImpl implements IPower {
 
         if (!isAbilityEnabled()) return;
 
-
         ElderResurrectionEvent elderResurrectionEvent =
                 new ElderResurrectionEvent(this.getPlayerWW(),
                         killerWW.isPresent()
@@ -104,7 +99,6 @@ public class Elder extends RoleImpl implements IPower {
         } else {
             if (elderResurrectionEvent.isKillerAVillager()) {
                 killerWW.ifPresent(playerWW -> {
-                    playerWW.removePlayerHealth(10);
                     playerWW.getRole().disableAbilities();
                     playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.elder.info_villager");
                 });
