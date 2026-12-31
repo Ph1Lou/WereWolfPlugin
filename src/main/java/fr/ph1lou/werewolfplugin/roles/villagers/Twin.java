@@ -1,11 +1,14 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -16,7 +19,6 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.AutoTwinEvent;
@@ -30,6 +32,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -53,19 +56,22 @@ import java.util.stream.Collectors;
         defaultAura = Aura.LIGHT,
         requireDouble = true,
         timers = { @Timer(key = TimerBase.TWIN_DURATION,
-                defaultValue = 2700, meetUpValue = 300,
+                defaultValue = 25 * 60, meetUpValue = 300,
                 decrementAfterRole = true,
                 onZero = AutoTwinEvent.class) },
         configValues = { @IntValue(key = IntValueBase.TWIN_DISTANCE,
                 defaultValue = 50,
-                meetUpValue = 50, step = 5, item = UniversalMaterial.GREEN_WOOL) })
+                meetUpValue = 50, step = 5, item = UniversalMaterial.GREEN_WOOL) },
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.TWIN_EVERY_OTHER_DAY, defaultValue = true)))
 public class Twin extends RoleImpl {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.TWIN_EVERY_OTHER_DAY);
 
     @Nullable
     private List<IPlayerWW> twinList;
 
     private static final float DEFAULT_WALK_SPEED = 0.2f;
-    private int dayNumber = -8;
+    private int informationNumber = 0;
     private boolean rageActive = false;
 
     public Twin(WereWolfAPI api, IPlayerWW playerWW) {
@@ -117,11 +123,6 @@ public class Twin extends RoleImpl {
 
     @Override
     public void recoverPower() {
-    }
-
-    @EventHandler
-    public void onDay(DayEvent event) {
-        this.dayNumber = event.getNumber();
     }
 
     @EventHandler
@@ -177,6 +178,10 @@ public class Twin extends RoleImpl {
             return;
         }
 
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
+
+        this.informationNumber++;
+
         if (this.getPlayerWW().getPotionModifiers().stream()
                 .anyMatch(pm -> pm.getPotionEffectType() == UniversalPotionEffectType.WEAKNESS
                         || pm.getPotionEffectType() == UniversalPotionEffectType.SLOWNESS)) {
@@ -201,7 +206,7 @@ public class Twin extends RoleImpl {
                             .collect(Collectors.toList());
 
                     int twinIndex = this.getPlayerUUID().compareTo(playerWW.getUUID()) < 0 ? 0 : 1;
-                    boolean giveList = ((this.dayNumber + twinIndex) % 2 == 0);
+                    boolean giveList = ((this.informationNumber + twinIndex) % 2 == 0);
 
                     if (giveList) {
 

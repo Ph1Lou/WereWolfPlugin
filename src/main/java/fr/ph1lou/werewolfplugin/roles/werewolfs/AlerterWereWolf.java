@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.*;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -31,7 +32,7 @@ import java.util.stream.Collectors;
                 defaultValue = 20, meetUpValue = 20, step = 5, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.ALERTER_PROXIMITY_REQUIRED,
                         defaultValue = 180, meetUpValue = 180, step = 10, item = UniversalMaterial.CLOCK)},
-        configurations = {@Configuration(config = @ConfigurationBasic(key = "werewolf.roles.alerter_werewolf.configurations.alerter_werewolf_every_other_day", defaultValue = true))})
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ALERTER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true))})
 public class AlerterWereWolf extends RoleWereWolf implements IPower, IAffectedPlayers {
 
     private boolean power = false;
@@ -62,7 +63,7 @@ public class AlerterWereWolf extends RoleWereWolf implements IPower, IAffectedPl
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
-        if (game.getConfig().isConfigActive("werewolf.roles.alerter_werewolf.configurations.alerter_werewolf_every_other_day")
+        if (game.getConfig().isConfigActive(ConfigBase.ALERTER_WEREWOLF_EVERY_OTHER_DAY)
                 && event.getNumber() == dayNumber + 1) {
             return;
         }

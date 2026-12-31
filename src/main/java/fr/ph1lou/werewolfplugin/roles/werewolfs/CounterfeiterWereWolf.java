@@ -1,8 +1,11 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -25,6 +28,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -40,8 +44,11 @@ import java.util.stream.Collectors;
         category = Category.WEREWOLF,
         attribute = RoleAttribute.WEREWOLF,
         configValues = @IntValue(key = IntValueBase.COUNTERFEITER_HEART_LOSS,
-                defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE))
+                defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE),
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true)))
 public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlayers, IPower {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY);
 
     public static final String AURA_MODIFIER_NAME = "counterfeiter_werewolf_facade";
 
@@ -151,6 +158,9 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
     @EventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
+
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
+
         if (this.falsifiedTarget != null) {
             restoreFacade(this.falsifiedTarget);
             this.falsifiedTarget = null;

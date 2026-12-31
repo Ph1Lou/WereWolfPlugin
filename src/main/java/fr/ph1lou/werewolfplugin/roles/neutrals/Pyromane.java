@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -55,7 +56,7 @@ import java.util.UUID;
         defaultAura = Aura.LIGHT,
         sharpnessDiamondModifier = 1,
         sharpnessIronModifier = 1,
-        configurations = {@Configuration(config = @ConfigurationBasic(key = "werewolf.roles.pyromane.configurations.pyromane_every_other_day", defaultValue = true))},
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.PYROMANE_EVERY_OTHER_DAY, defaultValue = true))},
         configValues = {@IntValue(key = IntValueBase.PYROMANE_HEART_LOSS_AMOUNT,
                 defaultValue = 4, meetUpValue = 4, step = 1, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.PYROMANE_FIRE_PROXIMITY,
@@ -319,7 +320,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
-        if (game.getConfig().isConfigActive("werewolf.roles.pyromane.configurations.pyromane_every_other_day")
+        if (game.getConfig().isConfigActive(ConfigBase.PYROMANE_EVERY_OTHER_DAY)
                 && event.getNumber() == dayNumber + 1) {
             return;
         }

@@ -1,7 +1,10 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -30,8 +33,11 @@ import java.util.stream.Collectors;
         auraDescriptionSpecialUseCase = "werewolf.roles.falsifier_werewolf.aura",
         defaultAura = Aura.LIGHT,
         category = Category.WEREWOLF,
-        attribute = RoleAttribute.WEREWOLF)
+        attribute = RoleAttribute.WEREWOLF,
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.FALSIFIER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true)))
 public class FalsifierWereWolf extends RoleWereWolf {
+
+    private boolean changedYesterday = false;
 
 
     public FalsifierWereWolf(WereWolfAPI api, IPlayerWW playerWW) {
@@ -50,6 +56,12 @@ public class FalsifierWereWolf extends RoleWereWolf {
             this.addAuraModifier(new AuraModifier(this.getKey(), Aura.DARK, 1, false));
             return;
         }
+
+        if (this.changedYesterday && game.getConfig().isConfigActive(ConfigBase.FALSIFIER_WEREWOLF_EVERY_OTHER_DAY)) {
+            this.changedYesterday = false;
+            return;
+        }
+        this.changedYesterday = true;
 
         List<IPlayerWW> displayWWs = game.getAlivePlayersWW()
                 .stream()

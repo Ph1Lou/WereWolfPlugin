@@ -1,9 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -19,6 +22,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -43,8 +47,11 @@ import java.util.Optional;
                         defaultValue = 6,
                         meetUpValue = 3,
                         step = 1,
-                        item = UniversalMaterial.BED) })
+                        item = UniversalMaterial.BED) },
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.WISE_ELDER_EVERY_OTHER_DAY, defaultValue = true)))
 public class WiseElder extends RoleImpl {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.WISE_ELDER_EVERY_OTHER_DAY);
 
     private int neutralCounter;
     private int darkCounter;
@@ -79,7 +86,7 @@ public class WiseElder extends RoleImpl {
             this.active = true;
         }
 
-        if (this.active) {
+        if (this.active && !this.everyOtherDay.skip(game, event.getNumber())) {
 
             WiseElderRevealAuraAmountEvent wiseElderRevealAuraAmountEvent = new WiseElderRevealAuraAmountEvent(getPlayerWW(), neutralCounter, darkCounter, lightCounter);
 

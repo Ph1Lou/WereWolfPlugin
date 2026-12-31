@@ -45,10 +45,6 @@ public class WerewolfHowling extends ListenerWerewolf {
             return;
         }
 
-        if (Math.abs(event.getPlayerWW().getHonor()) <= 1) {
-            return;
-        }
-
         if (playerWhoHaveHowling.contains(event.getPlayerWW())) {
             return;
         }

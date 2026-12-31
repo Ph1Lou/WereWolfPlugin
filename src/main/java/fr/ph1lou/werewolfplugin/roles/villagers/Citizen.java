@@ -26,6 +26,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -54,8 +55,11 @@ import java.util.stream.Collectors;
         timers = @Timer(key = TimerBase.CITIZEN_REDIRECT_WINDOW,
                 defaultValue = 30,
                 meetUpValue = 30,
-                step = 5))
+                step = 5),
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.CITIZEN_EVERY_OTHER_DAY, defaultValue = true)))
 public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.CITIZEN_EVERY_OTHER_DAY);
 
     // Clés des pouvoirs nommés (servent aussi de clés de traduction du nom affiché
     // dans la commande admin role). Toujours garder en minuscules (cf. LanguageLoader).
@@ -118,6 +122,9 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
+
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
+
         sendHiddenComposition();
     }
 

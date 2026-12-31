@@ -1,8 +1,11 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -25,6 +28,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageEvent;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -37,8 +41,11 @@ import java.util.UUID;
         category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER,
         configValues = @IntValue(key = IntValueBase.PROTECTOR_FALL_REDUCTION,
-                defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD))
+                defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.PROTECTOR_EVERY_OTHER_DAY, defaultValue = true)))
 public class Protector extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.PROTECTOR_EVERY_OTHER_DAY);
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private IPlayerWW last;
@@ -73,6 +80,7 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDay(DayEvent event) {
 
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         if (this.last != null) {
 

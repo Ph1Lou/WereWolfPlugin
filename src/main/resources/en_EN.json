@@ -225,6 +225,7 @@
         "not_himself": "You §ccannot§f bring yourself back to life",
         "items": "one potion of healing, two potions of damage, one potion of regeneration and one potion of strength",
         "death_message": "§b&player&§r is dead. You have §b5sec§r to use a potion:",
+        "death_message_unknown": "A player died far from you. You have §b5sec§r to use a potion:",
         "life_potion": " §a§l[Life Potion]§r ",
         "death_potion": " §c§l[Death Potion]§r ",
         "resuscitation_perform": "You revived §b&player&",
@@ -306,7 +307,8 @@
         "rumor": "The player §b&player&§f has written the rumor &message&",
         "configurations": {
           "vote_see_number": "Number of ballots counted §b&number&§r",
-          "office_proximity": "Voting office proximity (§b&number&§f blocks)"
+          "office_proximity": "Voting office proximity (§b&number&§f blocks)",
+          "citizen_every_other_day": "Citizen every other day"
         },
         "powers": {
           "redirect": "Redirect",
@@ -502,7 +504,10 @@
         "description": "§fYou have a different display role, which is not in the §cWolf Garou§f camp, every day among those still alive to deceive the Village.",
         "role": "§fCurrent Display Role : §b&role&\n",
         "display_role_message": "Today, your display Role is §b&role&",
-        "aura": "The §cFalsifier Werewolf§f gets the default aura of its display role"
+        "aura": "The §cFalsifier Werewolf§f gets the default aura of its display role",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "Falsifier Wolf every other day"
+        }
       },
       "counterfeiter_werewolf": {
         "display": "Counterfeiter Werewolf",
@@ -520,7 +525,8 @@
         "howl_perform": "You howled. §b&number&§f Werewolf(ves) nearby.",
         "howl_already_used": "You have already used your howl.",
         "configurations": {
-          "heart_loss": "Health lost if the target dies (§b&number&§f❤)"
+          "heart_loss": "Health lost if the target dies (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "Counterfeiter Werewolf every other day"
         }
       },
       "vaudouiste": {
@@ -568,7 +574,7 @@
       },
       "detective": {
         "display": "Detective",
-        "description": "Once per episode (from episode &number&), you can investigate two previously met players via §b/ww inspect§r. You receive a §bblue§r or §eyellow§r code: one means both players are in the same camp, the other that they are not. This meaning is fixed for the whole game but unknown. From episode &number2&, after each investigation, you may try to guess its meaning via §b/ww guess§r. Correct: you keep your power. Wrong: you lose it. You may choose to never guess.",
+        "description": "Once per episode (from day &number&), you can investigate two previously met players via §b/ww inspect§r. You receive a §bblue§r or §eyellow§r code: one means both players are in the same camp, the other that they are not. This meaning is fixed for the whole game but unknown. From day &number2&, after each investigation, you may try to guess its meaning via §b/ww guess§r. Correct: you keep your power. Wrong: you lose it. You may choose to never guess.",
         "inspection_message": "Investigate two met players §b/ww inspect§r you have §b&timer&",
         "code": "You receive the code: &code&",
         "color_bleu": "§bBlue§r",
@@ -649,7 +655,7 @@
       },
       "oracle": {
         "display": "Oracle",
-        "description": "Once per day, you may know the current aura of a player of your choice.",
+        "description": "You may know the current aura of a player of your choice, from day §b&number&§f.",
         "effect": "Night Vision",
         "command": "oracle",
         "perform": "Discover the current aura of a player with §b/ww oracle§r you have §b&timer&",
@@ -672,7 +678,8 @@
         "command": "protect",
         "aura": "Being protected by the §bProtector§f grants a §bBright§f aura",
         "configurations": {
-          "fall_reduction": "Fall damage reduction (§b&number&§f%)"
+          "fall_reduction": "Fall damage reduction (§b&number&§f%)",
+          "protector_every_other_day": "Protector every other day"
         }
       },
       "guard": {
@@ -952,7 +959,8 @@
         "death": "Your twin &player& died. Enraged by this, you obtain Strength 0.5 and Speed 0.5 for 5 minutes",
         "absorption_shared": "Your twin &player& ate a golden apple. You share their §bAbsorption§f effect.",
         "configurations": {
-          "distance": "Twins action range §b&number&"
+          "distance": "Twins action range §b&number&",
+          "twin_every_other_day": "Twin every other day"
         },
         "timers": {
           "twin_duration": "Twins revelation time (§b&timer&§r)"
@@ -983,7 +991,8 @@
         "effects_death": "Weakness 1 while your master is less than &number& blocs away from you",
         "resurrection": "Your master &player& killed you. He stays your master definitvely and grants you Weakness I when closer than &number& blocs",
         "configurations": {
-          "distance": "Servitor action range §b&number&"
+          "distance": "Servitor action range §b&number&",
+          "servitor_every_other_day": "Servitor every other day"
         }
       },
       "scammer": {
@@ -1021,7 +1030,8 @@
         "description": "You may know the amount of dark auras in a range of &number& blocs by eating a golden apple during the night while crouching",
         "day": "You may use your power again",
         "configurations": {
-          "distance": "Druid action range §b&number&"
+          "distance": "Druid action range §b&number&",
+          "druid_every_other_day": "Druid every other day"
         }
       },
       "wise_elder": {
@@ -1030,7 +1040,8 @@
         "end_of_cycle": "You receive the contents of counters => \nCounter §fNeutre§f: &neutral&§r.\n Counter §0Obscure§f: &dark&§r.\n Counter Aura §eLuminous§f: &light&",
         "configurations": {
           "distance": "Wise Elder action range §b&number&",
-          "begin_day": "Start of power day: §b&number&"
+          "begin_day": "Start of power day: §b&number&",
+          "wise_elder_every_other_day": "Old wise every other day"
         }
       },
       "tenebrous_werewolf": {
@@ -1156,7 +1167,10 @@
         "items": "§bTwo§f Libraries",
         "players": "Players who have acted during the day : &players&",
         "day": "Power activated Day §b&number&",
-        "description": "After Day §b&number&§f, you receive every morning a list of players who have acted during the previous day."
+        "description": "After Day §b&number&§f, you receive every morning a list of players who have acted during the previous day.",
+        "configurations": {
+          "story_teller_every_other_day": "Storyteller every other day"
+        }
       },
       "spy": {
         "display": "Spy",
@@ -1191,11 +1205,10 @@
       },
       "rabbit": {
         "display": "Rabbit",
-        "description": "When you have less than &number& ♥️, all players in the Village around you (within &number1& blocks) take &number2&% less degae except those who already have a Resistance effect.",
+        "description": "All players in the Village around you (within &number1& blocks) take &number2&% less damage except those who already have a Resistance effect.",
         "effects": "Weakness I at night Speed based on your lifebar: 10% at 3 ♥️ and + | 20% below 3 ♥️",
         "configurations": {
           "low_health": "Low health threshold (§b&number&§f)",
-          "high_health": "High health threshold (§b&number&§f)",
           "ally_range": "Ally range (§b&number&§f blocks)",
           "ally_reduction": "Ally damage reduction (§b&number&§f%)",
           "low_speed": "Low health speed (§b&number&§f%)",
@@ -1209,7 +1222,10 @@
         "click": "Click here to become §b&role&, you can click until morning",
         "perform": "You become §b&role&§f for a day",
         "command": "changerole",
-        "end": "You are back to §bInterpreter"
+        "end": "You are back to §bInterpreter",
+        "configurations": {
+          "interpreter_every_other_day": "Interpreter every other day"
+        }
       },
       "illusionist": {
         "display": "Illusionist",
@@ -1355,7 +1371,10 @@
         "guess_fail": "You were misleading as a role. You can no longer use this command",
         "disable_target": "The Muzzling Wolf found your role and deactivated your powers until the end of the game",
         "power": "You may use your power again",
-        "more_wolves": "There are fewer villagers than wolves. You cannot use your power"
+        "more_wolves": "There are fewer villagers than wolves. You cannot use your power",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "Silencer Werewolf every other day"
+        }
       },
       "bloodthirsty_werewolf": {
         "display": "Bloodthirsty Werewolf",
@@ -1440,7 +1459,7 @@
       },
       "renegade": {
         "display": "Renegade",
-        "description": "All players randomly receive a color (§9blue§f or §cred§f) corresponding to a camp between Village and Werewolves. You can discover a player's color by staying within §b&number&§f blocks of them for §b&timer&§f. After discovery, you can swap your color with theirs via §b/ww swap§r [Player] (1x/episode). You have a balance bar filled at 50% of each color. By staying near a player, the associated color increases and the other decreases. At 100% of one color, you join the associated camp. At the start of episode 6, you obligatorily join the camp of the majority color. Once you join a camp, you learn how many players of the opposite camp are among those whose matching color you have discovered. You gain Resistance 0.5: at night if you join the Village, during the day if you join the Werewolves.",
+        "description": "All players randomly receive a color (§9blue§f or §cred§f) corresponding to a camp between Village and Werewolves. You can discover a player's color by staying within §b&number&§f blocks of them for §b&timer&§f. After discovery, you can swap your color with theirs via §b/ww swap§r [Player] (1x/episode). You have a balance bar filled at 50% of each color. By staying near a player, the associated color increases and the other decreases. At 100% of one color, you join the associated camp. At the start of day &day&, you obligatorily join the camp of the majority color. Once you join a camp, you learn how many players of the opposite camp are among those whose matching color you have discovered. You gain Resistance 0.5: at night if you join the Village, during the day if you join the Werewolves.",
         "command": "swap",
         "discover": "You discovered that §b&player&§f has the &color& color.",
         "blue": "§9Blue§f",
@@ -1454,7 +1473,8 @@
           "distance": "Discovery distance (§b&number&§f blocks)",
           "balance_rate": "Balance rate (§b&number&§f%)",
           "resistance_levels": "Resistance levels (§b&number&§f%)",
-          "forced_join_episode": "Forced join episode (§b&number&§f)"
+          "forced_join_episode": "Forced join day (§b&number&§f)",
+          "renegade_every_other_day": "Renegade every other day"
         },
         "timers": {
           "discovery": "Discovery duration (§b&timer&§f)"

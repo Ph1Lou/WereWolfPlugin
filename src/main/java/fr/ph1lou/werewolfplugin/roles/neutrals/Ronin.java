@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -50,7 +51,7 @@ import java.util.UUID;
         category = Category.NEUTRAL,
         attribute = RoleAttribute.NEUTRAL,
         defaultAura = Aura.DARK,
-        configurations = {@Configuration(config = @ConfigurationBasic(key = "werewolf.roles.ronin.configurations.ronin_every_other_day", defaultValue = true))},
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.RONIN_EVERY_OTHER_DAY, defaultValue = true))},
         configValues = {@IntValue(key = IntValueBase.RONIN_HEMORRHAGE_DAMAGE,
                 defaultValue = 1, meetUpValue = 1, step = 1, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.RONIN_GROUP_DISTANCE,
@@ -224,7 +225,7 @@ public class Ronin extends RoleNeutral implements IPower {
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
-        if (game.getConfig().isConfigActive("werewolf.roles.ronin.configurations.ronin_every_other_day")
+        if (game.getConfig().isConfigActive(ConfigBase.RONIN_EVERY_OTHER_DAY)
                 && event.getNumber() == dayNumber + 1) {
             return;
         }

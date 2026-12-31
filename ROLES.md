@@ -269,6 +269,8 @@ Condition de victoire dérivée du camp : VILLAGER si non transformé, WEREWOLF 
 - **Classe :** `Citizen` (extends `RoleImpl`) · **Marqueurs :** ILimitedUse, IAffectedPlayers, IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
 
+Réglage `citizen_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
+
 `attribute=MINOR_INFORMATION`. `IntValue CITIZEN_SEE_VOTE_NUMBER` défaut 3 (meetUp 3, pas 1). Constantes `REDIRECT_WINDOW=30`, `OFFICE_PROXIMITY=15`.
 
 `@EventHandler onDay` (Citizen.java:116-156) : si config `HIDE_COMPOSITION` active, envoie 3 rôles mélangés (1 présent + 2 absents de la compo) au citoyen.
@@ -306,6 +308,8 @@ Ainsi, à chaque lever du jour l'effet du masque de la veille est retiré, et un
 - **Clé :** `story_teller`
 - **Classe :** `StoryTeller` (extends `RoleImpl`) · **Marqueurs :** aucune
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information
+
+Réglage `story_teller_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 Rôle d'information (attribute=INFORMATION). Config `IntValueBase.STORY_TELLER_DAY` (défaut 5, meetUp 3, step 1). Aucun pouvoir consommable, aucun `IPower`.
 
@@ -362,23 +366,27 @@ Aucun effet de potion, aucun event dédié propre. `recoverPower()` vide.
 - **Classe :** `Detective` (extends `RoleWithLimitedSelectionDuration`) · **Marqueurs :** IAffectedPlayers, IPower (hérité)
 - **Camp :** Villageois · **Aura :** Lumineuse · **Attribut :** Information
 
-`defaultAura=LIGHT`, `attribute=INFORMATION`. Config `DETECTIVE_EVERY_OTHER_DAY`. Constantes `FIRST_EPISODE=3`, `GUEST_EPISODE=5`. Constructeur `setPower(false)`.
+Valeurs par défaut en jours : première enquête au jour 5 (épisode 3), devinette à partir du jour 9 (épisode 5).
+
+`defaultAura=LIGHT`, `attribute=INFORMATION`. Config `DETECTIVE_EVERY_OTHER_DAY`. Jours fixes : enquête dès le jour 5, devinette dès le jour 9 (3 et 5 en Meet-Up). Constructeur `setPower(false)`.
 
 `recoverPower()` (Detective.java:139-142) : tire au sort `sameIsBlue` (booléen aléatoire) déterminant si "même camp" = bleu ou jaune.
 
-`@EventHandler onDay` (Detective.java:72-99) : actif seulement à partir du jour 3. Skip un jour sur deux si config active. Remet `canGuess=false`. Si `!powerLost`, `setPower(true)` et annonce avec timer `POWER_DURATION`.
+`@EventHandler onDay` (Detective.java:72-99) : actif seulement à partir du jour 5. Skip un jour sur deux si config active. Remet `canGuess=false`. Si `!powerLost`, `setPower(true)` et annonce avec timer `POWER_DURATION`.
 
-CommandDetective `/ww command <p1> <p2>` (2 joueurs, excludeSelf, rejectIfAlreadyAffected, `requiredPower`) : les deux cibles doivent avoir été "rencontrées" (`getPlayersMet`). Compare les `getDisplayCamp()`. `setPower(false)`, déclenche `InvestigateEvent(sameCamp)` (SpyEvent). Ajoute les deux aux affectedPlayers. Retourne un code couleur : sameCamp → couleur "same" (bleu ou jaune selon `sameIsBlue`), sinon l'autre couleur. `onInvestigated()` active `canGuess` si `dayNumber >= 5` ; si oui, propose la commande de devinette (suggest) valable 60s (CommandDetective.java:53-96).
+CommandDetective `/ww command <p1> <p2>` (2 joueurs, excludeSelf, rejectIfAlreadyAffected, `requiredPower`) : les deux cibles doivent avoir été "rencontrées" (`getPlayersMet`). Compare les `getDisplayCamp()`. `setPower(false)`, déclenche `InvestigateEvent(sameCamp)` (SpyEvent). Ajoute les deux aux affectedPlayers. Retourne un code couleur : sameCamp → couleur "same" (bleu ou jaune selon `sameIsBlue`), sinon l'autre couleur. `onInvestigated()` active `canGuess` si `dayNumber >= 9` ; si oui, propose la commande de devinette (suggest) valable 60s (CommandDetective.java:53-96).
 
 CommandDetectiveGuess `/ww command_guess <bleu|jaune>` : si `canGuess`, clear. Si la couleur devinée correspond au code "same" → message correct. Sinon → `setPowerLost(true)` (perte définitive du pouvoir, CommandDetectiveGuess.java:32-41).
 
-Le détective apprend donc si deux joueurs rencontrés partagent le même camp via un code couleur, et à partir du jour 5 peut deviner quelle couleur signifie "même camp" : bonne réponse = confirmation, mauvaise = rôle désactivé à vie.
+Le détective apprend donc si deux joueurs rencontrés partagent le même camp via un code couleur, et à partir du jour 9 peut deviner quelle couleur signifie "même camp" : bonne réponse = confirmation, mauvaise = rôle désactivé à vie.
 
 ### Druide
 
 - **Clé :** `druid`
 - **Classe :** `Druid` (extends `RoleImpl`) · **Marqueurs :** IPower
 - **Camp :** Villageois · **Aura :** Obscure · **Attribut :** Information mineure
+
+Réglage `druid_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 `defaultAura=DARK`, `attribute=MINOR_INFORMATION`. `IntValue DRUID_DISTANCE` défaut 50 (meetUp 50, pas 5). Pas de commande dédiée.
 
@@ -559,6 +567,8 @@ Commande `/ww inquisitor <cible>` (CommandInquisitor.java) : `requiredPower=true
 - **Classe :** `Interpreter` (extends `RoleImpl`) · **Marqueurs :** IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
+Réglage `interpreter_every_other_day` (actif par défaut) : les rôles sont proposés la nuit qui précède un jour impair, et le rôle choisi dure deux cycles, jusqu'à la proposition suivante. Désactivé : proposition chaque nuit, rôle pour un cycle.
+
 Constructeur (Interpreter.java:52-106) : sélectionne **3 rôles** absents de la config (`getRoleCount(key)==0`), non `requireDouble`, non `INTERPRETER` :
 1. Un rôle `category=VILLAGER` + `attribute=INFORMATION`.
 2. Un rôle `attribute=VILLAGER` (non déjà sélectionné).
@@ -582,6 +592,8 @@ Pas de timer/IntValue propre (utilise `DAY_DURATION`). Pas de condition de victo
 - **Classe :** `Twin` (extends `RoleImpl`) · **Marqueurs :** aucune
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
+Réglage `twin_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`). Les jumeaux se découvrent à 45 min de jeu (`TWIN_DURATION` = 25 min après les rôles).
+
 Rôle villageois (attribute=VILLAGER), `requireDouble=true` (deux instances minimum). Timer `TimerBase.TWIN_DURATION` (défaut 2700s, meetUp 300s, `decrementAfterRole=true`, `onZero=AutoTwinEvent`). Config `IntValueBase.TWIN_DISTANCE` (défaut 50, meetUp 50, step 5).
 
 Révélation — `onTwinReveal(AutoTwinEvent)` (Twin.java:77) : déclenché quand le timer `TWIN_DURATION` atteint zéro. Construit `twinList` = tous les autres joueurs ayant le rôle TWIN. Déclenche `TwinRevealEvent`, envoie un message révélant la liste des jumeaux.
@@ -601,8 +613,10 @@ Aucune condition de victoire perso.
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
 Rôle passif, sans commande. `attribute=VILLAGER`. `defaultWalkSpeed=0.2f`.
-`second()` (Rabbit.java:46) : si vivant et ability enabled, si `health < 6` (3 cœurs) change l'état `belowHearts`. Vitesse de marche = `0.2 * 1.1` (10% plus rapide) normalement, `0.2 * 1.2` (20% plus rapide) sous 3 cœurs.
-`onCheckReduceDamage` (EntityDamageByEntityEvent, Rabbit.java:62) : si ability enabled, victime vivante, `health < 12` (6 cœurs), victime ni neutre ni loup, distance Rabbit↔victime ≤ 20, et la victime n'a pas déjà RESISTANCE → dégâts × 0.9 (réduit de 10% les dégâts subis par les villageois à basse vie à proximité).
+`second()` : vitesse de marche `0.2 * 1.1` dès le départ, `0.2 * 1.2` sous 3 cœurs. Réduit au silence, le Lapin revient à la vitesse normale.
+
+`onCheckReduceDamage` (EntityDamageByEntityEvent) : quelle que soit la vie du Lapin, les villageois à 15 blocs ou moins qui n'ont pas déjà RESISTANCE subissent 10 % de dégâts en moins.
+
 `onNight` (LOWEST, Rabbit.java:100) : ajoute WEAKNESS. `onDay` (Rabbit.java:108) : retire WEAKNESS. `recoverPotionEffect` (Rabbit.java:119) : si ability enabled et qu'il fait nuit, ajoute WEAKNESS (Weakness la nuit).
 
 ### Marchande de Fruit
@@ -671,7 +685,9 @@ L'Occultist collecte les derniers vœux des morts. À chaque `FinalDeathEvent` (
 - **Classe :** `Oracle` (extends `RoleWithLimitedSelectionDuration`) · **Marqueurs :** IAffectedPlayers (via IPower géré par la base)
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
 
-Pouvoir activé par commande `/ww`. `attribute=MINOR_INFORMATION`. Config booléenne `ConfigBase.ORACLE_EVERY_OTHER_DAY`. `setPower(false)` à l'init, `dayNumber=-8`.
+Le pouvoir revient chaque jour (réglage « un jour sur deux » désactivé par défaut) à partir du jour `first_day` (6 par défaut, soit 50 min).
+
+Pouvoir activé par commande `/ww`. `attribute=MINOR_INFORMATION`. Config booléenne `ConfigBase.ORACLE_EVERY_OTHER_DAY` (désactivée par défaut). Pouvoir à partir du jour 6 (1 en Meet-Up), jour fixe. `setPower(false)` à l'init, `dayNumber=-8`.
 `onDay` (Oracle.java:70) : si `ORACLE_EVERY_OTHER_DAY` actif ET `event.getNumber()==dayNumber+1`, on saute le jour (pouvoir un jour sur deux). Sinon `dayNumber=nombre`, `setPower(true)`, envoie un message avec le timer `POWER_DURATION`.
 `recoverPotionEffect` (Oracle.java:97) : Vision Nocturne permanente.
 Commande `CommandOracle` (CommandOracle.java:30) : cible un joueur vivant, lit son `getAura()`, déclenche `OracleEvent`, `setPower(false)`, `addAffectedPlayer`, envoie le nom + l'aura traduite du joueur. Révèle donc l'aura (camp apparent) d'un joueur par jour.
@@ -748,6 +764,8 @@ Aucun effet passif permanent. `recoverPower()` vide.
 - **Classe :** `Fox` (extends `RoleImpl`) · **Marqueurs :** IProgress, ILimitedUse, IAffectedPlayers, IPower
 - **Camp :** Villageois · **Aura :** Lumineuse · **Attribut :** Information mineure
 
+La vitesse de nuit reste active une fois les 3 flairs utilisés.
+
 Configs : `FOX_SMELL_NUMBER` (default 3, meetUp 3) — nombre de reniflages ; `FOX_DISTANCE` (default 15, meetUp 15, step 5) — distance max. Timer `FOX_SMELL_DURATION` (default 90s, meetUp 30s) — durée d'un reniflage.
 
 Activation par commande `/ww fox <joueur>` (CommandFox.java) : `requiredPower=true`, cible vivante, `excludeSelf`, `maxDistanceKey=FOX_DISTANCE`. Vérifie `use < FOX_SMELL_NUMBER`. Met `power=false`, tire `BeginSniffEvent`, efface les affected players, ajoute la cible, remet `progress=0`.
@@ -765,6 +783,8 @@ Effets passifs : `recoverPotionEffect()` (Fox.java:158-163) ajoute **Speed** si 
 - **Clé :** `protector`
 - **Classe :** `Protector` (extends `RoleWithLimitedSelectionDuration`) · **Marqueurs :** IAffectedPlayers
 - **Camp :** Villageois · **Aura :** Lumineuse · **Attribut :** Villageois
+
+Réglage `protector_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 `defaultAura=LIGHT`, `attribute=VILLAGER`. `setPower(false)` à l'init. Mémorise le dernier protégé dans `last`.
 `onDay` (LOWEST, Protector.java:68) : retire `RESISTANCE` et l'aura modifier du `last` protégé, `last=null`, `setPower(true)`, envoie un message avec `POWER_DURATION`.
@@ -798,6 +818,8 @@ Aucun effet de potion propre. `recoverPower()` vide.
 - **Classe :** `Servitor` (extends `RoleImpl`) · **Marqueurs :** IPower
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
+Réglage `servitor_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
+
 `attribute=VILLAGER`. IntValue `IntValueBase.SERVITOR_DISTANCE` (défaut 25, meetUp 25, pas 5). `power=true` à l'init. Pas de commande : le maître est auto-sélectionné.
 `onDay` (Servitor.java:69) : si ability enabled, `hasPower`, vivant : déclenche `ServitorMasterChosenEvent` avec `Utils.autoSelect(...)`, définit `master`, envoie le nom du maître.
 `onSecondDeathEvent` (LOW ignoreCancelled, Servitor.java:98) : si ability enabled, `hasPower`, `master!=null`, et le mourant est le Servitor tué par son `master` → annule l'événement (résurrection), message, `autoResurrection()`.
@@ -825,6 +847,8 @@ Chaque sœur survivante choisit donc, à la mort d'une sœur, de révéler soit 
 - **Clé :** `witch`
 - **Classe :** `Witch` (extends `RoleImpl`) · **Marqueurs :** aucun
 - **Camp :** Villageois · **Aura :** Obscure · **Attribut :** Villageois
+
+À plus de 80 blocs du mort (ou dans un autre monde), le message ne donne pas son nom (`death_message_unknown`), mais les deux potions restent proposées.
 
 Rôle villageois (attribute=VILLAGER), `defaultAura=DARK`. Deux potions à usage unique : `lifePotion` (défaut `true`) et `deathPotion` (défaut `true`). Config imbriquée `ConfigBase.WITCH_AUTO_RESURRECTION` (défaut `true`) : autorise l'auto-résurrection de la Sorcière à sa propre mort.
 
@@ -938,6 +962,8 @@ Aucune condition de victoire perso.
 - **Clé :** `wise_elder`
 - **Classe :** `WiseElder` (extends `RoleImpl`) · **Marqueurs :** aucune
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
+
+Réglage `wise_elder_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 Rôle d'information mineur (attribute=MINOR_INFORMATION). Deux IntValues : `WISE_ELDER_DISTANCE` (défaut 15, meetUp 15, step 3) et `WISE_ELDER_BEGIN_DAY` (défaut 6, meetUp 3, step 1). Trois compteurs internes : `neutralCounter`, `darkCounter`, `lightCounter`. Booléen `active` démarre à `false`.
 
@@ -1075,6 +1101,8 @@ Effets passifs dynamiques via `second()` (FearFulWerewolf.java:141-208) : compte
 - **Classe :** `FalsifierWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** aucune
 - **Camp :** Loups-Garous · **Aura :** Lumineuse · **Attribut :** Loup-Garou
 
+Réglage `falsifier_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min.
+
 Loup à aura LIGHT par défaut. `auraDescriptionSpecialUseCase` définie. Aucune config/timer. Aucune commande dédiée. Event dédié : `NewDisplayRole` (@StatisticsEvent, cancellable, expose `newDisplayRole`/`newDisplayCamp`).
 
 Constructeur (FalsifierWereWolf.java:36-40) : définir immédiatement `setDisplayCamp(Camp.VILLAGER)` et `setDisplayRole(RoleBase.VILLAGER)` — le Falsifier apparaît comme un simple Villageois dès le départ.
@@ -1193,6 +1221,8 @@ Hérite de RoleWereWolf (Vision Nocturne + Force la nuit).
 - **Classe :** `SilencerWerewolf` (extends `RoleWereWolf`) · **Marqueurs :** IPower, IGuesser, IAffectedPlayers
 - **Camp :** Loups-Garous · **Aura :** Obscure · **Attribut :** Loup-Garou
 
+Réglage `silencer_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
+
 Loup natif, aura DARK. Pouvoir de devinette (`IGuesser`) limité à la catégorie `VILLAGER` (`getAvailableCategories()` retourne uniquement `Category.VILLAGER`).
 
 Activation nocturne : `onNight` (NightEvent, SilencerWerewolf.java:137) : variable locale `failedGuess=false` (toujours fausse — code mort), si `isAbilityEnabled()` → `power=true` + message "power". Le pouvoir se réarme donc **chaque nuit**.
@@ -1309,6 +1339,8 @@ Commande dédiée `/ww` sans arg (`CommandDisloyalNuire.java`, `requiredLimitedU
 - **Clé :** `counterfeiter_werewolf`
 - **Classe :** `CounterfeiterWereWolf` (extends `RoleWereWolf`) · **Marqueurs :** IAffectedPlayers, IPower
 - **Camp :** Loups-Garous · **Aura :** Neutre · **Attribut :** Loup-Garou
+
+Réglage `counterfeiter_werewolf_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`).
 
 Loup à aura NEUTRAL par défaut. `auraDescriptionSpecialUseCase` définie. Aucune config/timer. Constante `TWO_HEARTS = 4` (unités de vie). Events dédiés : `CounterfeiterFalsifyEvent` (@TellableStoryEvent, @StatisticsEvent, extends SelectionEvent, cancellable, expose `facadeRole`/`facadeCamp`/`facadeAura`).
 
@@ -1640,6 +1672,8 @@ Effet de combat (`onDamage`, HIGHEST, Pyromane.java:242-256) : si le pyromane fr
 - **Classe :** `Renegade` (extends `RoleNeutral`) · **Marqueurs :** IPower
 - **Camp :** Neutres · **Aura :** Neutre · **Attribut :** Neutre
 
+Réglage `renegade_every_other_day` (actif par défaut) : le rôle agit un jour sur deux, soit une fois par épisode de 20 min (`EveryOtherDay`). `forced_join_episode` vaut 11 par défaut (jour 11, début de l'épisode 6).
+
 Rôle neutre qui doit choisir un camp en fonction des joueurs qu'il côtoie. `@Timer RENEGADE_DISCOVERY` (10s def/meetUp) et `@IntValue RENEGADE_DISTANCE` (20, step 5).
 
 `recoverPower()` (Renegade.java:79) : au premier init, tire aléatoirement `blueIsVillage` (la couleur BLEUE correspond au camp VILLAGE ou LOUP), assigne aléatoirement une couleur BLEUE/ROUGE à chaque joueur, et démarre `balance=0.5f`, `power=false`.
@@ -1651,7 +1685,7 @@ Pouvoir principal — `second()` (Renegade.java:94) : chaque seconde, trouve le 
 
 `joinCamp()` (Renegade.java:179) : déclenche `RenegadeJoinCampEvent`. Si VILLAGER → `setTransformedToVillager(true)` ; si WEREWOLF → `setInfected()` + `NewWereWolfEvent`. Compte les joueurs découverts de la couleur joined qui sont dans le camp adverse, l'annonce, puis `game.checkVictory()`.
 
-`onDay` (Renegade.java:160) : si pas encore joined, `setPower(true)` chaque jour. À l'épisode ≥ `FORCED_JOIN_EPISODE=6` (Renegade.java:56), force le join selon `balance>=0.5`.
+`onDay` (Renegade.java:160) : si pas encore joined, `setPower(true)` chaque jour. À partir du jour `forced_join_episode`, force le join selon `balance>=0.5`.
 
 Commande `/ww <joueur>` (CommandRenegade.java) : `requiredPower`, cible vivante/jugement ≠ soi. Si la cible a été « découverte », déclenche `RenegadeSwapEvent` puis `swap()` (Renegade.java:218) — échange les couleurs BLEUE/ROUGE entre le Renegade et la cible. Consomme le power.
 

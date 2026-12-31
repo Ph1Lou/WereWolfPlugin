@@ -1,10 +1,13 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -28,6 +31,7 @@ import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -52,9 +56,12 @@ import java.util.UUID;
                 @IntValue(key = IntValueBase.RENEGADE_DISTANCE, defaultValue = 20, meetUpValue = 20, step = 5, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.RENEGADE_BALANCE_RATE, defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.EXPERIENCE_BOTTLE),
                 @IntValue(key = IntValueBase.RENEGADE_RESISTANCE_LEVELS, defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
-                @IntValue(key = IntValueBase.RENEGADE_FORCED_JOIN_EPISODE, defaultValue = 6, meetUpValue = 6, step = 1, item = UniversalMaterial.CLOCK)
-        })
+                @IntValue(key = IntValueBase.RENEGADE_FORCED_JOIN_EPISODE, defaultValue = 11, meetUpValue = 6, step = 1, item = UniversalMaterial.CLOCK)
+        },
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.RENEGADE_EVERY_OTHER_DAY, defaultValue = true)))
 public class Renegade extends RoleNeutral implements IPower {
+
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.RENEGADE_EVERY_OTHER_DAY);
 
     private enum RenegadeColor { BLUE, RED }
 
@@ -163,7 +170,7 @@ public class Renegade extends RoleNeutral implements IPower {
     public void onDay(DayEvent event) {
         if (this.joined) return;
 
-        if (this.getPlayerWW().isState(StatePlayer.ALIVE)) {
+        if (this.getPlayerWW().isState(StatePlayer.ALIVE) && !this.everyOtherDay.skip(game, event.getNumber())) {
             setPower(true);
         }
 
@@ -292,7 +299,8 @@ public class Renegade extends RoleNeutral implements IPower {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.renegade.description",
                         Formatter.number(game.getConfig().getValue(IntValueBase.RENEGADE_DISTANCE)),
-                        Formatter.timer(game, TimerBase.RENEGADE_DISCOVERY)))
+                        Formatter.timer(game, TimerBase.RENEGADE_DISCOVERY),
+                        Formatter.format("&day&", game.getConfig().getValue(IntValueBase.RENEGADE_FORCED_JOIN_EPISODE))))
                 .setCommand(game.translate("werewolf.roles.renegade.command"))
                 .build();
     }

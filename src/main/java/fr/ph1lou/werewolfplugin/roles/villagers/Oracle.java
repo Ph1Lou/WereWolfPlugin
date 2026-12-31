@@ -30,7 +30,7 @@ import java.util.List;
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION,
         defaultAura = Aura.NEUTRAL,
-        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ORACLE_EVERY_OTHER_DAY, defaultValue = true))})
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ORACLE_EVERY_OTHER_DAY))})
 public class Oracle extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
@@ -64,13 +64,21 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
-                .setDescription(game.translate("werewolf.roles.oracle.description"))
+                .setDescription(game.translate("werewolf.roles.oracle.description",
+                        Formatter.number(getFirstDay())))
                 .setEffects(game.translate("werewolf.roles.oracle.effect"))
                 .build();
     }
 
+    /** Pouvoir disponible à partir de 50 min de jeu. */
+    private int getFirstDay() {
+        return game.getConfig().isMeetUp() ? 1 : 6;
+    }
+
     @EventHandler
     public void onDay(DayEvent event) {
+
+        if (event.getNumber() < getFirstDay()) return;
 
         if (game.getConfig().isConfigActive(ConfigBase.ORACLE_EVERY_OTHER_DAY) &&
                 event.getNumber() == dayNumber + 1) {
