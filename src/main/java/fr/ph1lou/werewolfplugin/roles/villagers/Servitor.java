@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -25,6 +27,7 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -43,8 +46,12 @@ import java.util.Optional;
                 defaultValue = 25,
                 meetUpValue = 25,
                 step = 5,
-                item = UniversalMaterial.BROWN_WOOL) })
+                item = UniversalMaterial.BROWN_WOOL) },
+        configurations = @Configuration(config = @ConfigurationBasic(key = Servitor.EVERY_OTHER_DAY, defaultValue = true)))
 public class Servitor extends RoleImpl implements IPower {
+
+    public static final String EVERY_OTHER_DAY = "werewolf.roles.servitor.configurations.servitor_every_other_day";
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
 
     private boolean power = true;
     private IPlayerWW master;
@@ -74,6 +81,8 @@ public class Servitor extends RoleImpl implements IPower {
     @RequireAlive
     @RequirePower
     public void onDay(DayEvent event) {
+
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         ServitorMasterChosenEvent event1 = new ServitorMasterChosenEvent(getPlayerWW(), Utils.autoSelect(game, getPlayerWW()));
         Bukkit.getPluginManager().callEvent(event1);

@@ -225,6 +225,7 @@
         "not_himself": "Vous ne §cpouvez pas§f vous ressusciter vous-même",
         "items": "une potion de Soins, deux potions de Dégats, une potion de Régénération et une potion de Force",
         "death_message": "§b&player&§r est mort. Vous avez §b5sec§r pour utiliser une potion :",
+        "death_message_unknown": "Un joueur est mort loin de vous. Vous avez §b5sec§r pour utiliser une potion :",
         "life_potion": " §a§l[Potion de Vie]§r ",
         "death_potion": " §c§l[Potion de Mort]§r ",
         "resuscitation_perform": "Vous venez de ressusciter §b&player&",
@@ -306,7 +307,8 @@
         "rumor": "Le joueur §b&player&§f a écrit la rumeur &message&",
         "configurations": {
           "vote_see_number": "Nombre de dépouillements §b&number&§r",
-          "office_proximity": "Proximité du bureau de vote (§b&number&§f blocs)"
+          "office_proximity": "Proximité du bureau de vote (§b&number&§f blocs)",
+          "citizen_every_other_day": "Citoyen tous les deux jours"
         },
         "timers": {
           "redirect_window": "Fenêtre de détournement (§b&timer&§f)"
@@ -502,12 +504,16 @@
         "description": "§fVous avez un rôle d’affichage différent, qui n'est pas du camp des §cLoup-Garou§f, chaque jour parmi ceux encore en vie pour tromper le Village.",
         "role": "§fRole d'affichage Actuel : §b&role&\n",
         "display_role_message": "Votre Rôle d'affichage aujourd'hui est §b&role&",
-        "aura": "Le §cLoup-Garou Feutré§f obtient l'aura par défaut de son rôle de façade"
+        "aura": "Le §cLoup-Garou Feutré§f obtient l'aura par défaut de son rôle de façade",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "Loup-Garou Feutré tous les deux jours"
+        }
       },
       "counterfeiter_werewolf": {
         "display": "Loup-Garou Faussaire",
         "configurations": {
-          "heart_loss": "Vie perdue si la cible meurt (§b&number&§f❤)"
+          "heart_loss": "Vie perdue si la cible meurt (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "Loup-Garou Faussaire tous les deux jours"
         },
         "description": "§fVous gagnez avec les §cLoups-Garous§f. La nuit, vous bénéficiez de §bForce I§f (dont le pourcentage dépend de votre §bHonneur§f). Si vous tuez un joueur, vous gagnez §bSpeed I§f et §b2❤ d'Absorption§f pendant 1 minute.\nUne fois par épisode, vous pouvez donner un §brôle de façade§f à un joueur de votre choix (sauf vous-même) via §b/ww fausser [Pseudo]§f. Le rôle de façade dépend du camp de la cible et change son aura :\n§b•§f Cible Loup-Garou : rôle de façade villageois ou solitaire, aura §aLumineuse§f.\n§b•§f Cible villageois/solitaire : rôle de façade Loup-Garou ou solitaire, aura §8Obscure§f.\nLa façade dure jusqu'à la fin de l'épisode. Si un joueur faussé meurt pendant ce délai, c'est le §brôle de façade§f qui s'affiche dans le message de mort, mais vous perdez §c2❤ permanents§f.",
         "power": "Vous pouvez pousser un hurlement une fois dans la partie avec §b/ww hurler§f.",
@@ -568,7 +574,7 @@
       },
       "detective": {
         "display": "Détective",
-        "description": "Une fois par épisode (à partir de l’épisode &number&), vous pouvez enquêter sur deux joueurs rencontrés au préalable via §b/ww inspecter§r. Vous recevez un code §bbleu§r ou §ejaune§r : l’un signifie que les deux joueurs sont du même camp, l’autre qu’ils ne le sont pas. Cette signification est fixe durant toute la partie mais reste inconnue. À partir de l’épisode &number2&, après chaque enquête, vous pouvez tenter d’en deviner la signification via §b/ww deviner§r. Bonne réponse : vous conservez votre pouvoir. Mauvaise réponse : vous le perdez. Vous pouvez choisir de ne jamais deviner.",
+        "description": "Une fois par épisode (à partir du jour &number&), vous pouvez enquêter sur deux joueurs rencontrés au préalable via §b/ww inspecter§r. Vous recevez un code §bbleu§r ou §ejaune§r : l’un signifie que les deux joueurs sont du même camp, l’autre qu’ils ne le sont pas. Cette signification est fixe durant toute la partie mais reste inconnue. À partir du jour &number2&, après chaque enquête, vous pouvez tenter d’en deviner la signification via §b/ww deviner§r. Bonne réponse : vous conservez votre pouvoir. Mauvaise réponse : vous le perdez. Vous pouvez choisir de ne jamais deviner.",
         "inspection_message": "Inspectez deux joueurs rencontrés §b/ww inspecter§r vous avez §b&timer&",
         "code": "Vous recevez le code : &code&",
         "color_bleu": "§bBleu§r",
@@ -585,7 +591,9 @@
         "guess_unavailable": "Vous ne pouvez pas deviner maintenant",
         "guess_expired": "Le temps pour deviner est écoulé.",
         "configurations": {
-          "detective_every_other_day": "Detective tous les deux jours"
+          "detective_every_other_day": "Detective tous les deux jours",
+          "first_episode": "Première enquête Jour : §b&number&",
+          "guess_episode": "Première devinette Jour : §b&number&"
         }
       },
       "naughty_little_wolf": {
@@ -649,7 +657,7 @@
       },
       "oracle": {
         "display": "Oracle",
-        "description": "Une fois par épisode, vous pouvez connaitre l'aura d'un joueur de votre choix.",
+        "description": "Vous pouvez connaître l'aura d'un joueur de votre choix, à partir du jour §b&number&§f.",
         "effect": "Vision nocturne",
         "command": "oracle",
         "perform": "Découvrez l'aura d'un joueur avec §b/ww oracle§r vous avez §b&timer&",
@@ -658,13 +666,15 @@
         "neutral": "§7Neutre",
         "dark": "§4Obscure",
         "configurations": {
-          "oracle_every_other_day": "Oracle tous les deux jours"
+          "oracle_every_other_day": "Oracle tous les deux jours",
+          "first_day": "Début du pouvoir Jour : §b&number&"
         }
       },
       "protector": {
         "display": "Salvateur",
         "configurations": {
-          "fall_reduction": "Réduction des dégâts de chute (§b&number&§f%)"
+          "fall_reduction": "Réduction des dégâts de chute (§b&number&§f%)",
+          "protector_every_other_day": "Salvateur tous les deux jours"
         },
         "items": "Trois Potions Splash de Soin",
         "description": "Une fois par épisode, vous pouvez protéger un joueur jusqu'à la fin de l'épisode courant via §b/ww proteger§r [Pseudo]. Le joueur protégé obtient l'effet Resistance I ainsi qu'une réduction des dégâts de chute de 50%. Le joueur protégé n'est pas informé de cette protection.",
@@ -952,7 +962,8 @@
         "death": "Votre Jumeau &player& est mort. De rage, vous obtenez 5 minutes de Force 0.5 et Vitesse 0.5",
         "absorption_shared": "Votre Jumeau &player& a mangé une pomme en or. Vous partagez son effet d'§bAbsorption§f.",
         "configurations": {
-          "distance": "Champ d'action des Jumeaux §b&number&"
+          "distance": "Champ d'action des Jumeaux §b&number&",
+          "twin_every_other_day": "Jumeau tous les deux jours"
         },
         "timers": {
           "twin_duration": "Durée pour la révélation des Jumeaux (§b&timer&§r)"
@@ -983,7 +994,8 @@
         "effects_death": "Faiblesse I, si votre maître est à moins de &number& blocs de vous",
         "resurrection": "Votre maître &player& vous a tué, il devient définitif et vous donne Faiblesse I à &number& blocs de vous",
         "configurations": {
-          "distance": "Champ d'action du Serviteur §b&number&"
+          "distance": "Champ d'action du Serviteur §b&number&",
+          "servitor_every_other_day": "Serviteur tous les deux jours"
         }
       },
       "scammer": {
@@ -1021,7 +1033,8 @@
         "description": "Vous pouvez connaître le nombre d’auras obscures dans un rayon de &number& blocs en mangeant une pomme d’or la nuit tout en étant accroupi",
         "day": "Vous pouvez de nouveau utiliser votre pouvoir",
         "configurations": {
-          "distance": "Champ d'action du Druide §b&number&"
+          "distance": "Champ d'action du Druide §b&number&",
+          "druid_every_other_day": "Druide tous les deux jours"
         }
       },
       "wise_elder": {
@@ -1030,7 +1043,8 @@
         "end_of_cycle": "Vous recevez le contenu des compteurs => \nCompteur Aura §fNeutre§f: &neutral&§r.\n Compteur Aura §0Obscure§f: &dark&§r.\n Compteur Aura §eLumineuse§f: &light&",
         "configurations": {
           "distance": "Champ d'action du Vieux Sage §b&number&",
-          "begin_day": "Début du pouvoir Jour : §b&number&"
+          "begin_day": "Début du pouvoir Jour : §b&number&",
+          "wise_elder_every_other_day": "Vieux sage tous les deux jours"
         }
       },
       "tenebrous_werewolf": {
@@ -1156,7 +1170,10 @@
         "items": "§bDeux§f Bibliothèques",
         "players": "Joueurs ayant agi pendant la journée : &players&",
         "day": "Pouvoir activé Jour §b&number&",
-        "description": "Au bout du §b&number&§fe jour, elle reçoit chaque matin une liste de joueurs ayant agi pendant la journée qui s'est écoulée."
+        "description": "Au bout du §b&number&§fe jour, elle reçoit chaque matin une liste de joueurs ayant agi pendant la journée qui s'est écoulée.",
+        "configurations": {
+          "story_teller_every_other_day": "Conteuse tous les deux jours"
+        }
       },
       "spy": {
         "display": "Espion",
@@ -1193,13 +1210,12 @@
         "display": "Lapin",
         "configurations": {
           "low_health": "Seuil de vie bas (§b&number&§f)",
-          "high_health": "Seuil de vie haut (§b&number&§f)",
           "ally_range": "Rayon allié (§b&number&§f blocs)",
           "ally_reduction": "Réduction de dégâts allié (§b&number&§f%)",
           "low_speed": "Vitesse en vie basse (§b&number&§f%)",
           "normal_speed": "Vitesse normale (§b&number&§f%)"
         },
-        "description": "Lorsque vous avez moins de &number& ♥, tous les joueurs du Village autour de vous (dans un rayon de &number1& blocs) subissent &number2&% de dégâts en moins, sauf ceux qui possèdent déjà un effet de Resistance.",
+        "description": "Tous les joueurs du Village autour de vous (dans un rayon de &number1& blocs) subissent &number2&% de dégâts en moins, sauf ceux qui possèdent déjà un effet de Resistance.",
         "effects": "Faiblesse I la nuit, Vitesse en fonction de votre barre de vie : 10% à 3 ♥ et + | 20% en dessous de 3 ♥"
       },
       "interpreter": {
@@ -1209,7 +1225,10 @@
         "click": "Cliquez ici pour devenir §b&role&, vous pouvez cliquer jusqu'au matin",
         "perform": "Vous devenez §b&role&§f pendant un jour",
         "command": "changerole",
-        "end": "Vous redevenez §bInterprête"
+        "end": "Vous redevenez §bInterprête",
+        "configurations": {
+          "interpreter_every_other_day": "Interprête tous les deux jours"
+        }
       },
       "illusionist": {
         "display": "Illusionniste",
@@ -1354,7 +1373,10 @@
         "guess_fail": "Vous vous êtes trompé de rôle. Vous ne pouvez désormais plus utiliser cette commande",
         "disable_target": "Le Loup muselant a trouvé votre role et a désactivé vos pouvoirs jusqu'à la fin de la game",
         "power": "Vous pouvez à nouveau utiliser votre pouvoir",
-        "more_wolves": "Il y a moins de villageois que de loups. Vous ne pouvez pas utiliser votre pouvoir"
+        "more_wolves": "Il y a moins de villageois que de loups. Vous ne pouvez pas utiliser votre pouvoir",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "Loup Muselant tous les deux jours"
+        }
       },
       "bloodthirsty_werewolf": {
         "display": "Loup Sanguinaire",
@@ -1451,12 +1473,13 @@
           "distance": "Distance de découverte (§b&number&§f blocs)",
           "balance_rate": "Taux d'équilibre (§b&number&§f%)",
           "resistance_levels": "Niveaux de résistance (§b&number&§f%)",
-          "forced_join_episode": "Épisode de jonction forcée (§b&number&§f)"
+          "forced_join_episode": "Jour de jonction forcée (§b&number&§f)",
+          "renegade_every_other_day": "Renégat tous les deux jours"
         },
         "timers": {
           "discovery": "Durée de découverte (§b&timer&§f)"
         },
-        "description": "Tous les joueurs reçoivent aléatoirement une couleur (§9bleu§f ou §crouge§f) correspondant à un camp entre Village et Loups-Garous. Vous pouvez découvrir la couleur d'un joueur en restant à moins de §b&number&§f blocs de lui pendant §b&timer&§f. Après découverte, vous pouvez échanger votre couleur avec la sienne via §b/ww swap§r [Joueur] (1x/épisode). Vous possédez une barre d'équilibre remplie à 50% de chaque couleur. En restant proche d'un joueur, la couleur associée augmente et l'autre diminue. À 100% d'une couleur, vous rejoignez le camp associé. Au début de l'épisode 6, vous rejoignez obligatoirement le camp de la couleur majoritaire. Une fois un camp rejoint, vous apprenez combien de joueurs du camp opposé se trouvent parmi ceux dont vous avez découvert la couleur correspondant à ce camp. Vous recevez l'effet Résistance 0.5 : la nuit si vous rejoignez le Village, le jour si vous rejoignez les Loups-Garous.",
+        "description": "Tous les joueurs reçoivent aléatoirement une couleur (§9bleu§f ou §crouge§f) correspondant à un camp entre Village et Loups-Garous. Vous pouvez découvrir la couleur d'un joueur en restant à moins de §b&number&§f blocs de lui pendant §b&timer&§f. Après découverte, vous pouvez échanger votre couleur avec la sienne via §b/ww swap§r [Joueur] (1x/épisode). Vous possédez une barre d'équilibre remplie à 50% de chaque couleur. En restant proche d'un joueur, la couleur associée augmente et l'autre diminue. À 100% d'une couleur, vous rejoignez le camp associé. Au début du jour &day&, vous rejoignez obligatoirement le camp de la couleur majoritaire. Une fois un camp rejoint, vous apprenez combien de joueurs du camp opposé se trouvent parmi ceux dont vous avez découvert la couleur correspondant à ce camp. Vous recevez l'effet Résistance 0.5 : la nuit si vous rejoignez le Village, le jour si vous rejoignez les Loups-Garous.",
         "command": "swap",
         "discover": "Vous avez découvert que §b&player&§f a la couleur &color&.",
         "blue": "§9Bleue§f",

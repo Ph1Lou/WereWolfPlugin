@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -20,6 +22,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -37,8 +40,12 @@ import java.util.stream.Collectors;
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION,
         configValues = { @IntValue(key = IntValueBase.DRUID_DISTANCE,
-                defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.CYAN_WOOL) })
+                defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.CYAN_WOOL) },
+        configurations = @Configuration(config = @ConfigurationBasic(key = Druid.EVERY_OTHER_DAY, defaultValue = true)))
 public class Druid extends RoleImpl implements IPower {
+
+    public static final String EVERY_OTHER_DAY = "werewolf.roles.druid.configurations.druid_every_other_day";
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
 
     private boolean power = true;
 
@@ -62,6 +69,9 @@ public class Druid extends RoleImpl implements IPower {
     @EventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
+
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
+
         this.setPower(true);
 
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.druid.day");

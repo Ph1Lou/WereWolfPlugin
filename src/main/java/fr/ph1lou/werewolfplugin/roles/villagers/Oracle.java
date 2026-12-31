@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -11,6 +12,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
@@ -30,8 +32,11 @@ import java.util.List;
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION,
         defaultAura = Aura.NEUTRAL,
-        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ORACLE_EVERY_OTHER_DAY, defaultValue = true))})
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ORACLE_EVERY_OTHER_DAY))},
+        configValues = @IntValue(key = Oracle.FIRST_DAY, defaultValue = 6, meetUpValue = 1, step = 1, item = UniversalMaterial.CLOCK))
 public class Oracle extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+
+    public static final String FIRST_DAY = "werewolf.roles.oracle.configurations.first_day";
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private int dayNumber = -8;
@@ -64,13 +69,16 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
-                .setDescription(game.translate("werewolf.roles.oracle.description"))
+                .setDescription(game.translate("werewolf.roles.oracle.description",
+                        Formatter.number(game.getConfig().getValue(FIRST_DAY))))
                 .setEffects(game.translate("werewolf.roles.oracle.effect"))
                 .build();
     }
 
     @EventHandler
     public void onDay(DayEvent event) {
+
+        if (event.getNumber() < game.getConfig().getValue(FIRST_DAY)) return;
 
         if (game.getConfig().isConfigActive(ConfigBase.ORACLE_EVERY_OTHER_DAY) &&
                 event.getNumber() == dayNumber + 1) {

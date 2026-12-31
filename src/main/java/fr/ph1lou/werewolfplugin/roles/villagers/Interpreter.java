@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
@@ -46,13 +48,17 @@ import java.util.stream.Collectors;
 @Role(key = RoleBase.INTERPRETER,
         category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER,
-        defaultAura = Aura.NEUTRAL)
+        defaultAura = Aura.NEUTRAL,
+        configurations = @Configuration(config = @ConfigurationBasic(key = Interpreter.EVERY_OTHER_DAY, defaultValue = true)))
 public class Interpreter extends RoleImpl implements IPower {
+
+    public static final String EVERY_OTHER_DAY = "werewolf.roles.interpreter.configurations.interpreter_every_other_day";
 
     private final Set<Wrapper<IRole, Role>> roles = new HashSet<>();
     private boolean power = false;
     @Nullable
     private IRole role;
+    private int proposalTimer = 0;
 
     public Interpreter(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
@@ -124,22 +130,41 @@ public class Interpreter extends RoleImpl implements IPower {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onNight(NightEvent nightEvent) {
 
-        BukkitUtils.scheduleSyncDelayedTask(game, () -> {
+        // Un épisode commence un jour impair : on ne propose que la nuit qui le précède
+        if (nightEvent.getNumber() % 2 == 1 && game.getConfig().isConfigActive(EVERY_OTHER_DAY)) return;
 
-            if (!this.isAbilityEnabled()) {
-                return;
-            }
+        BukkitUtils.scheduleSyncDelayedTask(game, this::proposeRoles,
+                game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 4 / 5L);
 
-            if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
-                return;
-            }
+    }
 
-            this.setPower(true);
+    private void proposeRoles() {
 
-            this.roles.forEach(roleRegister -> this.getPlayerWW()
-                    .sendMessage(changeRole(roleRegister.getMetaDatas().key())));
-        }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 4 / 5L);
+        if (!this.isAbilityEnabled()) {
+            return;
+        }
 
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
+            return;
+        }
+
+        this.setPower(true);
+        this.proposalTimer = game.getTimer();
+
+        this.roles.forEach(roleRegister -> this.getPlayerWW()
+                .sendMessage(changeRole(roleRegister.getMetaDatas().key())));
+    }
+
+    /**
+     * @return la durée du rôle interprété, en ticks
+     */
+    private long getInterpretationDuration(boolean everyOtherDay) {
+        long dayDuration = game.getConfig().getTimerValue(TimerBase.DAY_DURATION);
+        if (!everyOtherDay) {
+            return dayDuration * 2 * 20L;
+        }
+        // Finit au moment de la proposition suivante, deux cycles après celle-ci
+        return Math.max(1, dayDuration * 4 - (game.getTimer() - this.proposalTimer)) * 20L;
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -217,6 +242,8 @@ public class Interpreter extends RoleImpl implements IPower {
                     this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.interpreter.perform",
                             Formatter.role(game.translate(roleKey)));
 
+                    boolean everyOtherDay = game.getConfig().isConfigActive(EVERY_OTHER_DAY);
+
                     BukkitUtils.scheduleSyncDelayedTask(game, () -> {
 
                         if (this.getPlayerWW().getRole().equals(this)) {
@@ -239,8 +266,13 @@ public class Interpreter extends RoleImpl implements IPower {
 
                             Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
                             this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.interpreter.end");
+
+                            // Le rôle interprété n'écoutait pas la nuit : la proposition se fait ici
+                            if (everyOtherDay) {
+                                this.proposeRoles();
+                            }
                         }
-                    }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 2);
+                    }, this.getInterpretationDuration(everyOtherDay));
                     return true;
                 } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
                          NoSuchMethodException ignored) {

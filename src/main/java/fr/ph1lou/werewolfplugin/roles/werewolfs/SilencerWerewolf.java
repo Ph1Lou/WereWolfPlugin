@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.Configuration;
+import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -17,6 +19,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
@@ -28,8 +31,12 @@ import java.util.Set;
 @Role(key = RoleBase.SILENCER_WEREWOLF,
         defaultAura = Aura.DARK,
         category = Category.WEREWOLF,
-        attribute = RoleAttribute.WEREWOLF)
+        attribute = RoleAttribute.WEREWOLF,
+        configurations = @Configuration(config = @ConfigurationBasic(key = SilencerWerewolf.EVERY_OTHER_DAY, defaultValue = true)))
 public class SilencerWerewolf extends RoleWereWolf implements IPower, IGuesser, IAffectedPlayers {
+
+    public static final String EVERY_OTHER_DAY = "werewolf.roles.silencer_werewolf.configurations.silencer_werewolf_every_other_day";
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private boolean power = false;
@@ -136,8 +143,10 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IGuesser, 
 
     @EventHandler
     public void onNight(NightEvent event) {
-        boolean failedGuess = false;
-        if (!failedGuess && isAbilityEnabled()) {
+
+        if (this.everyOtherDay.skip(game, event.getNumber())) return;
+
+        if (isAbilityEnabled()) {
             power = true;
             getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.silencer_werewolf.power");
         }

@@ -207,6 +207,7 @@
         "not_himself": "§cNon potete§f rinascervi voi stessi",
         "items": "una pozione di Cura, due pozioni di Danno, una pozione di Rigenerazione e una pozione di Forza",
         "death_message": "§b&player&§r è morto. Avete §b5sec§r per usare una pozione:",
+        "death_message_unknown": "Un giocatore è morto lontano da voi. Avete §b5sec§r per usare una pozione:",
         "life_potion": " §a§l[Pozione di vita]§r ",
         "death_potion": " §c§l[Pozione di morte]§r ",
         "resuscitation_perform": "Avete appena fatto rivivere §b&player&",
@@ -288,7 +289,8 @@
         "rumor": "Il giocatore §b&player&§f ha scritto la voce &message&",
         "configurations": {
           "vote_see_number": "Numero di conteggi §b&number&§r",
-          "office_proximity": "Prossimità del seggio elettorale (§b&number&§f blocchi)"
+          "office_proximity": "Prossimità del seggio elettorale (§b&number&§f blocchi)",
+          "citizen_every_other_day": "Cittadino tutti i due giorni"
         },
         "powers": {
           "redirect": "Dirottamento",
@@ -488,7 +490,10 @@
         "description": "§fAvete un ruolo di display diverso ogni giorno tra quelli ancora vivi per fare che il Villaggio si sbagli.",
         "role": "§fRuolo di Display Attuale : §b&role&\n",
         "display_role_message": "Il vostro ruolo di display oggi è §b&role&",
-        "aura": "Le §cLoup-Garou Feutré§f obtient l'aura par défaut de son rôle de façade"
+        "aura": "Le §cLoup-Garou Feutré§f obtient l'aura par défaut de son rôle de façade",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "Lupo Mannaro Feltro tutti i due giorni"
+        }
       },
       "thief": {
         "display": "Ladro",
@@ -507,14 +512,16 @@
       },
       "detective": {
         "display": "Detective",
-        "description": "Una volta per episodio (a partire dall'episodio &number&), potete indagare su due giocatori già incontrati tramite §b/ww inspettare§r. Ricevete un codice §bblu§r o §egiallo§r: uno significa che i due giocatori sono dello stesso campo, l'altro che non lo sono. Questo significato è fisso per tutta la partita ma rimane sconosciuto. A partire dall'episodio &number2&, dopo ogni indagine, potete cercare di indovinarlo tramite §b/ww deviner§r. Risposta esatta: mantenete il potere. Risposta sbagliata: lo perdete. Potete anche scegliere di non indovinare mai.",
+        "description": "Una volta per episodio (a partire dal giorno &number&), potete indagare su due giocatori già incontrati tramite §b/ww inspettare§r. Ricevete un codice §bblu§r o §egiallo§r: uno significa che i due giocatori sono dello stesso campo, l'altro che non lo sono. Questo significato è fisso per tutta la partita ma rimane sconosciuto. A partire dal giorno &number2&, dopo ogni indagine, potete cercare di indovinarlo tramite §b/ww deviner§r. Risposta esatta: mantenete il potere. Risposta sbagliata: lo perdete. Potete anche scegliere di non indovinare mai.",
         "inspection_message": "Inspettate due giocatori incontrati §b/ww inspettare§r, avete §b&timer&",
         "same_camp": "&player1& et &player2& §asono nello stesso campo",
         "opposing_camp": "&player1& et &player2& §4non sono nello stesso campo",
         "already_inspect": "Almeno uno di questi giocatori è già stato inspettato",
         "command": "inspettare",
         "configurations": {
-          "detective_every_other_day": "Detective tutti i due giorni"
+          "detective_every_other_day": "Detective tutti i due giorni",
+          "first_episode": "Prima indagine al Giorno : §b&number&",
+          "guess_episode": "Prima ipotesi al Giorno : §b&number&"
         },
         "code": "Ricevete il codice: &code&",
         "color_bleu": "§bBlu§r",
@@ -590,7 +597,7 @@
       },
       "oracle": {
         "display": "Oracolo",
-        "description": "Una volta per episodio, potete conoscere l'aura di un giocatore di scelta vostra.",
+        "description": "Potete conoscere l'aura di un giocatore di scelta vostra, a partire dal giorno §b&number&§f.",
         "effect": "Visione notturna",
         "command": "oracolo",
         "perform": "Scoprite l'aura di un giocatore con §b/ww oracolo§r avete §b&timer&",
@@ -599,7 +606,8 @@
         "neutral": "Neutra",
         "dark": "Oscura",
         "configurations": {
-          "oracle_every_other_day": "Oracolo tutti i due giorni"
+          "oracle_every_other_day": "Oracolo tutti i due giorni",
+          "first_day": "Inizio del potere al Giorno : §b&number&"
         }
       },
       "protector": {
@@ -613,7 +621,8 @@
         "command": "proteggere",
         "aura": "Se faire protéger par le §bSalvateur§f donne une aura §bLumineuse",
         "configurations": {
-          "fall_reduction": "Riduzione dei danni da caduta (§b&number&§f%)"
+          "fall_reduction": "Riduzione dei danni da caduta (§b&number&§f%)",
+          "protector_every_other_day": "Salvatore tutti i due giorni"
         }
       },
       "guard": {
@@ -894,7 +903,8 @@
         "death": "Vostro Gemello &player& è morto, di rabbia disponete di cinque minuti di Forza 0.5 e Velocità 0.5",
         "absorption_shared": "Il vostro Gemello &player& ha mangiato una mela d'oro. Condividete il suo effetto di §bAssorbimento§f.",
         "configurations": {
-          "distance": "Campo di azione dei Gemelli §b&number&"
+          "distance": "Campo di azione dei Gemelli §b&number&",
+          "twin_every_other_day": "Gemello tutti i due giorni"
         },
         "timers": {
           "twin_duration": "Durata per la revelazione dei Gemelli (§b&timer&§r)"
@@ -926,7 +936,8 @@
         "effects_death": "Debolezza I se il vostro maestro è a meno di &number& blocchi da voi",
         "resurrection": "Il vostro maestro &player& vi ha ucciso, diventa definitivo e vi dà Debolezza I a &number& blocchi da voi",
         "configurations": {
-          "distance": "Campo di azione del Servitore §b&number&"
+          "distance": "Campo di azione del Servitore §b&number&",
+          "servitor_every_other_day": "Servitore tutti i due giorni"
         }
       },
       "scammer": {
@@ -964,7 +975,8 @@
         "description": "Potete conoscere il numero di aura scure in un raggio di &number& blocchi mangiando una mela d'oro shiftando durante la notte",
         "day": "Potete di nuovo usare il vostro potere",
         "configurations": {
-          "distance": "Camo di azione del Druido §b&number&"
+          "distance": "Camo di azione del Druido §b&number&",
+          "druid_every_other_day": "Druido tutti i due giorni"
         }
       },
       "wise_elder": {
@@ -973,7 +985,8 @@
         "end_of_cycle": "Ricevete il contenuto del contatori =>\nContatore Aura §fNeutra§f: &neutral&§r.\n Contatore Aura 0Oscura§f: &dark&§r.\n Contatore Aura §eLuminosae§f: &light&",
         "configurations": {
           "distance": "Campo di azione del Vecchio Saggio §b&number&",
-          "begin_day": "Inizio del potere al Giorno : §b&number&"
+          "begin_day": "Inizio del potere al Giorno : §b&number&",
+          "wise_elder_every_other_day": "Vecchio saggio tutti i due giorni"
         }
       },
       "tenebrous_werewolf": {
@@ -1103,7 +1116,10 @@
         "items": "§bDue§f Biblioteche",
         "players": "Giocatori che hanno agito durante la giornata : &players&",
         "day": "Potere attivato Giorno §b&number&",
-        "description": "Dopo il §b&number&§f esimo giorno, riceve ogni mattina una lista di giocatori che hanno agito durante la giornata prima"
+        "description": "Dopo il §b&number&§f esimo giorno, riceve ogni mattina una lista di giocatori che hanno agito durante la giornata prima",
+        "configurations": {
+          "story_teller_every_other_day": "Cantastorie tutti i due giorni"
+        }
       },
       "spy": {
         "display": "Spia",
@@ -1138,11 +1154,10 @@
       },
       "rabbit": {
         "display": "Coniglio",
-        "description": "Quando avete meno di &number& ♥, tutti i giocatori del villaggio intorno a voi (raggio di &number1& blocchi) subiscono &number2&% di danno in meno tranne quelli che hanno già un effetto di resistenza",
+        "description": "Tutti i giocatori del villaggio intorno a voi (raggio di &number1& blocchi) subiscono &number2&% di danno in meno tranne quelli che hanno già un effetto di resistenza",
         "effects": "Debolezza di notte, Velocità in funzione della vostra barra di cuori : 10% à 3 ♥ e + 20% sotto i 3 ♥",
         "configurations": {
           "low_health": "Soglia di vita bassa (§b&number&§f)",
-          "high_health": "Soglia di vita alta (§b&number&§f)",
           "ally_range": "Raggio alleato (§b&number&§f blocchi)",
           "ally_reduction": "Riduzione dei danni alleato (§b&number&§f%)",
           "low_speed": "Velocità a vita bassa (§b&number&§f%)",
@@ -1156,7 +1171,10 @@
         "click": "Clicca qui per diventare §b&role&, potete cliccare fino alla mattina",
         "perform": "Diventate §b&role&§f durante un giorno",
         "command": "cambiaruolo",
-        "end": "Tornate §bInterprete"
+        "end": "Tornate §bInterprete",
+        "configurations": {
+          "interpreter_every_other_day": "Interprete tutti i due giorni"
+        }
       },
       "illusionist": {
         "display": "Illusionista",
@@ -1223,7 +1241,8 @@
         "howl_perform": "Vous avez hurlé. §b&number&§f Loup-Garou(s) à proximité.",
         "howl_already_used": "Vous avez déjà utilisé votre hurlement.",
         "configurations": {
-          "heart_loss": "Vita persa se il bersaglio muore (§b&number&§f❤)"
+          "heart_loss": "Vita persa se il bersaglio muore (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "Loup-Garou Faussaire tutti i due giorni"
         }
       },
       "vaudouiste": {
@@ -1377,7 +1396,10 @@
         "guess_fail": "Vous vous êtes trompé de rôle. Vous ne pouvez désormais plus utiliser cette commande",
         "disable_target": "Le Loup muselant a trouvé votre role et a désactivé vos pouvoirs jusqu'à la fin de la game",
         "power": "Vous pouvez à nouveau utiliser votre pouvoir",
-        "more_wolves": "Il y a moins de villageois que de loups. Vous ne pouvez pas utiliser votre pouvoir"
+        "more_wolves": "Il y a moins de villageois que de loups. Vous ne pouvez pas utiliser votre pouvoir",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "Loup Muselant tutti i due giorni"
+        }
       },
       "bloodthirsty_werewolf": {
         "display": "Loup Sanguinaire",
@@ -1462,7 +1484,7 @@
       },
       "renegade": {
         "display": "Rinnegato",
-        "description": "Tutti i giocatori ricevono casualmente un colore (§9blu§f o §crosso§f) corrispondente a un campo tra Villaggio e Lupi Mannari. Puoi scoprire il colore di un giocatore restando a meno di §b&number&§f blocchi da lui per §b&timer&§f. Dopo la scoperta, puoi scambiare il tuo colore con il suo tramite §b/ww swap§r [Giocatore] (1x/episodio). Possiedi una barra di equilibrio riempita al 50% da ciascun colore. Restando vicino a un giocatore, il colore associato aumenta e l'altro diminuisce. Al 100% di un colore, unisciti al campo associato. All'inizio dell'episodio 6, ti unisci obbligatoriamente al campo del colore maggioritario. Una volta unito a un campo, scopri quanti giocatori del campo opposto si trovano tra quelli il cui colore corrispondente hai già scoperto. Ricevi l'effetto Resistenza 0.5: di notte se ti unisci al Villaggio, di giorno se ti unisci ai Lupi Mannari.",
+        "description": "Tutti i giocatori ricevono casualmente un colore (§9blu§f o §crosso§f) corrispondente a un campo tra Villaggio e Lupi Mannari. Puoi scoprire il colore di un giocatore restando a meno di §b&number&§f blocchi da lui per §b&timer&§f. Dopo la scoperta, puoi scambiare il tuo colore con il suo tramite §b/ww swap§r [Giocatore] (1x/episodio). Possiedi una barra di equilibrio riempita al 50% da ciascun colore. Restando vicino a un giocatore, il colore associato aumenta e l'altro diminuisce. Al 100% di un colore, unisciti al campo associato. All'inizio del giorno &day&, ti unisci obbligatoriamente al campo del colore maggioritario. Una volta unito a un campo, scopri quanti giocatori del campo opposto si trovano tra quelli il cui colore corrispondente hai già scoperto. Ricevi l'effetto Resistenza 0.5: di notte se ti unisci al Villaggio, di giorno se ti unisci ai Lupi Mannari.",
         "command": "swap",
         "discover": "Hai scoperto che §b&player&§f ha il colore &color&.",
         "blue": "§9Blu§f",
@@ -1476,7 +1498,8 @@
           "distance": "Distanza di scoperta (§b&number&§f blocchi)",
           "balance_rate": "Tasso di equilibrio (§b&number&§f%)",
           "resistance_levels": "Livelli di resistenza (§b&number&§f%)",
-          "forced_join_episode": "Episodio di giunzione forzata (§b&number&§f)"
+          "forced_join_episode": "Giorno di giunzione forzata (§b&number&§f)",
+          "renegade_every_other_day": "Rinnegato tutti i due giorni"
         },
         "timers": {
           "discovery": "Durata di scoperta (§b&timer&§f)"

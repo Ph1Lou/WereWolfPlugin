@@ -35,9 +35,9 @@ import java.util.List;
         defaultAura = Aura.LIGHT,
         configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.DETECTIVE_EVERY_OTHER_DAY, defaultValue = true))},
         configValues = {@IntValue(key = IntValueBase.DETECTIVE_FIRST_EPISODE,
-                defaultValue = 3, meetUpValue = 3, step = 1, item = UniversalMaterial.COMPASS),
+                defaultValue = 5, meetUpValue = 3, step = 1, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.DETECTIVE_GUESS_EPISODE,
-                        defaultValue = 5, meetUpValue = 5, step = 1, item = UniversalMaterial.CLOCK)})
+                        defaultValue = 9, meetUpValue = 5, step = 1, item = UniversalMaterial.CLOCK)})
 public class Detective extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
 
     private static final String BLUE = "bleu";
