@@ -590,9 +590,7 @@
         "guess_wrong": "You were wrong. The &code& code does not mean both players are in the same camp. You lose the use of your power.",
         "guess_unavailable": "You cannot guess right now",
         "configurations": {
-          "detective_every_other_day": "Detective every other day",
-          "first_episode": "First investigation day: §b&number&",
-          "guess_episode": "First guess day: §b&number&"
+          "detective_every_other_day": "Detective every other day"
         },
         "guess_expired": "The time to guess has run out."
       },
@@ -666,8 +664,7 @@
         "neutral": "§7Neutral",
         "dark": "§4Dark",
         "configurations": {
-          "oracle_every_other_day": "Oracle every other day",
-          "first_day": "Start of power day: §b&number&"
+          "oracle_every_other_day": "Oracle every other day"
         }
       },
       "protector": {

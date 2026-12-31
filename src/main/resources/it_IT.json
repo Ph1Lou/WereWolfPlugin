@@ -519,9 +519,7 @@
         "already_inspect": "Almeno uno di questi giocatori è già stato inspettato",
         "command": "inspettare",
         "configurations": {
-          "detective_every_other_day": "Detective tutti i due giorni",
-          "first_episode": "Prima indagine al Giorno : §b&number&",
-          "guess_episode": "Prima ipotesi al Giorno : §b&number&"
+          "detective_every_other_day": "Detective tutti i due giorni"
         },
         "code": "Ricevete il codice: &code&",
         "color_bleu": "§bBlu§r",
@@ -606,8 +604,7 @@
         "neutral": "Neutra",
         "dark": "Oscura",
         "configurations": {
-          "oracle_every_other_day": "Oracolo tutti i due giorni",
-          "first_day": "Inizio del potere al Giorno : §b&number&"
+          "oracle_every_other_day": "Oracolo tutti i due giorni"
         }
       },
       "protector": {

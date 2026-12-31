@@ -591,9 +591,7 @@
         "guess_unavailable": "Vous ne pouvez pas deviner maintenant",
         "guess_expired": "Le temps pour deviner est écoulé.",
         "configurations": {
-          "detective_every_other_day": "Detective tous les deux jours",
-          "first_episode": "Première enquête Jour : §b&number&",
-          "guess_episode": "Première devinette Jour : §b&number&"
+          "detective_every_other_day": "Detective tous les deux jours"
         }
       },
       "naughty_little_wolf": {
@@ -666,8 +664,7 @@
         "neutral": "§7Neutre",
         "dark": "§4Obscure",
         "configurations": {
-          "oracle_every_other_day": "Oracle tous les deux jours",
-          "first_day": "Début du pouvoir Jour : §b&number&"
+          "oracle_every_other_day": "Oracle tous les deux jours"
         }
       },
       "protector": {

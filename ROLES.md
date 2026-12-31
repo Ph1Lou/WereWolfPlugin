@@ -368,17 +368,17 @@ Aucun effet de potion, aucun event dédié propre. `recoverPower()` vide.
 
 Valeurs par défaut en jours : première enquête au jour 5 (épisode 3), devinette à partir du jour 9 (épisode 5).
 
-`defaultAura=LIGHT`, `attribute=INFORMATION`. Config `DETECTIVE_EVERY_OTHER_DAY`. Constantes `FIRST_EPISODE=3`, `GUEST_EPISODE=5`. Constructeur `setPower(false)`.
+`defaultAura=LIGHT`, `attribute=INFORMATION`. Config `DETECTIVE_EVERY_OTHER_DAY`. Jours fixes : enquête dès le jour 5, devinette dès le jour 9 (3 et 5 en Meet-Up). Constructeur `setPower(false)`.
 
 `recoverPower()` (Detective.java:139-142) : tire au sort `sameIsBlue` (booléen aléatoire) déterminant si "même camp" = bleu ou jaune.
 
-`@EventHandler onDay` (Detective.java:72-99) : actif seulement à partir du jour 3. Skip un jour sur deux si config active. Remet `canGuess=false`. Si `!powerLost`, `setPower(true)` et annonce avec timer `POWER_DURATION`.
+`@EventHandler onDay` (Detective.java:72-99) : actif seulement à partir du jour 5. Skip un jour sur deux si config active. Remet `canGuess=false`. Si `!powerLost`, `setPower(true)` et annonce avec timer `POWER_DURATION`.
 
-CommandDetective `/ww command <p1> <p2>` (2 joueurs, excludeSelf, rejectIfAlreadyAffected, `requiredPower`) : les deux cibles doivent avoir été "rencontrées" (`getPlayersMet`). Compare les `getDisplayCamp()`. `setPower(false)`, déclenche `InvestigateEvent(sameCamp)` (SpyEvent). Ajoute les deux aux affectedPlayers. Retourne un code couleur : sameCamp → couleur "same" (bleu ou jaune selon `sameIsBlue`), sinon l'autre couleur. `onInvestigated()` active `canGuess` si `dayNumber >= 5` ; si oui, propose la commande de devinette (suggest) valable 60s (CommandDetective.java:53-96).
+CommandDetective `/ww command <p1> <p2>` (2 joueurs, excludeSelf, rejectIfAlreadyAffected, `requiredPower`) : les deux cibles doivent avoir été "rencontrées" (`getPlayersMet`). Compare les `getDisplayCamp()`. `setPower(false)`, déclenche `InvestigateEvent(sameCamp)` (SpyEvent). Ajoute les deux aux affectedPlayers. Retourne un code couleur : sameCamp → couleur "same" (bleu ou jaune selon `sameIsBlue`), sinon l'autre couleur. `onInvestigated()` active `canGuess` si `dayNumber >= 9` ; si oui, propose la commande de devinette (suggest) valable 60s (CommandDetective.java:53-96).
 
 CommandDetectiveGuess `/ww command_guess <bleu|jaune>` : si `canGuess`, clear. Si la couleur devinée correspond au code "same" → message correct. Sinon → `setPowerLost(true)` (perte définitive du pouvoir, CommandDetectiveGuess.java:32-41).
 
-Le détective apprend donc si deux joueurs rencontrés partagent le même camp via un code couleur, et à partir du jour 5 peut deviner quelle couleur signifie "même camp" : bonne réponse = confirmation, mauvaise = rôle désactivé à vie.
+Le détective apprend donc si deux joueurs rencontrés partagent le même camp via un code couleur, et à partir du jour 9 peut deviner quelle couleur signifie "même camp" : bonne réponse = confirmation, mauvaise = rôle désactivé à vie.
 
 ### Druide
 
@@ -687,7 +687,7 @@ L'Occultist collecte les derniers vœux des morts. À chaque `FinalDeathEvent` (
 
 Le pouvoir revient chaque jour (réglage « un jour sur deux » désactivé par défaut) à partir du jour `first_day` (6 par défaut, soit 50 min).
 
-Pouvoir activé par commande `/ww`. `attribute=MINOR_INFORMATION`. Config booléenne `ConfigBase.ORACLE_EVERY_OTHER_DAY`. `setPower(false)` à l'init, `dayNumber=-8`.
+Pouvoir activé par commande `/ww`. `attribute=MINOR_INFORMATION`. Config booléenne `ConfigBase.ORACLE_EVERY_OTHER_DAY` (désactivée par défaut). Pouvoir à partir du jour 6 (1 en Meet-Up), jour fixe. `setPower(false)` à l'init, `dayNumber=-8`.
 `onDay` (Oracle.java:70) : si `ORACLE_EVERY_OTHER_DAY` actif ET `event.getNumber()==dayNumber+1`, on saute le jour (pouvoir un jour sur deux). Sinon `dayNumber=nombre`, `setPower(true)`, envoie un message avec le timer `POWER_DURATION`.
 `recoverPotionEffect` (Oracle.java:97) : Vision Nocturne permanente.
 Commande `CommandOracle` (CommandOracle.java:30) : cible un joueur vivant, lit son `getAura()`, déclenche `OracleEvent`, `setPower(false)`, `addAffectedPlayer`, envoie le nom + l'aura traduite du joueur. Révèle donc l'aura (camp apparent) d'un joueur par jour.
