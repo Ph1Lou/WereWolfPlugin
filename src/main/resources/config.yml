@@ -16,3 +16,8 @@ default_lobby: true
 server_uuid:
 debug: false
 
+# Finished games (at least 17 players and one hour) are published on the WereWolf website,
+# with the names of the players, their roles and the events of the game.
+# Set enabled to false to keep them on this server only.
+publication:
+  enabled: true

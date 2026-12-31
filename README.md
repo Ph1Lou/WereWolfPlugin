@@ -25,6 +25,21 @@ Limites connues :
 - avant la 1.14, le feu de camp est remplacé par un feu sur de la netherrack ;
 - si l'enclume de saisie (AnvilGUI) ne gère pas encore une version, la sauvegarde reçoit un nom daté.
 
+# Parties publiées sur le site
+
+À la fin d'une partie, son récapitulatif est enregistré dans `plugins/WereWolfPlugin/statistics/`. S'il y avait au moins
+17 joueurs et qu'elle a duré une heure, il est aussi publié sur le
+[site des parties](https://ph1lou.github.io/werewolf-parties/) et le lien s'affiche dans le chat. Il n'y a rien à
+configurer.
+
+Tous les joueurs doivent être authentifiés par Mojang : les parties des serveurs hors ligne (« crack ») ou avec un joueur
+Bedrock ne sont pas publiées. Derrière un proxy, il doit transmettre les UUID (`ip_forward` sur BungeeCord,
+`player-info-forwarding` sur Velocity).
+
+Le site montre les pseudos des joueurs, leurs rôles et le déroulé de la partie. L'adresse IP du serveur n'est pas publiée.
+Pour garder ses parties chez soi, mettre `publication.enabled` à `false` dans `plugins/WereWolfPlugin/config.yml`, puis
+redémarrer le serveur.
+
 # Découvrez l'API du plugin ici
 
 <https://github.com/Ph1Lou/WereWolfAPI>

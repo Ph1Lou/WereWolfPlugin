@@ -5,6 +5,7 @@ import com.eclipsesource.json.JsonObject;
 import com.eclipsesource.json.JsonValue;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -25,6 +26,7 @@ public class LanguageLoader {
                             loadTranslations(javaPlugin,
                                     FileUtils_.loadContent(buildLanguageFile(javaPlugin, defaultLanguages, language)))));
         });
+        StatistiksUtils.loadMessages();
 
     }
 
