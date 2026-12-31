@@ -22,6 +22,7 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -39,6 +40,7 @@ import java.util.*;
 public class Witch extends RoleImpl implements IPowers {
 
     public static final int OFFER_WINDOW = 5;
+    private static final int NAME_DISTANCE = 80;
     public static final double ABSORPTION_REDUCTION = 2d;
 
     // Clés des pouvoirs nommés (servent aussi de clés de traduction du nom affiché
@@ -115,9 +117,10 @@ public class Witch extends RoleImpl implements IPowers {
 
         this.pendingOffers.put(playerWW, game.getTimer());
 
-        TextComponent message = new TextComponent(game.translate(Prefix.YELLOW,
-                "werewolf.roles.witch.death_message",
-                Formatter.player(playerWW.getName())));
+        TextComponent message = new TextComponent(isNear(playerWW)
+                ? game.translate(Prefix.YELLOW, "werewolf.roles.witch.death_message",
+                Formatter.player(playerWW.getName()))
+                : game.translate(Prefix.YELLOW, "werewolf.roles.witch.death_message_unknown"));
 
         if (hasPower(POWER_LIFE)) {
             TextComponent life = VersionUtils.getVersionUtils().createClickableText(
@@ -158,6 +161,14 @@ public class Witch extends RoleImpl implements IPowers {
 
         BukkitUtils.scheduleSyncDelayedTask(game, () ->
                 VersionUtils.getVersionUtils().removePlayerAbsorptionHealth(killer, ABSORPTION_REDUCTION));
+    }
+
+    private boolean isNear(IPlayerWW deadWW) {
+        Location death = deadWW.getDeathLocation();
+        Location witch = this.getPlayerWW().getLocation();
+        return death != null
+                && death.getWorld() == witch.getWorld()
+                && death.distance(witch) < NAME_DISTANCE;
     }
 
     private boolean autoResurrection() {

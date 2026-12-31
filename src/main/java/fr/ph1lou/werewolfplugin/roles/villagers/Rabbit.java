@@ -33,8 +33,6 @@ import org.jetbrains.annotations.NotNull;
         attribute = RoleAttribute.VILLAGER,
         configValues = {@IntValue(key = IntValueBase.RABBIT_LOW_HEALTH,
                 defaultValue = 6, meetUpValue = 6, step = 1, item = UniversalMaterial.RED_DYE),
-                @IntValue(key = IntValueBase.RABBIT_HIGH_HEALTH,
-                        defaultValue = 12, meetUpValue = 12, step = 1, item = UniversalMaterial.GOLDEN_APPLE),
                 @IntValue(key = IntValueBase.RABBIT_ALLY_RANGE,
                         defaultValue = 15, meetUpValue = 15, step = 1, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.RABBIT_ALLY_REDUCTION,
@@ -46,7 +44,7 @@ import org.jetbrains.annotations.NotNull;
 public class Rabbit extends RoleImpl {
 
     private static final float defaultWalkSpeed = 0.2f;
-    private boolean belowHearts = false;//pr éviter de reset la speed quand ya pas de changement de vie
+    private Boolean belowHearts;//pr éviter de reset la speed quand ya pas de changement de vie
 
     public Rabbit(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
@@ -56,7 +54,6 @@ public class Rabbit extends RoleImpl {
     public @NotNull String getDescription() {
         return new DescriptionBuilder(this.game, this)
                 .setDescription(this.game.translate("werewolf.roles.rabbit.description",
-                        Formatter.number(this.game.getConfig().getValue(IntValueBase.RABBIT_HIGH_HEALTH)),
                         Formatter.format("&number1&", this.game.getConfig().getValue(IntValueBase.RABBIT_ALLY_RANGE)),
                         Formatter.format("&number2&", this.game.getConfig().getValue(IntValueBase.RABBIT_ALLY_REDUCTION))))
                 .setEffects(this.game.translate("werewolf.roles.rabbit.effects"))
@@ -74,10 +71,19 @@ public class Rabbit extends RoleImpl {
 
         boolean belowHearts = this.getPlayerWW().getHealth() < game.getConfig().getValue(IntValueBase.RABBIT_LOW_HEALTH);
 
-        if (this.belowHearts == belowHearts) return;
+        if (this.belowHearts != null && this.belowHearts == belowHearts) return;
 
-        player.setWalkSpeed(defaultWalkSpeed * (this.belowHearts ? game.getConfig().getValue(IntValueBase.RABBIT_LOW_SPEED) / 100f : game.getConfig().getValue(IntValueBase.RABBIT_NORMAL_SPEED) / 100f));
         this.belowHearts = belowHearts;
+        player.setWalkSpeed(defaultWalkSpeed * game.getConfig().getValue(belowHearts
+                ? IntValueBase.RABBIT_LOW_SPEED
+                : IntValueBase.RABBIT_NORMAL_SPEED) / 100f);
+    }
+
+    @Override
+    public void disableAbilitiesRole() {
+        this.belowHearts = null;
+        this.getPlayerWW().setWalkSpeed(defaultWalkSpeed);
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.WEAKNESS, this.getKey(), 0));
     }
 
     @EventHandler
@@ -86,10 +92,6 @@ public class Rabbit extends RoleImpl {
     protected void onCheckReduceDamage(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
-
-        if (this.getPlayerWW().getHealth() >= game.getConfig().getValue(IntValueBase.RABBIT_HIGH_HEALTH)) {
-            return;
-        }
 
         IPlayerWW victimWW = this.game.getPlayerWW(event.getEntity().getUniqueId()).orElse(null);
 

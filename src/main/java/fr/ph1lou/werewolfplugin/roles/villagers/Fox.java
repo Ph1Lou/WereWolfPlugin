@@ -116,6 +116,8 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @EventHandler(priority = EventPriority.HIGH)
     public void onNight(NightEvent event) {
 
+        this.recoverPotionEffect();
+
         if (getUse() >= game.getConfig().getValue(IntValueBase.FOX_SMELL_NUMBER)) {
             return;
         }
@@ -123,7 +125,6 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
         setPower(true);
 
         if (this.getPlayerWW().isState(StatePlayer.ALIVE)) {
-            this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fox.smell_message",
                     Formatter.number(game.getConfig().getValue(IntValueBase.FOX_SMELL_NUMBER) - getUse()));
         }
@@ -186,7 +187,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @Override
     public void recoverPotionEffect() {
 
-        if (game.isDay(Day.NIGHT) && this.getPlayerWW().isState(StatePlayer.ALIVE)) {
+        if (this.isAbilityEnabled() && game.isDay(Day.NIGHT) && this.getPlayerWW().isState(StatePlayer.ALIVE)) {
             this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
         }
     }

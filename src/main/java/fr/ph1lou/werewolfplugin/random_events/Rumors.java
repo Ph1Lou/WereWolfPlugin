@@ -25,12 +25,13 @@ import java.util.List;
 import java.util.Map;
 
 @RandomEvent(key = EventBase.RUMORS, loreKey = "werewolf.random_events.rumors.description",
-        timers = {@Timer(key = Rumors.TIMER_START, defaultValue = 80 * 60, meetUpValue = 30 * 60, step = 30),
+        timers = {@Timer(key = Rumors.TIMER_START, defaultValue = 60 * 60, meetUpValue = 30 * 60, step = 30),
                 @Timer(key = Rumors.PERIOD, defaultValue = 40 * 60, meetUpValue = 20 * 60, step = 30)})
 public class Rumors extends ListenerWerewolf {
 
     public static final String TIMER_START = "werewolf.random_events.rumors.timer_start";
     public static final String PERIOD = "werewolf.random_events.rumors.period";
+    private static final int WRITING_DURATION = 20;
     private final Map<IPlayerWW, String> rumors = new HashMap<>();
     private boolean active = false;
 
@@ -75,7 +76,7 @@ public class Rumors extends ListenerWerewolf {
                         Bukkit.broadcastMessage(game.translate("werewolf.random_events.rumors.rumors_announcement",
                                 Formatter.format("&rumors&", String.join("\n", rumors))));
                     }
-                }, 20L * 60);
+                }, 20L * WRITING_DURATION);
             }
         }, (long) (20L * game.getConfig().getTimerValue(TIMER_START) +
                 game.getRandom().nextDouble() * 20 * game.getConfig().getTimerValue(PERIOD)));
