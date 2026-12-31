@@ -16,3 +16,16 @@ default_lobby: true
 server_uuid:
 debug: false
 
+# Publication of finished games on a website hosted by GitHub (see README).
+# Disabled while github_token or github_repository is empty.
+publication:
+  # Fine-grained token limited to this single repository, with "Contents: Read and write".
+  # Keep it secret: never share this file once it is filled in.
+  github_token: ''
+  # account/repository
+  github_repository: ''
+  # Address of the website, used for the link sent in the chat
+  site_url: ''
+  # Shorter games (in seconds) or games with fewer players are not published
+  minimum_players: 17
+  minimum_duration: 3600

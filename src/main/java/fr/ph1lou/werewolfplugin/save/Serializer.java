@@ -23,6 +23,8 @@ public class Serializer {
         return new GsonBuilder()
                 .setPrettyPrinting()
                 .disableHtmlEscaping()
+                // Format ISO avec fuseau : le format par défaut change selon la version de Java.
+                .setDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
                 .create();
     }
 

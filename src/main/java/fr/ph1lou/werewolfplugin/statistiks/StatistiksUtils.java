@@ -21,11 +21,13 @@ public class StatistiksUtils {
     }
 
     /**
-     * Enregistre le récapitulatif de la partie en local, dans plugins/WereWolfPlugin/statistics.
+     * Enregistre le récapitulatif de la partie en local, dans plugins/WereWolfPlugin/statistics,
+     * puis le publie si la publication est configurée.
      */
     public static void saveGame(Main main, @NotNull GameReview gameReview) {
         String json = Serializer.serialize(gameReview);
         File file = new File(main.getDataFolder() + File.separator + "statistics", gameReview.getGameUUID() + ".json");
         FileUtils_.save(file, json);
+        GamePublisher.publish(main, gameReview, json);
     }
 }

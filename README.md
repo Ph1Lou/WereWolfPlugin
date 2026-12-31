@@ -25,6 +25,27 @@ Limites connues :
 - avant la 1.14, le feu de camp est remplacé par un feu sur de la netherrack ;
 - si l'enclume de saisie (AnvilGUI) ne gère pas encore une version, la sauvegarde reçoit un nom daté.
 
+# Publier les parties sur un site
+
+À la fin d'une partie, son récapitulatif est toujours enregistré dans `plugins/WereWolfPlugin/statistics/`. Le plugin peut
+aussi le déposer dans un dépôt GitHub qui héberge le site des parties. C'est désactivé par défaut. Pour l'activer :
+
+1. Sur GitHub, créer une clé d'accès (*fine-grained personal access token*) limitée au dépôt du site, avec la seule
+   permission **Contents : Read and write**.
+2. Compléter `plugins/WereWolfPlugin/config.yml`, puis redémarrer le serveur :
+
+```yaml
+publication:
+  github_token: 'la clé'
+  github_repository: 'compte/depot'
+  site_url: 'https://adresse-du-site'
+  minimum_players: 17
+  minimum_duration: 3600 # secondes
+```
+
+La clé permet d'écrire dans le dépôt : ne pas partager ce fichier une fois rempli. Si l'envoi échoue, la console dit
+pourquoi et la partie reste disponible en local.
+
 # Découvrez l'API du plugin ici
 
 <https://github.com/Ph1Lou/WereWolfAPI>
