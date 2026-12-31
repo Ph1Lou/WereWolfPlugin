@@ -32,6 +32,10 @@ Limites connues :
 [site des parties](https://ph1lou.github.io/werewolf-parties/) et le lien s'affiche dans le chat. Il n'y a rien à
 configurer.
 
+Tous les joueurs doivent être authentifiés par Mojang : les parties des serveurs hors ligne (« crack ») ou avec un joueur
+Bedrock ne sont pas publiées. Derrière un proxy, il doit transmettre les UUID (`ip_forward` sur BungeeCord,
+`player-info-forwarding` sur Velocity).
+
 Le site montre les pseudos des joueurs, leurs rôles et le déroulé de la partie. L'adresse IP du serveur n'est pas publiée.
 Pour garder ses parties chez soi, mettre `publication.enabled` à `false` dans `plugins/WereWolfPlugin/config.yml`, puis
 redémarrer le serveur.

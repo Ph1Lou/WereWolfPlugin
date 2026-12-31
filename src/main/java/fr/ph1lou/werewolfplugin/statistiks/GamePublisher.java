@@ -10,7 +10,6 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 
@@ -21,7 +20,7 @@ import java.io.IOException;
 public class GamePublisher {
 
     private static final int MAX_ATTEMPTS = 3;
-    private static final long RETRY_DELAY_MS = 5000;
+    private static final long RETRY_DELAY_TICKS = 20 * 30;
 
     private GamePublisher() {
     }
@@ -55,72 +54,91 @@ public class GamePublisher {
             return;
         }
 
-        Bukkit.getScheduler().runTaskAsynchronously(main, () -> {
-            String url = send(gameReview, json);
-            if (url != null && main.isEnabled()) {
-                Bukkit.getScheduler().runTask(main, () -> {
-                    TextComponent message = VersionUtils.getVersionUtils().createClickableText(
-                            main.getWereWolfAPI().translate(Prefix.ORANGE, "werewolf.statistics.message"),
-                            url,
-                            ClickEvent.Action.OPEN_URL);
-                    Bukkit.getOnlinePlayers().forEach(player -> player.spigot().sendMessage(message));
-                });
-            }
-        });
+        if (hasUnauthenticatedPlayer(main)) {
+            info("Game not published: at least one player is not authenticated by Mojang."
+                    + " Behind a proxy, enable the forwarding of player UUIDs (ip_forward on BungeeCord, player-info-forwarding on Velocity)");
+            return;
+        }
+
+        Bukkit.getScheduler().runTaskAsynchronously(main, () -> send(main, gameReview, json, 1));
     }
 
     /**
-     * @return l'adresse de la partie sur le site, ou null si elle n'est pas publiée
+     * Mojang donne des UUID de version 4. Un serveur hors ligne en fabrique un de version 3 à partir du pseudo,
+     * que n'importe qui peut choisir : la partie fausserait la fiche du vrai joueur.
      */
-    @Nullable
-    private static String send(GameReview gameReview, String json) {
+    private static boolean hasUnauthenticatedPlayer(Main main) {
+        return main.getWereWolfAPI().getPlayersWW()
+                .stream()
+                .anyMatch(playerWW -> playerWW.getUUID().version() != 4);
+    }
 
-        String problem = "";
-        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-            try {
-                // Relu à chaque partie : l'adresse du relais peut changer sans mettre à jour le plugin.
-                Settings settings = new Gson().fromJson(WebClient.get(StatistiksUtils.ONLINE_FOLDER + "publication.json"), Settings.class);
+    /**
+     * Hors du thread principal. Après une panne passagère, un nouvel essai est programmé un peu plus tard.
+     */
+    private static void send(Main main, GameReview gameReview, String json, int attempt) {
 
-                if (settings == null || settings.relais == null || settings.relais.isEmpty()) {
-                    info("Game not published: publication is closed for now");
-                    return null;
-                }
-                if (gameReview.getPlayersCount() < settings.joueurs_minimum) {
-                    info("Game not published: less than " + settings.joueurs_minimum + " players");
-                    return null;
-                }
-                if (gameReview.getDuration() < settings.duree_minimum) {
-                    info("Game not published: shorter than " + settings.duree_minimum + " seconds");
-                    return null;
-                }
+        String problem;
+        try {
+            // Relu à chaque partie : l'adresse du relais peut changer sans mettre à jour le plugin.
+            Settings settings = new Gson().fromJson(WebClient.get(StatistiksUtils.ONLINE_FOLDER + "publication.json"), Settings.class);
 
-                WebClient.Response response = WebClient.post(settings.relais + "/parties", json);
-                Answer answer = new Gson().fromJson(response.body, Answer.class);
-
-                if (response.status == 201 && answer != null && answer.url != null && answer.url.startsWith("https://")) {
-                    info("Game published: " + answer.url);
-                    return answer.url;
-                }
-                problem = answer != null && answer.message != null ? answer.message : "the relay answered " + response.status;
-                if (response.status < 500) {
-                    break;
-                }
-            } catch (IOException | JsonParseException exception) {
-                problem = exception.toString();
+            if (settings == null || settings.relais == null || settings.relais.isEmpty()) {
+                info("Game not published: publication is closed for now");
+                return;
             }
-            if (attempt < MAX_ATTEMPTS) {
-                try {
-                    Thread.sleep(RETRY_DELAY_MS);
-                } catch (InterruptedException exception) {
-                    Thread.currentThread().interrupt();
-                    break;
-                }
+            if (gameReview.getPlayersCount() < settings.joueurs_minimum) {
+                info("Game not published: less than " + settings.joueurs_minimum + " players");
+                return;
             }
+            if (gameReview.getDuration() < settings.duree_minimum) {
+                info("Game not published: shorter than " + settings.duree_minimum + " seconds");
+                return;
+            }
+
+            WebClient.Response response = WebClient.post(settings.relais + "/parties", json);
+            Answer answer = new Gson().fromJson(response.body, Answer.class);
+
+            if (response.status == 201 && answer != null && answer.url != null && answer.url.startsWith("https://")) {
+                info("Game published: " + answer.url);
+                sendLink(main, answer.url);
+                return;
+            }
+
+            problem = answer != null && answer.message != null ? answer.message : "the relay answered " + response.status;
+            if (response.status < 500) {
+                notPublished(gameReview, problem);
+                return;
+            }
+        } catch (IOException | JsonParseException exception) {
+            problem = exception.toString();
         }
 
+        if (attempt >= MAX_ATTEMPTS || !main.isEnabled()) {
+            notPublished(gameReview, problem);
+            return;
+        }
+        Bukkit.getScheduler().runTaskLaterAsynchronously(main,
+                () -> send(main, gameReview, json, attempt + 1),
+                RETRY_DELAY_TICKS);
+    }
+
+    private static void sendLink(Main main, String url) {
+        if (!main.isEnabled()) {
+            return;
+        }
+        Bukkit.getScheduler().runTask(main, () -> {
+            TextComponent message = VersionUtils.getVersionUtils().createClickableText(
+                    main.getWereWolfAPI().translate(Prefix.ORANGE, "werewolf.statistics.message"),
+                    url,
+                    ClickEvent.Action.OPEN_URL);
+            Bukkit.getOnlinePlayers().forEach(player -> player.spigot().sendMessage(message));
+        });
+    }
+
+    private static void notPublished(GameReview gameReview, String problem) {
         Bukkit.getLogger().warning("[WereWolfPlugin] Game not published: " + problem
                 + ". It is kept in statistics/" + gameReview.getGameUUID() + ".json");
-        return null;
     }
 
     private static void info(String message) {
