@@ -20,6 +20,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorDefinitiveMasterEvent;
 import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorMasterChosenEvent;
+import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -29,6 +30,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
+import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -156,7 +158,7 @@ public class Servitor extends RoleImpl implements IPower {
 
         if (master.distance(getPlayerWW()) < game.getConfig().getValue(IntValueBase.SERVITOR_DISTANCE)) {
             if (power) {
-                getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.STRENGTH, this.getKey())); //TODO patch potions
+                getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.STRENGTH, this.getKey()));
             } else {
                 getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WEAKNESS, this.getKey()));
             }
@@ -174,5 +176,19 @@ public class Servitor extends RoleImpl implements IPower {
     @Override
     public boolean hasPower() {
         return power;
+    }
+
+    /** Spec : Strength 0.5 près de son maître. */
+    @EventHandler
+    public void onRequestStrengthRate(RequestStrengthRateEvent event) {
+        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
+        if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.STRENGTH, this.getKey())) return;
+        event.setStrengthRate(event.getStrengthRate() / 2);
+    }
+
+    @Override
+    public void disableAbilitiesRole() {
+        getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.WEAKNESS, this.getKey(), 0));
+        getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH, this.getKey(), 0));
     }
 }

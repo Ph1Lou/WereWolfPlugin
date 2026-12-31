@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -52,7 +51,6 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     public LittleGirl(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
     }
-
 
     @EventHandler
     @RequireAlive
@@ -159,7 +157,6 @@ public class LittleGirl extends RoleImpl implements IInvisible {
 
     }
 
-
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
@@ -182,12 +179,6 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     @Override
     public void setInvisible(boolean invisible) {
         this.invisible = invisible;
-    }
-
-    @Override
-    public void recoverPotionEffect() {
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.NIGHT_VISION, this.getKey()));
     }
 
     @EventHandler

@@ -13,14 +13,11 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
-import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.utils.EndPlayerMessageEvent;
 import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
@@ -46,14 +43,12 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 
 @Role(key = RoleBase.ANGEL,
         category = Category.NEUTRAL,
@@ -109,16 +104,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         return (this.affectedPlayer);
     }
 
-
     public boolean isChoice(AngelForm AngelForm) {
         return AngelForm == choice;
     }
 
-
     public AngelForm getChoice() {
         return this.choice;
     }
-
 
     public void setChoice(AngelForm choice) {
         this.choice = choice;
@@ -131,7 +123,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
             return new DescriptionBuilder(game, this)
                     .setPower(game.translate("werewolf.roles.fallen_angel.power"))
-                    .setEffects(game.translate("werewolf.roles.fallen_angel.effect"))
                     .addExtraLines(affectedPlayer.isEmpty() ?
                             game.translate("werewolf.description.power",
                                     Formatter.format("&on&", game.translate("werewolf.roles.fallen_angel.wait",
@@ -139,7 +130,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                             : game.translate("werewolf.roles.angel.target",
                             Formatter.format("&target&", affectedPlayer.get(0).getName())))
                     .build();
-
 
         } else if (choice.equals(AngelForm.GUARDIAN_ANGEL)) {
 
@@ -161,9 +151,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
             return new DescriptionBuilder(game, this).build();
         }
 
-
     }
-
 
     /**
      * @return nb de coeur en plus qu'a l'ange plus le texte
@@ -208,7 +196,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                         }
                     }
 
-
                 } else if (isChoice(AngelForm.FALLEN_ANGEL)) {
 
                     sb.append(game.translate(
@@ -224,16 +211,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                 }
             }
 
-
             textComponent = new TextComponent(sb.toString());
         }
 
         return new Pair<>(extraHearts, textComponent);
     }
 
-
     public TextComponent choiceAngel() {
-
 
         TextComponent guardian = VersionUtils.getVersionUtils().createClickableText(
                 ChatColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
@@ -269,7 +253,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
     }
 
-
     @Override
     public void recoverPower() {
 
@@ -279,7 +262,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         this.getPlayerWW().sendMessage(pair.getValue1());
     }
-
 
     @EventHandler
     @RequireAlive
@@ -292,9 +274,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                         Prefix.YELLOW, "werewolf.roles.angel.angel_choice_perform",
                         Formatter.format("&form&", game.translate(RoleBase.FALLEN_ANGEL)));
                 setChoice(AngelForm.FALLEN_ANGEL);
-                if (game.isDay(Day.NIGHT)) {
-                    this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.RESISTANCE, this.getKey()));
-                }
             } else {
                 this.getPlayerWW().sendMessageWithKey(
                         Prefix.YELLOW, "werewolf.roles.angel.angel_choice_perform",
@@ -327,7 +306,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         game.checkVictory();
     }
 
-
     @EventHandler
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
@@ -343,7 +321,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                                     "werewolf.roles.guardian_angel.display"))));
         }
     }
-
 
     @EventHandler
     @RequireAbility
@@ -370,6 +347,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         } else if (isChoice(AngelForm.GUARDIAN_ANGEL)) {
             this.getPlayerWW().removePlayerMaxHealth(6);
+            // Spec : Weakness I permanent à la mort du protégé
+            this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WEAKNESS, this.getKey()));
 
             if (game.getConfig().isConfigActive(ConfigBase.SWEET_ANGEL)) {
                 this.getPlayerWW().sendMessageWithKey(
@@ -457,16 +436,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         if (affectedPlayer.isEmpty()) return;
 
-
         IPlayerWW playerWW = affectedPlayer.get(0);
 
         if (playerWW == null) return;
 
         if (!playerWW.isState(StatePlayer.ALIVE)) return;
 
-
         List<IPlayerWW> list = new ArrayList<>(Collections.singleton(affectedPlayer.get(0)));
-
 
         for (int i = 0; i < list.size(); i++) {
 
@@ -495,27 +471,4 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onDay(DayEvent event) {
-
-        if (!choice.equals(AngelForm.FALLEN_ANGEL)) return;
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onNight(NightEvent event) {
-
-        if (!choice.equals(AngelForm.FALLEN_ANGEL)) return;
-
-        if (!this.isAbilityEnabled()) return;
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.RESISTANCE, this.getKey()));
-    }
-
-
-    @Override
-    public void disableAbilitiesRole() {
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
-    }
 }

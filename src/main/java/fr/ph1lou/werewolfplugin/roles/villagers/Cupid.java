@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -10,7 +9,6 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -28,7 +26,6 @@ import java.util.stream.Collectors;
 
 @Role(key = RoleBase.CUPID, category = Category.VILLAGER,
         attribute = RoleAttribute.HYBRID,
-        powerModifier = 1,
         configurations = {
                 @Configuration(config = @ConfigurationBasic(key = ConfigBase.RANDOM_CUPID)),
                 @Configuration(config = @ConfigurationBasic(key = ConfigBase.AMNESIAC_LOVERS))

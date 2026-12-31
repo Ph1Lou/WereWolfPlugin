@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -50,7 +49,6 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private IPlayerWW last;
 
-
     public Protector(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
         setPower(false);
@@ -84,7 +82,6 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
 
         if (this.last != null) {
 
-
             this.last.addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
             this.last.getRole().removeAuraModifier(this.getKey());
             this.last = null;
@@ -101,15 +98,12 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
                 Formatter.timer(game, TimerBase.POWER_DURATION));
     }
 
-
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.protector.description"))
-                .setItems(game.translate("werewolf.roles.protector.items"))
                 .build();
     }
-
 
     @Override
     public void recoverPower() {

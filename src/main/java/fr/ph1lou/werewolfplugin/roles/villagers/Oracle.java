@@ -13,14 +13,12 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.event.EventHandler;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -66,7 +64,6 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.oracle.description",
                         Formatter.number(getFirstDay())))
-                .setEffects(game.translate("werewolf.roles.oracle.effect"))
                 .build();
     }
 
@@ -103,10 +100,4 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
 
     }
 
-    @Override
-    public void recoverPotionEffect() {
-
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.NIGHT_VISION, this.getKey()));
-
-    }
 }

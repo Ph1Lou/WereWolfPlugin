@@ -36,27 +36,23 @@ import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Effect;
 import org.bukkit.Material;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.util.Vector;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 
 @Role(key = RoleBase.WILL_O_THE_WISP,
@@ -76,6 +72,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     private boolean power = true;
 
     private boolean canBeTeleported = true;
+    private boolean canRevealRole = true;
     private final Map<UUID, Integer> onFirePlayers = new HashMap<>();
 
     public WillOTheWisp(WereWolfAPI game, IPlayerWW playerWW) {
@@ -85,8 +82,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
-                .setDescription(game.translate("werewolf.roles.will_o_the_wisp.description",
-                        Formatter.number(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE))))
+                .setDescription(game.translate("werewolf.roles.will_o_the_wisp.description"))
                 .setEffects(game.translate("werewolf.roles.will_o_the_wisp.effects"))
                 .addExtraLines(game.translate("werewolf.roles.will_o_the_wisp.feather",
                         Formatter.number(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE)),
@@ -145,30 +141,31 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
 
 
     @EventHandler
-    @RequireAbility
     public void onNight(NightEvent event) {
+        this.canRevealRole = true;
+    }
 
+    /**
+     * Spec : une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
+     */
+    @EventHandler
+    @RequireAbility
+    @RequireAlive
+    public void onRightClickPlayer(PlayerInteractEntityEvent event) {
 
-        List<IPlayerWW> playerWWList = Bukkit.getOnlinePlayers()
-                .stream()
-                .map(Entity::getUniqueId)
-                .filter(uuid -> !this.getPlayerUUID().equals(uuid))
-                .map(game::getPlayerWW)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
-                .filter(playerWW -> getPlayerWW().distance(playerWW) < game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE))
-                .collect(Collectors.toList());
+        if (!event.getPlayer().getUniqueId().equals(this.getPlayerUUID())) return;
+        if (!(event.getRightClicked() instanceof Player)) return;
+        if (!this.canRevealRole || !this.isInvisible() || !game.isDay(Day.NIGHT)) return;
 
-        Collections.shuffle(playerWWList, game.getRandom());
+        IPlayerWW target = game.getPlayerWW(event.getRightClicked().getUniqueId()).orElse(null);
 
-        if (playerWWList.isEmpty()) {
-            return;
-        }
+        if (target == null || !target.isState(StatePlayer.ALIVE)) return;
+
+        this.canRevealRole = false;
 
         WillOTheWispRecoverRoleEvent event1 = new WillOTheWispRecoverRoleEvent(this.getPlayerWW(),
-                playerWWList.get(0),
-                playerWWList.get(0).getRole().getDisplayRole());
+                target,
+                target.getRole().getDisplayRole());
 
         Bukkit.getPluginManager().callEvent(event1);
 
@@ -178,9 +175,8 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         }
 
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.will_o_the_wisp.role_reveal",
-                Formatter.number(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE)),
+                Formatter.player(target.getName()),
                 Formatter.role(game.translate(event1.getRoleKey())));
-
     }
 
     @EventHandler

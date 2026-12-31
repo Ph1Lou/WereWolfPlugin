@@ -26,6 +26,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.EventHandler;
@@ -41,6 +42,9 @@ import java.util.Optional;
         configValues = @IntValue(key = IntValueBase.FEARFUL_WEREWOLF_DISTANCE,
                 defaultValue = 20, meetUpValue = 20, step = 4, item = UniversalMaterial.MAGENTA_WOOL))
 public class FearFulWerewolf extends RoleWereWolf {
+
+    private final HalfSpeed halfSpeed = new HalfSpeed();
+
     public FearFulWerewolf(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
     }
@@ -161,15 +165,7 @@ public class FearFulWerewolf extends RoleWereWolf {
                 .filter(iPlayerWW -> iPlayerWW.distance(this.getPlayerWW()) < game.getConfig().getValue(IntValueBase.FEARFUL_WEREWOLF_DISTANCE))
                 .count();
 
-        if (number == 0) {
-            this.getPlayerWW()
-                    .addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED,
-                            this.getKey()));
-        } else {
-            this.getPlayerWW()
-                    .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED,
-                            this.getKey(), 0));
-        }
+        this.halfSpeed.update(this.getPlayerWW(), number == 0);
 
         if (number >= 4) {
             this.getPlayerWW()
@@ -210,9 +206,7 @@ public class FearFulWerewolf extends RoleWereWolf {
     @Override
     public void disableAbilitiesRole() {
 
-        this.getPlayerWW()
-                .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED,
-                        this.getKey(), 0));
+        this.halfSpeed.update(this.getPlayerWW(), false);
         this.getPlayerWW()
                 .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE,
                         this.getKey(), 0));

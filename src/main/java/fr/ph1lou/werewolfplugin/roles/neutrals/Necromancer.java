@@ -54,6 +54,9 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
     private int health = 0;
     private final List<IPlayerWW> markedPlayers = new ArrayList<>();
 
+    /** Points à atteindre selon le nombre de cœurs déjà volés (la spec s'arrête à 5, le dernier palier est gardé). */
+    private static final int[] REQUIRED_PROGRESS = {200, 250, 300, 400, 500, 600};
+
     public Necromancer(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
     }
@@ -65,7 +68,8 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
                         Formatter.number(game.getConfig().getValue(IntValueBase.NECROMANCER_DISTANCE))))
                 .setPower(game.translate(
                         "werewolf.roles.necromancer.power_enable",
-                        Formatter.number((int) this.getProgress())))
+                        Formatter.number((int) this.getProgress()),
+                        Formatter.format("&number1&", getRequiredProgress())))
                 .build();
     }
 
@@ -84,12 +88,6 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
         }
 
         if (!this.getAffectedPlayers().contains(event.getPlayerWW())) {
-            return;
-        }
-
-        if (event.getPlayerWW().getDeathLocation()
-                    .distance(this.getPlayerWW().getLocation())
-            > game.getConfig().getValue(IntValueBase.NECROMANCER_DISTANCE)) {
             return;
         }
 
@@ -187,20 +185,21 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
             return;
         }
 
-        double distance = this.playerWW.getLocation()
-                .distance(this.getPlayerWW().getLocation());
+        double distance = this.playerWW.distance(this.getPlayerWW());
 
         if (distance < 15) {
             this.progress += 4;
         } else if (distance < 45) {
-            this.progress += 3;
-        } else if (distance < 75) {
             this.progress += 2;
+        } else if (distance < 75) {
+            this.progress += 1.5f;
         } else if (distance < 100) {
             this.progress += 1;
+        } else {
+            this.progress += 0.5f;
         }
 
-        if (this.progress >= 600) {
+        if (this.progress >= getRequiredProgress()) {
             this.progress = 0;
             health++;
             this.playerWW.removePlayerMaxHealth(2);
@@ -248,9 +247,14 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
         if (this.playerWW != null) {
             sb
                     .append(" ")
-                    .append(game.translate("werewolf.roles.necromancer.progress", Formatter.number((int) this.progress)))
+                    .append(game.translate("werewolf.roles.necromancer.progress", Formatter.number((int) this.progress),
+                            Formatter.format("&number1&", getRequiredProgress())))
                     .append(" ");
         }
+    }
+
+    private int getRequiredProgress() {
+        return REQUIRED_PROGRESS[Math.min(this.health, REQUIRED_PROGRESS.length - 1)];
     }
 
     @Override

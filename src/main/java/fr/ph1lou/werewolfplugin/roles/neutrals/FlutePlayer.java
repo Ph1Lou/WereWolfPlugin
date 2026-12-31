@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
-
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -16,7 +15,6 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -41,6 +39,7 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -81,6 +80,7 @@ import java.util.Set;
 
 public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers {
 
+    private final HalfSpeed halfSpeed = new HalfSpeed();
     private static ItemStack flute;
     private final List<IPlayerWW> flutedPlayer = new ArrayList<>();
     private final Map<IPlayerWW, Integer> progress = new HashMap<>();
@@ -242,6 +242,11 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
     @Override
     public void second() {
 
+        long charmed = this.getCharmedCount();
+        this.halfSpeed.update(this.getPlayerWW(), this.isAbilityEnabled()
+                && this.getPlayerWW().isState(StatePlayer.ALIVE)
+                && charmed >= 9 && charmed < 12);
+
         if (!this.isAbilityEnabled()) return;
         if (!this.hasOwnFlute) {
             return;
@@ -358,13 +363,31 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         });
     }
 
-    private void applyTierEffects() {
-
-        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
-
-        long count = this.affectedPlayer.stream()
+    private long getCharmedCount() {
+        return this.affectedPlayer.stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
                 .count();
+    }
+
+    @Override
+    public void recoverPotionEffect() {
+        this.applyTierEffects();
+    }
+
+    @Override
+    public void disableAbilitiesRole() {
+        this.halfSpeed.update(this.getPlayerWW(), false);
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH, this.getKey(), 0));
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
+    }
+
+    private void applyTierEffects() {
+
+        if (!this.isAbilityEnabled()) return;
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
+
+        long count = this.getCharmedCount();
 
         if (count >= 3 && !this.bonus3Heart) {
             this.bonus3Heart = true;
@@ -381,7 +404,8 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH, this.getKey(), 0));
         }
 
-        if (count >= 9) {
+        // Spec : Speed 0.5 à 9 joueurs, puis encore 0.5 à 12
+        if (count >= 12) {
             this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
         } else {
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
@@ -544,11 +568,6 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
     @Override
     public void recoverPower() {
 
-    }
-
-    @Override
-    public void recoverPotionEffect() {
-        this.applyTierEffects();
     }
 
     @Override

@@ -24,6 +24,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.role.interfaces.IRoleExtended;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
@@ -38,11 +39,12 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 
@@ -53,66 +55,47 @@ import java.util.stream.Collectors;
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.INTERPRETER_EVERY_OTHER_DAY, defaultValue = true)))
 public class Interpreter extends RoleImpl implements IPower {
 
-    private final Set<Wrapper<IRole, Role>> roles = new HashSet<>();
+    /** Nombre d'épisodes pleins à attendre avant de reprendre le même rôle. */
+    private static final int REUSE_DELAY = 2;
+
+    private final List<Wrapper<IRole, Role>> roles = new ArrayList<>();
+    /** Rôles déjà incarnés, gardés dans l'état où l'Interprète les a laissés. */
+    private final Map<String, IRole> playedRoles = new HashMap<>();
+    /** Numéro de la proposition pendant laquelle chaque rôle a été choisi pour la dernière fois. */
+    private final Map<String, Integer> lastPlayed = new HashMap<>();
+    private int proposalNumber = 0;
     private boolean power = false;
     @Nullable
     private IRole role;
     private int proposalTimer = 0;
 
+    /**
+     * Spec : 4 rôles du Village absents de la composition, dont un à informations majeures,
+     * un à informations mineures et deux autres.
+     */
     public Interpreter(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
-        List<Wrapper<IRole, Role>> roles = Register.get().getRolesRegister()
+        this.pickRoles(attribute -> attribute == RoleAttribute.INFORMATION, 1);
+        this.pickRoles(attribute -> attribute == RoleAttribute.MINOR_INFORMATION, 1);
+        this.pickRoles(attribute -> attribute != RoleAttribute.INFORMATION
+                && attribute != RoleAttribute.MINOR_INFORMATION
+                && attribute != RoleAttribute.HYBRID, 2);
+    }
+
+    private void pickRoles(Predicate<RoleAttribute> attributeFilter, int number) {
+
+        List<Wrapper<IRole, Role>> available = Register.get().getRolesRegister()
                 .stream()
                 .filter(roleRegister -> roleRegister.getMetaDatas().category() == Category.VILLAGER)
                 .filter(roleRegister -> !roleRegister.getMetaDatas().requireDouble())
                 .filter(roleRegister -> !roleRegister.getMetaDatas().key().equals(RoleBase.INTERPRETER))
                 .filter(roleRegister -> game.getConfig().getRoleCount(roleRegister.getMetaDatas().key()) == 0)
-                .filter(roleRegister -> roleRegister.getMetaDatas().attribute() == RoleAttribute.INFORMATION)
+                .filter(roleRegister -> attributeFilter.test(roleRegister.getMetaDatas().attribute()))
                 .collect(Collectors.toList());
 
-        if (roles.size() == 0) {
-            return;
-        }
+        Collections.shuffle(available, game.getRandom());
 
-        Collections.shuffle(roles, game.getRandom());
-
-        this.roles.add(roles.get(0));
-
-        roles = Register.get().getRolesRegister()
-                .stream()
-                .filter(roleRegister -> !this.roles.contains(roleRegister))
-                .filter(roleRegister -> !roleRegister.getMetaDatas().requireDouble())
-                .filter(roleRegister -> !roleRegister.getMetaDatas().key().equals(RoleBase.INTERPRETER))
-                .filter(roleRegister -> roleRegister.getMetaDatas().attribute() == RoleAttribute.VILLAGER)
-                .filter(roleRegister -> game.getConfig().getRoleCount(roleRegister.getMetaDatas().key()) == 0)
-                .collect(Collectors.toList());
-
-        if (roles.size() == 0) {
-            return;
-        }
-
-        Collections.shuffle(roles, game.getRandom());
-
-        this.roles.add(roles.get(0));
-
-        roles = Register.get().getRolesRegister()
-                .stream()
-                .filter(roleRegister -> !this.roles.contains(roleRegister))
-                .filter(roleRegister -> !roleRegister.getMetaDatas().requireDouble())
-                .filter(roleRegister -> !roleRegister.getMetaDatas().key().equals(RoleBase.INTERPRETER))
-                .filter(roleRegister -> roleRegister.getMetaDatas().category() == Category.VILLAGER)
-                .filter(roleRegister -> game.getConfig().getRoleCount(roleRegister.getMetaDatas().key()) == 0)
-                .filter(roleRegister -> roleRegister.getMetaDatas().attribute() != RoleAttribute.INFORMATION)
-                .filter(roleRegister -> roleRegister.getMetaDatas().attribute() != RoleAttribute.HYBRID)
-                .collect(Collectors.toList());
-
-        if (roles.size() == 0) {
-            return;
-        }
-
-        Collections.shuffle(roles, game.getRandom());
-
-        this.roles.add(roles.get(0));
+        this.roles.addAll(available.subList(0, Math.min(number, available.size())));
     }
 
     @Override
@@ -129,11 +112,12 @@ public class Interpreter extends RoleImpl implements IPower {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onNight(NightEvent nightEvent) {
 
-        // Un épisode commence un jour impair : on ne propose que la nuit qui le précède
+        // Un épisode commence un jour impair : on ne propose que la nuit qui le précède,
+        // 2 minutes avant la fin pour une nuit de 5 minutes
         if (nightEvent.getNumber() % 2 == 1 && game.getConfig().isConfigActive(ConfigBase.INTERPRETER_EVERY_OTHER_DAY)) return;
 
         BukkitUtils.scheduleSyncDelayedTask(game, this::proposeRoles,
-                game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 4 / 5L);
+                game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 3 / 5L);
 
     }
 
@@ -149,8 +133,11 @@ public class Interpreter extends RoleImpl implements IPower {
 
         this.setPower(true);
         this.proposalTimer = game.getTimer();
+        this.proposalNumber++;
 
-        this.roles.forEach(roleRegister -> this.getPlayerWW()
+        this.roles.stream()
+                .filter(roleRegister -> this.isAvailable(roleRegister.getMetaDatas().key()))
+                .forEach(roleRegister -> this.getPlayerWW()
                 .sendMessage(changeRole(roleRegister.getMetaDatas().key())));
     }
 
@@ -203,84 +190,119 @@ public class Interpreter extends RoleImpl implements IPower {
 
     }
 
+    private boolean isAvailable(String roleKey) {
+        Integer last = this.lastPlayed.get(roleKey);
+        return last == null || this.proposalNumber - last > REUSE_DELAY;
+    }
+
     public boolean isRoleValid(String roleKey) {
         return this.roles.stream()
-                .anyMatch(roleRegister -> roleRegister.getMetaDatas().key().equals(roleKey));
+                .anyMatch(roleRegister -> roleRegister.getMetaDatas().key().equals(roleKey))
+                && this.isAvailable(roleKey);
+    }
+
+    /**
+     * @return le rôle à incarner, repris dans l'état où il avait été laissé s'il a déjà servi
+     */
+    @Nullable
+    private IRole getOrCreateRole(String roleKey) {
+
+        IRole played = this.playedRoles.get(roleKey);
+
+        if (played != null) {
+            return played;
+        }
+
+        Wrapper<IRole, Role> wrapper = this.roles.stream()
+                .filter(roleRegister -> roleRegister.getMetaDatas().key().equals(roleKey))
+                .findFirst()
+                .orElse(null);
+
+        if (wrapper == null) {
+            return null;
+        }
+
+        try {
+            IRole created = (IRole) wrapper.getClazz()
+                    .getConstructor(WereWolfAPI.class, IPlayerWW.class)
+                    .newInstance(game, this.getPlayerWW());
+            this.playedRoles.put(roleKey, created);
+            return created;
+        } catch (ReflectiveOperationException exception) {
+            Bukkit.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
+            return null;
+        }
     }
 
     public void activateRole(String roleKey) {
 
-        this.roles.removeIf(roleRegister -> {
-            if (roleRegister.getMetaDatas().key().equals(roleKey)) {
+        IRole newRole = this.getOrCreateRole(roleKey);
 
-                try {
-                    this.role = roleRegister.getClazz()
-                            .getConstructor(WereWolfAPI.class,
-                                    IPlayerWW.class).newInstance(game,
-                                    this.getPlayerWW());
+        if (newRole == null) {
+            return;
+        }
 
-                    if (this.isWereWolf()) {
-                        role.setInfected();
-                    }
-                    if (this.isNeutral()) {
-                        role.setTransformedToNeutral(true);
-                    }
+        this.role = newRole;
+        this.lastPlayed.put(roleKey, this.proposalNumber);
 
-                    role.recoverPotionEffects();
+        if (this.isWereWolf()) {
+            newRole.setInfected();
+        }
+        if (this.isNeutral()) {
+            newRole.setTransformedToNeutral(true);
+        }
 
-                    BukkitUtils.registerListener(role);
+        newRole.recoverPotionEffects();
 
-                    HandlerList.unregisterAll(this);
+        BukkitUtils.registerListener(newRole);
 
-                    this.getPlayerWW().setRole(role);
+        HandlerList.unregisterAll(this);
 
-                    this.getPlayerWW().addDeathRole(this.getKey());
+        this.getPlayerWW().setRole(newRole);
 
-                    Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        this.getPlayerWW().addDeathRole(this.getKey());
 
-                    this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.interpreter.perform",
-                            Formatter.role(game.translate(roleKey)));
+        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
 
-                    boolean everyOtherDay = game.getConfig().isConfigActive(ConfigBase.INTERPRETER_EVERY_OTHER_DAY);
+        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.interpreter.perform",
+                Formatter.role(game.translate(roleKey)));
 
-                    BukkitUtils.scheduleSyncDelayedTask(game, () -> {
+        boolean everyOtherDay = game.getConfig().isConfigActive(ConfigBase.INTERPRETER_EVERY_OTHER_DAY);
 
-                        if (this.getPlayerWW().getRole().equals(this)) {
-                            return; // Si interprete ne fait rien sinon redevient interprete
-                        }
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> {
 
-                        if (this.role == null) {
-                            return;
-                        }
-
-                        if (!this.getPlayerWW().isState(StatePlayer.DEATH)) {
-
-                            HandlerList.unregisterAll(this.role);
-                            BukkitUtils.registerListener(this);
-
-                            this.role = null;
-                            this.getPlayerWW().clearPotionEffects(this.getPlayerWW().getRole().getKey());
-                            this.getPlayerWW().setRole(this);
-                            this.getPlayerWW().removeDeathRole(this.getKey());
-
-                            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
-                            this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.interpreter.end");
-
-                            // Le rôle interprété n'écoutait pas la nuit : la proposition se fait ici
-                            if (everyOtherDay) {
-                                this.proposeRoles();
-                            }
-                        }
-                    }, this.getInterpretationDuration(everyOtherDay));
-                    return true;
-                } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                         NoSuchMethodException ignored) {
-                }
-
+            if (this.getPlayerWW().getRole().equals(this)) {
+                return; // Si interprete ne fait rien sinon redevient interprete
             }
 
-            return false;
-        });
+            if (this.role == null) {
+                return;
+            }
+
+            if (!this.getPlayerWW().isState(StatePlayer.DEATH)) {
+
+                HandlerList.unregisterAll(this.role);
+                BukkitUtils.registerListener(this);
+
+                // Retire vitesse, invisibilité... sans toucher à l'état du rôle, qui pourra resservir
+                if (this.role instanceof IRoleExtended) {
+                    ((IRoleExtended) this.role).disableAbilitiesRole();
+                }
+
+                this.role = null;
+                this.getPlayerWW().clearPotionEffects(this.getPlayerWW().getRole().getKey());
+                this.getPlayerWW().setRole(this);
+                this.getPlayerWW().removeDeathRole(this.getKey());
+
+                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+                this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.interpreter.end");
+
+                // Le rôle interprété n'écoutait pas la nuit : la proposition se fait ici
+                if (everyOtherDay) {
+                    this.proposeRoles();
+                }
+            }
+        }, this.getInterpretationDuration(everyOtherDay));
     }
 
     @Override

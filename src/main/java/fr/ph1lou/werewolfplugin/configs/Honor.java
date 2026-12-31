@@ -361,6 +361,11 @@ public class Honor extends ListenerWerewolf {
     @EventHandler(ignoreCancelled = true)
     private void onDay(DayEvent event) {
 
+        // Un épisode commence un jour impair
+        if (event.getNumber() % 2 == 1) {
+            sendCampCountToNeutrals();
+        }
+
         getGame().getPlayersWW()
                 .stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
@@ -380,6 +385,26 @@ public class Honor extends ListenerWerewolf {
                             playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.configurations.honor.list_near_player", Formatter.format("&list&", playerNearWWList));
                             break;
                     }
+                });
+    }
+
+    /**
+     * Spec (Honneur, rôles solitaires) : nombre de Villageois à +2 et +3, de Loups-Garous à -2 et -3.
+     */
+    private void sendCampCountToNeutrals() {
+        getGame().getAlivePlayersWW()
+                .stream()
+                .filter(playerWW -> playerWW.getRole().isNeutral())
+                .filter(playerWW -> Math.abs(playerWW.getHonor()) >= 2)
+                .forEach(playerWW -> {
+                    Camp camp = playerWW.getHonor() > 0 ? Camp.VILLAGER : Camp.WEREWOLF;
+                    int count = (int) getGame().getAlivePlayersWW().stream()
+                            .filter(playerWW1 -> playerWW1.getRole().isCamp(camp))
+                            .count();
+                    playerWW.sendMessageWithKey(Prefix.ORANGE, camp == Camp.VILLAGER
+                                    ? "werewolf.configurations.honor.villager_count"
+                                    : "werewolf.configurations.honor.werewolf_count",
+                            Formatter.number(count));
                 });
     }
 
@@ -449,6 +474,12 @@ public class Honor extends ListenerWerewolf {
         }
 
         if (target.getHonor() < 1) {
+            return;
+        }
+
+        if (target.getHonor() >= 2) {
+            target.sendMessageWithKey(Prefix.RED, "werewolf.configurations.honor.spy_info_role",
+                    Formatter.role(getGame().translate(event.getPlayerWW().getRole().getKey())));
             return;
         }
 

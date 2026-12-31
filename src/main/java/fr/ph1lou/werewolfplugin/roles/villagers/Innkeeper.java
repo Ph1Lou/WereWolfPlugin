@@ -21,7 +21,6 @@ import fr.ph1lou.werewolfapi.events.roles.innkeeper.ClientDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.ClientKillEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperHostEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperInfoMeetEvent;
-import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperSpeedEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -32,7 +31,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -55,7 +53,6 @@ import java.util.stream.Collectors;
                 @IntValue(key = IntValueBase.INNKEEPER_AVAILABLE_ROOMS,
                         defaultValue = 3, meetUpValue = 3, step = 1, item = UniversalMaterial.BED)})
 public class Innkeeper extends RoleImpl implements IPower {
-    private static final float defaultWalkSpeed = 0.2f;
     private final List<ClientData> clientDatas = new ArrayList<>();
     private final List<ClientData> previousClientDatas = new ArrayList<>();
     private boolean power = false;
@@ -69,7 +66,6 @@ public class Innkeeper extends RoleImpl implements IPower {
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this).setDescription(
                         game.translate("werewolf.roles.innkeeper" + ".description"))
-                .setEffects(game.translate("werewolf.roles.innkeeper.effect"))
                 .setPower(game.translate("werewolf.roles.innkeeper.available_room", Formatter.number(this.availableRooms)))
                 .addExtraLines(game.translate("werewolf.roles.innkeeper.list",
                         Formatter.format("&list&", clientDatas
@@ -115,17 +111,6 @@ public class Innkeeper extends RoleImpl implements IPower {
                         availableRooms--;
                         clientData.watching = false;
                         clientDatas.remove(clientData);
-                        if (availableRooms == 0) {
-                            Player player = Bukkit.getPlayer(getPlayerUUID());
-                            if (player != null) {
-                                InnkeeperSpeedEvent innkeeperSpeedEvent = new InnkeeperSpeedEvent(getPlayerWW());
-                                Bukkit.getPluginManager().callEvent(innkeeperSpeedEvent);
-                                if (!innkeeperSpeedEvent.isCancelled()) {
-                                    player.setWalkSpeed(defaultWalkSpeed * 1.1f);
-                                    getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.innkeeper.speed");
-                                }
-                            }
-                        }
                     }
                 });
         event.getPlayerWW()

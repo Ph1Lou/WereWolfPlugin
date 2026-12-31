@@ -11,12 +11,10 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.mire.MireEatGappleEvent;
 import fr.ph1lou.werewolfapi.events.roles.mire.MireNearbyPlayerUnderThreeHeartEvent;
 import fr.ph1lou.werewolfapi.events.roles.mire.MireUnderThreeHeartsEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -49,6 +47,7 @@ import java.util.stream.Collectors;
 )
 public class Mire extends RoleImpl {
 
+    private boolean absorptionGiven = false;
     public Mire(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
     }
@@ -79,18 +78,27 @@ public class Mire extends RoleImpl {
 
         if (!playerWW.isState(StatePlayer.ALIVE)) return;
 
-        if (playerWW.getHealth() >= 6) return;
+        boolean self = playerWW.equals(getPlayerWW());
 
-        if (playerWW.equals(getPlayerWW())) {
+        if (playerWW.getHealth() >= 6) {
+            if (self) {
+                this.absorptionGiven = false;
+            }
+            return;
+        }
+
+        if (self) {
+
+            // Une seule fois à chaque passage sous 3♥
+            if (this.absorptionGiven) return;
+            this.absorptionGiven = true;
 
             MireUnderThreeHeartsEvent event1 = new MireUnderThreeHeartsEvent(this.getPlayerWW());
 
             Bukkit.getPluginManager().callEvent(event1);
 
             if (!event1.isCancelled()) {
-                playerWW.addPotionModifier(
-                        //TODO : FAIRE CONFIG POUR AJOUTER QU'UN COEUR
-                        PotionModifier.add(UniversalPotionEffectType.ABSORPTION, 600, 0, this.getKey()));
+                playerWW.addPlayerAbsorptionHealth(2);
             } else {
                 this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
             }

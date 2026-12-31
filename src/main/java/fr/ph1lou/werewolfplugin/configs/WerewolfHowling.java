@@ -27,7 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-@Configuration(config = @ConfigurationBasic(key = ConfigBase.WEREWOLF_HOWLING))
+@Configuration(config = @ConfigurationBasic(key = ConfigBase.WEREWOLF_HOWLING, defaultValue = true, meetUpValue = true))
 public class WerewolfHowling extends ListenerWerewolf {
 
     private final Set<IPlayerWW> playerWhoHaveHowling = new HashSet<>();
@@ -56,6 +56,10 @@ public class WerewolfHowling extends ListenerWerewolf {
     public void onWerewolfRequestHowlingFinal(WereWolfCanHowlingEvent event) {
 
         if (getGame().getConfig().isConfigActive(ConfigBase.WEREWOLF_HOWLING)) {
+            // Compté dès la demande : même si aucun autre loup n'est là pour l'entendre
+            if (event.isCanHowling()) {
+                playerWhoHaveHowling.add(event.getPlayerWW());
+            }
             return;
         }
 
@@ -72,8 +76,6 @@ public class WerewolfHowling extends ListenerWerewolf {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onWerewolfHowling(WereWolfHowlingEvent event) {
-
-        playerWhoHaveHowling.add(event.getPlayerWW());
 
         UUID targetUUID = event.getTargetWW().getUUID();
 

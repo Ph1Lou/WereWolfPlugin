@@ -17,7 +17,6 @@ import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
-import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.roles.fox.SniffEvent;
@@ -25,7 +24,6 @@ import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -34,6 +32,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -51,6 +50,8 @@ import java.util.List;
                 @IntValue(key = IntValueBase.FOX_SMELL_NUMBER, defaultValue = 3, meetUpValue = 3, step = 1, item = UniversalMaterial.CARROT),
                 @IntValue(key = IntValueBase.FOX_DISTANCE, defaultValue = 15, meetUpValue = 15, step = 5, item = UniversalMaterial.ORANGE_WOOL) })
 public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPlayers, IPower {
+
+    private final HalfSpeed halfSpeed = new HalfSpeed();
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private final List<IPlayerWW> sniffedPlayers = new ArrayList<>();
@@ -133,7 +134,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @EventHandler
     public void onDay(DayEvent event) {
 
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
+        this.halfSpeed.update(this.getPlayerWW(), false);
 
         IPlayerWW former = getAffectedPlayers().isEmpty() ? null : getAffectedPlayers().get(0);
         clearAffectedPlayer();
@@ -185,21 +186,17 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     }
 
     @Override
-    public void recoverPotionEffect() {
-
-        if (this.isAbilityEnabled() && game.isDay(Day.NIGHT) && this.getPlayerWW().isState(StatePlayer.ALIVE)) {
-            this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SPEED, this.getKey()));
-        }
-    }
-
-    @Override
     public void disableAbilitiesRole() {
 
-        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.SPEED, this.getKey(), 0));
+        this.halfSpeed.update(this.getPlayerWW(), false);
     }
 
     @Override
     public void second() {
+
+        this.halfSpeed.update(this.getPlayerWW(), isAbilityEnabled()
+                && this.getPlayerWW().isState(StatePlayer.ALIVE)
+                && game.isDay(Day.NIGHT));
 
         if (!isAbilityEnabled()) return;
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {

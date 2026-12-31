@@ -7,7 +7,6 @@ werewolf.roles.cupid.display:
       meta-type: ENCHANTED
       stored-enchants:
         ARROW_KNOCKBACK: 1
-        ARROW_DAMAGE: 2
   1:
     ==: org.bukkit.inventory.ItemStack
     type: ARROW
@@ -17,11 +16,6 @@ werewolf.roles.cupid.display:
     type: STRING
     amount: 3
 
-werewolf.roles.mischievous_werewolf.display:
-  0:
-    ==: org.bukkit.inventory.ItemStack
-    type: TNT
-    amount: 5
 werewolf.roles.little_girl.display:
   0:
     ==: org.bukkit.inventory.ItemStack
@@ -69,15 +63,6 @@ werewolf.roles.seer.display:
     type: OBSIDIAN
     amount: 4
 
-werewolf.roles.raven.display:
-  0:
-    ==: org.bukkit.inventory.ItemStack
-    type: ENCHANTED_BOOK
-    meta:
-      ==: ItemMeta
-      meta-type: ENCHANTED
-      stored-enchants:
-        PROTECTION_FALL: 3
 werewolf.roles.barbarian.display:
   0:
     ==: org.bukkit.inventory.ItemStack
@@ -137,25 +122,6 @@ werewolf.roles.serial_killer.display:
       meta-type: ENCHANTED
       stored-enchants:
         ARROW_DAMAGE: 3
-werewolf.roles.rival.display:
-  0:
-    ==: org.bukkit.inventory.ItemStack
-    type: ENCHANTED_BOOK
-    meta:
-      ==: ItemMeta
-      meta-type: ENCHANTED
-      stored-enchants:
-        ARROW_KNOCKBACK: 1
-        ARROW_DAMAGE: 2
-  1:
-    ==: org.bukkit.inventory.ItemStack
-    type: ARROW
-    amount: 64
-  2:
-    ==: org.bukkit.inventory.ItemStack
-    type: STRING
-    amount: 3
-
 werewolf.roles.priestess.display:
   0:
     ==: org.bukkit.inventory.ItemStack
@@ -165,20 +131,16 @@ werewolf.roles.priestess.display:
 werewolf.roles.hunter.display:
   0:
     ==: org.bukkit.inventory.ItemStack
-    type: STRING
-    amount: 3
-  1:
-    ==: org.bukkit.inventory.ItemStack
     type: ARROW
     amount: 64
-  2:
+  1:
     ==: org.bukkit.inventory.ItemStack
     type: ENCHANTED_BOOK
     meta:
       ==: ItemMeta
       meta-type: ENCHANTED
       stored-enchants:
-        ARROW_DAMAGE: 3
+        ARROW_DAMAGE: 4
 werewolf.roles.will_o_the_wisp.display:
   0:
     ==: org.bukkit.inventory.ItemStack

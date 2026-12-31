@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
-
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -31,7 +30,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
-
 @Role(key = RoleBase.ASSASSIN,
         defaultAura = Aura.DARK,
         category = Category.NEUTRAL,
@@ -39,7 +37,6 @@ import java.util.UUID;
         sharpnessDiamondModifier = 1,
         sharpnessIronModifier = 1,
         protectionDiamondModifier = 1,
-        protectionIronModifier = 1,
         powerModifier = 1)
 public class Assassin extends RoleNeutral implements ILimitedUse {
 
@@ -147,12 +144,10 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
                 .build();
     }
 
-
     @Override
     public void recoverPower() {
 
     }
-
 
     @Override
     public void recoverPotionEffect() {

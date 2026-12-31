@@ -11,14 +11,17 @@ import fr.ph1lou.werewolfapi.events.game.vote.AbsentionistListVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.vote.IUrnVoteManager;
 import fr.ph1lou.werewolfplugin.utils.ExposedHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -39,9 +42,13 @@ public class UrnVoteManager implements IUrnVoteManager {
     private final Map<IPlayerWW, Set<Location>> blankVotedUrns = new HashMap<>();
     private final Set<IPlayerWW> electedPlayers = new HashSet<>();
     private final Map<IPlayerWW, Integer> remoteVotesAgainst = new HashMap<>();
-    /** Voix supplémentaires dues à l'Honneur (vote doublé), hors capacité des bureaux. */
-    private final Map<IPlayerWW, Integer> honorVotesAgainst = new HashMap<>();
+    /** Voix supplémentaires (Honneur, Corbeau), hors capacité des bureaux. */
+    private final Map<IPlayerWW, Integer> extraVotesAgainst = new HashMap<>();
     private final Map<IPlayerWW, Integer> ballotDiscardedForSession = new HashMap<>();
+    /** Qui a voté contre qui pendant la session en cours (bulletins comptés). */
+    private final Map<IPlayerWW, Set<IPlayerWW>> votersAgainst = new HashMap<>();
+    /** Rôles réduits au silence par le troisième vote, de façon permanente. */
+    private final Set<IRole> silencedRoles = new HashSet<>();
 
     public UrnVoteManager(IBuildingsManager buildingsManager, WereWolfAPI game) {
         this.buildingsManager = buildingsManager;
@@ -143,8 +150,13 @@ public class UrnVoteManager implements IUrnVoteManager {
             }
             // Spec (Honneur, Villageois) : vote doublé à +3, à 50 % à +2, à 20 % à +1.
             if (isVoteDoubledByHonor(voter)) {
-                honorVotesAgainst.merge(target, 1, Integer::sum);
+                extraVotesAgainst.merge(target, 1, Integer::sum);
             }
+            // Spec (Corbeau) : son vote compte triple, mais n'occupe qu'une place dans l'urne.
+            if (voter.getRole().isKey(RoleBase.RAVEN) && voter.getRole().isAbilityEnabled()) {
+                extraVotesAgainst.merge(target, 2, Integer::sum);
+            }
+            votersAgainst.computeIfAbsent(target, k -> new LinkedHashSet<>()).add(voter);
         } else {
             ballotDiscardedForSession.remove(voter);
         }
@@ -153,6 +165,13 @@ public class UrnVoteManager implements IUrnVoteManager {
         fireCastEvent(voter, target, false, office);
 
         return discarded ? CastResult.DISCARDED : CastResult.COUNTED;
+    }
+
+    /**
+     * @return vrai si ce rôle a été réduit au silence par le troisième vote (sans fin prévue)
+     */
+    public boolean isSilencedByVote(IRole role) {
+        return silencedRoles.contains(role);
     }
 
     public void markBallotDiscarded(IPlayerWW player, int session) {
@@ -174,7 +193,8 @@ public class UrnVoteManager implements IUrnVoteManager {
         votedBlankOnce.clear();
         blankVotedUrns.clear();
         remoteVotesAgainst.clear();
-        honorVotesAgainst.clear();
+        extraVotesAgainst.clear();
+        votersAgainst.clear();
 
         for (IVoteOffice office : buildingsManager.getVoteOffices()) {
             office.resetSession();
@@ -212,7 +232,7 @@ public class UrnVoteManager implements IUrnVoteManager {
             if (e.getKey() == null) continue;
             totals.merge(e.getKey(), e.getValue(), Integer::sum);
         }
-        for (Map.Entry<IPlayerWW, Integer> e : honorVotesAgainst.entrySet()) {
+        for (Map.Entry<IPlayerWW, Integer> e : extraVotesAgainst.entrySet()) {
             if (e.getKey() == null) continue;
             totals.merge(e.getKey(), e.getValue(), Integer::sum);
         }
@@ -290,6 +310,16 @@ public class UrnVoteManager implements IUrnVoteManager {
         boolean immune = target.getRole().isKey(RoleBase.SCAPE_GOAT) && target.getRole().isAbilityEnabled();
 
         if (immune) {
+            // Spec : quand il subit le vote, il apprend qui a voté contre lui.
+            Set<IPlayerWW> voters = votersAgainst.getOrDefault(target, Collections.emptySet());
+            if (voters.isEmpty()) {
+                target.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.scape_goat.no_voters");
+            } else {
+                target.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.scape_goat.voters",
+                        Formatter.format("&players&", voters.stream()
+                                .map(IPlayerWW::getName)
+                                .collect(Collectors.joining(", "))));
+            }
             Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result",
                     Formatter.player(target.getName()),
                     Formatter.number(votes)));
@@ -308,6 +338,7 @@ public class UrnVoteManager implements IUrnVoteManager {
         }
 
         if (session >= 3) {
+            silencedRoles.add(target.getRole());
             target.getRole().disableAbilities();
             Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result_role",
                     Formatter.player(target.getName()),

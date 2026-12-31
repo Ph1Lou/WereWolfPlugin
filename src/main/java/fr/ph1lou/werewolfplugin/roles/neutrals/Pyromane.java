@@ -13,8 +13,6 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.buildings.IBuilding;
-import fr.ph1lou.werewolfapi.buildings.ICouncilChamber;
-import fr.ph1lou.werewolfapi.buildings.ISanctuary;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
@@ -23,7 +21,6 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalParticle;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
-import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneCoverEvent;
 import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneIgniteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -35,6 +32,7 @@ import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.buildings.Building;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -44,8 +42,10 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -61,12 +61,10 @@ import java.util.UUID;
                 defaultValue = 4, meetUpValue = 4, step = 1, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.PYROMANE_FIRE_PROXIMITY,
                         defaultValue = 15, meetUpValue = 15, step = 1, item = UniversalMaterial.COMPASS),
-                @IntValue(key = IntValueBase.PYROMANE_BUILDING_PROXIMITY,
-                        defaultValue = 15, meetUpValue = 15, step = 1, item = UniversalMaterial.COMPASS),
                 @IntValue(key = IntValueBase.PYROMANE_MIN_BURN_RESISTANCE,
                         defaultValue = 150, meetUpValue = 150, step = 10, item = UniversalMaterial.SHIELD),
                 @IntValue(key = IntValueBase.PYROMANE_BURN_INITIAL,
-                        defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
+                        defaultValue = 75, meetUpValue = 75, step = 5, item = UniversalMaterial.SHIELD),
                 @IntValue(key = IntValueBase.PYROMANE_BURN_INCREMENT,
                         defaultValue = 25, meetUpValue = 25, step = 5, item = UniversalMaterial.SHIELD),
                 @IntValue(key = IntValueBase.PYROMANE_BURN_DAMAGE_FACTOR,
@@ -76,11 +74,7 @@ import java.util.UUID;
                 @Timer(key = TimerBase.PYROMANE_HEART_LOSS_DURATION,
                         defaultValue = 10 * 60, meetUpValue = 10 * 60, step = 30),
                 @Timer(key = TimerBase.PYROMANE_FIRE_DURATION,
-                        defaultValue = 20 * 60, meetUpValue = 20 * 60, step = 60),
-                @Timer(key = TimerBase.PYROMANE_IGNITION_DELAY_MIN,
-                        defaultValue = 3 * 60, meetUpValue = 3 * 60, step = 15),
-                @Timer(key = TimerBase.PYROMANE_IGNITION_DELAY_MAX,
-                        defaultValue = 5 * 60, meetUpValue = 5 * 60, step = 15)})
+                        defaultValue = 20 * 60, meetUpValue = 20 * 60, step = 60)})
 public class Pyromane extends RoleNeutral implements IPowers {
 
     // Clés des pouvoirs nommés (servent aussi de clés de traduction du nom affiché
@@ -94,10 +88,10 @@ public class Pyromane extends RoleNeutral implements IPowers {
 
     private int lastCoverTimer = 0;
 
-    @Nullable private IBuilding burnedBuilding;
+    @Nullable private Building burnedBuilding;
     @Nullable private Location fireLocation;
-    private int fireEndTimer = 0;
-    private boolean burnPending = false;
+    /** Fin du piège, et de l'incendie s'il s'est déclenché. */
+    private int trapEndTimer = 0;
     private boolean burnActive = false;
     private int dayNumber = -8;
 
@@ -180,52 +174,52 @@ public class Pyromane extends RoleNeutral implements IPowers {
                 Formatter.number(targets.size()));
     }
 
+    /**
+     * @return le bâtiment dans lequel se trouve le Pyromane
+     */
     @Nullable
-    public IBuilding findNearestBuilding() {
-        IBuilding nearest = null;
-        double nearestDist = (double) game.getConfig().getValue(IntValueBase.PYROMANE_BUILDING_PROXIMITY);
-        Location loc = this.getPlayerWW().getLocation();
+    public Building findCurrentBuilding() {
 
-        for (IVoteOffice office : game.getBuildingsManager().getVoteOffices()) {
-            double d = distToBuilding(loc, office);
-            if (d < nearestDist) { nearestDist = d; nearest = office; }
-        }
-        for (ICouncilChamber chamber : game.getBuildingsManager().getCouncilChambers()) {
-            double d = distToBuilding(loc, chamber);
-            if (d < nearestDist) { nearestDist = d; nearest = chamber; }
-        }
-        for (ISanctuary sanctuary : game.getBuildingsManager().getSanctuaries()) {
-            double d = distToBuilding(loc, sanctuary);
-            if (d < nearestDist) { nearestDist = d; nearest = sanctuary; }
-        }
-        return nearest;
+        Location location = this.getPlayerWW().getLocation();
+        List<IBuilding> buildings = new ArrayList<>(game.getBuildingsManager().getVoteOffices());
+        buildings.addAll(game.getBuildingsManager().getCouncilChambers());
+        buildings.addAll(game.getBuildingsManager().getSanctuaries());
+
+        return buildings.stream()
+                .filter(building -> building instanceof Building)
+                .map(building -> (Building) building)
+                .filter(building -> building.isInside(location))
+                .findFirst()
+                .orElse(null);
     }
 
-    private static double distToBuilding(Location loc, IBuilding b) {
-        Location bl = new Location(b.getWorld(), b.getBaseX(), b.getBaseY(), b.getBaseZ());
-        if (bl.getWorld() != loc.getWorld()) return Double.MAX_VALUE;
-        return loc.distance(bl);
+    public boolean hasTrap() {
+        return this.burnedBuilding != null;
     }
 
-    public void burnBuilding(IBuilding building) {
+    /**
+     * Spec : le bâtiment est piégé pendant 20 minutes et s'enflamme dès qu'un joueur y entre.
+     */
+    public void trapBuilding(Building building) {
         usePower(POWER_BURN);
         this.burnedBuilding = building;
-        this.burnPending = true;
-
-        int delay = game.getConfig().getTimerValue(TimerBase.PYROMANE_IGNITION_DELAY_MIN) + game.getRandom().nextInt(Math.max(1, game.getConfig().getTimerValue(TimerBase.PYROMANE_IGNITION_DELAY_MAX) - game.getConfig().getTimerValue(TimerBase.PYROMANE_IGNITION_DELAY_MIN)));
+        this.trapEndTimer = game.getTimer() + game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION);
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.pyromane.burn_pending",
-                Formatter.player(this.getPlayerWW().getName()));
+                Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION))));
+    }
 
-        BukkitUtils.scheduleSyncDelayedTask(game, this::startFire, delay * 20L);
+    private void checkTrap() {
+        game.getAlivePlayersWW().stream()
+                .filter(p -> !p.equals(this.getPlayerWW()))
+                .filter(p -> this.burnedBuilding != null && this.burnedBuilding.isInside(p.getLocation()))
+                .findFirst()
+                .ifPresent(p -> startFire());
     }
 
     private void startFire() {
         if (this.burnedBuilding == null) return;
-        this.burnPending = false;
         this.burnActive = true;
-        this.fireLocation = new Location(this.burnedBuilding.getWorld(),
-                this.burnedBuilding.getBaseX(), this.burnedBuilding.getBaseY(), this.burnedBuilding.getBaseZ());
-        this.fireEndTimer = game.getTimer() + game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION);
+        this.fireLocation = this.burnedBuilding.getMiddle();
 
         ((fr.ph1lou.werewolfplugin.buildings.BuildingsManager) game.getBuildingsManager())
                 .setDisabled(this.burnedBuilding, true);
@@ -288,15 +282,22 @@ public class Pyromane extends RoleNeutral implements IPowers {
     @Override
     public void second() {
 
-        if (this.burnActive && this.fireLocation != null) {
-            if (game.getTimer() >= this.fireEndTimer) {
+        if (this.burnedBuilding != null && game.getTimer() >= this.trapEndTimer) {
+            if (this.burnActive) {
                 endFire();
-                return;
+            } else {
+                this.burnedBuilding = null;
+                this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.pyromane.trap_expired");
             }
+            return;
         }
 
         if (!isAbilityEnabled()) return;
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
+
+        if (this.burnedBuilding != null && !this.burnActive) {
+            checkTrap();
+        }
 
         if (this.burnActive && this.fireLocation != null) {
             spawnFireParticles();
@@ -361,9 +362,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
                         Formatter.timer(game, TimerBase.PYROMANE_COVER_COOLDOWN),
                         Formatter.format("&number&", g -> String.valueOf(g.getConfig().getValue(IntValueBase.PYROMANE_HEART_LOSS_AMOUNT) / 2)),
                         Formatter.format("&timer1&", Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_HEART_LOSS_DURATION))),
-                        Formatter.format("&timer2&", Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_IGNITION_DELAY_MIN))),
-                        Formatter.format("&timer3&", Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_IGNITION_DELAY_MAX))),
-                        Formatter.format("&timer4&", Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION)))))
+                        Formatter.format("&timer2&", Utils.conversion(game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION)))))
                 .setCommand(game.translate("werewolf.roles.pyromane.cover_command"))
                 .build();
     }

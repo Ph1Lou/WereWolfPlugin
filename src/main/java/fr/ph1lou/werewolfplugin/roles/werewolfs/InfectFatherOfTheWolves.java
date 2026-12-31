@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
-
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -208,10 +207,8 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
                         Formatter.format("&distance&", game.getConfig().getValue(IntValueBase.INFECT_CORRUPTION_DISTANCE))))
                 .setEffects(game.translate("werewolf.description.werewolf"))
                 .setPower(game.translate(power ? "werewolf.roles.infect_father_of_the_wolves.power_available" : "werewolf.roles.infect_father_of_the_wolves.power_not_available"))
-                .setItems(game.translate("werewolf.roles.infect_father_of_the_wolves.items"))
                 .build();
     }
-
 
     @Override
     public void recoverPower() {
@@ -232,7 +229,6 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
         }
 
         Optional<IPlayerWW> killerWW = playerWW.getLastKiller();
-
 
         if (!killerWW.isPresent()) {
             return;
@@ -255,7 +251,6 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
             double cur = this.corruption.getOrDefault(playerWW.getUUID(), 0.0);
             return;
         }
-
 
         TextComponent infectMessage = VersionUtils.getVersionUtils().createClickableText(
                 game.translate(

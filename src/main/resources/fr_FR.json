@@ -39,7 +39,8 @@
       "spy_info": "récolte des informations sur un joueur",
       "guess": "devine le rôle d'un joueur",
       "player_kill": "le joueur tue un autre joueur",
-      "player_resurrection": "le joueur ressuscite"
+      "player_resurrection": "le joueur ressuscite",
+      "silencer_muzzle": "réussit à museler un joueur"
     },
     "lovers": {
       "lover": {
@@ -86,9 +87,8 @@
     "roles": {
       "innkeeper": {
         "display": "Aubergiste",
-        "effect": "Speed quand toutes les chambres sont fermées",
         "available": "Votre pouvoir est de nouveau disponible",
-        "description": "Le jour, vous pouvez clic-droit sur un joueur pour l’héberger.\nLe jour suivant, vous pouvez à nouveau clic-droit sur le client pour savoir le nombre de joueurs croisés pendant la nuit et le nom de l’un d’eux.\nSi un client a fait un kill, vous le savez mais tous les clients sont expulsés.\nSi un client meurt, vous obtenez le rôle du tueur et la chambre ferme.\nQuand vous n'avez plus de chambre, vous obtenez Speed 0.5.",
+        "description": "Le jour, vous pouvez clic-droit sur un joueur pour l’héberger.\nLe jour suivant, vous pouvez à nouveau clic-droit sur le client pour savoir le nombre de joueurs croisés pendant la nuit et le nom de l’un d’eux.\nSi un client a fait un kill, vous le savez mais tous les clients sont expulsés.\nSi un client meurt, vous obtenez le rôle du tueur et la chambre ferme.",
         "available_room": "Vous avez &number& chambre(s) disponible(s)",
         "dead": "Un de vos clients est mort, son tueur était &role&",
         "kill": "Un de vos clients a tué quelqu'un, tous vos clients sont éjectés",
@@ -98,7 +98,6 @@
         "add_client": "Vous allez héberger §b&player&§f",
         "no_more_room": "Vous n'avez plus de chambre, vous ne pouvez pas héberger ce client",
         "list": "§bJoueur(s) hébergé(s)§f : &list&\n §bJoueur(s) hébergé(s)§f précedemment : &list2&\n",
-        "speed": "Vous n'avez plus de chambre, vous avez maintenant la vitesse 0.5",
         "already": "Vous hébergez déjà ce client",
         "configurations": {
           "detection_radius": "Rayon de détection pour les joueurs rencontrés §b&number&§r"
@@ -107,7 +106,7 @@
       "mire": {
         "display": "Mire",
         "description": "Lorsque vous mangez une pomme d’or, vous connaissez le pseudo du joueur le plus bas en vie (en % par rapport à sa vie maximale).\nQuand un joueur proche (moins de &number& blocs) passe en-dessous de 3 ♥, vous recevez un message.",
-        "effect": "2 ♥ d’Absorption en-dessous de 3 ♥",
+        "effect": "1 ♥ d’Absorption en passant sous 3 ♥",
         "min_health": "Le joueur &player& possède le moins de points de vie",
         "all_full": "Tous les joueurs ont déjà leur vie remplie ou bien il n'y a personne dans les alentours (§b&number&§f blocs)",
         "warning_death": "Un joueur à moins de &number& blocs de vous est sur le point de mourir !",
@@ -129,19 +128,14 @@
       "amnesiac_werewolf": {
         "display": "Loup-Garou Amnésique",
         "configurations": {
-          "proximity_range": "Distance de proximité (§b&number&§f blocs)",
-          "howling_range": "Portée du hurlement (§b&number&§f blocs)"
+          "proximity_range": "Distance de proximité (§b&number&§f blocs)"
         },
         "timers": {
           "reveal_min": "Révélation min. (§b&timer&§f)",
           "reveal_max": "Révélation max. (§b&timer&§f)"
         },
         "description": "Vous gagnez avec les §cLoups-Garous§f. La nuit, vous bénéficiez de §bForce I§f (dont le % dépend de votre §bHonneur§f).\nVous n'apparaissez pas dans la liste des Loups jusqu'à un moment aléatoire entre §b&number& et &number1& minutes§f. Votre propre liste ne contient au départ que votre nom ; chaque Loup-Garou approché à moins de §b&number2& blocs§f s'y ajoute.\nSi vous tuez un joueur, vous gagnez §bSpeed I§f et §b2❤ d'Absorption§f pendant 1 minute.",
-        "power": "Vous êtes un Loup-Garou caché : vous n'apparaissez pas dans la liste des Loups avant &number&-&number1& min, et votre liste de Loups connus se constitue par proximité (&number2& blocs).",
-        "command": "§b/ww hurler§f pour hurler une fois dans la partie.",
-        "howl_command": "hurler",
-        "howl_warn": "Un §cLoup-Garou§f hurle non loin...",
-        "howl_perform": "Vous avez hurlé. §b&number&§f Loup-Garou(s) à proximité."
+        "power": "Vous êtes un Loup-Garou caché : vous n'apparaissez pas dans la liste des Loups avant &number&-&number1& min, et votre liste de Loups connus se constitue par proximité (&number2& blocs)."
       },
       "werewolf": {
         "display": "Loup-Garou",
@@ -203,7 +197,7 @@
       "wolf_dog": {
         "display": "Chien Loup",
         "command": "changer",
-        "description": "Forme §aVillageois§f : Les Loups-Garous vous voient dans leur liste, cependant, vous ne connaissez pas les Loups-Garous. Attention, les rôles à informations vous voient dans le camp des Loups-Garous. Vous pouvez lire et envoyer des messages dans le chat des Loups-Garous. Vous avez force la nuit.",
+        "description": "Forme §aVillageois§f : Les Loups-Garous vous voient dans leur liste, cependant, vous ne connaissez pas les Loups-Garous. Attention, les rôles à informations vous voient dans le camp des Loups-Garous. Vous n'avez pas accès au chat des Loups-Garous. Vous avez force la nuit.",
         "transform": "Vous pouvez passer dans votre forme Loup-Garou avec la commande §b/ww changer§f (irreversible), vous avez §b&timer&",
         "time_over": "Vous ne pouvez plus choisir votre forme, vous restez donc Villageois",
         "perform": "Vous venez de choisir la forme Loup-Garou",
@@ -223,7 +217,6 @@
         "potion_already_used": "Vous avez §cdéjà§f utilisé cette potion.",
         "himself": "Vous §apouvez§f vous ressusciter vous-même",
         "not_himself": "Vous ne §cpouvez pas§f vous ressusciter vous-même",
-        "items": "une potion de Soins, deux potions de Dégats, une potion de Régénération et une potion de Force",
         "death_message": "§b&player&§r est mort. Vous avez §b5sec§r pour utiliser une potion :",
         "death_message_unknown": "Un joueur est mort loin de vous. Vous avez §b5sec§r pour utiliser une potion :",
         "life_potion": " §a§l[Potion de Vie]§r ",
@@ -343,7 +336,6 @@
       },
       "fallen_angel": {
         "display": "Ange Déchu",
-        "effect": "Résistance la nuit",
         "wait": "Vous obtiendrez votre cible dans §b&timer&§f",
         "power": "12 coeurs puis 15 si vous tuez votre cible (ou assist).",
         "deadly_target": "Vous avez tué votre cible, vous gagnez 3 coeurs",
@@ -355,19 +347,20 @@
         "display": "Ange Gardien",
         "protege": "Protégé : §b&player& : &role&\n",
         "wait": "Vous obtiendrez votre protégé dans §b&timer&§f",
-        "effect": "15 coeurs puis 12 si votre protégé meurt",
-        "show_command": "Vous pouvez, trois fois au cours de la partie, donner Regeneration à votre protégé pendant 20 secondes §b/ww regen",
+        "effect": "15 coeurs, puis 12 et Faiblesse I permanente si votre protégé meurt",
+        "show_command": "Une fois dans la partie, si votre protégé passe sous 4 coeurs, vous pouvez lui donner Régénération I pendant 1 minute avec §b/ww regen",
         "description": "Vous devez protéger une personne choisie aléatoirement et gagner avec elle. Si celle-ci meurt, vous §ldevez gagner avec le Village.",
         "description_patch": "Vous devez protéger une personne choisie aléatoirement et gagner avec elle. Si celle-ci meurt, vous §ldevez gagner Seule.",
         "protege_death": "Votre protégé a été tué, vous perdez 3 coeurs et devez maintenant gagner avec le Village",
         "protege_death_patch": "Votre protégé a été tué, vous perdez 3 coeurs et devez maintenant gagner Seule",
         "reveal_protege": "Votre protégé est §b&player&, il est &role&",
-        "get_regeneration": "Vous obtenez Regeneration de la part de votre Ange Gardien pendant 20 secondes",
+        "get_regeneration": "Vous obtenez Régénération de la part de votre Ange Gardien pendant 1 minute",
         "no_protege": "Vous n'avez pas encore de protégé",
         "disconnected_protege": "Votre protégé n'est pas connecté actuellement",
         "command": "regen",
         "perform": "Votre protégé reçoit Régénération, il vous reste §b&number&§r Régénération(s)",
-        "new_protege": "Votre protégé est maintenant §b&player&, il est &role&"
+        "new_protege": "Votre protégé est maintenant §b&player&, il est &role&",
+        "protege_healthy": "Votre protégé a encore au moins 4 coeurs"
       },
       "mystical_werewolf": {
         "display": "Loup-Garou Mystique",
@@ -394,7 +387,6 @@
           "isolate_duration": "Durée d'isolation (§b&timer&§f)",
           "regen_interval": "Intervalle de régénération (§b&timer&§f)"
         },
-        "item": "Une boussole (action bar) pointant vers le Cupidon, puis vers les Amoureux après /ww deviner.",
         "description": "Vous devez tuer au moins l'un des deux Amoureux. Si vous y parvenez, choisissez un bonus permanent avec §b/ww bonus <1-4>§f (1 : 25 pommes en or, 2 : Speed II, 3 : Force I, 4 : Régénération I). L'Amoureux survivant devra alors gagner seul.\nSi les Amoureux meurent sans que vous n'en ayez tué un, vous perdez §c&number&❤ permanents§f mais regagnez §b&number1&❤ toutes les &timer&§f.\nVous disposez d'une boussole vers le Cupidon (s'il existe), puis vers les Amoureux après avoir deviné le couple.",
         "power": "Tuer un Amoureux → bonus. Sinon −5❤ (regen 1❤/5min). Commandes : analyser (3 joueurs/15min), deviner (le couple/30min), isoler (coupe les dons d'un Amoureux 3min), bonus.",
         "commands": "§b/ww analyser [P1] [P2] [P3]§f (15min) — §b/ww deviner [P1] [P2]§f (30min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
@@ -428,8 +420,8 @@
       },
       "fox": {
         "display": "Renard",
-        "effect": "Vitesse la nuit",
-        "description": "Vous possédez l'effet Speed la nuit. Vous pouvez flairer 3 joueurs dans la partie (uniquement la nuit, 1 fois par nuit maximum) via §b/ww flairer§f [Pseudo]. Vous devez rester à moins de §b&number&§f blocs du joueur ciblé pendant §b&timer&§f. Après avoir flairé §b&number1&§f joueur(s), vous connaîtrez le nombre de Loups-Garous parmi les joueurs flairés.",
+        "effect": "Vitesse 0.5 la nuit",
+        "description": "Vous possédez l'effet Speed 0.5 la nuit. Vous pouvez flairer 3 joueurs dans la partie (uniquement la nuit, 1 fois par nuit maximum) via §b/ww flairer§f [Pseudo]. Vous devez rester à moins de §b&number&§f blocs du joueur ciblé pendant §b&timer&§f. Après avoir flairé §b&number1&§f joueur(s), vous connaîtrez le nombre de Loups-Garous parmi les joueurs flairés.",
         "smell_message": "Vous pouvez flairer un joueur §b/ww flairer§f. Si vous êtes déjà en train de flairer quelqu'un, il sera remplacé par le nouveau joueur et la progression sera remise à 0. Il vous reste §b&number&§r flair(s)",
         "smell_beginning": "Vous commencez à flairer §b&player&",
         "smell_perform": "Vous avez flairé §b&player&§f.",
@@ -452,12 +444,11 @@
       },
       "raven": {
         "display": "Corbeau",
-        "description": "Vous pouvez voter sans entrer dans un bureau de vote grâce à la commande §b/lg vote [Pseudo]§r. \nVous pouvez voter pour n'importe quel joueur, peu importe si vous l'avez croisé ou non. \nSi le joueur désigné par les votes est celui que vous avez voté, son prochain vote ne sera pas comptabilisé au dépouillement. \nS'il s'agit du dernier vote de la partie, il obtiendra l'effet Faiblesse I pendant 10 minutes à la place.",
+        "description": "Votre vote compte §btriple§f au dépouillement, mais ne prend qu'une place dans l'urne. \nVous pouvez voter sans entrer dans un bureau de vote grâce à la commande §b/lg vote [Pseudo]§r. \nVous pouvez voter pour n'importe quel joueur, peu importe si vous l'avez croisé ou non. \nLe joueur contre lequel vous votez subit §bFaiblesse I§f pendant 10 minutes. \nSi c'est aussi le joueur désigné par les votes, son prochain vote ne sera pas comptabilisé.",
         "vote_usage": "Utilisation : §b/lg vote [Pseudo]§r",
         "vote_perform": "Vous avez voté contre §b&player&§r à distance.",
         "penalty_next_vote": "Le joueur désigné par les votes est celui que vous aviez voté (§b&player&§r) : son prochain bulletin ne sera pas comptabilisé au dépouillement.",
-        "penalty_last_vote": "Le joueur désigné par les votes est celui que vous aviez voté (§b&player&§r). Il s'agissant du dernier vote, il reçoit Faiblesse I pendant 10 minutes.",
-        "weakness_applied": "Le Corbeau a voté contre vous lors du dernier vote de la partie. Vous subissez §bFaiblesse I§r pendant 10 minutes."
+        "weakness_applied": "Le Corbeau a voté contre vous. Vous subissez §bFaiblesse I§r pendant 10 minutes."
       },
       "village_idiot": {
         "display": "Idiot du Village",
@@ -473,19 +464,6 @@
       },
       "villager": {
         "display": "Villageois",
-        "kit": " Kit : &kit&",
-        "miner": "Mineur",
-        "black_smith": "Forgeron",
-        "book_seller": "Libraire",
-        "golem": "Golem",
-        "archer": "Archer",
-        "priest": "Prêtre",
-        "miner_desc": "Vous avez le kit §bMineur§f : une pioche en diamant efficiency II",
-        "black_smith_desc": "Vous avez le kit §bForgeron§f : une enclume et 10 bouteilles d'Xp",
-        "book_seller_desc": "Vous avez le kit §bLibraire§f : 8 livres et 10 bouteilles d'Xp",
-        "golem_desc": "Vous avez le kit §bGolem§f : 15 lingots de fer et 3 livres Unbreaking III",
-        "archer_desc": "Vous avez le kit §bArcher§f : 6 fils et 64 flèches",
-        "priest_desc": "Vous avez le kit §bPrêtre§f : 3 gapples",
         "description": "Vous n'avez aucun pouvoir"
       },
       "assassin": {
@@ -501,13 +479,16 @@
       },
       "falsifier_werewolf": {
         "display": "Loup-Garou Feutré",
-        "description": "§fVous avez un rôle d’affichage différent, qui n'est pas du camp des §cLoup-Garou§f, chaque jour parmi ceux encore en vie pour tromper le Village.",
+        "description": "§fUne fois par épisode, vous choisissez votre rôle d'affichage parmi 2 rôles encore en vie qui ne sont pas du camp des §cLoups-Garous§f. Le rôle que vous ne choisissez pas ne vous sera plus jamais proposé. Sans choix de votre part, l'un des deux est pris au hasard.",
         "role": "§fRole d'affichage Actuel : §b&role&\n",
         "display_role_message": "Votre Rôle d'affichage aujourd'hui est §b&role&",
         "aura": "Le §cLoup-Garou Feutré§f obtient l'aura par défaut de son rôle de façade",
         "configurations": {
           "falsifier_werewolf_every_other_day": "Loup-Garou Feutré tous les deux jours"
-        }
+        },
+        "choose": "Choisissez votre prochain rôle d'affichage, vous avez jusqu'au matin :",
+        "click": "Cliquez ici pour apparaître comme §b&role&",
+        "command": "facade"
       },
       "counterfeiter_werewolf": {
         "display": "Loup-Garou Faussaire",
@@ -516,18 +497,13 @@
           "counterfeiter_werewolf_every_other_day": "Loup-Garou Faussaire tous les deux jours"
         },
         "description": "§fVous gagnez avec les §cLoups-Garous§f. La nuit, vous bénéficiez de §bForce I§f (dont le pourcentage dépend de votre §bHonneur§f). Si vous tuez un joueur, vous gagnez §bSpeed I§f et §b2❤ d'Absorption§f pendant 1 minute.\nUne fois par épisode, vous pouvez donner un §brôle de façade§f à un joueur de votre choix (sauf vous-même) via §b/ww fausser [Pseudo]§f. Le rôle de façade dépend du camp de la cible et change son aura :\n§b•§f Cible Loup-Garou : rôle de façade villageois ou solitaire, aura §aLumineuse§f.\n§b•§f Cible villageois/solitaire : rôle de façade Loup-Garou ou solitaire, aura §8Obscure§f.\nLa façade dure jusqu'à la fin de l'épisode. Si un joueur faussé meurt pendant ce délai, c'est le §brôle de façade§f qui s'affiche dans le message de mort, mais vous perdez §c2❤ permanents§f.",
-        "power": "Vous pouvez pousser un hurlement une fois dans la partie avec §b/ww hurler§f.",
-        "commands": "§b/ww fausser [Pseudo]§f pour fausser un rôle — §b/ww hurler§f pour hurler (1x).",
+        "commands": "§b/ww fausser [Pseudo]§f pour fausser un rôle",
         "aura": "Le §cLoup-Garou Faussaire§f a une aura initiale §7Neutre§f.",
         "falsify_command": "fausser",
-        "howl_command": "hurler",
         "perform": "Vous avez donné le rôle de façade §b&role&§f à §b&player&§f.",
         "already_use_on_player": "Vous faussez déjà le rôle de ce joueur.",
         "no_role_available": "Aucun rôle de façade disponible parmi les joueurs en vie.",
-        "lose_health": "Un joueur au rôle faussé est mort : vous perdez §c&number&❤ permanents§f.",
-        "howl_warn": "Un §cLoup-Garou§f hurle non loin...",
-        "howl_perform": "Vous avez hurlé. §b&number&§f Loup-Garou(s) à proximité.",
-        "howl_already_used": "Vous avez déjà utilisé votre hurlement."
+        "lose_health": "Un joueur au rôle faussé est mort : vous perdez §c&number&❤ permanents§f."
       },
       "vaudouiste": {
         "display": "Vaudouiste",
@@ -596,7 +572,7 @@
       },
       "naughty_little_wolf": {
         "display": "Vilain Petit Loup",
-        "effect": "Force et Speed (la nuit), Vision Nocturne. 2 coeurs d'absorption après chaque kill"
+        "effect": "Force 0.5 et Speed 0.5 (la nuit). 2 coeurs d'absorption après chaque kill"
       },
       "chatty_seer": {
         "extra_description": " Le message sera affiché dans le chat global.",
@@ -604,7 +580,6 @@
       },
       "infect_father_of_the_wolves": {
         "display": "Infect Père des Loups",
-        "items": "Deux Potions Splash de Soin",
         "power_available": "Vous pouvez §aencore§f utiliser votre pouvoir",
         "power_not_available": "Vous avez §cdéjà§f utilisé votre pouvoir",
         "description": "Vous corrompez les joueurs à moins de §b&distance& blocs§f (100% en §b&number&s§f seul, plus vite avec des Loups-Garous proches). Une fois dans la partie, vous pouvez infecter un joueur corrompu tué par un Loup-Garou via un message cliquable (5 sec). Il ressuscite avec ses pouvoirs et rejoint le camp des Loups-Garous. Vous pouvez hurler une fois par partie via §b/ww hurler§r.",
@@ -623,7 +598,6 @@
       "seer": {
         "display": "Voyante",
         "items": "4 Obsidiennes et 4 Bibliothèques",
-        "effect": "Vision Nocturne",
         "disable": "Vous avez espionné un Villageois la dernière fois. Votre pouvoir sera réactivé pour le prochain cycle",
         "description": "Une fois par épisode, vous pouvez utiliser §b/ww voir§r [Pseudo] pour obtenir deux rôles : celui du joueur ainsi qu'un autre rôle présent dans la composition. Vous obtenez au moins 1 rôle du village à chaque fois.",
         "see_camp_message": "Découvrez les rôles d'un joueur §b/ww voir§r vous avez §b&timer&",
@@ -656,7 +630,6 @@
       "oracle": {
         "display": "Oracle",
         "description": "Vous pouvez connaître l'aura d'un joueur de votre choix, à partir du jour §b&number&§f.",
-        "effect": "Vision nocturne",
         "command": "oracle",
         "perform": "Découvrez l'aura d'un joueur avec §b/ww oracle§r vous avez §b&timer&",
         "message": "L'aura de §b&player&§r est §b&aura&",
@@ -673,7 +646,6 @@
           "fall_reduction": "Réduction des dégâts de chute (§b&number&§f%)",
           "protector_every_other_day": "Salvateur tous les deux jours"
         },
-        "items": "Trois Potions Splash de Soin",
         "description": "Une fois par épisode, vous pouvez protéger un joueur jusqu'à la fin de l'épisode courant via §b/ww proteger§r [Pseudo]. Le joueur protégé obtient l'effet Resistance I ainsi qu'une réduction des dégâts de chute de 50%. Le joueur protégé n'est pas informé de cette protection.",
         "protection_message": "Protégez un joueur pour la journée §b/ww proteger§r vous avez §b&timer&",
         "protection_perform": "Vous venez de protéger §b&player&",
@@ -684,12 +656,12 @@
       },
       "guard": {
         "display": "Garde",
-        "description": "Vous pouvez protéger chaque joueur une seule fois dans la partie pendant 10 minutes via §b/ww garder§r [Pseudo]. Vous ne pouvez pas vous protéger vous-même. Si le joueur protégé est tué par un Loup-Garou, il ressuscitera. Cependant, vous perdrez votre pouvoir et bénéficierez de Resistance pendant 20 minutes. Votre aura devient Obscure si vous sauvez un joueur.",
+        "description": "Vous pouvez protéger chaque joueur une seule fois dans la partie pendant 10 minutes via §b/ww garder§r [Pseudo]. Vous ne pouvez pas vous protéger vous-même. Si le joueur protégé est tué par un Loup-Garou, il ressuscitera. Cependant, vous perdrez votre pouvoir et bénéficierez de Resistance 0.5 pendant 20 minutes. Votre aura devient Obscure si vous sauvez un joueur.",
         "command": "garder",
         "perform": "Vous venez de protéger §b&player&",
         "protected": "Le garde vient de vous protéger, si vous vous faites tuer par un §aLoup-Garou§f vous ressusciterez",
         "protect": "Le garde vous avait protégé, de ce fait vous ressuscitez",
-        "resurrection": "La personne que vous avez protégé vient de ressusciter. Vous n'avez plus de pouvoirs, mais vous obtenez Resistance pendant 20 minutes et votre aura devient Obscure",
+        "resurrection": "La personne que vous avez protégé vient de ressusciter. Vous n'avez plus de pouvoirs, mais vous obtenez Resistance 0.5 pendant 20 minutes et votre aura devient Obscure",
         "message": "Protégez un joueur §b/ww garder§r vous avez §b&timer&",
         "aura": "Se faire protéger par le §bGarde§f donne une aura §bLumineuse"
       },
@@ -707,14 +679,10 @@
       },
       "avenger_werewolf": {
         "display": "Loup-Garou Vengeur",
-        "power": "7 cœurs au départ. Lorsque un Loup-Garou enregistré meurt, vous gagnez 1 cœur permanent supplémentaire, puis 0.5 coeurs après 12 coeurs.",
-        "description": "Lorsque vous croisez d'autres Loup-Garou à moins de §b&number&§f blocs, ceux-ci sont enregistrés.",
-        "add": "§b&player&§f a été enregistré",
-        "remove": "§b&player&§f était dans votre liste d'enregistrement, vous récupérez un coeur permanent supplémentaire",
-        "configurations": {
-          "distance": "Champ d'action du Loup-Garou Vengeur §b&number&"
-        },
-        "aura": "Quand le §cLoup-Garou Vengeur§f atteint 10 ♥, son aura devient Obscure"
+        "power": "1 coeur permanent par Loup-Garou mort, puis 0.5 coeur une fois à 12 coeurs.",
+        "description": "Vous commencez avec 7 coeurs et gagnez un coeur permanent chaque fois qu'un membre du camp des Loups-Garous meurt",
+        "remove": "§b&player&§f était un Loup-Garou, vous gagnez de la vie permanente",
+        "aura": "Quand le §cLoup-Garou Vengeur§f dépasse 10 ♥, son aura devient Obscure"
       },
       "white_werewolf": {
         "display": "Loup-Garou Blanc",
@@ -728,7 +696,7 @@
         "display": "Cupidon",
         "lover": "§bCouple§f : &lovers&\n",
         "none": "§cAucun§f",
-        "items": "Un Livre Puissance II, Frappe I, 64 flèches, 3 fils",
+        "items": "Un livre Frappe I, 64 flèches, 3 fils",
         "description": "Vous devez gagner avec votre couple puis avec le Village.",
         "lover_designation_message": "Vous devez désigner un Couple, §b/ww couple§r, vous avez §b&timer&",
         "designation_perform": "Votre couple associé est §b&player1&§r et §b&player2&",
@@ -764,17 +732,16 @@
       },
       "mischievous_werewolf": {
         "display": "Loup-Garou Perfide",
-        "items": "5 Tnt",
         "effect": "Invisibilité et Force en enlevant votre armure la nuit",
         "description": "Lorsque vous êtes invisible, vous laissez des particules rouges derrière vous qui sont visibles par les §bPetites Filles§f. Inversement vous pouvez les repérer par leurs particules bleues."
       },
       "elder": {
         "display": "Ancien",
-        "effect": "Résistance avant de ressusciter",
+        "effect": "Résistance 0.5 avant de ressusciter",
         "available": "Vous avez §aencore§f votre seconde Vie.",
         "not_available": "Vous n'avez §cplus§f votre seconde Vie.",
-        "description": "Si un Loup-Garou vous tue, vous ressuscitez mais perdez votre §bRésistance§f. Si c’est un Villageois qui vous tue, il perdra son pouvoir et cinq coeurs.",
-        "info_villager": "Vous venez de tuer l'Ancien, vous perdez 5 coeurs et votre pouvoir"
+        "description": "Si un Loup-Garou vous tue, vous ressuscitez mais perdez votre §bRésistance§f. Si c’est un Villageois qui vous tue, il perdra son pouvoir.",
+        "info_villager": "Vous venez de tuer l'Ancien, vous perdez votre pouvoir"
       },
       "flute_player": {
         "display": "Joueur de Flûte",
@@ -790,7 +757,7 @@
         "find_flute": "§b&player&§f a découvert votre §bflûte§f, elle n'agit plus sur lui",
         "hit_progress": "Vos coups accélèrent le charme de §b&player&§f (+10%).",
         "fluted_notify": "Vous avez reçu une §bflûte§f sans le savoir. Tant qu'elle est sur vous, vous charmez les joueurs autour de vous §bà votre insu§f. Vous ne pouvez pas vous en débarrasser.",
-        "effect": "Avantages selon le nombre de joueurs charmés : §b3§f → +2❤ permanents ; §b6§f → Force 0.5 ; §b9§f → Force I et Speed ; §b12§f → +1❤ permanent et Speed ; §btous les joueurs§f (min 6) → Résistance I.",
+        "effect": "Avantages selon le nombre de joueurs charmés : §b3§f → +2❤ permanents ; §b6§f → Force 0.5 ; §b9§f → Force I et Speed 0.5 ; §b12§f → +1❤ permanent et Speed ; §btous les joueurs§f (min 6) → Résistance I.",
         "day": "Vous pouvez de nouveau donner une flûte à quelqu'un (stock actuel §b&number&§f)",
         "craft": "Vous venez de fabriquer une nouvelle flûte (§f&number&§f flûte(s) en stock), effectuez un clic droit sur un joueur pour lui donner sans éveiller ses soupcons. Il charmera les personnes autour de lui tant qu'il ne remarque pas la flûte dans son inventaire",
         "perform": "Vous venez de réaliser §bvotre flûte§f, vous commencez à charmer les personnes à §b&number&§f blocks de vous",
@@ -844,7 +811,6 @@
         "display": "Astronome",
         "description": "Une fois par nuit, vous pouvez créer une trajectoire infinie entre vous et un joueur aléatoire présent dans la partie (se trouvant à plus de 20 blocs de lui) qui n'appartient pas au camp du Village. \nLa trajectoire entre le joueur et l'Astronome dure 2 minutes et ne s'actualise pas si le joueur se déplace. ",
         "command_description": "§b/ww telescope",
-        "effect": "Vision Nocturne",
         "tracking_perform": "Vous commencez à pister un joueur §cqui n'est pas Villageois§f pour 2 minutes",
         "command": "telescope",
         "aura": "l'Astronome a une aura §2Lumineuse§f la nuit et §1Obscure§f le jour"
@@ -904,7 +870,7 @@
       "fearful_werewolf": {
         "display": "Loup-Garou Craintif",
         "description": "Vos effets dépendent du nombre de Loups-Garous présents à §b&number&§f blocs de vous (y compris vous-même). Vous ne pouvez que voter blanc et votre mort ne produit aucun message : vous ne pouvez ni être ressuscité par la Sorcière, ni infecté par l'Infect Père des Loups. Vous ne pouvez pas hurler.",
-        "effects": "+ de 4 LG : Faiblesse ; 2 LG ou moins : Résistance le jour, Force la nuit ; Seul : Vitesse",
+        "effects": "+ de 4 LG : Faiblesse ; 2 LG ou moins : Résistance le jour, Force la nuit ; Seul : Vitesse 0.5",
         "configurations": {
           "distance": "Champ d'action du Loup-Garou Craintif §b&number&"
         }
@@ -912,7 +878,7 @@
       "hermit": {
         "display": "Ermite",
         "description": "Vos pouvoirs évoluent selon le nombre de joueurs présents à §b&number&§f blocs de vous (y compris vous-même). Vous ne pouvez que voter blanc et votre mort ne produit aucun message : vous ne pouvez ni être ressuscité par la Sorcière, ni infecté par l'Infect Père des Loups.",
-        "effects": "5 joueurs ou + : Faiblesse ; 4 joueurs ou - : Force I le jour, Résistance I la nuit ; Seul : Vitesse",
+        "effects": "5 joueurs ou + : Faiblesse ; 4 joueurs ou - : Force I le jour, Résistance I la nuit ; Seul : Vitesse 0.5",
         "configurations": {
           "distance": "Champ d'action de l'Ermite §b&number&"
         }
@@ -925,7 +891,7 @@
       },
       "will_o_the_wisp": {
         "display": "Feu Follet",
-        "description": "Invisible : vous pouvez voir les particules bleues de la petite fille et rouges du loup perfide. Au début de la nuit, vous recevez le rôle d'un joueur situé à moins de §b&number&§f blocs de vous",
+        "description": "Invisible : vous pouvez voir les particules bleues de la petite fille et rouges du loup perfide. Une fois par nuit, faites un clic droit sur un joueur en étant invisible pour connaître son rôle",
         "effects": "Invisibilité et 4 coeurs d'absorption en retirant son armure",
         "command_incendiary": "folie",
         "feather": "Pouvoir : Vous pouvez vous téléporter de &number& blocs toutes les §b&timer&§f en faisant clique droit sur une plume\n",
@@ -933,7 +899,7 @@
         "perform_madness": "Vous venez de déclencher votre folie incendiaire. Elle vous procure Vitesse I pendant §b&timer& et mets en feu les joueurs que vous tapez ",
         "colldown_end": "Vous pouvez de nouveau déclencher votre folie incendiaire avec §b/ww folie",
         "colldown_end_tp": "Vous pouvez de nouveau vous téléporter avec votre plume",
-        "role_reveal": "Un joueur situé à moins de §b&number&§f blocs est §b&role&",
+        "role_reveal": "§b&player&§f est §b&role&",
         "wait_cooldown_tp": "Vous devez attendre la fin du cooldown",
         "configurations": {
           "distance": "Champ d'action du Feu Follet §b&number&",
@@ -987,7 +953,7 @@
         "display": "Serviteur",
         "message": "Votre maître aujourd'hui est §b&player&§f\n",
         "description": "Vous avez un Maître choisi aléatoirement chaque matin. Si il vous tue, vous ressuscitez.\nLes Maîtres n'ont aucune information",
-        "effects": "Force I, si votre maître est à moins de &number& blocs de vous",
+        "effects": "Force 0.5, si votre maître est à moins de &number& blocs de vous",
         "effects_death": "Faiblesse I, si votre maître est à moins de &number& blocs de vous",
         "resurrection": "Votre maître &player& vous a tué, il devient définitif et vous donne Faiblesse I à &number& blocs de vous",
         "configurations": {
@@ -1093,11 +1059,11 @@
         "description": "A chaque fois que vous tuez un loup, les dégâts que vous infligez aux Loups sont définitivement augmentés",
         "effect": "&number& force contre les loups",
         "description_shoot": "A votre mort, vous pouvez tirer sur un joueur de votre choix autre que votre tueur",
-        "items": "3 fils, 64 flèches, un livre power III",
+        "items": "64 flèches, un livre power IV",
         "command": "tirer",
-        "perform": "Vous pouvez tirer sur un joueur autre que votre tueur pour lui faire perdre 5 coeurs avec §b/ww tirer§r. Vous avez 30 seconds",
+        "perform": "Vous pouvez tirer sur un joueur autre que votre tueur pour lui faire perdre 6 coeurs (il lui en restera au moins 1) avec §b/ww tirer§r. Vous avez 30 secondes",
         "invalid_target": "Vous ne pouvez pas tirer sur cette cible",
-        "success": "Le chasseur a tiré sur &target&. Il perd 5 coeurs.",
+        "success": "Le chasseur a tiré sur &target&. Il perd 6 coeurs.",
         "werewolf_slain": "Vous avez tué un loup; vous infligez désormais plus de dégâts aux loups.",
         "configurations": {
           "can_shoot": "Chasseur peut tirer après sa mort",
@@ -1110,16 +1076,16 @@
       },
       "thug": {
         "display": "Voyou",
-        "description": "Chaque jour, vous pouvez masquer le §bnametag§f d'un joueur, vous obtenez la moitié des pommes d'or si vous êtes à moins de §b&number&§f blocs du cadavre",
+        "description": "Vous pouvez masquer le §bnametag§f de chaque joueur une fois, pendant 10 minutes. Vous obtenez la moitié des pommes d'or d'un mort si vous êtes à moins de §b&number&§f blocs du cadavre",
         "power": "§b&number&%§f de chance que votre rôle s'affiche si vous tuez un §bjoueur",
         "command_message": "Vous pouvez masquer le §bnametag§f d'un joueur, faites §b/ww masquer",
-        "effect": "§bRésistance§f après votre premier meurtre, un coeur permanent supplémentaire par joueur tué ayant fait un meurtre",
+        "effect": "Après votre premier meurtre, §bRésistance§f selon le nombre de joueurs tués par votre victime (4 ou + : 1.25 ; 3 : I ; 2 : 0.75 ; 1 ou - : 0.5). Un coeur permanent par joueur tué ayant lui-même tué",
         "death_message": "Le §bVoyou§f a tué &player& qui était &role&",
         "new_heart": "Vous gagnez un coeur permanent supplémentaire suite au meurtre de &player&, qui avait déjà tué quelqu'un",
-        "resistance": "Vous recevez résistance suite à votre premier meurtre",
+        "resistance": "Vous recevez Résistance §b&number&§f suite à votre premier meurtre",
         "get_apple": "Vous trouvez §b&number&§f pommes d'or sur le cadavre de §b&player&§f, la probabilité que votre prochain meurtre affiche votre rôle augmente de §b10%§f à &number1&%",
         "perform": "Vous venez de masquer le nametag de §b&player&",
-        "alert": "Le §bVoyou§f vient de masquer votre nametag jusqu'au prochain matin",
+        "alert": "Le §bVoyou§f vient de masquer votre nametag pour 10 minutes",
         "command": "masquer",
         "configurations": {
           "distance": "Champ d'action du Voyou §b&number&"
@@ -1139,14 +1105,14 @@
       },
       "necromancer": {
         "description": "Vous marquez tous les joueurs proches de vous dans un rayon de §b&number&§f blocs pendant 5 minutes (avec §6☠§f en suffix). Une fois dans la partie, lorsque un joueur marqué meurt, le joueur mort ressuscite en tant que mort-vivant et vous lui volez de la vie progressivement",
-        "power_enable": "Progression prochain coeur : §b&number&§f / 600",
+        "power_enable": "Progression prochain coeur : §b&number&§f / &number1&",
         "display": "Nécromancien",
         "perform": "Vous venez de ressusciter §b&player&§f grâce à votre pouvoir",
         "new_victim": "Votre victime est maintenant &player&",
         "necromancer_steal": "Le Nécromancien vous vole un coeur permanent",
         "steal": "Vous récuperez un coeur permanent supplémentaire sur §b&player&",
         "resurrection": "Vous venez d'être ressuscité par un §bNécromancien§f",
-        "progress": "§fVol de coeur : (§b&number&§f / 600)",
+        "progress": "§fVol de coeur : (§b&number&§f / &number1&)",
         "pve": "Votre mort vivant est mort §aPVE§f, vous récuperez votre pouvoir",
         "mark": "§6☠§f",
         "configurations": {
@@ -1217,10 +1183,10 @@
       },
       "interpreter": {
         "display": "Interprête",
-        "description": "Vous disposez d’une liste de 3 rôles du Village qui ne font pas partie de la composition",
-        "power": "Une fois dans la partie et pendant un jour, vous pouvez incarner l'un des rôles suivants : §b&roles&",
+        "description": "Vous disposez d’une liste de 4 rôles du Village qui ne font pas partie de la composition : un à informations majeures, un à informations mineures et deux autres",
+        "power": "Avant chaque épisode, vous pouvez choisir d'incarner l'un de ces rôles pendant tout l'épisode : §b&roles&§f. Il faut attendre 2 épisodes avant de reprendre le même, que vous retrouvez comme vous l'aviez laissé",
         "click": "Cliquez ici pour devenir §b&role&, vous pouvez cliquer jusqu'au matin",
-        "perform": "Vous devenez §b&role&§f pendant un jour",
+        "perform": "Vous devenez §b&role&§f pendant cet épisode",
         "command": "changerole",
         "end": "Vous redevenez §bInterprête",
         "configurations": {
@@ -1363,17 +1329,22 @@
         "disable_target": "Vos compétences ont été désactivés. Vous perdez vos effets et pouvoirs définitivement"
       },
       "silencer_werewolf": {
-        "display": "Loup Muselant",
-        "description": "Une fois par nuit, tant qu'il reste plus de villageois que de loups, vous pouvez tentez de deviner le role d'un villageois. Si vous réussissez, il perdra ses pouvoirs. Si vous vous trompez, vous ne pourrez plus utiliser cette commande jusqu'à la fin de la partie",
-        "desc_command": "/ww deviner joueur",
-        "guess_success": "Vous avez deviné le role de &player&. Il perd ses pouvoirs",
-        "guess_fail": "Vous vous êtes trompé de rôle. Vous ne pouvez désormais plus utiliser cette commande",
-        "disable_target": "Le Loup muselant a trouvé votre role et a désactivé vos pouvoirs jusqu'à la fin de la game",
-        "power": "Vous pouvez à nouveau utiliser votre pouvoir",
-        "more_wolves": "Il y a moins de villageois que de loups. Vous ne pouvez pas utiliser votre pouvoir",
+        "display": "Loup-Garou Museleur",
+        "description": "Une fois par épisode, vous pouvez cibler un joueur. Restez 5 minutes à moins de §b&number&§f blocs de lui avant la fin de l'épisode pour le réduire au silence pendant tout l'épisode suivant. Chaque autre Loup-Garou proche de la cible accélère le muselage. Si la cible n'est pas un Villageois, elle apprend votre identité. Les autres Loups-Garous connaissent votre cible.",
+        "desc_command": "/ww museler [Pseudo]",
+        "disable_target": "Le §cLoup-Garou Museleur§f vous a muselé : vos pouvoirs sont désactivés pendant cet épisode",
+        "power": "Vous pouvez cibler un joueur à museler avec §b/ww museler§f",
         "configurations": {
-          "silencer_werewolf_every_other_day": "Loup Muselant tous les deux jours"
-        }
+          "silencer_werewolf_every_other_day": "Loup-Garou Museleur tous les deux jours",
+          "distance": "Champ d'action du Museleur (§b&number&§f blocs)"
+        },
+        "command": "museler",
+        "perform": "Vous ciblez §b&player&§f. Restez près de lui pendant 5 minutes pour le museler",
+        "wolves_notified": "Le §cLoup-Garou Museleur§f cible §b&player&§f. Rester près de ce joueur accélère le muselage",
+        "success": "Vous avez muselé §b&player&§f : il sera réduit au silence pendant tout le prochain épisode",
+        "progress": "§fMuselage de §b&player&§f : §b&number&%",
+        "reveal_identity": "Le §cLoup-Garou Museleur§f est §b&player&",
+        "silence_end": "Vous retrouvez la parole : vos pouvoirs sont de nouveau actifs"
       },
       "bloodthirsty_werewolf": {
         "display": "Loup Sanguinaire",
@@ -1403,13 +1374,15 @@
       "scape_goat": {
         "display": "Bouc émissaire",
         "urn_tie": "Égalité au vote entre §b&players&§f : vous devenez la victime du vote.",
-        "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous recevez §b1§f pomme en or et obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
+        "description": "Vous devez choisir le joueur qui sera désigné lorsqu'une égalité survient sans quoi vous serez désigné à sa place. Dans les cas où il n'y a pas d'égalité, vous obtiendrez le rôle d'un joueur en vie aléatoire que n'est §4PAS§f le joueur désigné par les votes.",
         "select": "§l§bCliquez§f§r ici pour votez pour §b&player&§f",
         "command_name": "scape_command",
         "multi_vote_equality": "Des personnes ont le même nombre de votes, c'est à vous de trancher :",
-        "vote_no_equality": "Le vote a été clair, vous n'aurez pas à trancher.\nVous recever §b1§f pomme d'or et l'information suivante : \n le joueur désigné par le vote n'est §cpas§f §b&role&",
-        "vote_no_result": "Aucun joueur n'a été voté plus d'une fois, vous n'aurez pas à trancher. Vous recevez §b1§f pomme d'or.",
-        "perform": "Vous avez tranché pour §b&player&"
+        "vote_no_equality": "Le vote a été clair, vous n'aurez pas à trancher.\nVous recevez l'information suivante : \n le joueur désigné par le vote n'est §cpas§f §b&role&",
+        "vote_no_result": "Aucun joueur n'a été voté plus d'une fois, vous n'aurez pas à trancher.",
+        "perform": "Vous avez tranché pour §b&player&",
+        "voters": "Ces joueurs ont voté contre vous : §b&players&",
+        "no_voters": "Aucun joueur n'a voté contre vous"
       },
       "bohemian": {
         "display": "Bohémienne",
@@ -1511,10 +1484,10 @@
       },
       "pyromane": {
         "display": "Pyromane",
-        "description": "Vous devez gagner seul. Vous pouvez recouvrir d'essence 2 joueurs croisés via §b/ww recouvrir§r [Pseudo1] [Pseudo2] (1x/&timer&). Les joueurs visés en sont notifiés. Vous pouvez enflammer tous les joueurs recouverts via §b/ww enflammer§r (1x/épisode). Les joueurs enflammés ne sont plus recouverts, perdent §c&number&♥§f permanents pendant &timer1&, et ont Resistance -0.5 face à vous (permanent, +0.25 par brûlure subséquente, minimum -1.5). Vous pouvez condamner un bâtiment via §b/ww condamner§r (1x/épisode, doit être dans un bâtiment). Le bâtiment s'enflamme en &timer2&-&timer3& pendant &timer4&. Tout joueur s'approchant du bâtiment en flammes est recouvert d'essence. Après l'incendie, la capacité de l'urne (si bureau de vote) est divisée par 2. Vous pouvez appliquer Sharpness IV sur votre épée.",
+        "description": "Vous devez gagner seul. Vous pouvez recouvrir d'essence 2 joueurs croisés via §b/ww recouvrir§r [Pseudo1] [Pseudo2] (1x/&timer&). Les joueurs visés en sont notifiés. Vous pouvez enflammer tous les joueurs recouverts via §b/ww enflammer§r (1x/épisode). Les joueurs enflammés ne sont plus recouverts, perdent §c&number&♥§f permanents pendant &timer1&, et ont Resistance -0.75 face à vous (permanent, -0.25 par brûlure suivante, minimum -1.5). Vous pouvez piéger le bâtiment où vous vous trouvez via §b/ww pieger§r (1x/épisode), pendant &timer2&. Il s'enflamme dès qu'un joueur y entre et devient inutilisable. Tout joueur qui s'en approche est recouvert d'essence. Après l'incendie, la capacité de l'urne (si bureau de vote) est divisée par 2. Vous pouvez appliquer Sharpness IV sur votre épée.",
         "cover_command": "recouvrir",
         "ignite_command": "enflammer",
-        "burn_command": "condamner",
+        "burn_command": "pieger",
         "cooldown": "Vous devez attendre §b&number&§f minute(s) avant de pouvoir recouvrir à nouveau",
         "same_target": "Vous devez viser deux joueurs différents",
         "not_met": "Vous devez avoir croisé ces joueurs",
@@ -1523,18 +1496,17 @@
         "no_essence": "Aucun joueur n'est recouvert d'essence",
         "ignited_perform": "Vous avez enflammé §b&number&§f joueur(s) recouvert(s) d'essence",
         "ignited_target": "§b&player&§f vous a enflammé ! Vous perdez §c2♥§f pendant 10 minutes.",
-        "burn_pending": "Le bâtiment va s'enflammer dans quelques minutes...",
+        "burn_pending": "Le bâtiment est piégé pendant §b&timer&§f : il s'enflammera si un joueur y entre",
         "burn_start": "Le bâtiment est en flammes !",
         "burn_end": "L'incendie est terminé.",
         "covered_by_fire": "Vous vous approchez d'un bâtiment en flammes et êtes recouvert d'essence !",
         "fire_covered": "§b&player&§f s'est approché du bâtiment en flammes et a été recouvert d'essence.",
         "not_in_building": "Vous devez vous trouver dans un bâtiment",
-        "burn_used": "Vous avez déjà utilisé votre condamnation cet épisode",
+        "burn_used": "Un bâtiment est déjà piégé ou en flammes",
         "configurations": {
           "pyromane_every_other_day": "Pyromane tous les deux jours",
           "heart_loss": "Vie perdue à l'enflammement (§b&number&§f)",
           "fire_proximity": "Proximité du feu (§b&number&§f blocs)",
-          "building_proximity": "Proximité du bâtiment (§b&number&§f blocs)",
           "min_burn_resistance": "Résistance de brûlure min. (§b&number&§f%)",
           "burn_initial": "Résistance de brûlure initiale (§b&number&§f%)",
           "burn_increment": "Incrément de brûlure (§b&number&§f%)",
@@ -1543,14 +1515,13 @@
         "timers": {
           "cover_cooldown": "Cooldown recouvrement (§b&timer&§f)",
           "heart_loss_duration": "Durée de perte de vie (§b&timer&§f)",
-          "fire_duration": "Durée de l'incendie (§b&timer&§f)",
-          "ignition_delay_min": "Délai d'ignition min. (§b&timer&§f)",
-          "ignition_delay_max": "Délai d'ignition max. (§b&timer&§f)"
+          "fire_duration": "Durée du piège et de l'incendie (§b&timer&§f)"
         },
         "powers": {
           "ignite": "Embrasement",
-          "burn": "Condamnation"
-        }
+          "burn": "Piège"
+        },
+        "trap_expired": "Personne n'est entré dans le bâtiment piégé, le piège est terminé"
       },
       "alerter_werewolf": {
         "display": "Loup-Garou Alerteur",
@@ -1806,7 +1777,8 @@
       "innkeeper.meet": "Rencontre (aubergiste)",
       "innkeeper.speed": "Vitesse (aubergiste)",
       "track.astronomer": "Pistage (astronome)",
-      "random_events.vaccination": "Vaccination aléatoire"
+      "random_events.vaccination": "Vaccination aléatoire",
+      "silencer_muzzle": "Muselage d'un joueur"
     },
     "commands": {
       "admin": {
@@ -2456,7 +2428,10 @@
       },
       "honor": {
         "list_near_player": "Les joueurs à moins de §b80 blocs§f sont : §b&list&",
-        "spy_info": "Un joueur a eu une info sur votre §brôle§f"
+        "spy_info": "Un joueur a eu une info sur votre §brôle§f",
+        "spy_info_role": "Le rôle §b&role&§f vient d'obtenir une information sur votre rôle",
+        "villager_count": "Il reste §b&number&§f joueur(s) dans le camp du Village",
+        "werewolf_count": "Il reste §b&number&§f joueur(s) dans le camp des Loups-Garous"
       },
       "urn_vote": {
         "name": "Vote à urne",
@@ -2665,8 +2640,8 @@
       },
       "exposed": {
         "name": "Exposed",
-        "message": "[§5Exposed§r] Le rôle de §b&player&§f se trouve dans la liste suivante §b&role1&, §f&role2& et §b&role3&",
-        "description": "Deux fois dans la partie \n(L'événement peut se déclencher pendant une période de §b&period&§f à partir de §b&timer_start_1&§f après les rôles \npuis une deuxième fois §b&timer_start_2&§f après le premier), \nun joueur choisi aléatoirement voit son pseudo \naffiché dans le chat à côté de 3 rôles\ntoujours représentés dans la partie. \nParmi ces 3 rôles se trouvent : son rôle, un rôle d’un camp différent, \nun rôle aléatoire parmi tous les autres.\nUn joueur ne peut pas être exposé deux fois dans la même partie.",
+        "message": "[§5Exposed§r] Le rôle de §b&player&§f se trouve dans la liste suivante : §b&roles&",
+        "description": "Deux fois dans la partie \n(L'événement peut se déclencher pendant une période de §b&period&§f à partir de §b&timer_start_1&§f après les rôles \npuis une deuxième fois §b&timer_start_2&§f après le premier), \nun joueur choisi aléatoirement voit son pseudo \naffiché dans le chat à côté de 4 rôles\ntoujours représentés dans la partie. \nParmi ces 4 rôles se trouvent : son rôle, un rôle d’un camp différent, \ndeux rôles aléatoires parmi tous les autres, \ndont au moins 2 rôles Villageois en tout.\nUn joueur ne peut pas être exposé deux fois dans la même partie.",
         "timer_start_1": "Début du déclenchement 1 (§b&timer&§f)",
         "timer_start_2": "Début du déclenchement 2 (§b&timer&§f)",
         "period": "Période de déclenchement de l'event (§b&timer&§f)"
@@ -2779,7 +2754,7 @@
       },
       "love_at_first_sight": {
         "name": "Coup de foudre",
-        "description": "Le couple associé au Cupidon devient un couple amnésique"
+        "description": "Les Amoureux ne se découvrent qu'en passant \nà moins de 40 blocs l'un de l'autre. \nSi l'un meurt sans avoir rencontré l'autre, le second survit."
       },
       "cupid_indecisive": {
         "name": "Cupidon Indécis",
@@ -2803,7 +2778,7 @@
         "command": "assemblee",
         "announce": "§5Assemblée nocturne§r ! Vous avez §b1 minute§r pour cibler un joueur avec §b/ww assemblee [Pseudo]§r. Les votants perdent §c-1 Honneur§r mais obtiennent la direction du joueur le plus ciblé. Les non-votants gagnent §a+1 Honneur§r.",
         "vote_perform": "Vous avez voté pour cibler §b&player&§r.",
-        "voted": "Vous avez participé à l'assemblée. §c-1 Honneur§r. Une flèche vous indique la direction du joueur le plus ciblé.",
+        "voted": "Vous avez participé à l'assemblée. §c-1 Honneur§r. Des particules et une flèche vous indiquent la direction du joueur le plus ciblé.",
         "not_voted": "Vous n'avez pas participé à l'assemblée. §a+1 Honneur§r.",
         "targeted": "§cVous avez été ciblé par l'assemblée nocturne des Loups-Garous.§r Vous subissez §cWeakness I§r jusqu'à la fin de l'épisode.",
         "not_active": "Aucune assemblée nocturne n'est en cours."
@@ -2914,7 +2889,7 @@
       "no": "Non",
       "yes": "Oui",
       "description_message": "&description&",
-      "werewolf": "Force (la nuit), Vision Nocturne. 1 minute de Vitesse et 2 coeur d'absorption après chaque kill"
+      "werewolf": "Force (la nuit). 1 minute de Vitesse et 2 coeur d'absorption après chaque kill"
     },
     "statistics": {
       "message": "Découvrez le récapitulatif de la partie précédente en §bCliquant ici"

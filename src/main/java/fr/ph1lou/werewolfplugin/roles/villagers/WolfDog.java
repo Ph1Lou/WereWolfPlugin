@@ -95,7 +95,8 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
             return;
         }
 
-        event.setCancelled(this.transformed && !super.isWereWolf());
+        // Spec (Chat des Loups) : ni lecture ni écriture, sauf s'il est infecté
+        event.setCancelled(!super.isWereWolf());
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -124,7 +125,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
 
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
-        event.setCanSpeak(!this.transformed || super.isWereWolf());
+        event.setCanSpeak(super.isWereWolf());
     }
 
 

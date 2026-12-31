@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-
 import fr.ph1lou.werewolfapi.annotations.*;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -88,7 +87,6 @@ public class Witch extends RoleImpl implements IPowers {
                         Formatter.format("&death&", game.translate(hasPower(POWER_DEATH)
                                 ? "werewolf.roles.witch.potion_available"
                                 : "werewolf.roles.witch.potion_used"))))
-                .setItems(game.translate("werewolf.roles.witch.items"))
                 .addExtraLines(game.translate(game.getConfig().isConfigActive(ConfigBase.WITCH_AUTO_RESURRECTION)
                         ? "werewolf.roles.witch.himself"
                         : "werewolf.roles.witch.not_himself"))

@@ -16,7 +16,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.Register;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -32,7 +31,7 @@ import java.util.stream.Collectors;
         timers = {
                 @Timer(key = WolfFleas.TIMER_START, defaultValue = 50 * 60, meetUpValue = 10 * 60, step = 30),
                 @Timer(key = WolfFleas.PERIOD, defaultValue = 100 * 60, meetUpValue = 40 * 60, step = 30),
-                @Timer(key = WolfFleas.DURATION, defaultValue = 3 * 60, meetUpValue = 3 * 60, step = 10) })
+                @Timer(key = WolfFleas.DURATION, defaultValue = 5 * 60, meetUpValue = 3 * 60, step = 10) })
 public class WolfFleas extends ListenerWerewolf {
     public static final String TIMER_START = "werewolf.random_events.wolf_fleas.timer_start";
     public static final String PERIOD = "werewolf.random_events.wolf_fleas.period";

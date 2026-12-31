@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -30,7 +31,9 @@ import java.util.*;
 public class NightAssembly extends ListenerWerewolf {
 
     private static final int ASSEMBLY_DURATION = 60;
-    private static final int MIN_EPISODE = 3;
+    /** Première nuit de l'épisode 3 : un épisode dure deux jours. */
+    private static final int MIN_NIGHT = 5;
+    private static final int MIN_NIGHT_MEET_UP = 3;
 
     private boolean triggered = false;
     private boolean assemblyActive = false;
@@ -52,16 +55,10 @@ public class NightAssembly extends ListenerWerewolf {
     public void onNight(NightEvent event) {
         WereWolfAPI game = this.getGame();
 
-        if (weaknessTarget != null) {
-            if (weaknessTarget.isState(StatePlayer.ALIVE)) {
-                weaknessTarget.addPotionModifier(
-                        PotionModifier.remove(UniversalPotionEffectType.WEAKNESS, EventBase.NIGHT_ASSEMBLY, 0));
-            }
-            weaknessTarget = null;
-        }
-
         if (triggered) return;
-        if (event.getNumber() < MIN_EPISODE) return;
+        if (event.getNumber() < (game.getConfig().isMeetUp() ? MIN_NIGHT_MEET_UP : MIN_NIGHT)) return;
+        // Un épisode commence un jour impair : seule sa première nuit compte
+        if (event.getNumber() % 2 == 0) return;
 
         if (game.getRandom().nextBoolean()) {
             startAssembly();
@@ -130,6 +127,7 @@ public class NightAssembly extends ListenerWerewolf {
             if (!wolf.getRole().isWereWolf()) continue;
 
             if (voters.contains(wolf.getUUID())) {
+                showParticleLine(wolf);
                 wolf.modifyHonor(-1);
                 wolf.sendMessageWithKey(Prefix.YELLOW, "werewolf.random_events.night_assembly.voted");
             } else {
@@ -143,8 +141,28 @@ public class NightAssembly extends ListenerWerewolf {
         }
     }
 
+    private void showParticleLine(IPlayerWW wolf) {
+        Player player = Bukkit.getPlayer(wolf.getUUID());
+        if (player == null || mostTargeted == null) return;
+        Location location = player.getLocation();
+        Location target = mostTargeted.getLocation();
+        if (location.getWorld() != target.getWorld()) return;
+        Utils.sendParticleArrow(location, player, Utils.getAngle(location, target),
+                (int) Math.min(800, location.distance(target)));
+    }
+
     @EventHandler
     public void onDay(DayEvent event) {
+
+        // La faiblesse dure jusqu'à la fin de l'épisode, donc jusqu'au jour suivant
+        if (weaknessTarget != null) {
+            if (weaknessTarget.isState(StatePlayer.ALIVE)) {
+                weaknessTarget.addPotionModifier(
+                        PotionModifier.remove(UniversalPotionEffectType.WEAKNESS, EventBase.NIGHT_ASSEMBLY, 0));
+            }
+            weaknessTarget = null;
+        }
+
         cancelAssemblyTask();
         assemblyActive = false;
         arrowActive = false;

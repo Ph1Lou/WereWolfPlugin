@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
         attribute = RoleAttribute.VILLAGER)
 public class Raven extends RoleImpl {
 
-    /** Weakness I duration applied on the last urn-vote session (ticks). */
+    /** Durée de Faiblesse I sur le joueur visé, en ticks (la spec ne la précise pas). */
     private static final int WEAKNESS_DURATION = 10 * 60 * 20;
 
     /** Index of the last urn-vote session (UrnVote1/2/3StartEvent => 3 sessions). */
@@ -66,48 +66,40 @@ public class Raven extends RoleImpl {
     }
 
     /**
-     * Remember the target the Raven voted for during the current urn-vote session
-     * (remote vote via {@code /lg vote} or any other cast path).
+     * Le joueur contre lequel le Corbeau vote subit Faiblesse I (à distance ou dans une urne).
      */
     @EventHandler
     public void onUrnVoteCast(UrnVoteCastEvent event) {
 
         if (event.isBlank()) return;
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
+        if (!isAbilityEnabled()) return;
 
         this.ravenVote = event.getTargetWW();
+
+        this.ravenVote.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WEAKNESS,
+                WEAKNESS_DURATION, 0, this.getKey()));
+        this.ravenVote.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.raven.weakness_applied");
     }
 
     /**
-     * When the player elected by the urn vote is the one the Raven voted for,
-     * apply the penalty:
-     * <ul>
-     *     <li>not the last session: the elected player's next ballot is discarded at tally;</li>
-     *     <li>last session of the game: the elected player gets Weakness I for 10 minutes instead.</li>
-     * </ul>
+     * Si le joueur désigné est celui que le Corbeau visait, son prochain bulletin n'est pas compté.
      */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onUrnVoteResult(UrnVoteResultEvent event) {
 
         if (event.isCancelled()) return;
 
-        IPlayerWW elected = this.ravenVote;
+        IPlayerWW target = this.ravenVote;
         this.ravenVote = null;
 
-        if (elected == null) return;
-        if (!elected.equals(event.getPlayerWW())) return;
+        if (target == null) return;
+        if (!target.equals(event.getPlayerWW())) return;
+        if (event.getSession() >= LAST_URN_SESSION) return;
 
-        if (event.getSession() >= LAST_URN_SESSION) {
-            elected.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WEAKNESS,
-                    WEAKNESS_DURATION, 0, this.getKey()));
-            elected.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.raven.weakness_applied");
-            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.raven.penalty_last_vote",
-                    Formatter.player(elected.getName()));
-        } else {
-            game.getBuildingsManager().getUrnVoteManager()
-                    .markBallotDiscarded(elected, event.getSession() + 1);
-            this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.raven.penalty_next_vote",
-                    Formatter.player(elected.getName()));
-        }
+        game.getBuildingsManager().getUrnVoteManager()
+                .markBallotDiscarded(target, event.getSession() + 1);
+        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.raven.penalty_next_vote",
+                Formatter.player(target.getName()));
     }
 }

@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
-
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -131,11 +130,9 @@ public class MischievousWereWolf extends RoleWereWolf implements IInvisible {
 
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.mischievous_werewolf.description"))
-                .setItems(game.translate("werewolf.roles.mischievous_werewolf.items"))
                 .setEffects(game.translate("werewolf.roles.mischievous_werewolf.effect"))
                 .build();
     }
-
 
     @Override
     public void recoverPower() {

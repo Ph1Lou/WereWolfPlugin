@@ -19,9 +19,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @RoleCommand(key = "werewolf.commands.player.guess.command",
-        roleKeys = {RoleBase.MASTERMIND,
-                RoleBase.SILENCER_WEREWOLF
-        },
+        roleKeys = RoleBase.MASTERMIND,
         argNumbers = 1,
         args = @Params(players = @PlayerArg(index = 0, states = {StatePlayer.ALIVE, StatePlayer.JUDGEMENT})))
 public class CommandGuess implements IParameterizedCommandRole {

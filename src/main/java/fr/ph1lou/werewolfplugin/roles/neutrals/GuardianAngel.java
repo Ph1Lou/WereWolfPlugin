@@ -13,7 +13,9 @@ import org.bukkit.Bukkit;
 
 @Role(key = RoleBase.GUARDIAN_ANGEL,
         category = Category.NEUTRAL,
-        attribute = RoleAttribute.NEUTRAL)
+        attribute = RoleAttribute.NEUTRAL,
+        sharpnessDiamondModifier = 1,
+        sharpnessIronModifier = 1)
 public class GuardianAngel extends Angel {
 
 
