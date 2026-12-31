@@ -90,7 +90,7 @@ public class ConfigurationLoader {
         if (!file.exists()) {
             config = new Configuration().setConfigurations(configurationMap);
         } else {
-            config = Serializer.deserialize(FileUtils_.loadContent(file))
+            config = Serializer.deserialize(file)
                     .setConfigurations(configurationMap);
         }
         game.setConfig(config);
@@ -114,6 +114,6 @@ public class ConfigurationLoader {
             return new StorageConfiguration();
         }
 
-        return Serializer.deserializeConfiguration(FileUtils_.loadContent(file));
+        return Serializer.deserializeConfiguration(file);
     }
 }

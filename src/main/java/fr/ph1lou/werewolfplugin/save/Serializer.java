@@ -7,13 +7,17 @@ import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfplugin.game.Configuration;
 import fr.ph1lou.werewolfplugin.game.StorageConfiguration;
+import org.apache.commons.io.FileUtils;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.logging.Level;
 
 public class Serializer {
 
+    private static final String UNREADABLE_FOLDER = "unreadable";
 
     public static Gson gson() {
         return new GsonBuilder()
@@ -35,26 +39,43 @@ public class Serializer {
         return gson().toJson(game);
     }
 
-    public static Configuration deserialize(String json) {
-        Configuration configuration = parse(json, Configuration.class);
+    public static Configuration deserialize(File file) {
+        Configuration configuration = parse(file, Configuration.class);
         return configuration == null ? new Configuration() : configuration;
     }
 
-    public static StorageConfiguration deserializeConfiguration(String json) {
-        StorageConfiguration configuration = parse(json, StorageConfiguration.class);
+    public static StorageConfiguration deserializeConfiguration(File file) {
+        StorageConfiguration configuration = parse(file, StorageConfiguration.class);
         return configuration == null ? new StorageConfiguration() : configuration;
     }
 
     /**
-     * Un fichier vide ou abîmé (arrêt pendant l'écriture) ne doit pas empêcher le plugin de démarrer.
+     * Un fichier vide ou abîmé (arrêt pendant l'écriture, erreur de saisie) ne doit pas empêcher le plugin de démarrer.
      */
     @Nullable
-    private static <T> T parse(String json, Class<T> type) {
+    private static <T> T parse(File file, Class<T> type) {
         try {
-            return gson().fromJson(json, type);
+            return gson().fromJson(FileUtils_.loadContent(file), type);
         } catch (JsonParseException e) {
-            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Unreadable configuration file, default values are used", e);
+            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Unreadable configuration file " + file
+                    + ", default values are used", e);
+            keepUnreadableFile(file);
             return null;
+        }
+    }
+
+    /**
+     * Le fichier sera réécrit au lancement de la partie : en garder une copie, hors du dossier des sauvegardes
+     * pour qu'elle n'apparaisse pas dans le menu. La date du fichier évite de le copier à chaque démarrage.
+     */
+    private static void keepUnreadableFile(File file) {
+        File copy = new File(file.getAbsoluteFile().getParentFile().getParentFile(), UNREADABLE_FOLDER
+                + File.separator + file.lastModified() + "-" + file.getName());
+        try {
+            FileUtils.copyFile(file, copy);
+            Bukkit.getLogger().warning("[WereWolfPlugin] The unreadable file is kept in " + copy);
+        } catch (IOException e) {
+            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to keep a copy of " + file, e);
         }
     }
 
