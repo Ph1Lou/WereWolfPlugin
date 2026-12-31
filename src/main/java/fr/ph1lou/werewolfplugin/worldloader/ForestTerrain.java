@@ -62,10 +62,15 @@ public class ForestTerrain {
         // Climat tempéré : ni désert, ni jungle, ni neige.
         scaleNoise(noises, "temperature", 0.25);
 
+        String version = Bukkit.getBukkitVersion();
+        if (version.startsWith("1.18-") || version.startsWith("1.18.1-")) {
+            return; // le registre des fonctions de densité n'existe pas encore : les rivières restent
+        }
         try {
             removeRivers(getRegistry(registries, "worldgen/density_function"));
-        } catch (NoSuchElementInServerException ignored) {
-            // 1.18 et 1.18.1 : ce registre n'existe pas encore, les rivières restent.
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            // Sans gravité : océans et montagnes sont déjà retirés.
+            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Rivers can't be removed on this server version", e);
         }
     }
 

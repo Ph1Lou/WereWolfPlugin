@@ -15,6 +15,8 @@ utiliser directement une constante ou une méthode Bukkit absente de la 1.8.8.
 - Jusqu'à la 1.17, les biomes sont remplacés au démarrage (BiomeMapping).
 - À partir de la 1.18, le relief ne dépend plus du biome : le plugin le modifie en mémoire pendant la création de la
   carte (`ForestTerrain`). Rien à installer ni à redémarrer, et les autres mondes du serveur ne sont pas touchés.
+- Une carte déjà générée avant la mise à jour du plugin garde son ancien relief : arrêter la partie ou recharger la
+  carte en crée une nouvelle.
 - En 1.18 et 1.18.1, les rivières restent.
 - Si une version n'est pas reconnue, un avertissement s'affiche et la carte garde le relief normal.
 

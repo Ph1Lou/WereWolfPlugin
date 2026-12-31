@@ -33,8 +33,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.potion.PotionEffect;
-import java.util.*;
 
+import java.util.*;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
