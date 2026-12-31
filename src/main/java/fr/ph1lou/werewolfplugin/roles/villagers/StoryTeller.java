@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -32,11 +33,10 @@ import java.util.stream.Collectors;
 @Role(key = RoleBase.STORY_TELLER,
         category = Category.VILLAGER, attribute = RoleAttribute.INFORMATION,
         configValues = @IntValue(key = IntValueBase.STORY_TELLER_DAY, defaultValue = 5, meetUpValue = 3, step = 1, item = UniversalMaterial.BED),
-        configurations = @Configuration(config = @ConfigurationBasic(key = StoryTeller.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.STORY_TELLER_EVERY_OTHER_DAY, defaultValue = true)))
 public class StoryTeller extends RoleImpl {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.story_teller.configurations.story_teller_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.STORY_TELLER_EVERY_OTHER_DAY);
 
     private final Set<IPlayerWW> players = new HashSet<>();
 
@@ -56,7 +56,7 @@ public class StoryTeller extends RoleImpl {
         int firstDay = game.getConfig().getValue(IntValueBase.STORY_TELLER_DAY);
 
         // La première liste couvre elle aussi les deux derniers jours
-        if (event.getNumber() == firstDay - 1 && game.getConfig().isConfigActive(EVERY_OTHER_DAY)) return;
+        if (event.getNumber() == firstDay - 1 && game.getConfig().isConfigActive(ConfigBase.STORY_TELLER_EVERY_OTHER_DAY)) return;
 
         if (event.getNumber() >= firstDay) {
 

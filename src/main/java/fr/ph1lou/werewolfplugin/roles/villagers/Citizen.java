@@ -56,11 +56,10 @@ import java.util.stream.Collectors;
                 defaultValue = 30,
                 meetUpValue = 30,
                 step = 5),
-        configurations = @Configuration(config = @ConfigurationBasic(key = Citizen.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.CITIZEN_EVERY_OTHER_DAY, defaultValue = true)))
 public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.citizen.configurations.citizen_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.CITIZEN_EVERY_OTHER_DAY);
 
     // Clés des pouvoirs nommés (servent aussi de clés de traduction du nom affiché
     // dans la commande admin role). Toujours garder en minuscules (cf. LanguageLoader).

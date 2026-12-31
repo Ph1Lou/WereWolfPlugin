@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -32,11 +33,10 @@ import java.util.Set;
         defaultAura = Aura.DARK,
         category = Category.WEREWOLF,
         attribute = RoleAttribute.WEREWOLF,
-        configurations = @Configuration(config = @ConfigurationBasic(key = SilencerWerewolf.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.SILENCER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true)))
 public class SilencerWerewolf extends RoleWereWolf implements IPower, IGuesser, IAffectedPlayers {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.silencer_werewolf.configurations.silencer_werewolf_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.SILENCER_WEREWOLF_EVERY_OTHER_DAY);
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private boolean power = false;

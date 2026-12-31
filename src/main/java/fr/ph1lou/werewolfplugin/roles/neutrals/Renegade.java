@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -57,11 +58,10 @@ import java.util.UUID;
                 @IntValue(key = IntValueBase.RENEGADE_RESISTANCE_LEVELS, defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
                 @IntValue(key = IntValueBase.RENEGADE_FORCED_JOIN_EPISODE, defaultValue = 11, meetUpValue = 6, step = 1, item = UniversalMaterial.CLOCK)
         },
-        configurations = @Configuration(config = @ConfigurationBasic(key = Renegade.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.RENEGADE_EVERY_OTHER_DAY, defaultValue = true)))
 public class Renegade extends RoleNeutral implements IPower {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.renegade.configurations.renegade_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.RENEGADE_EVERY_OTHER_DAY);
 
     private enum RenegadeColor { BLUE, RED }
 

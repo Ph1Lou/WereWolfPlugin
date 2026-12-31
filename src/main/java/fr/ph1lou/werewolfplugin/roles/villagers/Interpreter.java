@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -49,10 +50,8 @@ import java.util.stream.Collectors;
         category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER,
         defaultAura = Aura.NEUTRAL,
-        configurations = @Configuration(config = @ConfigurationBasic(key = Interpreter.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.INTERPRETER_EVERY_OTHER_DAY, defaultValue = true)))
 public class Interpreter extends RoleImpl implements IPower {
-
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.interpreter.configurations.interpreter_every_other_day";
 
     private final Set<Wrapper<IRole, Role>> roles = new HashSet<>();
     private boolean power = false;
@@ -131,7 +130,7 @@ public class Interpreter extends RoleImpl implements IPower {
     public void onNight(NightEvent nightEvent) {
 
         // Un épisode commence un jour impair : on ne propose que la nuit qui le précède
-        if (nightEvent.getNumber() % 2 == 1 && game.getConfig().isConfigActive(EVERY_OTHER_DAY)) return;
+        if (nightEvent.getNumber() % 2 == 1 && game.getConfig().isConfigActive(ConfigBase.INTERPRETER_EVERY_OTHER_DAY)) return;
 
         BukkitUtils.scheduleSyncDelayedTask(game, this::proposeRoles,
                 game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L * 4 / 5L);
@@ -242,7 +241,7 @@ public class Interpreter extends RoleImpl implements IPower {
                     this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.interpreter.perform",
                             Formatter.role(game.translate(roleKey)));
 
-                    boolean everyOtherDay = game.getConfig().isConfigActive(EVERY_OTHER_DAY);
+                    boolean everyOtherDay = game.getConfig().isConfigActive(ConfigBase.INTERPRETER_EVERY_OTHER_DAY);
 
                     BukkitUtils.scheduleSyncDelayedTask(game, () -> {
 

@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -44,11 +45,10 @@ import java.util.stream.Collectors;
         attribute = RoleAttribute.WEREWOLF,
         configValues = @IntValue(key = IntValueBase.COUNTERFEITER_HEART_LOSS,
                 defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE),
-        configurations = @Configuration(config = @ConfigurationBasic(key = CounterfeiterWereWolf.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY, defaultValue = true)))
 public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlayers, IPower {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.counterfeiter_werewolf.configurations.counterfeiter_werewolf_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.COUNTERFEITER_WEREWOLF_EVERY_OTHER_DAY);
 
     public static final String AURA_MODIFIER_NAME = "counterfeiter_werewolf_facade";
 

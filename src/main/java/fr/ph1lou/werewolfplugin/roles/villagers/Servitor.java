@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -47,11 +48,10 @@ import java.util.Optional;
                 meetUpValue = 25,
                 step = 5,
                 item = UniversalMaterial.BROWN_WOOL) },
-        configurations = @Configuration(config = @ConfigurationBasic(key = Servitor.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.SERVITOR_EVERY_OTHER_DAY, defaultValue = true)))
 public class Servitor extends RoleImpl implements IPower {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.servitor.configurations.servitor_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.SERVITOR_EVERY_OTHER_DAY);
 
     private boolean power = true;
     private IPlayerWW master;

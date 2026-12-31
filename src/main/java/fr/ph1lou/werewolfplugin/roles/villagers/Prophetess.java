@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -30,7 +31,7 @@ import java.util.UUID;
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION,
         defaultAura = Aura.NEUTRAL,
-        configurations = {@Configuration(config = @ConfigurationBasic(key = "werewolf.roles.prophetess.configurations.prophetess_every_other_day", defaultValue = true))})
+        configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.PROPHETESS_EVERY_OTHER_DAY, defaultValue = true))})
 public class Prophetess extends RoleImpl {
 
     private final Map<UUID, Aura> previousAuras = new HashMap<>();
@@ -44,7 +45,7 @@ public class Prophetess extends RoleImpl {
     @EventHandler(priority = EventPriority.HIGHEST)
     @RequireAbility
     public void onDay(DayEvent event) {
-        if (game.getConfig().isConfigActive("werewolf.roles.prophetess.configurations.prophetess_every_other_day")
+        if (game.getConfig().isConfigActive(ConfigBase.PROPHETESS_EVERY_OTHER_DAY)
                 && event.getNumber() == dayNumber + 1) {
             return;
         }

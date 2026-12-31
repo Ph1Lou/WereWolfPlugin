@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -41,11 +42,10 @@ import java.util.stream.Collectors;
         attribute = RoleAttribute.MINOR_INFORMATION,
         configValues = { @IntValue(key = IntValueBase.DRUID_DISTANCE,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.CYAN_WOOL) },
-        configurations = @Configuration(config = @ConfigurationBasic(key = Druid.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.DRUID_EVERY_OTHER_DAY, defaultValue = true)))
 public class Druid extends RoleImpl implements IPower {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.druid.configurations.druid_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.DRUID_EVERY_OTHER_DAY);
 
     private boolean power = true;
 

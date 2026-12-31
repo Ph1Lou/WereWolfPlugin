@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -41,11 +42,10 @@ import java.util.UUID;
         attribute = RoleAttribute.VILLAGER,
         configValues = @IntValue(key = IntValueBase.PROTECTOR_FALL_REDUCTION,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
-        configurations = @Configuration(config = @ConfigurationBasic(key = Protector.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.PROTECTOR_EVERY_OTHER_DAY, defaultValue = true)))
 public class Protector extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.protector.configurations.protector_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.PROTECTOR_EVERY_OTHER_DAY);
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private IPlayerWW last;

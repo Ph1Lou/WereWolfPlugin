@@ -8,6 +8,7 @@ import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -61,11 +62,10 @@ import java.util.stream.Collectors;
         configValues = { @IntValue(key = IntValueBase.TWIN_DISTANCE,
                 defaultValue = 50,
                 meetUpValue = 50, step = 5, item = UniversalMaterial.GREEN_WOOL) },
-        configurations = @Configuration(config = @ConfigurationBasic(key = Twin.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.TWIN_EVERY_OTHER_DAY, defaultValue = true)))
 public class Twin extends RoleImpl {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.twin.configurations.twin_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.TWIN_EVERY_OTHER_DAY);
 
     @Nullable
     private List<IPlayerWW> twinList;

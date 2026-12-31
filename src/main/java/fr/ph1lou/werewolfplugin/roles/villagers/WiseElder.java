@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -47,11 +48,10 @@ import java.util.Optional;
                         meetUpValue = 3,
                         step = 1,
                         item = UniversalMaterial.BED) },
-        configurations = @Configuration(config = @ConfigurationBasic(key = WiseElder.EVERY_OTHER_DAY, defaultValue = true)))
+        configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.WISE_ELDER_EVERY_OTHER_DAY, defaultValue = true)))
 public class WiseElder extends RoleImpl {
 
-    public static final String EVERY_OTHER_DAY = "werewolf.roles.wise_elder.configurations.wise_elder_every_other_day";
-    private final EveryOtherDay everyOtherDay = new EveryOtherDay(EVERY_OTHER_DAY);
+    private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.WISE_ELDER_EVERY_OTHER_DAY);
 
     private int neutralCounter;
     private int darkCounter;

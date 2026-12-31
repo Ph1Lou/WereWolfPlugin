@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -33,10 +34,8 @@ import java.util.List;
         attribute = RoleAttribute.MINOR_INFORMATION,
         defaultAura = Aura.NEUTRAL,
         configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.ORACLE_EVERY_OTHER_DAY))},
-        configValues = @IntValue(key = Oracle.FIRST_DAY, defaultValue = 6, meetUpValue = 1, step = 1, item = UniversalMaterial.CLOCK))
+        configValues = @IntValue(key = IntValueBase.ORACLE_FIRST_DAY, defaultValue = 6, meetUpValue = 1, step = 1, item = UniversalMaterial.CLOCK))
 public class Oracle extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
-
-    public static final String FIRST_DAY = "werewolf.roles.oracle.configurations.first_day";
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private int dayNumber = -8;
@@ -70,7 +69,7 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.oracle.description",
-                        Formatter.number(game.getConfig().getValue(FIRST_DAY))))
+                        Formatter.number(game.getConfig().getValue(IntValueBase.ORACLE_FIRST_DAY))))
                 .setEffects(game.translate("werewolf.roles.oracle.effect"))
                 .build();
     }
@@ -78,7 +77,7 @@ public class Oracle extends RoleWithLimitedSelectionDuration implements IAffecte
     @EventHandler
     public void onDay(DayEvent event) {
 
-        if (event.getNumber() < game.getConfig().getValue(FIRST_DAY)) return;
+        if (event.getNumber() < game.getConfig().getValue(IntValueBase.ORACLE_FIRST_DAY)) return;
 
         if (game.getConfig().isConfigActive(ConfigBase.ORACLE_EVERY_OTHER_DAY) &&
                 event.getNumber() == dayNumber + 1) {
