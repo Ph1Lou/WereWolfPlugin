@@ -94,13 +94,7 @@ public class Amnesic extends ListenerWerewolf {
 
         IPlayerWW playerWW = game.getPlayerWW(event.getDamager().getUniqueId()).orElse(null);
 
-        if (playerWW == null) {
-            return;
-        }
-
-        AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(temp, playerWW);
-
-        if (!appearInWereWolfListEvent.isAppear()) {
+        if (playerWW == null || !playerWW.getRole().isWereWolf()) {
             return;
         }
 
@@ -129,10 +123,7 @@ public class Amnesic extends ListenerWerewolf {
         WereWolfAPI game = this.getGame();
 
         List<IPlayerWW> playerWWS = game.getAlivePlayersWW().stream()
-                .filter(playerWW -> {
-                    AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(temp, playerWW);
-                    return appearInWereWolfListEvent.isAppear();
-                })
+                .filter(playerWW -> playerWW.getRole().isWereWolf())
                 .filter(playerWW -> !this.list.contains(playerWW))
                 .collect(Collectors.toList());
 
