@@ -52,3 +52,33 @@ lang = "en"
 name = "Italiano"
 link = "/it/"
 lang = "it"
+
+[[project.extra.alternate]]
+name = "Español"
+link = "/es/"
+lang = "es"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/de/"
+lang = "de"
+
+[[project.extra.alternate]]
+name = "Português"
+link = "/pt/"
+lang = "pt-BR"
+
+[[project.extra.alternate]]
+name = "Русский"
+link = "/ru/"
+lang = "ru"
+
+[[project.extra.alternate]]
+name = "العربية"
+link = "/ar/"
+lang = "ar"
+
+[[project.extra.alternate]]
+name = "简体中文"
+link = "/zh/"
+lang = "zh"

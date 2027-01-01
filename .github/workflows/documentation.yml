@@ -30,11 +30,12 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - run: pip install -r requirements-docs.txt
       - uses: actions/configure-pages@v6
-      # Le français d'abord : les deux autres langues vont dans des sous-dossiers de site/.
+      # Le français d'abord : les autres langues vont dans des sous-dossiers de site/.
       - run: |
           zensical build --clean --strict
-          zensical build --strict -f zensical.en.toml
-          zensical build --strict -f zensical.it.toml
+          for langue in en it es de pt ru ar zh; do
+            zensical build --strict -f "zensical.$langue.toml"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
