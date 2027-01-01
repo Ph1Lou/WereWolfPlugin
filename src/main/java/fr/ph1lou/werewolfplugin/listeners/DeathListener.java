@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -114,7 +115,7 @@ public class DeathListener implements Listener {
                 FirstDeathEvent firstDeathEvent = new FirstDeathEvent(playerWW,
                         new HashSet<>(playerWW.getLastMinutesDamagedPlayer()));
                 Bukkit.getPluginManager().callEvent(firstDeathEvent);
-            }, 20L);
+            }, DeathTimings.FIRST * 20L);
         }
     }
 
@@ -138,7 +139,7 @@ public class DeathListener implements Listener {
                 ThirdDeathEvent thirdDeathEvent = new ThirdDeathEvent(event.getPlayerWW(), event.getLastStrikers());
                 Bukkit.getPluginManager().callEvent(thirdDeathEvent);
             }
-        }, 7 * 20);
+        }, (DeathTimings.THIRD - DeathTimings.FIRST) * 20L);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -148,7 +149,7 @@ public class DeathListener implements Listener {
             if (event.getPlayerWW().isState(StatePlayer.JUDGEMENT)) {
                 Bukkit.getPluginManager().callEvent(new FinalDeathEvent(event.getPlayerWW(), event.getLastStrikers()));
             }
-        }, 7 * 20);
+        }, (DeathTimings.FINAL - DeathTimings.THIRD) * 20L);
     }
 
     @EventHandler

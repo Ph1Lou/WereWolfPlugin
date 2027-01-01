@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.events.roles.mesquin_werewolf.MesquinRigUrnEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -47,6 +48,7 @@ public class LoupsTest {
     @WereWolfTest
     @Reglage(cle = IntValueBase.ALERTER_PROXIMITY_REQUIRED, valeur = 3)
     public void alerteur(PartieTest partie, @Joue(ALERTER_WEREWOLF) JoueurTest alerteur, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
+        verifier(alerteur.role(IRole::getAura) == Aura.NEUTRAL, "Son aura n'est pas neutre");
         partie.jour(3);
         alerteur.commande("command", cible);
         cible.placerPresDe(alerteur, 5);
@@ -164,6 +166,7 @@ public class LoupsTest {
             }
             return total;
         });
+        verifier(partie.recus(MesquinRigUrnEvent.class).size() == 3, "Chaque urne truquée doit être racontable");
         verifier(truquees == 3, "Urnes truquées : " + truquees + " au lieu de 3");
     }
 
@@ -237,5 +240,16 @@ public class LoupsTest {
         petitLoup.recoit(SPEED);
         partie.jour(4);
         petitLoup.perd(SPEED);
+    }
+
+    @WereWolfTest
+    public void unVillageoisRendLaVue(PartieTest partie, @Joue(TENEBROUS_WEREWOLF) JoueurTest tenebreux, @Joue(VILLAGER) JoueurTest victime,
+                                      @Joue(VILLAGER) JoueurTest villageois) {
+        victime.placerPresDe(tenebreux, 8);
+        partie.nuit(3);
+        tenebreux.commande("command");
+        victime.recoit(BLINDNESS);
+        villageois.blesser(victime, 1);
+        victime.perd(BLINDNESS);
     }
 }

@@ -4,7 +4,7 @@ Les durées, distances et nombres sont ceux des réglages par défaut.
 
 ## Mort et résurrection
 
-Un joueur tué n'est pas mort tout de suite : il attend environ 15 secondes une éventuelle résurrection. Dans l'ordre :
+Un joueur tué n'est pas mort tout de suite : il attend environ 10 secondes une éventuelle résurrection. Dans l'ordre :
 
 1. les pouvoirs automatiques, comme ceux du Garde, de l'Ancien, de l'Idiot du Village, du Serviteur, du Tombeur ou du
    Nécromancien, et l'infection par l'Infect Père des Loups ;
@@ -49,6 +49,7 @@ L'Honneur va de -3 à 3. Chacun commence entre -1 et 1, au hasard, sans connaît
 | Tuer un Loup-Garou | +1 |
 | Tuer un villageois | -1 |
 | Tuer un solitaire | +2 pour le Village, un pas vers 0 pour les autres |
+| Commencer un épisode dans un groupe trop grand, à moins de 30 blocs | -1 pour le Village, un pas vers 0 pour les autres |
 | Visiter les 4 sanctuaires | +1 pour le Village, un pas de plus loin de 0 pour les autres |
 
 Certains rôles et événements le modifient aussi.
@@ -87,8 +88,7 @@ Certains rôles et événements le modifient aussi.
 | -2 | À chaque meurtre, Speed I et 2 ♥ d'Absorption pendant 30 secondes. 1 ♥ soigné chaque jour. Nombre de Loups-Garous à chaque épisode |
 | -3 | Comme le niveau -2, mais pendant 1 minute. Pas de dégâts de chute, plus de droit de vote |
 
-Le Loup-Garou Blanc, à la fois Loup et solitaire, cumule les deux derniers tableaux. Le [Ronin](roles-solitaires.md#ronin) a le
-sien.
+Le Loup-Garou Blanc suit le tableau des Loups-Garous. Le [Ronin](roles-solitaires.md#ronin) a le sien.
 
 ## Votes
 

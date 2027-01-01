@@ -1,5 +1,10 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.Map;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -30,6 +35,8 @@ import java.util.List;
 public class Analyst extends RoleImpl implements ILimitedUse, IAffectedPlayers, IPower {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
+    /** Effets de chaque joueur au moment où il a été observé. */
+    private final Map<IPlayerWW, Set<UniversalPotionEffectType>> observedEffects = new HashMap<>();
     private int use = 0;
     private boolean power = true;
     private boolean coolDownDisabledPower = false;
@@ -95,6 +102,14 @@ public class Analyst extends RoleImpl implements ILimitedUse, IAffectedPlayers, 
     @Override
     public boolean hasPower() {
         return this.power;
+    }
+
+    public void observe(IPlayerWW playerWW, Set<UniversalPotionEffectType> effects) {
+        this.observedEffects.put(playerWW, effects);
+    }
+
+    public Set<UniversalPotionEffectType> getObservedEffects(IPlayerWW playerWW) {
+        return this.observedEffects.getOrDefault(playerWW, Collections.emptySet());
     }
 
     public boolean isCoolDownDisabledPower() {

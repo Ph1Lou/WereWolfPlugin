@@ -4,7 +4,7 @@ Le durate, le distanze e i numeri sono quelli delle impostazioni predefinite.
 
 ## Morte e resurrezione
 
-Un giocatore ucciso non è morto subito: aspetta circa 15 secondi un'eventuale resurrezione. Nell'ordine:
+Un giocatore ucciso non è morto subito: aspetta circa 10 secondi un'eventuale resurrezione. Nell'ordine:
 
 1. i poteri automatici, come quelli del Guardiano, dell'Anziano, dell'Idiota del Villaggio, del Servitore, del Becchino o del
    Negromante, e l'infezione da parte dell'Infect Padre dei Lupi;
@@ -48,6 +48,7 @@ L'Onore va da -3 a 3. Ognuno comincia tra -1 e 1, a caso, senza conoscere il suo
 | Uccidere un Lupo Mannaro | +1 |
 | Uccidere un abitante | -1 |
 | Uccidere un solitario | +2 per il Villaggio, un passo verso 0 per gli altri |
+| Iniziare un episodio in un gruppo troppo grande, a meno di 30 blocchi | -1 per il Villaggio, un passo verso 0 per gli altri |
 | Visitare i 4 santuari | +1 per il Villaggio, un passo più lontano da 0 per gli altri |
 
 Anche alcuni ruoli ed eventi lo modificano.
@@ -86,7 +87,7 @@ Anche alcuni ruoli ed eventi lo modificano.
 | -2 | A ogni uccisione, Velocità I e 2 ♥ di Assorbimento per 30 secondi. 1 ♥ curato ogni giorno. Numero di Lupi Mannari a ogni episodio |
 | -3 | Come il livello -2, ma per 1 minuto. Niente danni da caduta, niente più diritto di voto |
 
-Il Lupo Mannaro Bianco, allo stesso tempo Lupo e solitario, somma le ultime due tabelle. Il [Ronin](ruoli-solitari.md#ronin) ha la sua.
+Il Lupo Mannaro Bianco segue la tabella dei Lupi Mannari. Il [Ronin](ruoli-solitari.md#ronin) ha la sua.
 
 ## Voti
 

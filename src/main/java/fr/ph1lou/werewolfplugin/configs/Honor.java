@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.configs;
 
+import fr.ph1lou.werewolfplugin.utils.GroupUtils;
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
@@ -10,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
+import fr.ph1lou.werewolfapi.events.game.honor.OversizedGroupEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
@@ -28,6 +31,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -249,7 +253,7 @@ public class Honor extends ListenerWerewolf {
             if (playerWW.isState(StatePlayer.JUDGEMENT)) {
                 getGame().death(playerWW);
             }
-        }, 14 * 20L);
+        }, (DeathTimings.FINAL - DeathTimings.FIRST) * 20L);
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -289,7 +293,7 @@ public class Honor extends ListenerWerewolf {
 
         IRole role = playerWW.getRole();
 
-        if (!role.isNeutral()) {
+        if (!isSolitary(role)) {
             return;
         }
 
@@ -364,12 +368,13 @@ public class Honor extends ListenerWerewolf {
         // Un épisode commence un jour impair
         if (event.getNumber() % 2 == 1) {
             sendCampCountToNeutrals();
+            punishOversizedGroups();
         }
 
         getGame().getPlayersWW()
                 .stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
-                .filter(playerWW -> playerWW.getRole().isNeutral())
+                .filter(playerWW -> isSolitary(playerWW.getRole()))
                 .forEach(playerWW -> {
                     switch (playerWW.getHonor()) {
                         case -2:
@@ -389,12 +394,48 @@ public class Honor extends ListenerWerewolf {
     }
 
     /**
+     * Spec : le Loup-Garou Blanc, et tout loup solitaire, suit le tableau des Loups-Garous
+     * et n'a donc pas les effets réservés aux rôles solitaires.
+     */
+    private static boolean isSolitary(IRole role) {
+        return role.isNeutral() && !role.isWereWolf();
+    }
+
+    /**
+     * Spec : ne pas respecter les groupes coûte 1 d'Honneur au Village et rapproche les autres de 0.
+     * Le Ronin a son propre tableau et s'en charge lui-même.
+     */
+    private void punishOversizedGroups() {
+        Set<IPlayerWW> playersWW = getGame().getAlivePlayersWW()
+                .stream()
+                .filter(playerWW -> !playerWW.getRole().isKey(RoleBase.RONIN))
+                .filter(playerWW -> GroupUtils.isInOversizedGroup(getGame(), playerWW))
+                .collect(Collectors.toSet());
+
+        if (playersWW.isEmpty()) return;
+
+        OversizedGroupEvent event = new OversizedGroupEvent(playersWW);
+        Bukkit.getPluginManager().callEvent(event);
+
+        if (event.isCancelled()) return;
+
+        event.getPlayersWW()
+                .forEach(playerWW -> {
+                    if (playerWW.getRole().isCamp(Camp.VILLAGER)) {
+                        playerWW.modifyHonor(-1);
+                    } else {
+                        playerWW.modifyHonorTowardZero();
+                    }
+                });
+    }
+
+    /**
      * Spec (Honneur, rôles solitaires) : nombre de Villageois à +2 et +3, de Loups-Garous à -2 et -3.
      */
     private void sendCampCountToNeutrals() {
         getGame().getAlivePlayersWW()
                 .stream()
-                .filter(playerWW -> playerWW.getRole().isNeutral())
+                .filter(playerWW -> isSolitary(playerWW.getRole()))
                 .filter(playerWW -> Math.abs(playerWW.getHonor()) >= 2)
                 .forEach(playerWW -> {
                     Camp camp = playerWW.getHonor() > 0 ? Camp.VILLAGER : Camp.WEREWOLF;
@@ -443,7 +484,7 @@ public class Honor extends ListenerWerewolf {
             return;
         }
 
-        if (!playerWW.getRole().isNeutral()) {
+        if (!isSolitary(playerWW.getRole())) {
             return;
         }
 
@@ -469,7 +510,7 @@ public class Honor extends ListenerWerewolf {
 
         IPlayerWW target = event.getTargetWW();
 
-        if (!target.getRole().isNeutral()) {
+        if (!isSolitary(target.getRole())) {
             return;
         }
 

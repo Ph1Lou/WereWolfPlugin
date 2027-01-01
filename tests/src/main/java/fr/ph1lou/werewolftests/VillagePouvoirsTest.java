@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.events.game.actionablestory.ActionableStoryEvent;
+import fr.ph1lou.werewolfapi.events.roles.mesquin_werewolf.MesquinRigUrnEvent;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -69,6 +71,29 @@ public class VillagePouvoirsTest {
         verifier(client.honneur() == 1, "L'Honneur du client ne peut plus monter");
         int evite = partie.attendre(AvocatDefenseEndEvent.class).getHonorAmount();
         verifier(evite == 1, "Baisse évitée : " + evite);
+        client.attendreMessage("werewolf.roles.avocat.defense_end_client");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = IntValueBase.AVOCAT_DEFENSE_DURATION, valeur = 3)
+    public void avocatApprendLHonneurSansLePrendre(PartieTest partie, @Joue(AVOCAT) JoueurTest avocat, @Joue(VILLAGER) JoueurTest client) {
+        client.changerHonneur(2);
+        avocat.commande("command", client);
+        partie.attendre(AvocatDefenseEndEvent.class);
+        verifier(avocat.attendreMessage("defense_end_exact").contains("2"), "Il n'apprend pas l'Honneur de son client");
+        verifier(avocat.honneur() == 0, "L'Avocat a pris l'Honneur de son client : " + avocat.honneur());
+    }
+
+    @WereWolfTest
+    @Reglage(cle = TimerBase.ANALYSE_DURATION, valeur = 0)
+    public void actionsRacontables(PartieTest partie, @Joue(AVOCAT) JoueurTest avocat, @Joue(BOHEMIAN) JoueurTest bohemienne,
+                                   @Joue(MESQUIN_WEREWOLF) JoueurTest mesquin, @Joue(VILLAGER) JoueurTest cible) {
+        avocat.commande("command", cible);
+        bohemienne.commande("command", cible, 1);
+        partie.faire(() -> partie.declencher(new MesquinRigUrnEvent(mesquin.joueurWW())));
+        for (JoueurTest acteur : new JoueurTest[]{avocat, bohemienne, mesquin}) {
+            partie.attendre(ActionableStoryEvent.class, action -> acteur.est(action.getPlayer()));
+        }
     }
 
     @WereWolfTest
@@ -246,6 +271,8 @@ public class VillagePouvoirsTest {
     @WereWolfTest
     public void serviteur(PartieTest partie, @Joue(SERVITOR) JoueurTest serviteur) {
         partie.jour(3);
+        verifier(partie.recus(ServitorMasterChosenEvent.class).isEmpty(), "Il a un maître avant l'épisode 3");
+        partie.jour(5);
         JoueurTest maitre = partie.joueur(partie.attendre(ServitorMasterChosenEvent.class).getTargetWW());
         serviteur.placerPresDe(maitre, 5);
         serviteur.recoit(STRENGTH);

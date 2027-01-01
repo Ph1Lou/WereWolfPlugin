@@ -40,7 +40,10 @@
       "guess": "indovina il ruolo di un giocatore",
       "player_kill": "il giocatore uccide un altro giocatore",
       "player_resurrection": "il giocatore resuscita",
-      "silencer_muzzle": "riesce a imbavagliare un giocatore"
+      "silencer_muzzle": "riesce a imbavagliare un giocatore",
+      "avocat_defend": "difende un giocatore",
+      "bohemian_sacrifice": "ottiene un'informazione su un giocatore",
+      "mesquin_rig_urn": "manomette un'urna"
     },
     "lovers": {
       "lover": {
@@ -490,9 +493,12 @@
       },
       "imitator": {
         "display": "Imitatore",
-        "effect": "Forza fino al suo primo kill",
-        "description": "Ricuperate il ruolo della prima persona che uccidete.",
-        "aura": "L'§6Imitateur§f obtient l'aura du joueur qu'il vole"
+        "effect": "Forza fino a metà dell'episodio 6, o fino alla prima imitazione",
+        "description": "Ogni volta che uccidete un giocatore, avete 10 secondi per scegliere di imitare il suo ruolo. Ottenete i suoi poteri, ma dovete sempre vincere da soli. Imitate un solo ruolo alla volta.",
+        "aura": "L'§6Imitateur§f obtient l'aura du joueur qu'il vole",
+        "command": "imitare",
+        "offer": "§b[Imitare il ruolo di &player&]§f Cliccate qui entro &number& secondi",
+        "cannot_imitate": "Non potete imitare questo giocatore"
       },
       "detective": {
         "display": "Detective",
@@ -567,13 +573,13 @@
         "message_werewolf": "§b&player&§r è un §b&role&§r",
         "message_no_info": "Non ottenete alcuna informazione su §b&player&§r",
         "not_enough_life": "Non avete più abbastanza vita per spiare un giocatore",
-        "werewolf_death": "Un Lupo Mannaro che avete spiato è morto, rigenerate 1 cuore",
         "perform": "Spiate un giocatore a meno di §b&number&§r blocchi da voi con §b/ww consulter§r avete §b&timer&",
         "distance": "Dovete essere a meno di &number& blocchi dal giocatore",
         "configurations": {
           "distance": "Campo di azione della Sacerdotessa §b&number&"
         },
-        "aura": "La §bPrêtresse§f garde TOUJOURS une aura Lumineuse"
+        "aura": "La §bPrêtresse§f garde TOUJOURS une aura Lumineuse",
+        "spied_death": "Un giocatore che avete spiato è morto, rigenerate 1 cuore"
       },
       "oracle": {
         "display": "Oracolo",
@@ -834,7 +840,7 @@
       "will_o_the_wisp": {
         "display": "Fuoco Folletto",
         "description": "Invisibile : potete vedere le particole blu della piccola bambina e rosse del lupo perfido. Una volta per notte, fate clic destro su un giocatore mentre siete invisibile per conoscere il suo ruolo",
-        "effects": "Velocità di giorno, Invisibilità e quattro cuori di assorbimento durante 5 minuti togliendo l'armatura",
+        "effects": "Invisibilità togliendo tutta l'armatura, di giorno e di notte, per §b&timer&§f al massimo (la metà se siete l'ultimo a impedire la fine della partita). Delle impronte vi portano allora al giocatore più vicino nella direzione del vostro sguardo",
         "command": "tp",
         "command_info": "Invisibile : potete, ancora §b&number&§f volte nella partita, teletrasportarvi &number2& blocchi in avanti con /ww tp",
         "should_be_invisible": "Dovete essere invisibili per usare questo commando",
@@ -844,7 +850,8 @@
           "distance": "Campo di azione del Fuoco Folletto §b&number&",
           "cooldown_tp": "Cooldown téléportation (§b&timer&§r)",
           "duration_madness": "Durée folie incendiaire (§b&timer&§r)",
-          "cooldown_madness": "Cooldown folie incendiaire (§b&timer&§r)"
+          "cooldown_madness": "Cooldown folie incendiaire (§b&timer&§r)",
+          "duration_invisibility": "Durata dell'invisibilità (§b&timer&§r)"
         },
         "command_incendiary": "folie",
         "feather": "Pouvoir : Vous pouvez vous téléporter de &number& blocs toutes les §b&timer&§f en faisant clique droit sur une plume\n",
@@ -865,12 +872,11 @@
       },
       "twin": {
         "display": "Gemello",
-        "description": "All inizio della notte, se siete a più di §b&number2&§f blocchi dal vostro Gemello, ricevete la lista dei giocatori a meno di §b&number&§f blochi dal vostro Gemello o il ruolo di uno dei giocatori di questa lista. Le informazioni ricevute si alternano tra i due Gemelli ad ogni episodio.",
+        "description": "A metà di ogni episodio, a partire dall'episodio 3, se siete a più di §b&number2&§f blocchi dal vostro Gemello, ricevete il ruolo di uno dei giocatori a meno di §b&number&§f blocchi dal vostro Gemello, o un campo a cui uno di loro non appartiene. Le informazioni ricevute si alternano tra i due Gemelli ad ogni episodio.",
         "effects": "Quando il vostro Gemello muore, ottenete cinque minuti di Forza 0.5 e Velocità 0.5. Se uno di voi mangia una mela d'oro a più di §b&number&§f blocchi dall'altro, l'effetto di §bAssorbimento§f è condiviso.",
         "timer": "Tra &timer&, ottenete 3 nomi tra quelli dei vostri Gemelli",
         "twin_list": "Il vostro gemello è nella lista seguente : &list&",
         "too_near": "Siete troppo vicino al vostro Gemello per avere delle informazioni",
-        "list_near": "Ecco la lista dei giocatori a meno di &number& blocchi dal vostro Gemello, &list&",
         "role_near": "Un giocatore è situato a meno di &number& blocchi dal vostro Gemello è §b&role&§f",
         "death": "Vostro Gemello &player& è morto, di rabbia disponete di cinque minuti di Forza 0.5 e Velocità 0.5",
         "absorption_shared": "Il vostro Gemello &player& ha mangiato una mela d'oro. Condividete il suo effetto di §bAssorbimento§f.",
@@ -880,14 +886,15 @@
         },
         "timers": {
           "twin_duration": "Durata per la revelazione dei Gemelli (§b&timer&§r)"
-        }
+        },
+        "not_camp_near": "Un giocatore a meno di &number& blocchi dal vostro Gemello non appartiene a questo campo: §b&camp&§f"
       },
       "analyst": {
         "display": "Analista",
-        "description": "Tra &timer&, potrete osservare (cinque volte massimo) un giocatore la mattina per vedere se possiede o no uno degli effetti seguenti : Forza, Resistenza, Debolezza, Velocità, Invisibilità. Poi può analizzare il giocatore (1 volta per partita) per conoscere precisamente l'effetto che possiede. Il giocatore sarà informato e se non è un membro del villaggio, otterra il nome dell Analista.",
+        "description": "Tra &timer&, potrete osservare (cinque volte massimo) un giocatore la mattina per vedere se possiede o no uno degli effetti seguenti : Forza, Resistenza, Debolezza, Velocità, Invisibilità, Absorption. Poi può analizzare il giocatore (1 volta per partita) per conoscere precisamente l'effetto che possiede. Il giocatore sarà informato e se non è un membro del villaggio, otterra il nome dell Analista.",
         "message_see": "Potete osservare &number& giocatori §b/ww osservare§r avete §b&timer&",
-        "has_effects": "Il giocatore §b&player&§f §aha uno degli effetti seguenti§f : Forza, Resistenza, Debolezza, Velocità, Invisibilità",
-        "no_effects": "Il giocatore §b&player&§f non §aha uno degli effetti seguenti§f : Forza, Resistenza, Debolezza, Velocità, Invisibilità",
+        "has_effects": "Il giocatore §b&player&§f §aha uno degli effetti seguenti§f : Forza, Resistenza, Debolezza, Velocità, Invisibilità, Absorption",
+        "no_effects": "Il giocatore §b&player&§f non §aha uno degli effetti seguenti§f : Forza, Resistenza, Debolezza, Velocità, Invisibilità, Absorption",
         "effects": "Il giocatore §b&player&§f ha gli effetti seguenti : &list&",
         "call_back": "Un §bAnalysta§f ha appena osservato i vostri effetti",
         "call_back_no_villager": "L'§bAnalysta§f &player& ha appena osservato i vostri effetti",
@@ -903,7 +910,7 @@
       "servitor": {
         "display": "Servitore",
         "message": "Il vostro maestro oggi è &player&",
-        "description": "Avete un maestro scelto casualmente ogni mattina. Se vi uccide, rinascete.\nI maestro non hanno nessuna informazione",
+        "description": "A partire dall'episodio 3, avete un maestro scelto casualmente ad ogni episodio. Se vi uccide, rinascete.\nI maestro non hanno nessuna informazione",
         "effects": "Forza 0.5 se il vostro maestro è a meno di &number& blocchi da voi",
         "effects_death": "Debolezza I se il vostro maestro è a meno di &number& blocchi da voi",
         "resurrection": "Il vostro maestro &player& vi ha ucciso, diventa definitivo e vi dà Debolezza I a &number& blocchi da voi",
@@ -944,7 +951,7 @@
       "druid": {
         "display": "Druido",
         "perform": "Avete appena usato il vostro potere, ci sono &number& aura scure a &blocks& di voi",
-        "description": "Potete conoscere il numero di aura scure in un raggio di &number& blocchi mangiando una mela d'oro shiftando durante la notte",
+        "description": "A partire dall'episodio 3, potete conoscere il numero di aura scure in un raggio di &number& blocchi mangiando una mela d'oro shiftando",
         "day": "Potete di nuovo usare il vostro potere",
         "configurations": {
           "distance": "Camo di azione del Druido §b&number&",
@@ -963,7 +970,7 @@
       },
       "tenebrous_werewolf": {
         "display": "Lupo Tenebroso",
-        "description": "Una volta per partita, durante la notte, potete dare un effetto di Blindness a tutti i non-lupi in un raggio di &number& durante &time& secondi o finche sono attaccati da un lupo",
+        "description": "Una volta per partita, durante la notte, potete dare un effetto di Blindness a tutti i non-lupi in un raggio di &number& durante &time& secondi o finché un giocatore li colpisce corpo a corpo",
         "description_command": "/ww tenebri",
         "command": "tenebri",
         "darkness": "Il Lupo Tenebroso vi a tuffato nelle tenebri!",
@@ -1096,12 +1103,16 @@
       "spy": {
         "display": "Spia",
         "command": "spy",
-        "description": "Al quinto giorno, potete spiare un giocatore. Riceverete il numeri di azioni raccontabili effetuate dal giocatore il giorno dopo",
-        "use_power": "Potete spiare un nuovo giocatore §b/ww spy",
-        "result": "Il giocatore &player& ha effetuato &number& azioni racontabili",
+        "description": "Dal giorno §b&number&§f, potete spiare uno o due giocatori per §b&timer&§f con §b/ww spy§f. Poi saprete se uno di loro ha effettuato un'azione raccontabile.",
+        "use_power": "Potete spiare uno o due giocatori con §b/ww spy",
         "perform": "Comminciate a spiare §b&player&",
         "day": "Pouvoir activé Jour §b&number&",
-        "not_consecutive": "Non potete spiare lo stesso giocatore due volte di fila."
+        "not_consecutive": "Non potete spiare lo stesso giocatore due volte di fila.",
+        "result_action": "Almeno un'azione raccontabile è stata effettuata tra: §b&players&",
+        "result_no_action": "Nessuna azione raccontabile è stata effettuata da: §b&players&",
+        "timers": {
+          "spy_duration": "Durata dello spionaggio (§b&timer&§r)"
+        }
       },
       "benefactor": {
         "display": "Benefattore",
@@ -1442,7 +1453,8 @@
         "configurations": {
           "cooldown": "Cooldown difesa (§b&number&s§f)",
           "defense_duration": "Durata difesa (§b&number&s§f)"
-        }
+        },
+        "defense_end_client": "Un §bAvvocato§f difendeva il vostro Onore. La sua difesa è appena terminata."
       },
       "prophetess": {
         "display": "Profetessa",
@@ -1496,7 +1508,8 @@
         },
         "timers": {
           "hemorrhage_delay": "Ritardo di emorragia (§b&timer&§f)"
-        }
+        },
+        "silence_immune": "§b&player&§f non può essere ridotto al silenzio"
       },
       "pyromane": {
         "display": "Piromane",

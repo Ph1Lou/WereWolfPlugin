@@ -1,5 +1,18 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import java.util.Optional;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.block.Action;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Arrow;
+import org.bukkit.block.BlockFace;
+import org.bukkit.Material;
+import org.bukkit.Location;
+import org.bukkit.Bukkit;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
@@ -112,6 +125,104 @@ public class SolitairesTest {
         feuFollet.cliquerSur(villageois);
         partie.laisserPasser(1);
         verifier(partie.recus(WillOTheWispRecoverRoleEvent.class).size() == 1, "Il lit deux rôles la même nuit");
+        partie.jour(4);
+        partie.laisserPasser(1);
+        verifier(feuFollet.aEffet(INVISIBILITY), "Le lever du jour le rend visible");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = TimerBase.WILL_O_THE_WISP_INVISIBILITY_DURATION, valeur = 8)
+    public void feuFolletInvisibleLeJour(PartieTest partie, @Joue(WILL_O_THE_WISP) JoueurTest feuFollet, @Joue(WEREWOLF) JoueurTest loup) {
+        partie.jour(3);
+        feuFollet.retirerArmure();
+        feuFollet.recoit(INVISIBILITY);
+        verifier(!feuFollet.aEffet(ABSORPTION), "Il gagne encore de l'Absorption");
+        partie.laisserPasser(5);
+        verifier(feuFollet.aEffet(INVISIBILITY), "Il redevient visible trop tôt");
+        feuFollet.perd(INVISIBILITY);
+
+        feuFollet.retirerArmure();
+        partie.laisserPasser(1);
+        verifier(!feuFollet.aEffet(INVISIBILITY), "Il redevient invisible sans avoir remis son armure");
+        mettreUnCasque(partie, feuFollet);
+        feuFollet.retirerArmure();
+        feuFollet.recoit(INVISIBILITY);
+        mettreUnCasque(partie, feuFollet);
+        feuFollet.perd(INVISIBILITY);
+    }
+
+    @WereWolfTest(joueurs = 3)
+    @Reglage(cle = TimerBase.WILL_O_THE_WISP_INVISIBILITY_DURATION, valeur = 60)
+    public void feuFolletDernierObstacle(PartieTest partie, @Joue(WILL_O_THE_WISP) JoueurTest feuFollet, @Joue(WEREWOLF) JoueurTest loup,
+                                         @Joue(VILLAGER) JoueurTest villageois) {
+        villageois.tue(loup);
+        int debut = partie.surServeur(() -> partie.jeu().getTimer());
+        feuFollet.retirerArmure();
+        feuFollet.recoit(INVISIBILITY);
+        feuFollet.perd(INVISIBILITY); // en moins de 40 secondes, donc avant les 60 habituelles
+        int duree = partie.surServeur(() -> partie.jeu().getTimer()) - debut;
+        verifier(duree >= 28, "Invisible seulement " + duree + " secondes");
+    }
+
+    @WereWolfTest
+    public void feuFolletSuitLesTraces(PartieTest partie, @Joue(WILL_O_THE_WISP) JoueurTest feuFollet, @Joue(WEREWOLF) JoueurTest loup,
+                                       @Joue(VILLAGER) JoueurTest villageois) {
+        IPlayerWW suivi = partie.surServeur(() -> {
+            Player player = Bukkit.getPlayer(feuFollet.nom());
+            Location ici = player.getLocation();
+            ici.setYaw(-90); // vers les x croissants
+            ici.setPitch(0);
+            player.teleport(ici);
+            partie.joueurs().forEach(joueur -> {
+                if (!joueur.nom().equals(feuFollet.nom())) Bukkit.getPlayer(joueur.nom()).teleport(ici.clone().add(-5, 0, 0));
+            });
+            Bukkit.getPlayer(loup.nom()).teleport(ici.clone().add(20, 0, 0));
+            Bukkit.getPlayer(villageois.nom()).teleport(ici.clone().add(12, 0, 3));
+            // getTrackedPlayer n'est pas dans l'API.
+            Object role = feuFollet.joueurWW().getRole();
+            return (IPlayerWW) ((Optional<?>) role.getClass().getMethod("getTrackedPlayer").invoke(role)).orElse(null);
+        });
+        verifier(villageois.est(suivi), "Il ne suit pas le plus proche devant lui : " + (suivi == null ? "personne" : suivi.getName()));
+    }
+
+    @WereWolfTest
+    public void feuFolletEnflammeALArc(PartieTest partie, @Joue(WILL_O_THE_WISP) JoueurTest feuFollet, @Joue(WEREWOLF) JoueurTest loup) {
+        verifier(tirer(partie, feuFollet, loup) <= 0, "Ses flèches enflamment hors de sa folie");
+        feuFollet.commande("command_incendiary");
+        feuFollet.recoit(SPEED);
+        verifier(tirer(partie, feuFollet, loup) > 0, "Ses flèches n'enflamment pas");
+    }
+
+    /** Touche la cible d'une flèche et rend la durée pendant laquelle elle brûle. */
+    private static int tirer(PartieTest partie, JoueurTest archer, JoueurTest cible) {
+        return partie.surServeur(() -> {
+            Player touche = Bukkit.getPlayer(cible.nom());
+            Arrow fleche = Bukkit.getPlayer(archer.nom()).launchProjectile(Arrow.class);
+            Bukkit.getPluginManager().callEvent(new EntityDamageByEntityEvent(fleche, touche, EntityDamageEvent.DamageCause.PROJECTILE, 1));
+            fleche.remove();
+            return touche.getFireTicks();
+        });
+    }
+
+    @WereWolfTest
+    public void feuFolletSeTeleporte(PartieTest partie, @Joue(WILL_O_THE_WISP) JoueurTest feuFollet, @Joue(WEREWOLF) JoueurTest loup) {
+        Location depart = partie.surServeur(() -> Bukkit.getPlayer(feuFollet.nom()).getLocation());
+        partie.faire(() -> Bukkit.getPluginManager().callEvent(new PlayerInteractEvent(Bukkit.getPlayer(feuFollet.nom()),
+                Action.RIGHT_CLICK_AIR, new ItemStack(Material.FEATHER), null, BlockFace.SELF)));
+        partie.attendre("la téléportation de 50 blocs", () -> {
+            Location arrivee = Bukkit.getPlayer(feuFollet.nom()).getLocation();
+            return Math.abs(Math.hypot(arrivee.getX() - depart.getX(), arrivee.getZ() - depart.getZ()) - 50) < 2;
+        });
+        verifier(!feuFollet.aEffet(WITHER), "La plume donne encore Wither");
+        verifier(feuFollet.estEnVie(), "Il meurt à l'arrivée");
+    }
+
+    private static void mettreUnCasque(PartieTest partie, JoueurTest joueur) {
+        partie.faire(() -> {
+            Player player = Bukkit.getPlayer(joueur.nom());
+            player.getInventory().setHelmet(new ItemStack(Material.IRON_HELMET));
+            Bukkit.getPluginManager().callEvent(new InventoryCloseEvent(player.getOpenInventory()));
+        });
     }
 
     @WereWolfTest
@@ -223,5 +334,35 @@ public class SolitairesTest {
         verifier(!voyou.aEffet(RESISTANCE), "Il a déjà Résistance");
         voyou.tue(masque);
         voyou.recoit(RESISTANCE);
+    }
+
+    /** Avec cette graine, un duel contre un joueur à 0 d'Honneur est un silence. */
+    private static final long GRAINE_SILENCE = 900000L;
+
+    @WereWolfTest(joueurs = 6)
+    public void roninImmuniseAuSilence(PartieTest partie, @Joue(RONIN) JoueurTest ronin, @Joue(RONIN) JoueurTest immunise,
+                                       @Joue(value = WEREWOLF, nombre = 3) List<JoueurTest> loups) {
+        partie.fixerHasard(RoninDuelEvent.class, GRAINE_SILENCE);
+        partie.jour(3);
+        immunise.tue(loups.get(0));
+        immunise.tue(loups.get(1));
+        immunise.attendreVieMax(20); // palier 0
+        ronin.commande("command", immunise);
+        ronin.attendreMessage("silence_immune");
+        verifier(immunise.aSesPouvoirs(), "Un Ronin au palier 0 est réduit au silence");
+    }
+
+    @WereWolfTest(joueurs = 6)
+    public void roninHemorragieAuPalierZero(PartieTest partie, @Joue(RONIN) JoueurTest ronin, @Joue(value = WEREWOLF, nombre = 3) List<JoueurTest> loups,
+                                            @Joue(VILLAGER) JoueurTest cible, @Joue(VILLAGER) JoueurTest frappeur) {
+        partie.jour(3);
+        ronin.tue(loups.get(0));
+        ronin.tue(loups.get(1));
+        ronin.attendreVieMax(20);
+        cible.changerHonneur(2);
+        ronin.commande("command", cible);
+        frappeur.blesser(cible, 10);
+        double degats = partie.attendre(EntityDamageByEntityEvent.class, coup -> coup.getDamager().getName().equals(frappeur.nom())).getDamage();
+        verifier(Math.abs(degats - 10.5) < 0.01, "Résistance -0.25 attendue, soit 10.5 de dégâts au lieu de " + degats);
     }
 }

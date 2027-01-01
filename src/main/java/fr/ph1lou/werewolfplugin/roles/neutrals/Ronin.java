@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfplugin.utils.GroupUtils;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -232,7 +234,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
         dayNumber = event.getNumber();
         setPower(true);
-        if (isInOversizedGroup()) {
+        if (GroupUtils.isInOversizedGroup(game, this.getPlayerWW())) {
             applyHonorChange(HonorSource.GROUP_NON_COMPLIANCE);
         }
     }
@@ -402,6 +404,11 @@ public class Ronin extends RoleNeutral implements IPower {
 
     private void startSilence(IPlayerWW target) {
         endSilence(true);
+        if (isImmuneToSilence(target.getRole())) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.ronin.silence_immune",
+                    Formatter.player(target.getName()));
+            return;
+        }
         this.silenceTarget = target;
         this.silenceEndTimer = game.getTimer() + getSilenceDuration(this.highestHonor);
         target.getRole().disableAbilities();
@@ -474,16 +481,11 @@ public class Ronin extends RoleNeutral implements IPower {
                 Formatter.format("&number1&", this.highestHonor)) + " ");
     }
 
-    private boolean isInOversizedGroup() {
-        Location loc = this.getPlayerWW().getLocation();
-        int nearby = 0;
-        for (IPlayerWW p : game.getAlivePlayersWW()) {
-            if (p.equals(this.getPlayerWW())) continue;
-            Location l = p.getLocation();
-            if (l.getWorld() != loc.getWorld()) continue;
-            if (loc.distance(l) < game.getConfig().getValue(IntValueBase.RONIN_GROUP_DISTANCE)) nearby++;
-        }
-        return nearby >= game.getGroup();
+    /**
+     * Spec : le Ronin ne peut plus être réduit au silence une fois le palier 0 atteint.
+     */
+    public static boolean isImmuneToSilence(IRole role) {
+        return role instanceof Ronin && ((Ronin) role).highestHonor >= 0;
     }
 
     private static int getMaxHealthBonus(int h) {
@@ -543,14 +545,14 @@ public class Ronin extends RoleNeutral implements IPower {
 
     private static float getHemorrhageResistanceDebuff(int h) {
         if (h >= 3) return -0.75f;
-        if (h >= 0) return -0.5f;
+        if (h >= 1) return -0.5f;
         if (h >= -3) return -0.25f;
         return 0f;
     }
 
     private static float getHemorrhageSpeedDebuff(int h) {
         if (h >= 3) return -0.75f;
-        if (h >= 0) return -0.5f;
+        if (h >= 1) return -0.5f;
         if (h >= -1) return -0.25f;
         return 0f;
     }

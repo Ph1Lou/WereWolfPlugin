@@ -74,9 +74,7 @@ public class Priestess extends RoleWithLimitedSelectionDuration implements IAffe
 
         if (!this.affectedPlayer.contains(event.getPlayerWW())) return;
 
-        if (!event.getPlayerWW().getRole().isWereWolf()) return;
-
-        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.priestess.werewolf_death");
+        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.priestess.spied_death");
 
         this.affectedPlayer.remove(event.getPlayerWW());
 

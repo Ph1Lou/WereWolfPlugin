@@ -1,0 +1,35 @@
+package fr.ph1lou.werewolfplugin.commands.roles.neutral.imitator;
+
+import fr.ph1lou.werewolfapi.annotations.Params;
+import fr.ph1lou.werewolfapi.annotations.PlayerArg;
+import fr.ph1lou.werewolfapi.annotations.RoleCommand;
+import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.commands.CommandContext;
+import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
+import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
+
+/**
+ * Pas de rôle exigé ici : l'Imitateur garde son pouvoir sous le rôle qu'il imite.
+ */
+@RoleCommand(key = "werewolf.roles.imitator.command",
+        roleKeys = {},
+        argNumbers = 1,
+        autoCompletion = false,
+        args = @Params(players = @PlayerArg(index = 0, byUuid = true)))
+public class CommandImitator implements IParameterizedCommandRole {
+
+    @Override
+    public void execute(WereWolfAPI game, IPlayerWW playerWW, CommandContext ctx) {
+
+        Imitation imitation = Imitation.of(playerWW.getRole());
+
+        if (imitation == null || !imitation.canImitate(ctx.player(0))) {
+            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.imitator.cannot_imitate");
+            return;
+        }
+
+        imitation.imitate(ctx.player(0));
+    }
+}

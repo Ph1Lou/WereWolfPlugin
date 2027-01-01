@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -98,7 +99,7 @@ public class FearFulWerewolf extends RoleWereWolf {
             if (this.getPlayerWW().isState(StatePlayer.JUDGEMENT)) {
                 game.death(getPlayerWW());
             }
-        }, 14 * 20L);
+        }, (DeathTimings.FINAL - DeathTimings.FIRST) * 20L);
     }
 
     @EventHandler

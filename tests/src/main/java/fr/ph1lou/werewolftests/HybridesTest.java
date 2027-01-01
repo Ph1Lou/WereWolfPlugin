@@ -48,13 +48,44 @@ public class HybridesTest {
         verifier(cible.aLeRole(VILLAGER), "La victime garde son rôle");
     }
 
-    @WereWolfTest
-    public void imitateur(@Joue(IMITATOR) JoueurTest imitateur, @Joue(SEER) JoueurTest victime, @Joue(WEREWOLF) JoueurTest loup) {
+    @WereWolfTest(joueurs = 6)
+    public void imitateur(PartieTest partie, @Joue(IMITATOR) JoueurTest imitateur, @Joue(SEER) JoueurTest voyante, @Joue(WITNESS) JoueurTest temoin,
+                          @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest epargne) {
         imitateur.recoit(STRENGTH);
-        imitateur.frappe(victime);
-        imitateur.attendreRole(SEER);
+        // Sans choisir, il garde son rôle et sa Force.
+        imitateur.frappe(epargne);
+        imitateur.attendreMessage("offer");
+        epargne.attendreMort();
+        verifier(imitateur.aLeRole(IMITATOR), "Il a imité un rôle sans l'avoir choisi");
+        verifier(imitateur.aEffet(STRENGTH), "Il a perdu sa Force sans imiter personne");
+
+        imitateur.frappe(voyante);
+        imitateur.commande("werewolf.roles.imitator.command", voyante.uuid());
+        verifier(imitateur.aLeRole(SEER), "Il n'imite pas la Voyante");
         verifier(imitateur.role(IRole::isNeutral), "Il ne gagne plus seul");
-        victime.attendreMort();
+        imitateur.perd(STRENGTH);
+        voyante.attendreMort();
+
+        // Il peut changer de rôle au meurtre suivant.
+        imitateur.frappe(temoin);
+        imitateur.commande("werewolf.roles.imitator.command", temoin.uuid());
+        verifier(imitateur.aLeRole(WITNESS), "Il ne peut imiter qu'une fois");
+        verifier(imitateur.role(IRole::isNeutral), "Il ne gagne plus seul après sa deuxième imitation");
+    }
+
+    @WereWolfTest
+    public void imitateurSeulementSesVictimes(@Joue(IMITATOR) JoueurTest imitateur, @Joue(SEER) JoueurTest voyante, @Joue(WEREWOLF) JoueurTest loup) {
+        loup.frappe(voyante);
+        imitateur.commande("command", voyante.uuid());
+        verifier(imitateur.aLeRole(IMITATOR), "Il imite une victime du loup");
+    }
+
+    @WereWolfTest
+    public void imitateurPerdSaForceALEpisode6(PartieTest partie, @Joue(IMITATOR) JoueurTest imitateur, @Joue(WEREWOLF) JoueurTest loup) {
+        partie.jour(11);
+        imitateur.recoit(STRENGTH);
+        partie.jour(12);
+        imitateur.perd(STRENGTH);
     }
 
     @WereWolfTest

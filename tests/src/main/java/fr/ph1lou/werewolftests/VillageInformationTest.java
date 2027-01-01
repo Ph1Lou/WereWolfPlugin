@@ -1,5 +1,12 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
+import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
+import fr.ph1lou.werewolfapi.events.roles.twin.AutoTwinEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.Location;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.Bukkit;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -64,9 +71,21 @@ public class VillageInformationTest {
         verifier(partie.recus(AnalystExtraDetailsEvent.class).isEmpty(), "L'Analyste a analysé un joueur qu'il n'avait pas observé");
         analyste.commande("command_see", cible);
         partie.attendre(AnalystEvent.class);
+        // L'analyse donne les effets du moment de l'observation, pas ceux d'après.
+        partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.remove(SPEED, "test", 0)));
+        partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.add(WEAKNESS, "test")));
         analyste.commande("command_analyse", cible);
-        verifier(partie.attendre(AnalystExtraDetailsEvent.class).getPotions().contains(SPEED), "La Vitesse de la cible n'est pas vue");
+        verifier(partie.attendre(AnalystExtraDetailsEvent.class).getPotions().equals(Collections.singleton(SPEED)),
+                "Effets donnés : " + partie.attendre(AnalystExtraDetailsEvent.class).getPotions());
         verifier(!analyste.aUnPouvoir(), "L'analyse complète peut resservir");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = TimerBase.ANALYSE_DURATION, valeur = 0)
+    public void analysteVoitLAbsorption(PartieTest partie, @Joue(ANALYST) JoueurTest analyste, @Joue(VILLAGER) JoueurTest cible) {
+        partie.faire(() -> Bukkit.getPlayer(cible.nom()).addPotionEffect(new PotionEffect(ABSORPTION.getPotionEffectType(), 2400, 0)));
+        analyste.commande("command_see", cible);
+        verifier(partie.attendre(AnalystEvent.class).hasEffect(), "L'Absorption d'une pomme d'or n'est pas vue");
     }
 
     @WereWolfTest
@@ -165,27 +184,37 @@ public class VillageInformationTest {
     @WereWolfTest
     public void druide(PartieTest partie, @Joue(DRUID) JoueurTest druide, @Joue(WEREWOLF) JoueurTest loup) {
         loup.placerPresDe(druide, 10);
-        partie.jour(3);
         druide.sAccroupir(true);
+        partie.jour(3);
         druide.mangerPommeDor();
-        verifier(partie.recus(DruidUsePowerEvent.class).isEmpty(), "Le Druide a senti les auras en plein jour");
         partie.nuit(3);
         druide.mangerPommeDor();
+        verifier(partie.recus(DruidUsePowerEvent.class).isEmpty(), "Le Druide a senti les auras avant l'épisode 3");
+        partie.jour(5);
+        druide.mangerPommeDor();
         verifier(partie.attendre(DruidUsePowerEvent.class).getDarkAura() == 1, "Il ne sent pas une seule aura obscure");
+        partie.nuit(5);
+        druide.mangerPommeDor();
+        verifier(partie.recus(DruidUsePowerEvent.class).size() == 1, "Il sent les auras deux fois dans l'épisode");
     }
 
     @WereWolfTest
-    public void espion(PartieTest partie, @Joue(SPY) JoueurTest espion, @Joue(VILLAGER) JoueurTest cible) {
+    @Reglage(cle = TimerBase.SPY_DURATION, valeur = 4)
+    public void espion(PartieTest partie, @Joue(SPY) JoueurTest espion, @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second,
+                       @Joue(VILLAGER) JoueurTest autre) {
         partie.jour(3);
-        verifier(!espion.aUnPouvoir(), "Il espionne avant le jour 5");
+        verifier(!espion.aUnPouvoir(), "Il espionne avant l'épisode 3");
         partie.jour(5);
-        espion.commande("command", cible);
-        partie.declencher(new ActionableStoryEvent(cible.joueurWW(), "test"));
-        partie.declencher(new ActionableStoryEvent(cible.joueurWW(), "test"));
-        partie.jour(6);
-        partie.jour(7);
-        int actions = partie.attendre(SpyResultEvent.class).getActionsNumber();
-        verifier(actions == 2, "Actions : " + actions);
+        espion.commande("command", premier, second);
+        verifier(!espion.aUnPouvoir(), "Il espionne déjà d'autres joueurs");
+        partie.declencher(new ActionableStoryEvent(second.joueurWW(), "test"));
+        verifier(partie.attendre(SpyResultEvent.class, resultat -> premier.est(resultat.getTargetWW())).getActionsNumber() == 0, "Action du premier joueur");
+        verifier(partie.attendre(SpyResultEvent.class, resultat -> second.est(resultat.getTargetWW())).getActionsNumber() == 1, "Action du second joueur manquée");
+        espion.attendreMessage("result_action");
+
+        espion.commande("command", autre);
+        partie.attendre(SpyResultEvent.class, resultat -> autre.est(resultat.getTargetWW()));
+        espion.attendreMessage("result_no_action");
     }
 
     @WereWolfTest
@@ -277,6 +306,16 @@ public class VillageInformationTest {
     }
 
     @WereWolfTest
+    public void pretresseEtUnVillageois(PartieTest partie, @Joue(PRIESTESS) JoueurTest pretresse, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest villageois) {
+        partie.jour(3);
+        villageois.placerPresDe(pretresse, 5);
+        pretresse.commande("command", villageois);
+        pretresse.attendreVieMax(16);
+        loup.tue(villageois);
+        pretresse.attendreVieMax(18);
+    }
+
+    @WereWolfTest
     public void prophetesse(PartieTest partie, @Joue(PROPHETESS) JoueurTest prophetesse, @Joue(VILLAGER) JoueurTest change) {
         partie.jour(3);
         partie.faire(() -> change.joueurWW().getRole().addAuraModifier(new AuraModifier("test", Aura.DARK, 50, false)));
@@ -345,5 +384,35 @@ public class VillageInformationTest {
         partie.laisserPasser(3);
         partie.jour(8);
         verifier(partie.attendre(WiseElderRevealAuraAmountEvent.class, bilan -> bilan.getDark() > 0).getDark() <= 6, "Trop d'auras obscures comptées");
+    }
+
+    @WereWolfTest(joueurs = 6)
+    public void jumeauxInformations(PartieTest partie, @Joue(TWIN) JoueurTest premier, @Joue(TWIN) JoueurTest second, @Joue(WEREWOLF) JoueurTest loup,
+                                    @Joue(WEREWOLF) JoueurTest autreLoup) {
+        partie.declencher(new AutoTwinEvent());
+        // Les Jumeaux sont éloignés sans tenir compte du relief : personne ne doit en mourir.
+        partie.modifier(EntityDamageEvent.class, degats -> degats.setCancelled(true));
+        partie.faire(() -> {
+            Location loin = premier.joueurWW().getLocation();
+            loin.setX(loin.getX() + (loin.getX() < 0 ? 300 : -300));
+            second.joueurWW().teleport(loin);
+        });
+        partie.laisserPasser(3);
+        loup.placerPresDe(premier, 0);
+        autreLoup.placerPresDe(second, 0);
+        partie.jour(5);
+        verifier(partie.recus(TwinRoleEvent.class).isEmpty() && partie.recus(TwinCampEvent.class).isEmpty(), "Ils ont une information avant le milieu de l'épisode 3");
+
+        partie.jour(6);
+        TwinRoleEvent role = partie.attendre(TwinRoleEvent.class);
+        TwinCampEvent camp = partie.attendre(TwinCampEvent.class);
+        verifier(!role.getPlayerWW().equals(camp.getPlayerWW()), "Un Jumeau a reçu les deux informations");
+        verifier(partie.joueur(role.getTargetWW()).estLoup(), "Mauvais joueur proche");
+        verifier(camp.getExcludedCamp() == Camp.NEUTRAL, "Un loup n'appartiendrait pas au camp " + camp.getExcludedCamp());
+
+        partie.jour(7);
+        partie.jour(8);
+        verifier(partie.recus(TwinRoleEvent.class).size() == 2, "Une information par épisode attendue");
+        verifier(!partie.recus(TwinRoleEvent.class).get(1).getPlayerWW().equals(role.getPlayerWW()), "Les informations ne s'échangent pas");
     }
 }

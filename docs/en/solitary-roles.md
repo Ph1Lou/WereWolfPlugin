@@ -54,7 +54,9 @@ If the protégé dies, the Guardian Angel drops to 12 ♥ with permanent Weaknes
 
 *Neutral aura*
 
-They have Strength I until their first kill. They then take their victim's role and aura, but must still win alone.
+They have Strength I until the middle of episode 6, or until their first imitation.
+
+After each kill, they have 10 seconds to choose to imitate their victim, with a clickable message. They then take their role and aura, but must still win alone. They imitate only one role at a time.
 
 ## Mastermind
 
@@ -150,6 +152,8 @@ Above players, they see white particles (positive Honor) or red ones (negative).
 - **Haemorrhage** (positive Honor): the target is slowed, takes more damage, and each of the Ronin's hits takes another half heart 5 seconds later;
 - **Silence** (negative Honor): the target's powers are disabled, for 4 to 20 minutes.
 
+Once they have reached level 0, they can no longer be silenced themselves.
+
 ## Scammer
 
 *Neutral aura · Hybrid*
@@ -197,7 +201,9 @@ The Werewolves see them as one of their own, and they have the same effects and 
 
 *Light aura*
 
-By taking off their armor, they become invisible and gain 4 ♥ of Absorption. They then see the particles of other invisible players. Once per night, right-clicking a player while invisible gives their role.
+Day or night, by taking off their armor, they become invisible. They become visible again when they put a piece back on, or after 10 minutes: 5 if they are the last one keeping the game from ending. While invisible, they see the particles of other invisible players, and footprints lead them to the nearest player in the direction they are looking.
 
-- **Feather**: a click launches them 50 blocks in the direction they are looking, with Wither for 20 seconds. 10-minute cooldown.
-- **Incendiary madness** (`/ww madness`): for 1 minute, they have Speed I and their hits set players on fire for 8 seconds. 10-minute cooldown.
+Once per night, right-clicking a player while invisible gives their role.
+
+- **Feather**: a right-click teleports them 50 blocks in the direction they are looking. 10-minute cooldown.
+- **Incendiary madness** (`/ww madness`): for 1 minute, they have Speed I and their hits and arrows set players on fire for 8 seconds. 10-minute cooldown.

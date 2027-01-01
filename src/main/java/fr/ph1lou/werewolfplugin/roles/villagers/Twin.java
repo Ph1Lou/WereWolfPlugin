@@ -1,6 +1,8 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.enums.Camp;
+import java.util.stream.Stream;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -19,10 +21,10 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
-import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
+import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.AutoTwinEvent;
-import fr.ph1lou.werewolfapi.events.roles.twin.TwinListEvent;
+import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -47,7 +49,6 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -172,11 +173,17 @@ public class Twin extends RoleImpl {
         event.setDamage(event.getDamage() * (1 + PlayerEffects.rate(game, this.getPlayerWW(), PlayerEffectType.STRENGTH) / 200f));
     }
 
-    @EventHandler
-    @RequireAlive
-    public void onNight(NightEvent event) {
+    /** Spec : au milieu de chaque épisode, à partir de l'épisode 3. */
+    private int getFirstDay() {
+        return game.getConfig().isMeetUp() ? 2 : 6;
+    }
 
-        if (this.twinList == null) {
+    @EventHandler
+    @RequireAbility
+    @RequireAlive
+    public void onDay(DayEvent event) {
+
+        if (this.twinList == null || event.getNumber() < this.getFirstDay()) {
             return;
         }
 
@@ -193,62 +200,78 @@ public class Twin extends RoleImpl {
         this.twinList.stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
                 .findFirst()
-                .ifPresent(playerWW -> {
+                .ifPresent(this::giveInformation);
+    }
 
-                    if (playerWW.distance(getPlayerWW()) < game.getConfig().getValue(IntValueBase.TWIN_DISTANCE) * 2) {
-                        this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.twin.too_near");
-                        return;
-                    }
+    private void giveInformation(IPlayerWW twinWW) {
 
-                    List<IPlayerWW> nearPlayers = game.getAlivePlayersWW()
-                            .stream()
-                            .filter(playerWW1 -> !playerWW1.equals(playerWW))
-                            .filter(playerWW1 -> !playerWW1.equals(this.getPlayerWW()))
-                            .filter(playerWW1 -> playerWW.distance(playerWW1) < game.getConfig().getValue(IntValueBase.TWIN_DISTANCE))
-                            .collect(Collectors.toList());
+        int distance = game.getConfig().getValue(IntValueBase.TWIN_DISTANCE);
 
-                    int twinIndex = this.getPlayerUUID().compareTo(playerWW.getUUID()) < 0 ? 0 : 1;
-                    boolean giveList = ((this.informationNumber + twinIndex) % 2 == 0);
+        if (twinWW.distance(getPlayerWW()) < distance * 2) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.twin.too_near");
+            return;
+        }
 
-                    if (giveList) {
+        List<IPlayerWW> nearPlayers = game.getAlivePlayersWW()
+                .stream()
+                .filter(playerWW -> !playerWW.equals(twinWW))
+                .filter(playerWW -> !playerWW.equals(this.getPlayerWW()))
+                .filter(playerWW -> twinWW.distance(playerWW) < distance)
+                .collect(Collectors.toList());
 
-                        if (nearPlayers.isEmpty()) {
-                            return;
-                        }
+        if (nearPlayers.isEmpty()) {
+            return;
+        }
 
-                        TwinListEvent twinListEvent = new TwinListEvent(this.getPlayerWW(), new HashSet<>(nearPlayers));
+        IPlayerWW targetWW = nearPlayers.get(game.getRandom().nextInt(nearPlayers.size()));
+        int twinIndex = this.getPlayerUUID().compareTo(twinWW.getUUID()) < 0 ? 0 : 1;
 
-                        Bukkit.getPluginManager().callEvent(twinListEvent);
+        // Les deux Jumeaux n'ont jamais la même information, et l'échangent à chaque épisode.
+        if ((this.informationNumber + twinIndex) % 2 == 0) {
+            this.revealExcludedCamp(targetWW, distance);
+        } else {
+            this.revealRole(targetWW, distance);
+        }
+    }
 
-                        if (twinListEvent.isCancelled()) {
-                            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                            return;
-                        }
+    /**
+     * Spec : un camp auquel le joueur n'appartient pas, parmi les Loups-Garous et les solitaires.
+     */
+    private void revealExcludedCamp(IPlayerWW targetWW, int distance) {
 
-                        this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.list_near",
-                                Formatter.number(game.getConfig().getValue(IntValueBase.TWIN_DISTANCE)),
-                                Formatter.format("&list&", twinListEvent.getPlayerWWS().stream().map(IPlayerWW::getName).collect(Collectors.joining(", "))));
-                    } else {
-                        Collections.shuffle(nearPlayers, game.getRandom());
+        List<Camp> camps = Stream.of(Camp.WEREWOLF, Camp.NEUTRAL)
+                .filter(camp -> !targetWW.getRole().isDisplayCamp(camp.getKey()))
+                .collect(Collectors.toList());
 
-                        if (nearPlayers.isEmpty()) {
-                            return;
-                        }
+        TwinCampEvent twinCampEvent = new TwinCampEvent(this.getPlayerWW(), targetWW,
+                camps.get(game.getRandom().nextInt(camps.size())));
 
-                        TwinRoleEvent twinRoleEvent = new TwinRoleEvent(this.getPlayerWW(), nearPlayers.get(0));
+        Bukkit.getPluginManager().callEvent(twinCampEvent);
 
-                        Bukkit.getPluginManager().callEvent(twinRoleEvent);
+        if (twinCampEvent.isCancelled()) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+            return;
+        }
 
-                        if (twinRoleEvent.isCancelled()) {
-                            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                            return;
-                        }
+        this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.not_camp_near",
+                Formatter.number(distance),
+                Formatter.format("&camp&", game.translate(twinCampEvent.getExcludedCamp().getKey())));
+    }
 
-                        this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.role_near",
-                                Formatter.number(game.getConfig().getValue(IntValueBase.TWIN_DISTANCE)),
-                                Formatter.role(game.translate(twinRoleEvent.getTargetWW().getRole().getDisplayRole())));
-                    }
-                });
+    private void revealRole(IPlayerWW targetWW, int distance) {
+
+        TwinRoleEvent twinRoleEvent = new TwinRoleEvent(this.getPlayerWW(), targetWW);
+
+        Bukkit.getPluginManager().callEvent(twinRoleEvent);
+
+        if (twinRoleEvent.isCancelled()) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+            return;
+        }
+
+        this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.role_near",
+                Formatter.number(distance),
+                Formatter.role(game.translate(twinRoleEvent.getTargetWW().getRole().getDisplayRole())));
     }
 
     @EventHandler

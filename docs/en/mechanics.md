@@ -4,7 +4,7 @@ Durations, distances and numbers are those of the default settings.
 
 ## Death and resurrection
 
-A killed player is not dead right away: they wait about 15 seconds for a possible resurrection. In order:
+A killed player is not dead right away: they wait about 10 seconds for a possible resurrection. In order:
 
 1. automatic powers, such as those of the Guard, the Elder, the Village Idiot, the Servitor, the Ghost Bride or the Necromancer,
    and infection by the Infect Father of the Wolves;
@@ -48,6 +48,7 @@ Honor goes from -3 to 3. Everyone starts between -1 and 1, at random, without kn
 | Killing a Werewolf | +1 |
 | Killing a villager | -1 |
 | Killing a solitary | +2 for the Village, one step towards 0 for the others |
+| Starting an episode in a group that is too large, within 30 blocks | -1 for the Village, one step towards 0 for the others |
 | Visiting the 4 sanctuaries | +1 for the Village, one step further from 0 for the others |
 
 Some roles and events also change it.
@@ -86,8 +87,7 @@ Some roles and events also change it.
 | -2 | With each kill, Speed I and 2 ♥ of Absorption for 30 seconds. 1 ♥ healed each day. Number of Werewolves each episode |
 | -3 | Like level -2, but for 1 minute. No fall damage, no more right to vote |
 
-The White Werewolf, both Werewolf and solitary, gets the effects of the last two tables. The [Ronin](solitary-roles.md#ronin) has
-their own.
+The White Werewolf follows the Werewolves' table. The [Ronin](solitary-roles.md#ronin) has their own.
 
 ## Votes
 

@@ -320,7 +320,8 @@ public class VictoiresTest {
     @WereWolfTest(joueurs = 4)
     public void lImitateurGagneSeulAvecLeRoleImite(PartieTest partie, @Joue(IMITATOR) JoueurTest imitateur, @Joue(SEER) JoueurTest voyante,
                                                    @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest villageois) {
-        imitateur.tue(voyante);
+        imitateur.frappe(voyante);
+        imitateur.commande("command", voyante.uuid());
         imitateur.attendreRole(SEER);
         villageois.tue(loup);
         personneNeGagne(partie);

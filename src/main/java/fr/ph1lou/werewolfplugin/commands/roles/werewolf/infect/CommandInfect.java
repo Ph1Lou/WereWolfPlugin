@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.commands.roles.werewolf.infect;
 
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.RoleCommand;
@@ -52,7 +53,7 @@ public class CommandInfect implements IParameterizedCommandRole {
         }
 
         int elapsed = game.getTimer() - playerWW1.getDeathTime();
-        if (elapsed > 7) {
+        if (elapsed > DeathTimings.THIRD) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.infect_father_of_the_wolves.player_cannot_be_infected");
             return;
         }

@@ -8,9 +8,9 @@ Les durées et distances sont celles des réglages par défaut. « Une fois par 
 
 *Aura Lumineuse · Informations mineures*
 
-À partir de 50 minutes de jeu, `/ww observer [Pseudo]` indique si un joueur possède au moins un de ces effets : Force, Résistance, Faiblesse, Vitesse ou Invisibilité. Cinq fois par partie, avec 5 minutes d'attente entre deux observations.
+À partir de 50 minutes de jeu, `/ww observer [Pseudo]` indique si un joueur possède au moins un de ces effets : Force, Résistance, Faiblesse, Vitesse, Invisibilité ou Absorption. Cinq fois par partie, avec 5 minutes d'attente entre deux observations.
 
-Une fois par partie, `/ww analyser [Pseudo]` donne la liste exacte des effets d'un joueur déjà observé. Ce joueur en est averti et, s'il n'est pas du Village, il apprend le pseudo de l'Analyste. L'aura de l'Analyste devient alors Obscure.
+Une fois par partie, `/ww analyser [Pseudo]` donne la liste exacte des effets qu'avait un joueur au moment où il a été observé. Ce joueur en est averti et, s'il n'est pas du Village, il apprend le pseudo de l'Analyste. L'aura de l'Analyste devient alors Obscure.
 
 ## Ancien
 
@@ -43,7 +43,7 @@ Dans ces deux cas, son aura devient Obscure.
 
 `/ww defendre [Pseudo]` empêche l'Honneur d'un joueur de baisser pendant 10 minutes. Il peut toujours augmenter. Attente de 10 minutes entre deux défenses, et jamais deux fois de suite le même joueur.
 
-À la fin, l'Avocat apprend combien d'Honneur son client aurait perdu ou, si rien n'a changé, son niveau exact.
+À la fin, l'Avocat apprend combien d'Honneur son client aurait perdu ou, si rien n'a changé, son niveau exact. Le client est prévenu que sa défense a pris fin.
 
 ## Bibliothécaire
 
@@ -171,7 +171,7 @@ Objets : un livre Frappe I, 64 flèches et 3 ficelles.
 
 *Aura Obscure · Informations mineures*
 
-Une fois par épisode, en mangeant une pomme d'or la nuit en étant accroupi, il apprend combien de joueurs ont une aura Obscure à moins de 50 blocs.
+À partir du jour 5, une fois par épisode, en mangeant une pomme d'or en étant accroupi, il apprend combien de joueurs ont une aura Obscure à moins de 50 blocs.
 
 ## Enfant Sauvage
 
@@ -199,7 +199,7 @@ Il ne peut voter que blanc. Sa mort n'est pas annoncée, et il ne peut être ni 
 
 *Aura Neutre · Informations mineures*
 
-À partir du jour 5, `/ww spy [Pseudo]` espionne un joueur. Le jour suivant, il apprend combien d'[actions racontables](mecaniques.md#actions-racontables) ce joueur a faites. Il ne peut pas espionner deux fois de suite le même joueur.
+À partir du jour 5, `/ww spy [Pseudo1] [Pseudo2]` espionne un ou deux joueurs pendant 10 minutes. Il apprend ensuite si au moins l'un d'eux a fait une [action racontable](mecaniques.md#actions-racontables). Il ne peut pas espionner deux fois de suite le même joueur.
 
 ## Fossoyeur
 
@@ -260,7 +260,7 @@ Il faut attendre 2 épisodes avant de reprendre le même rôle, qui revient dans
 
 *Aura Lumineuse*
 
-Ils sont deux et se découvrent après 45 minutes de jeu. Une fois par épisode, au début de la nuit, s'ils sont à plus de 100 blocs l'un de l'autre, l'un reçoit la liste des joueurs à moins de 50 blocs de son jumeau, et l'autre le rôle d'un des joueurs proches du sien. Les deux informations s'échangent à chaque épisode.
+Ils sont deux et se découvrent après 45 minutes de jeu. À partir du jour 6, au milieu de chaque épisode, s'ils sont à plus de 100 blocs l'un de l'autre, l'un reçoit le rôle d'un des joueurs à moins de 50 blocs de son jumeau, et l'autre un camp (Loups-Garous ou solitaires) auquel un joueur proche du sien n'appartient pas. Les deux informations s'échangent à chaque épisode.
 
 - À plus de 50 blocs l'un de l'autre, une pomme d'or mangée par l'un donne aussi l'Absorption à l'autre.
 - Si l'un meurt, l'autre a Force 0.5 et Vitesse 0.5 pendant 5 minutes.
@@ -319,7 +319,7 @@ Objets : 3 TNT.
 
 *Aura Lumineuse · Informations majeures*
 
-Le jour, `/ww consulter [Pseudo]` espionne un joueur à moins de 10 blocs contre 2 ♥ permanents. Elle apprend son rôle si c'est un Loup-Garou, et rien sinon. Elle récupère 1 ♥ quand un Loup ainsi découvert meurt.
+Le jour, `/ww consulter [Pseudo]` espionne un joueur à moins de 10 blocs contre 2 ♥ permanents. Elle apprend son rôle si c'est un Loup-Garou, et rien sinon. Elle récupère 1 ♥ quand un joueur espionné meurt.
 
 Elle voit toujours le vrai rôle des morts. Quand elle meurt, les chances de voir le rôle des morts [s'inversent](mecaniques.md#role-des-morts) pour tout le monde. Son aura reste toujours Lumineuse.
 
@@ -363,7 +363,7 @@ Une fois par partie, quand un membre du Village est tué, elle peut prendre son 
 
 *Aura Lumineuse*
 
-Un maître lui est attribué au hasard à chaque épisode, sans que celui-ci le sache. À moins de 25 blocs de lui, il a Force 0.5.
+À partir du jour 5, un maître lui est attribué au hasard à chaque épisode, sans que celui-ci le sache. À moins de 25 blocs de lui, il a Force 0.5.
 
 Si son maître le tue, il ressuscite, une seule fois. Il garde ensuite ce maître et a Faiblesse I près de lui.
 

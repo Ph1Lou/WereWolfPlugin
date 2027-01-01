@@ -23,7 +23,7 @@ Ha Forza I anche di giorno. Quando un altro Lupo Mannaro muore, la perde, poi ne
 
 Corrompe a poco a poco i giocatori a meno di 20 blocchi: 100% in 500 secondi se è da solo, e più in fretta quando altri Lupi sono vicini a loro.
 
-Una volta a partita, quando un giocatore corrotto al 100% viene ucciso da un Lupo Mannaro, può infettarlo entro 7 secondi: il giocatore resuscita, mantiene i suoi poteri e si unisce ai Lupi Mannari.
+Una volta a partita, quando un giocatore corrotto al 100% viene ucciso da un Lupo Mannaro, può infettarlo entro 5 secondi: il giocatore resuscita, mantiene i suoi poteri e si unisce ai Lupi Mannari.
 
 ## Loup Sanguinaire
 
@@ -70,7 +70,7 @@ Appare nella lista dei Lupi solo in un momento a caso tra 70 e 90 minuti di gioc
 
 ## Lupo Mannaro Avvisatore
 
-*Aura Luminosa*
+*Aura Neutra*
 
 Una volta per episodio, `/ww alerte [Giocatore]` prende di mira un giocatore. Dopo 3 minuti passati in totale a meno di 20 blocchi, il ruolo del bersaglio viene rivelato a un altro Lupo Mannaro a caso. I due Lupi scoprono il nome l'uno dell'altro. Il potere non ha effetto su un Lupo Mannaro.
 
@@ -143,7 +143,7 @@ Inizia con 7 ♥ e ottiene 1 ♥ permanente a ogni morte di un Lupo Mannaro, poi
 
 *Aura Luminosa*
 
-Una volta a partita, di notte, `/ww tenebri` acceca per 15 secondi tutti i giocatori a meno di 100 blocchi che non sono Lupi Mannari. Essere colpiti da un Lupo fa finire l'effetto. La sua aura diventa allora Oscura.
+Una volta a partita, di notte, `/ww tenebri` acceca per 15 secondi tutti i giocatori a meno di 100 blocchi che non sono Lupi Mannari. Essere colpiti corpo a corpo da un giocatore fa finire l'effetto. La sua aura diventa allora Oscura.
 
 ## Piccolo Lupo Cattivo
 
