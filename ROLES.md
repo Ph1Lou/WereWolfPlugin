@@ -632,8 +632,8 @@ Pas de condition de victoire perso. `attribute=MINOR_INFORMATION`.
 
 IntValue `MIRE_DISTANCE` (default 60, meetUp 60, step 5). `attribute=MINOR_INFORMATION`.
 
-`playerDamage` (EntityDamageEvent, Mire.java:62-110) : si un joueur a **moins de 6 PV** (3 cœurs) après dégâts, en jeu, vivant :
-- **Si c'est la Mire elle-même** : tire `MireUnderThreeHeartsEvent`. Si non annulé : +1 cœur d'Absorption, une seule fois à chaque passage sous 3 cœurs.
+`playerDamage` (EntityDamageEvent, Mire.java:62-110) : quand un coup fait passer un joueur **sous 6 PV** (3 cœurs) sans le tuer, en jeu, vivant :
+- **Si c'est la Mire elle-même** : tire `MireUnderThreeHeartsEvent`. Si non annulé : +1 cœur d'Absorption.
 - **Si c'est un autre joueur à moins de `MIRE_DISTANCE`** : tire `MireNearbyPlayerUnderThreeHeartEvent`. Si non annulé : envoie un message d'avertissement à la Mire.
 
 `eatGoldenApple` (PlayerItemConsumeEvent, Mire.java:112-143) : si la Mire mange une **Golden Apple** : trouve le joueur vivant avec le **plus faible ratio PV/PVmax** (`getHealth()/getMaxHealth()`), tire `MireNearbyPlayerUnderThreeHeartEvent`, envoie le nom à la Mire. Si aucun joueur : message "tout le monde est full".

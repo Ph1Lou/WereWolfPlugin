@@ -53,8 +53,9 @@ public class GameManager implements WereWolfAPI {
     private final End end = new End(this);
     private final StuffManager stuff = new StuffManager();
     private final LanguageManager languageManager = new LanguageManager(this);
-    private final ListenersManager listenersManager = new ListenersManager(this);
+    // Avant listenersManager : l'écouteur du vote à l'urne le récupère dès sa construction.
     private final BuildingsManager buildingsManager = new BuildingsManager(this);
+    private final ListenersManager listenersManager = new ListenersManager(this);
     private final UUID gameUUID = UUID.randomUUID();
     private StateGame state;
     private Day day;

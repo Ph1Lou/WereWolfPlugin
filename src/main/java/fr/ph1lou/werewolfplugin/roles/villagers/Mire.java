@@ -24,6 +24,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
@@ -47,7 +48,6 @@ import java.util.stream.Collectors;
 )
 public class Mire extends RoleImpl {
 
-    private boolean absorptionGiven = false;
     public Mire(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
     }
@@ -61,7 +61,7 @@ public class Mire extends RoleImpl {
                 .build();
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void playerDamage(EntityDamageEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -78,20 +78,11 @@ public class Mire extends RoleImpl {
 
         if (!playerWW.isState(StatePlayer.ALIVE)) return;
 
-        boolean self = playerWW.equals(getPlayerWW());
+        // Seulement quand ce coup fait passer le joueur sous 3♥, sans le tuer
+        double healthAfter = playerWW.getHealth() - event.getFinalDamage();
+        if (playerWW.getHealth() < 6 || healthAfter >= 6 || healthAfter <= 0) return;
 
-        if (playerWW.getHealth() >= 6) {
-            if (self) {
-                this.absorptionGiven = false;
-            }
-            return;
-        }
-
-        if (self) {
-
-            // Une seule fois à chaque passage sous 3♥
-            if (this.absorptionGiven) return;
-            this.absorptionGiven = true;
+        if (playerWW.equals(getPlayerWW())) {
 
             MireUnderThreeHeartsEvent event1 = new MireUnderThreeHeartsEvent(this.getPlayerWW());
 
