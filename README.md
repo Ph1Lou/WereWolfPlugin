@@ -6,7 +6,7 @@ This project is a minecraft spigot plugin to play UHC Werewolf.
 
 # Règles du jeu
 
-<https://regles-lg.ph1lou.fr/>
+<https://werewolf-rules.ph1lou.fr/>
 
 Le texte est dans le dossier `docs/`, en français, en anglais et en italien. Il se publie automatiquement à chaque
 modification sur `master`. Quand un rôle ou un réglage par défaut change dans le code, sa page est à mettre à jour dans les

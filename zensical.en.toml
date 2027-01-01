@@ -1,7 +1,7 @@
 [project]
 site_name = "LG UHC rules"
 site_description = "The rules of Werewolf UHC: course of a game, mechanics, roles and random events"
-site_url = "https://regles-lg.ph1lou.fr/en/"
+site_url = "https://werewolf-rules.ph1lou.fr/en/"
 repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
 repo_name = "Ph1Lou/WereWolfPlugin"
 edit_uri = "edit/master/docs/en/"

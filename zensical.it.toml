@@ -1,7 +1,7 @@
 [project]
 site_name = "Regole del LG UHC"
 site_description = "Le regole del Lupo Mannaro UHC: svolgimento, meccaniche, ruoli ed eventi casuali"
-site_url = "https://regles-lg.ph1lou.fr/it/"
+site_url = "https://werewolf-rules.ph1lou.fr/it/"
 repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
 repo_name = "Ph1Lou/WereWolfPlugin"
 edit_uri = "edit/master/docs/it/"
