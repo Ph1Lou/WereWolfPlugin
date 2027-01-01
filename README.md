@@ -4,6 +4,14 @@
 
 This project is a minecraft spigot plugin to play UHC Werewolf.
 
+# Règles du jeu
+
+<https://ph1lou.github.io/WereWolfPlugin/>
+
+Le texte est dans le dossier `docs/` et se publie automatiquement à chaque modification sur `master`. Quand un rôle ou un
+réglage par défaut change dans le code, sa page est à mettre à jour. Pour l'essayer chez soi :
+`pip install -r requirements-docs.txt`, puis `zensical serve`.
+
 # Versions de Minecraft
 
 Un seul jar pour Spigot 1.8.8 et toutes les versions suivantes, numérotage 26.x compris. Tout ce qui change d'une

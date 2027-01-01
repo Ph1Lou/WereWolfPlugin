@@ -1,0 +1,45 @@
+name: Publier les règles
+
+on:
+  push:
+    branches: [master]
+    paths: ['docs/**', 'zensical.toml', 'requirements-docs.txt', '.github/workflows/documentation.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.essai.outputs.page_url || steps.secours.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - run: pip install -r requirements-docs.txt
+      - uses: actions/configure-pages@v6
+      - run: zensical build --clean --strict
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: essai
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # GitHub met parfois un moment à voir le fichier qui vient d'être envoyé : second essai.
+      - if: steps.essai.outcome == 'failure'
+        run: sleep 45
+      - id: secours
+        if: steps.essai.outcome == 'failure'
+        uses: actions/deploy-pages@v5
