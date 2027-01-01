@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
+import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.ThirdDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.witch.WitchResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -99,7 +100,6 @@ public class Witch extends RoleImpl implements IPowers {
 
     @EventHandler(ignoreCancelled = true)
     @RequireAbility
-    @RequireAlive
     public void onThirdDeathEvent(ThirdDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -110,6 +110,9 @@ public class Witch extends RoleImpl implements IPowers {
             event.setCancelled(autoResurrection());
             return;
         }
+
+        // Pas @RequireAlive : la Sorcière qui se ressuscite est elle-même en sursis.
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
         if (!hasPower(POWER_LIFE) && !hasPower(POWER_DEATH)) return;
 
