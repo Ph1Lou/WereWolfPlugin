@@ -1,0 +1,20 @@
+name: Tests sur Spigot
+
+on:
+  push:
+    branches: [master]
+    paths: &chemins ['src/**', 'pom.xml', 'tests/**', '.github/workflows/tests.yml']
+  pull_request:
+    paths: *chemins
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spigot:
+    uses: Ph1Lou/WereWolfAPI/.github/workflows/tester-addon.yml@master
+    with:
+      accepter-eula: true # https://aka.ms/MinecraftEULA
+      plugin-ref: ${{ github.sha }}
+      tests-officiels: true

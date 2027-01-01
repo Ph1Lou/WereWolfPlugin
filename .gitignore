@@ -1,6 +1,7 @@
 /.idea/
 
 /target/
+/tests/target/
 
 *.iml
 .run
