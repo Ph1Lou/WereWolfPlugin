@@ -5,9 +5,7 @@ its own, and you have to work out who is in which camp to survive.
 
 !!! info "Where these rules come from"
     They describe what [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) does with its default settings. The host can
-    change almost everything: `/ww configurations`, `/ww configroles` and `/ww timers` show the settings of the current game. Many
-    mechanics follow those of the [UHC World documentation](https://doc.uhcworld.fr/loup-garou/) (in French), whose settings may
-    differ.
+    change almost everything: `/ww configurations`, `/ww configroles` and `/ww timers` show the settings of the current game.
 
 !!! note "Commands"
     Commands are those of a server set to English. Some of them still have a French name, as in the game.
@@ -76,5 +74,5 @@ The scenarios enabled by default are listed in [Commands and scenarios](commands
 
 ## Setting up a game
 
-UHC World recommends 19 to 30 players, with about half villagers, including two or three with information, a good third of
+The game works best with 19 to 30 players, with about half villagers, including two or three with information, a good third of
 werewolves, and the rest hybrids and solitaries. It is better to enable only a few [random events](random-events.md) at a time.

@@ -3,7 +3,7 @@
 O Werewolf UHC mistura o UHC do Minecraft com o jogo do Lobisomem. Cada jogador recebe um papel secreto, a vida não se regenera sozinha, e é preciso descobrir quem está de qual lado para sobreviver.
 
 !!! info "De onde vêm estas regras"
-    Elas descrevem o que o [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) faz com suas configurações padrão. O anfitrião pode mudar quase tudo: `/ww configurations`, `/ww configroles` e `/ww timers` mostram os ajustes da partida atual. Muitas mecânicas seguem as da [documentação do UHC World](https://doc.uhcworld.fr/loup-garou/) (em francês), cujos ajustes podem ser diferentes.
+    Elas descrevem o que o [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) faz com suas configurações padrão. O anfitrião pode mudar quase tudo: `/ww configurations`, `/ww configroles` e `/ww timers` mostram os ajustes da partida atual.
 
 !!! note "Comandos"
     Os comandos são em inglês. Alguns ainda têm um nome francês, como no jogo.
@@ -69,4 +69,4 @@ Os cenários ativos por padrão estão em [Comandos e cenários](commands.md#sce
 
 ## Preparar uma partida
 
-O UHC World recomenda de 19 a 30 jogadores, com cerca de metade de aldeões, incluindo dois ou três com informação, um bom terço de lobisomens e o resto de híbridos e solitários. É melhor ativar só alguns [eventos aleatórios](random-events.md) por vez.
+O ideal é jogar com 19 a 30 jogadores, com cerca de metade de aldeões, incluindo dois ou três com informação, um bom terço de lobisomens e o resto de híbridos e solitários. É melhor ativar só alguns [eventos aleatórios](random-events.md) por vez.

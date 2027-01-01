@@ -3,7 +3,7 @@
 Werewolf UHC verbindet Minecraft-UHC mit dem Werwolf-Spiel. Jeder Spieler erhält eine geheime Rolle, das Leben regeneriert sich nicht von selbst, und um zu überleben, muss man herausfinden, wer zu welchem Lager gehört.
 
 !!! info "Woher diese Regeln stammen"
-    Sie beschreiben, was [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) mit seinen Standardeinstellungen tut. Der Host kann fast alles ändern: `/ww configurations`, `/ww configroles` und `/ww timers` zeigen die Einstellungen der laufenden Partie. Viele Mechaniken folgen der [Dokumentation von UHC World](https://doc.uhcworld.fr/loup-garou/) (auf Französisch), deren Einstellungen abweichen können.
+    Sie beschreiben, was [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) mit seinen Standardeinstellungen tut. Der Host kann fast alles ändern: `/ww configurations`, `/ww configroles` und `/ww timers` zeigen die Einstellungen der laufenden Partie.
 
 !!! note "Befehle"
     Die Befehle sind auf Englisch. Einige haben noch einen französischen Namen, wie im Spiel.
@@ -69,4 +69,4 @@ Die standardmäßig aktiven Szenarien stehen unter [Befehle und Szenarien](comma
 
 ## Eine Partie vorbereiten
 
-UHC World empfiehlt 19 bis 30 Spieler, davon etwa die Hälfte Dorfbewohner, darunter zwei oder drei mit Informationen, ein gutes Drittel Werwölfe und der Rest Hybride und Einzelgänger. Am besten aktiviert man nur wenige [Zufallsereignisse](random-events.md) gleichzeitig.
+Ideal sind 19 bis 30 Spieler, davon etwa die Hälfte Dorfbewohner, darunter zwei oder drei mit Informationen, ein gutes Drittel Werwölfe und der Rest Hybride und Einzelgänger. Am besten aktiviert man nur wenige [Zufallsereignisse](random-events.md) gleichzeitig.

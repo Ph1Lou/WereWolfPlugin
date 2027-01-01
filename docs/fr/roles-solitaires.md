@@ -60,9 +60,9 @@ Il escroque peu à peu les joueurs à moins de 20 blocs, 1 % toutes les 9 second
 
 *Aura Lumineuse*
 
-De jour comme de nuit, il devient invisible en enlevant son armure. Il redevient visible en en remettant une pièce, ou au bout de 10 minutes : 5 s'il est le dernier à empêcher la fin de la partie. Tant qu'il est invisible, il voit les particules des autres invisibles, et des traces de pas le mènent au joueur le plus proche dans la direction de son regard.
+De jour comme de nuit, il devient invisible en enlevant son armure. Il redevient visible en en remettant une pièce, ou au bout de 10 minutes : 5 s'il est le dernier à empêcher la fin de la partie. L'invisibilité lui montre aussi les particules des autres invisibles, et des traces de pas qui partent vers le joueur le plus proche du côté où il regarde.
 
-Une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
+Chaque nuit, il peut découvrir un seul rôle : il doit être invisible et faire un clic droit sur le joueur.
 
 - **Plume** : un clic droit le téléporte à 50 blocs dans la direction de son regard. Attente de 10 minutes.
 - **Folie incendiaire** (`/ww folie`) : pendant 1 minute, il a Speed I et ses coups et ses flèches enflamment les joueurs pendant 8 secondes. Attente de 10 minutes.
@@ -79,7 +79,7 @@ Après chaque meurtre, il a 10 secondes pour choisir d'imiter sa victime, par un
 
 *Aura Lumineuse*
 
-Une fois sa flûte fabriquée (un bâton entouré de 8 lingots d'or), il charme les joueurs à moins de 20 blocs, 1 % toutes les 6 secondes. Le premier coup donné à un joueur ajoute 10 %.
+Une fois sa flûte fabriquée (un bâton entouré de 8 lingots d'or), son charme gagne 1 % toutes les 6 secondes sur chaque joueur à moins de 20 blocs. Le premier coup donné à un joueur ajoute 10 %.
 
 Il peut fabriquer d'autres flûtes et en glisser une à un joueur par clic droit, une fois par épisode. Ce joueur charme alors ceux qui l'entourent, trois fois moins vite, sans pouvoir s'en débarrasser. Il l'apprend à l'épisode suivant.
 
@@ -107,7 +107,7 @@ Il fait partie des Loups-Garous à leurs yeux, avec leurs effets et leur chat, m
 
 *Aura Obscure*
 
-Il marque pendant 5 minutes les joueurs passés à moins de 20 blocs. Une fois par partie, quand un joueur marqué meurt, il ressuscite maudit : le Nécromancien lui vole peu à peu des cœurs permanents (7 au maximum), plus vite quand il est proche.
+Passer à moins de 20 blocs de lui suffit pour être marqué, pendant 5 minutes. Une fois par partie, quand un joueur marqué meurt, il ressuscite maudit : le Nécromancien lui vole peu à peu des cœurs permanents (7 au maximum), plus vite quand il est proche.
 
 Si un autre joueur tue le maudit, c'est lui qui le devient.
 
@@ -117,7 +117,7 @@ Si un autre joueur tue le maudit, c'est lui qui le devient.
 
 - `/ww recouvrir [Pseudo1] [Pseudo2]` couvre d'essence deux joueurs déjà croisés, qui sont prévenus. Toutes les 10 minutes.
 - `/ww enflammer`, une fois par épisode, enflamme tous les joueurs recouverts : ils perdent 2 ♥ pendant 10 minutes. Ils subissent aussi 15 % de dégâts en plus de la part du Pyromane, 5 % de plus à chaque nouvelle fois, jusqu'à 30 %.
-- `/ww pieger`, une fois par épisode, piège pendant 20 minutes le bâtiment où il se trouve. Il prend feu dès qu'un joueur entre et devient inutilisable. Les joueurs à moins de 15 blocs sont couverts d'essence. Après l'incendie, l'urne d'un bureau de vote a deux fois moins de places.
+- `/ww pieger` transforme le bâtiment où il se trouve en piège pour 20 minutes, une fois par épisode. Le bâtiment prend feu dès qu'un joueur entre et devient inutilisable. Les joueurs à moins de 15 blocs sont couverts d'essence. Après l'incendie, l'urne d'un bureau de vote a deux fois moins de places.
 
 ## Renégat
 
@@ -139,7 +139,7 @@ Il doit tuer l'un des deux amoureux. Une boussole lui montre le Cupidon, puis le
 - `/ww deviner [Pseudo1] [Pseudo2]` : deviner le couple (toutes les 30 minutes). Une fois trouvé, il subit 30 % de dégâts en moins de leur part.
 - `/ww isoler` : empêche pendant 3 minutes l'amoureux le plus proche (15 blocs) de donner ou recevoir de la vie. Deux fois, une fois le couple deviné.
 
-S'il tue un amoureux, l'autre survit et gagne toujours avec son Cupidon. Le Rival choisit alors un bonus permanent avec `/ww bonus <1-4>` : 25 pommes d'or, Speed II, Force I ou Régénération I.
+Quand il tue un amoureux, l'autre ne meurt pas et garde son objectif : gagner avec son Cupidon. Le Rival choisit alors un bonus permanent avec `/ww bonus <1-4>` : 25 pommes d'or, Speed II, Force I ou Régénération I.
 
 Si le couple meurt sans lui, il perd 5 ♥ permanents, puis en regagne 1 toutes les 5 minutes, jusqu'à les avoir tous retrouvés.
 
@@ -155,7 +155,7 @@ Si leur mère meurt, ils découvrent qui ils sont : Romulus reste solitaire, Rem
 
 *Aura Obscure*
 
-Il a son propre Honneur, de -4 à 4, et commence à -4. Ses gains sont plus grands, et il garde les avantages du niveau le plus haut qu'il a atteint :
+Il a son propre Honneur, de -4 à 4, et commence à -4. Ses gains sont plus grands, et les avantages obtenus lui restent même si son niveau redescend :
 
 | Niveau | Vie | Autres effets |
 | --- | --- | --- |
@@ -205,5 +205,5 @@ Il a Résistance I jusqu'à son premier meurtre. Il prend alors le rôle et l'au
 
 - Après son premier meurtre, il a Résistance selon le nombre de joueurs que sa victime avait tués : 0.5 pour 1 ou moins, 0.75 pour 2, I pour 3, 1.25 pour 4 ou plus.
 - Il gagne 1 ♥ permanent par victime qui avait elle-même tué.
-- À moins de 25 blocs d'un mort, il récupère la moitié de ses pommes d'or.
+- Quand un joueur meurt à moins de 25 blocs, la moitié de ses pommes d'or lui revient.
 - À chaque meurtre, il a 10 % de chances d'être révélé dans le message de mort, et 10 % de plus à chaque récupération de pommes d'or.

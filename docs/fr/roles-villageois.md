@@ -16,7 +16,7 @@ Une fois par partie, `/ww analyser [Pseudo]` donne la liste exacte des effets qu
 
 *Aura Neutre*
 
-Il a Résistance 0.5. La première fois qu'il est tué par un Loup-Garou, il ressuscite, mais perd cet effet. S'il est tué par un membre du Village, il meurt et son tueur perd ses pouvoirs.
+Il a Résistance 0.5. La première fois qu'il est tué par un Loup-Garou, il ressuscite, mais perd cet effet. Face à un tueur du Village, pas de résurrection, mais ce tueur perd ses pouvoirs.
 
 ## Astronome
 
@@ -33,7 +33,7 @@ Son aura est Lumineuse la nuit et Obscure le jour.
 Il a 3 chambres. Le jour, un clic droit sur un joueur l'héberge pour la nuit. Le lendemain, un nouveau clic droit sur ce client donne le nombre de joueurs qu'il a croisés à moins de 10 blocs pendant la nuit, et le nom de l'un d'eux.
 
 - Si un client tue quelqu'un, l'Aubergiste l'apprend et tous les clients sont renvoyés.
-- Si un client meurt, l'Aubergiste apprend le rôle du tueur et perd la chambre.
+- La mort d'un client lui coûte la chambre, mais lui apprend le rôle du tueur.
 
 Dans ces deux cas, son aura devient Obscure.
 
@@ -65,7 +65,7 @@ Objets : 2 livres Protection II.
 
 *Aura Lumineuse · Informations majeures*
 
-Elle commence avec 1 d'Honneur et connaît toujours son niveau. Toutes les 10 minutes, `/ww boheme [Pseudo] [1-2-3]` sacrifie de l'Honneur contre une information sur un joueur :
+Son Honneur vaut 1 au départ, et elle en connaît toujours le niveau. Toutes les 10 minutes, `/ww boheme [Pseudo] [1-2-3]` sacrifie de l'Honneur contre une information sur un joueur :
 
 - **1** : son niveau d'Honneur ;
 - **2** : le nombre de commandes qui l'ont visé et la nature de la dernière ;
@@ -118,7 +118,7 @@ Il gagne avec le Village, mais peut passer chez les Loups-Garous avec `/ww chang
 
 *Aura Lumineuse · Informations mineures*
 
-- **Vote par urne** : près d'un bureau (15 blocs), `/ww annuler` annule les votes de ce bureau, une fois par vote. À la fin, s'il a voté, il reçoit le nombre de votes non blancs et la liste des joueurs visés.
+- **Vote par urne** : près d'un bureau (15 blocs), `/ww annuler` annule les votes de ce bureau, une fois par vote. À la fin, s'il a voté, il apprend combien de bulletins n'étaient pas blancs et qui était visé.
 - **Vote à main levée** : trois fois par partie, il voit les votes de chacun 30 secondes avant le résultat. Une fois par partie, `/ww detourner [Pseudo]` change le joueur désigné.
 
 Si la composition est cachée, il reçoit 3 rôles par épisode, dont un seul est présent dans la partie. Il voit aussi l'auteur de chaque message de l'événement Rumeurs.
@@ -185,7 +185,7 @@ Une fois transformé, chaque hurlement lui donne une information : la distance d
 
 *Aura Neutre*
 
-Ses effets dépendent du nombre de joueurs à moins de 20 blocs, lui compris :
+Il perd ses forces au milieu de la foule. On compte les joueurs dans un rayon de 20 blocs, et lui avec :
 
 | Joueurs | Effet |
 | --- | --- |
@@ -234,7 +234,7 @@ Si le protégé est tué par un Loup-Garou, il ressuscite. Le Garde perd alors s
 
 *Aura Lumineuse*
 
-La première fois qu'il est tué par un joueur qui n'est pas Loup-Garou, il ressuscite avec 2 ♥ permanents en moins, et son rôle est annoncé à tous.
+S'il tombe sous les coups d'un villageois ou d'un solitaire, il ressuscite une fois, avec 2 ♥ permanents en moins, et son rôle est annoncé à tous.
 
 ## Illusionniste
 
@@ -260,7 +260,7 @@ Il faut attendre 2 épisodes avant de reprendre le même rôle, qui revient dans
 
 *Aura Lumineuse*
 
-Ils sont deux et se découvrent après 45 minutes de jeu. À partir du jour 6, au milieu de chaque épisode, s'ils sont à plus de 100 blocs l'un de l'autre, l'un reçoit le rôle d'un des joueurs à moins de 50 blocs de son jumeau, et l'autre un camp (Loups-Garous ou solitaires) auquel un joueur proche du sien n'appartient pas. Les deux informations s'échangent à chaque épisode.
+Ils sont deux et se découvrent après 45 minutes de jeu. À partir du jour 6, au milieu de chaque épisode, si plus de 100 blocs les séparent, chacun reçoit une information sur l'entourage de son jumeau (50 blocs) : pour l'un, un rôle qui s'y trouve ; pour l'autre, un camp (Loups-Garous ou solitaires) auquel un joueur présent n'appartient pas. Les deux informations s'échangent à chaque épisode.
 
 - À plus de 50 blocs l'un de l'autre, une pomme d'or mangée par l'un donne aussi l'Absorption à l'autre.
 - Si l'un meurt, l'autre a Force 0.5 et Vitesse 0.5 pendant 5 minutes.
@@ -321,7 +321,7 @@ Objets : 3 TNT.
 
 Le jour, `/ww consulter [Pseudo]` espionne un joueur à moins de 10 blocs contre 2 ♥ permanents. Elle apprend son rôle si c'est un Loup-Garou, et rien sinon. Elle récupère 1 ♥ quand un joueur espionné meurt.
 
-Elle voit toujours le vrai rôle des morts. Quand elle meurt, les chances de voir le rôle des morts [s'inversent](mecaniques.md#role-des-morts) pour tout le monde. Son aura reste toujours Lumineuse.
+Elle voit toujours le vrai rôle des morts. Sa mort [inverse le tableau](mecaniques.md#role-des-morts) des rôles affichés, pour tout le monde. Son aura reste toujours Lumineuse.
 
 Objets : 4 obsidiennes.
 
@@ -329,7 +329,7 @@ Objets : 4 obsidiennes.
 
 *Aura Neutre · Informations mineures*
 
-Au début de chaque épisode, elle reçoit la liste des joueurs dont l'aura n'est plus la même qu'au début de l'épisode précédent.
+À chaque nouvel épisode, elle apprend quels joueurs ont changé d'aura depuis le début du précédent.
 
 ## Rebouteux
 
@@ -380,7 +380,7 @@ Si son maître le tue, il ressuscite, une seule fois. Il garde ensuite ce maîtr
 À chaque mort d'un joueur non infecté, elle a 5 secondes pour utiliser une de ses deux potions, une seule fois chacune :
 
 - **Potion de vie** : ressuscite le mort. Par défaut, elle se ressuscite aussi elle-même.
-- **Potion de mort** : tant qu'elle est en vie, chaque pomme d'or donne 1 ♥ d'Absorption en moins au tueur.
+- **Potion de mort** : le tueur reçoit 1 ♥ d'Absorption de moins par pomme d'or, jusqu'à la mort de la Sorcière.
 
 Elle ne connaît l'identité du mort que s'il est à moins de 80 blocs.
 
@@ -424,7 +424,7 @@ Si ce joueur est tué, `/ww sacrifier` lui révèle le rôle du tueur contre 1 �
 
 *Aura Lumineuse · Informations mineures*
 
-À partir du jour 6, il compte les auras autour de lui : chaque seconde passée à moins de 15 blocs d'un joueur ajoute 1 au compteur de son aura. Il reçoit les trois compteurs à chaque épisode, puis ils repartent de zéro.
+À partir du jour 6, il compte les auras autour de lui : un joueur qui reste à moins de 15 blocs fait monter le compteur de son aura de 1 par seconde. Les trois totaux lui sont donnés à chaque épisode, puis repartent de zéro.
 
 ## Villageois
 
@@ -436,6 +436,6 @@ Il n'a aucun pouvoir.
 
 *Aura Lumineuse · Informations majeures*
 
-Une fois par épisode, `/ww voir [Pseudo]` donne deux rôles : celui du joueur et un autre, présent dans la composition. Au moins l'un des deux est du Village. Avec le réglage « Voyante bavarde », les deux rôles sont aussi annoncés à tous.
+Une fois par épisode, `/ww voir [Pseudo]` donne deux rôles : le vrai, et un second pris dans la composition. La paire compte toujours au moins un rôle du Village. Avec le réglage « Voyante bavarde », les deux rôles sont aussi annoncés à tous.
 
 Objets : 4 bibliothèques et 4 obsidiennes.

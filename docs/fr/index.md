@@ -6,8 +6,7 @@ régénère pas toute seule et il faut découvrir qui est dans quel camp pour su
 !!! info "D'où viennent ces règles"
     Elles décrivent ce que fait le plugin [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin), avec ses réglages par
     défaut. L'organisateur peut presque tout changer : `/ww configurations`, `/ww configroles` et `/ww timers` montrent les
-    réglages de la partie en cours. Beaucoup de mécaniques suivent celles de la
-    [documentation d'UHC World](https://doc.uhcworld.fr/loup-garou/), dont les réglages peuvent être différents.
+    réglages de la partie en cours.
 
 ## But du jeu
 
@@ -73,6 +72,6 @@ Les scénarios actifs par défaut sont listés dans [Commandes et scénarios](co
 
 ## Composer une partie
 
-UHC World conseille 19 à 30 joueurs, avec environ la moitié de villageois, dont deux ou trois à informations, un bon tiers de
+Le jeu est pensé pour 19 à 30 joueurs, avec environ la moitié de villageois, dont deux ou trois à informations, un bon tiers de
 loups-garous et le reste en hybrides et solitaires. Mieux vaut activer peu d'[événements aléatoires](evenements-aleatoires.md) à
 la fois.

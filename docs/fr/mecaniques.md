@@ -126,8 +126,8 @@ Le joueur le plus voté, avec au moins 3 voix, a Poison pendant 15 secondes, et 
 Ils sont placés au hasard à moins de 400 blocs du centre.
 
 - **Bureaux de vote** (6) : ils contiennent une urne.
-- **Chambres du conseil** (3) : deux joueurs qui se placent chacun sur une plaque de pression voient l'Honneur de l'autre. Trois
-  fois par joueur, avec 10 minutes d'attente.
+- **Chambres du conseil** (3) : à deux, une plaque de pression chacun, et chaque joueur lit l'Honneur de son partenaire.
+  Trois fois par joueur, avec 10 minutes d'attente.
 - **Sanctuaires** (4) : ils apparaissent une minute après la fin du deuxième vote. Ceux que vous n'avez pas visités émettent des
   particules. Y rester 10 secondes donne une pomme d'or. Visiter les quatre modifie votre Honneur et vous rend vos pouvoirs si
   vous étiez réduit au silence.
@@ -153,7 +153,8 @@ Les amoureux sont choisis par le Cupidon ou tirés au hasard, et se découvrent 
 - `/ww don [%]` envoie une partie de sa vie à l'autre. Il faut qu'il ait assez de place pour la recevoir.
 - Ils gagnent s'ils sont les derniers en vie. Le Cupidon peut gagner avec eux.
 
-Si le [Rival](roles-solitaires.md#rival) tue l'un des amoureux, l'autre survit et gagne toujours avec son Cupidon.
+Exception : une mort causée par le [Rival](roles-solitaires.md#rival) n'entraîne pas celle du second amoureux, qui cherche
+encore à gagner avec son Cupidon.
 
 Deux autres sortes de couples existent :
 
@@ -182,7 +183,7 @@ Au début de chaque nuit, une fois la liste révélée, les Loups-Garous ont 30 
 
 ## Hurlement
 
-Une fois par partie, un Loup-Garou peut hurler avec `/ww hurler`. Les autres Loups entendent le hurlement et voient sa direction
+`/ww hurler` sert une seule fois à chaque Loup-Garou. Les autres Loups entendent le hurlement et voient sa direction
 pendant 1 minute. Le hurleur apprend combien de Loups se trouvent à moins de 50 blocs de lui.
 
 ## Loup-Garou solitaire { #loup-garou-solitaire }

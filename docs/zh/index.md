@@ -3,7 +3,7 @@
 Werewolf UHC 将 Minecraft 的 UHC 与狼人杀结合在一起。每位玩家都会获得一个秘密角色，生命值不会自动恢复，必须弄清谁属于哪个阵营才能活下来。
 
 !!! info "规则来源"
-    本规则描述 [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) 在默认设置下的行为。主持人几乎可以修改一切：`/ww configurations`、`/ww configroles` 和 `/ww timers` 会显示当前对局的设置。许多机制沿用 [UHC World 文档](https://doc.uhcworld.fr/loup-garou/)（法语），其设置可能不同。
+    本规则描述 [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) 在默认设置下的行为。主持人几乎可以修改一切：`/ww configurations`、`/ww configroles` 和 `/ww timers` 会显示当前对局的设置。
 
 !!! note "命令"
     命令为英文。与游戏中一样，部分命令仍使用法语名称。
@@ -69,4 +69,4 @@ Werewolf UHC 将 Minecraft 的 UHC 与狼人杀结合在一起。每位玩家都
 
 ## 准备对局 { #setting-up-a-game }
 
-UHC World 建议 19 至 30 名玩家，其中约一半为村民（包括两到三名信息角色），三分之一多为狼人，其余为混合角色和独行者。最好每次只启用少量[随机事件](random-events.md)。
+最适合 19 至 30 名玩家，其中约一半为村民（包括两到三名信息角色），三分之一多为狼人，其余为混合角色和独行者。最好每次只启用少量[随机事件](random-events.md)。
