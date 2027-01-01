@@ -425,8 +425,8 @@
       "fox": {
         "display": "Fox",
         "effect": "Speed 0.5 at night",
-        "description": "You have Speed 0.5 at night. You can sniff 3 players in the game (only at night, once per night max) via §b/ww sniff§f [Player]. You must stay within §b&number&§f blocks of the target for §b&timer&§f. After sniffing §b&number1&§f player(s), you will know the number of Werewolves among the sniffed players.",
-        "smell_message": "You may sniff a player §b/ww sniff§. If you are already sniffing someone, he will be replaced by the new target and progression will be reset to 0. You have §b&number&§r sniffs remaining",
+        "description": "You have Speed 0.5 at night. You can sniff 3 players in the game (only at night, once per night max) via §b/ww smell§f [Player]. You must stay within §b&number&§f blocks of the target for §b&timer&§f. After sniffing §b&number1&§f player(s), you will know the number of Werewolves among the sniffed players.",
+        "smell_message": "You may sniff a player §b/ww smell§f. If you are already sniffing someone, he will be replaced by the new target and progression will be reset to 0. You have §b&number&§r sniffs remaining",
         "smell_beginning": "You started smelling §b&player&",
         "smell_perform": "You sniffed §b&player&§f.",
         "result": "Among the sniffed players, §b&number&§f are Werewolves",
@@ -448,8 +448,8 @@
       },
       "raven": {
         "display": "Raven",
-        "description": "Your vote counts §btriple§f in the tally, but only takes one slot in the urn. \nYou may vote without entering a voting office by using §b/lg vote [Name]§r. \nYou can vote for any player, whether you have met them or not. \nThe player you vote against gets §bWeakness I§f for 10 minutes. \nIf they are also the player designated by the votes, their next vote will not be counted.",
-        "vote_usage": "Usage: §b/lg vote [Name]§r",
+        "description": "Your vote counts §btriple§f in the tally, but only takes one slot in the urn. \nYou may vote without entering a voting office by using §b/ww vote [Name]§r. \nYou can vote for any player, whether you have met them or not. \nThe player you vote against gets §bWeakness I§f for 10 minutes. \nIf they are also the player designated by the votes, their next vote will not be counted.",
+        "vote_usage": "Usage: §b/ww vote [Name]§r",
         "vote_perform": "You remotely voted against §b&player&§r.",
         "penalty_next_vote": "The player designated by the votes is the one you voted for (§b&player&§r): their next ballot will not be counted in the tally.",
         "weakness_applied": "The Raven voted against you. You suffer §bWeakness I§r for 10 minutes."
@@ -942,7 +942,7 @@
       },
       "analyst": {
         "display": "Analyst",
-        "description": "You can observe (still §b&number&§f times) a player with: \n§b/ww observer§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible, Absorption. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
+        "description": "You can observe (still §b&number&§f times) a player with: \n§b/ww observe§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible, Absorption. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
         "has_effects": "The player §b&player&§f §ahas at least one following effects§f : Strength, Resistance, Weakness, Speed, Invisibility, Absorption",
         "no_effects": "The player §b&player&§f does §cnot have any of the following effects§f : Strength, Resistance, Weakness, Speed, Invisibility, Absorption",
         "effects": "The playes §b&player&§f has the following effects : &list&",
@@ -1086,7 +1086,7 @@
         "display": "Thug",
         "description": "You can hide each player's §bnametag§f once, for 10 minutes. You get half of a dead player's golden apples if you are within §b&number&§f blocks of the corpse",
         "power": "§b&number&%§f chance your ball will appear if you kill a §bplayer",
-        "command_message": "You can hide the §bnametag§f of a player, have §b/ww hide",
+        "command_message": "You can hide the §bnametag§f of a player, with §b/ww mask",
         "effect": "After your first kill, §bResistance§f based on how many players your victim had killed (4 or more: 1.25; 3: I; 2: 0.75; 1 or less: 0.5). One permanent heart per killed player who had killed someone",
         "death_message": "The §bThug§f killed &player& who was &role&",
         "new_heart": "You win an additional permanent heart as a result of the murder of &player&who had already killed someone",
@@ -2615,7 +2615,7 @@
       },
       "night_assembly": {
         "name": "Night Assembly",
-        "description": "The Werewolves receive a message \nat the start of the first night of a random episode \nfrom episode 3 onward.\n They then have 1 minute to target a player \nwith the command /lg assemblee [Name]. \nAt the end of the minute: voters lose -1 Honor \nand receive a particle trail on the ground \nleading to the location of the most targeted player at the end of the assembly; \nnon-voters gain +1 Honor; \nthe targeted player is informed that they were targeted at the end of the night \nand receives the Weakness I effect until the end of the episode.",
+        "description": "The Werewolves receive a message \nat the start of the first night of a random episode \nfrom episode 3 onward.\n They then have 1 minute to target a player \nwith the command /ww assemblee [Name]. \nAt the end of the minute: voters lose -1 Honor \nand receive a particle trail on the ground \nleading to the location of the most targeted player at the end of the assembly; \nnon-voters gain +1 Honor; \nthe targeted player is informed that they were targeted at the end of the night \nand receives the Weakness I effect until the end of the episode.",
         "command": "assemblee",
         "announce": "§5Night Assembly§r! You have §b1 minute§r to target a player with §b/ww assemblee [Name]§r. Voters lose §c-1 Honor§r but get the direction of the most targeted player. Non-voters gain §a+1 Honor§r.",
         "vote_perform": "You voted to target §b&player&§r.",

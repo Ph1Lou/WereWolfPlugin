@@ -54,8 +54,8 @@ public class GuessInventory implements InventoryProvider {
                 .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
                 .provider(new GuessInventory(targetWW, categories))
                 .size(6, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.commands.player.guess.title",
-                        Formatter.format("&player&", targetWW.getName())))
+                .title(InventoryUtils.title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.commands.player.guess.title",
+                        Formatter.format("&player&", targetWW.getName()))))
                 .closeable(true)
                 .build();
     }

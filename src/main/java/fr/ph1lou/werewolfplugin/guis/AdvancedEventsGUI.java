@@ -40,8 +40,8 @@ public class AdvancedEventsGUI implements InventoryProvider {
                                 + register.timers().length +
                                 register.configValues().length) * 2, true)
                         , 9)
-                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(register.key()))))
+                .title(InventoryUtils.title(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(register.key())))))
                 .closeable(true)
                 .build();
     }

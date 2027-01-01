@@ -17,6 +17,16 @@ import java.util.function.Supplier;
 
 public class InventoryUtils {
 
+    private static final int MAX_TITLE_LENGTH = 32;
+    private static final boolean LIMITED_TITLE = Material.getMaterial("BARREL") == null;
+
+    /**
+     * Avant la 1.14, un titre de plus de 32 caractères empêche l'ouverture de l'inventaire.
+     */
+    public static String title(String title) {
+        return LIMITED_TITLE && title.length() > MAX_TITLE_LENGTH ? title.substring(0, MAX_TITLE_LENGTH) : title;
+    }
+
     public static int getRowNumbers(int elements, boolean onFirstLine) {
         if (onFirstLine) {
             elements -= 8;

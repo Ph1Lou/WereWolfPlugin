@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
+import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -37,7 +38,7 @@ public class PlayerEffectEditGUI implements InventoryProvider {
                 .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
                 .provider(new PlayerEffectEditGUI(targetUUID))
                 .size(1, 9)
-                .title(game.translate("werewolf.menus.player_effects.player", Formatter.player(name)))
+                .title(InventoryUtils.title(game.translate("werewolf.menus.player_effects.player", Formatter.player(name))))
                 .closeable(true)
                 .build();
     }

@@ -39,8 +39,8 @@ public class AdvancedConfigurationsGUI implements InventoryProvider {
                 .size(InventoryUtils.getRowNumbers((configuration.timers().length +
                                 configuration.configValues().length + configuration.configurations().length) * 2, true),
                         9)
-                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(configuration.config().key()))))
+                .title(InventoryUtils.title(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(configuration.config().key())))))
                 .closeable(true)
                 .build();
     }
