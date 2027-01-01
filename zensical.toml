@@ -1,0 +1,54 @@
+[project]
+site_name = "Règles du LG UHC"
+site_description = "Les règles du Loup-Garou UHC : déroulé, mécaniques, rôles et événements aléatoires"
+site_url = "https://werewolf-rules.ph1lou.fr/"
+repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
+repo_name = "Ph1Lou/WereWolfPlugin"
+edit_uri = "edit/master/docs/fr/"
+docs_dir = "docs/fr"
+site_dir = "site"
+nav = [
+  { "La partie" = "index.md" },
+  { "Mécaniques" = "mecaniques.md" },
+  { "Rôles villageois" = "roles-villageois.md" },
+  { "Rôles loups-garous" = "roles-loups-garous.md" },
+  { "Rôles solitaires" = "roles-solitaires.md" },
+  { "Événements aléatoires" = "evenements-aleatoires.md" },
+  { "Commandes et scénarios" = "commandes.md" },
+]
+
+[project.theme]
+language = "fr"
+font = false
+features = [
+  "navigation.footer",
+  "navigation.top",
+  "content.action.edit",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Passer en mode sombre"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Passer en mode clair"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"

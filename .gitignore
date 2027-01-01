@@ -2,6 +2,7 @@
 
 /target/
 /tests/target/
+/site/
 
 *.iml
 .run
