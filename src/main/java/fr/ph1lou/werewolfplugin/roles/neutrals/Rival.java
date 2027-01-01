@@ -34,6 +34,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
@@ -198,8 +199,16 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
 
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.rival.kill_success");
         if (survivor != null) {
-            survivor.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.rival.survivor_alone");
+            survivor.sendMessageWithKey(Prefix.YELLOW, hasCupid(survivor)
+                    ? "werewolf.roles.rival.survivor_cupid" : "werewolf.roles.rival.survivor_alone");
         }
+    }
+
+    private boolean hasCupid(IPlayerWW lover) {
+        return game.getAlivePlayersWW().stream()
+                .map(IPlayerWW::getRole)
+                .filter(role -> role.isKey(RoleBase.CUPID))
+                .anyMatch(role -> ((IAffectedPlayers) role).getAffectedPlayers().contains(lover));
     }
 
     @EventHandler

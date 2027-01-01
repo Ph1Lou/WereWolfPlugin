@@ -387,7 +387,7 @@
           "isolate_duration": "Durée d'isolation (§b&timer&§f)",
           "regen_interval": "Intervalle de régénération (§b&timer&§f)"
         },
-        "description": "Vous devez tuer au moins l'un des deux Amoureux. Si vous y parvenez, choisissez un bonus permanent avec §b/ww bonus <1-4>§f (1 : 25 pommes en or, 2 : Speed II, 3 : Force I, 4 : Régénération I). L'Amoureux survivant devra alors gagner seul.\nSi les Amoureux meurent sans que vous n'en ayez tué un, vous perdez §c&number&❤ permanents§f mais regagnez §b&number1&❤ toutes les &timer&§f.\nVous disposez d'une boussole vers le Cupidon (s'il existe), puis vers les Amoureux après avoir deviné le couple.",
+        "description": "Vous devez tuer au moins l'un des deux Amoureux. Si vous y parvenez, choisissez un bonus permanent avec §b/ww bonus <1-4>§f (1 : 25 pommes en or, 2 : Speed II, 3 : Force I, 4 : Régénération I). L'Amoureux survivant gagnera toujours avec son Cupidon.\nSi les Amoureux meurent sans que vous n'en ayez tué un, vous perdez §c&number&❤ permanents§f mais regagnez §b&number1&❤ toutes les &timer&§f.\nVous disposez d'une boussole vers le Cupidon (s'il existe), puis vers les Amoureux après avoir deviné le couple.",
         "power": "Tuer un Amoureux → bonus. Sinon −5❤ (regen 1❤/5min). Commandes : analyser (3 joueurs/15min), deviner (le couple/30min), isoler (coupe les dons d'un Amoureux 3min), bonus.",
         "commands": "§b/ww analyser [P1] [P2] [P3]§f (15min) — §b/ww deviner [P1] [P2]§f (30min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
         "lover": "Le couple qui vous est associé se compose d'un §b&role1&§f et d'un §b&role2&§f.",
@@ -414,7 +414,8 @@
         "bonus_invalid": "Choix invalide. Utilisez un numéro entre 1 et 4.",
         "bonus_perform": "Vous avez choisi le bonus §b&number&§f.",
         "kill_success": "Vous avez tué un Amoureux ! Choisissez votre bonus avec §b/ww bonus <1-4>§f (1 : 25 pommes en or, 2 : Speed II, 3 : Force I, 4 : Régénération I).",
-        "survivor_alone": "Votre Amoureux a été tué par le Rival. Votre couple est brisé, vous devez désormais gagner seul.",
+        "survivor_cupid": "Votre Amoureux a été tué par le Rival. Votre couple est brisé, mais vous gagnez toujours avec votre Cupidon.",
+        "survivor_alone": "Votre Amoureux a été tué par le Rival. Votre couple est brisé, vous gagnez désormais avec votre camp.",
         "penalty": "Le couple est mort sans vous : vous perdez §c5❤ permanents§f mais regagnez §b1❤ toutes les 5 minutes§f.",
         "lover_arrow": "Amoureux"
       },

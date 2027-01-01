@@ -152,7 +152,7 @@ The lovers are chosen by Cupid or at random, and discover each other 4 minutes a
 - `/ww donate [%]` sends part of your health to the other. They must have enough room to receive it.
 - They win if they are the last ones alive. Cupid can win with them.
 
-If the [Rival](solitary-roles.md#rival) kills one of the lovers, the other survives and must win alone.
+If the [Rival](solitary-roles.md#rival) kills one of the lovers, the other survives and still wins with their Cupid.
 
 There are two other kinds of couples:
 

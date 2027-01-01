@@ -149,7 +149,7 @@ Gli innamorati sono scelti da Cupido o a caso, e si scoprono 4 minuti dopo l'ann
 - `/ww dono [%]` manda una parte della propria vita all'altro. Deve avere abbastanza spazio per riceverla.
 - Vincono se sono gli ultimi in vita. Cupido può vincere con loro.
 
-Se il [Rivale](ruoli-solitari.md#rivale) uccide uno degli innamorati, l'altro sopravvive e deve vincere da solo.
+Se il [Rivale](ruoli-solitari.md#rivale) uccide uno degli innamorati, l'altro sopravvive e vince sempre con il suo Cupido.
 
 Esistono altri due tipi di coppia:
 

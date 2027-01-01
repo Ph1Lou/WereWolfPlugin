@@ -135,7 +135,7 @@ Il doit tuer l'un des deux amoureux. Une boussole lui montre le Cupidon, puis le
 - `/ww deviner [Pseudo1] [Pseudo2]` : deviner le couple (toutes les 30 minutes). Une fois trouvé, il subit 30 % de dégâts en moins de leur part.
 - `/ww isoler` : empêche pendant 3 minutes l'amoureux le plus proche (15 blocs) de donner ou recevoir de la vie. Deux fois, une fois le couple deviné.
 
-S'il tue un amoureux, l'autre survit et doit gagner seul. Le Rival choisit alors un bonus permanent avec `/ww bonus <1-4>` : 25 pommes d'or, Speed II, Force I ou Régénération I.
+S'il tue un amoureux, l'autre survit et gagne toujours avec son Cupidon. Le Rival choisit alors un bonus permanent avec `/ww bonus <1-4>` : 25 pommes d'or, Speed II, Force I ou Régénération I.
 
 Si le couple meurt sans lui, il perd 5 ♥ permanents, puis en regagne 1 toutes les 5 minutes, jusqu'à les avoir tous retrouvés.
 

@@ -153,7 +153,7 @@ Les amoureux sont choisis par le Cupidon ou tirés au hasard, et se découvrent 
 - `/ww don [%]` envoie une partie de sa vie à l'autre. Il faut qu'il ait assez de place pour la recevoir.
 - Ils gagnent s'ils sont les derniers en vie. Le Cupidon peut gagner avec eux.
 
-Si le [Rival](roles-solitaires.md#rival) tue l'un des amoureux, l'autre survit et doit gagner seul.
+Si le [Rival](roles-solitaires.md#rival) tue l'un des amoureux, l'autre survit et gagne toujours avec son Cupidon.
 
 Deux autres sortes de couples existent :
 
