@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolftests;
 
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
@@ -11,7 +12,6 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealCursedLoversEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealNormalLoversEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.AngelTargetEvent;
-import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeJoinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.succubus.CharmEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -21,8 +21,10 @@ import fr.ph1lou.werewolftestkit.PartieTest;
 import fr.ph1lou.werewolftestkit.Reglage;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
 
+import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static fr.ph1lou.werewolfapi.basekeys.RoleBase.*;
@@ -32,6 +34,7 @@ import static fr.ph1lou.werewolfapi.basekeys.RoleBase.*;
  */
 public class VictoiresTest {
 
+    private static final String ZIZANIE = "werewolf.random_events.discord.";
     private static final String VILLAGE = Category.VILLAGER.getKey();
     private static final String LOUPS = Category.WEREWOLF.getKey();
 
@@ -225,6 +228,20 @@ public class VictoiresTest {
         partie.attendreVictoire(RIVAL);
     }
 
+    @WereWolfTest
+    @Reglage(cle = TimerBase.LOVER_DURATION, valeur = 10)
+    public void leSurvivantDuRivalGagneAvecSonCupidon(PartieTest partie, @Joue(RIVAL) JoueurTest rival, @Joue(CUPID) JoueurTest cupidon,
+                                                      @Joue(WEREWOLF) JoueurTest survivant, @Joue(VILLAGER) JoueurTest mort, @Joue(VILLAGER) JoueurTest autre) {
+        cupidon.commande("command", survivant, mort);
+        partie.attendre(RevealLoversEvent.class);
+        rival.tue(mort);
+        survivant.attendreMessage("werewolf.roles.rival.survivor_cupid");
+        survivant.tue(rival);
+        personneNeGagne(partie);
+        survivant.tue(autre);
+        partie.attendreVictoire(LoverBase.LOVER); // un loup et un villageois
+    }
+
     /* ---------- Joueurs devenus solitaires ---------- */
 
     @WereWolfTest(joueurs = 4)
@@ -241,15 +258,74 @@ public class VictoiresTest {
     }
 
     @WereWolfTest(joueurs = 3)
-    public void leTrublionGagneSeulOuAvecLeVillage(PartieTest partie, @Joue(TROUBLEMAKER) JoueurTest trublion, @Joue(WEREWOLF) JoueurTest loup,
-                                                   @Joue(VILLAGER) JoueurTest villageois) {
-        boolean seul = trublion.role(IRole::isSolitary); // tiré au sort
+    public void leTrublionSolitaireGagneSeul(PartieTest partie, @Joue(TROUBLEMAKER) JoueurTest trublion, @Joue(WEREWOLF) JoueurTest loup,
+                                             @Joue(VILLAGER) JoueurTest villageois) {
+        partie.faire(() -> trublion.joueurWW().getRole().setSolitary(true)); // tiré au sort en jeu
         villageois.tue(loup);
-        if (seul) {
-            personneNeGagne(partie);
-            trublion.tue(villageois);
-        }
-        partie.attendreVictoire(seul ? TROUBLEMAKER : VILLAGE);
+        personneNeGagne(partie);
+        trublion.tue(villageois);
+        partie.attendreVictoire(TROUBLEMAKER);
+    }
+
+    @WereWolfTest(joueurs = 3)
+    public void leTrublionDuVillageGagneAvecLeVillage(PartieTest partie, @Joue(TROUBLEMAKER) JoueurTest trublion, @Joue(WEREWOLF) JoueurTest loup,
+                                                      @Joue(VILLAGER) JoueurTest villageois) {
+        partie.faire(() -> trublion.joueurWW().getRole().setSolitary(false)); // tiré au sort en jeu
+        villageois.tue(loup);
+        partie.attendreVictoire(VILLAGE);
+    }
+
+    @WereWolfTest(evenement = EventBase.CUPID_RANCUNIER)
+    @Reglage(cle = TimerBase.LOVER_DURATION, valeur = 10)
+    public void leCupidonRancunierGagneSeul(PartieTest partie, @Joue(CUPID) JoueurTest cupidon, @Joue(WEREWOLF) JoueurTest loup,
+                                            @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second, @Joue(VILLAGER) JoueurTest autre) {
+        cupidon.commande("command", premier, second);
+        partie.attendre(RevealLoversEvent.class);
+        partie.jour(9);
+        loup.tue(premier);
+        partie.attendre("la vengeance de Cupidon", () -> cupidon.role(IRole::isSolitary));
+        autre.tue(loup);
+        personneNeGagne(partie);
+        cupidon.tue(autre);
+        partie.attendreVictoire(CUPID);
+    }
+
+    @WereWolfTest(joueurs = 4, evenement = EventBase.DISCORD)
+    @Reglage(cle = ZIZANIE + "timer_start", valeur = 3)
+    @Reglage(cle = ZIZANIE + "period", valeur = 0)
+    public void apresLaZizanieLeLoupGagneSeul(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(ASSASSIN) JoueurTest assassin,
+                                              @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second) {
+        partie.attendre("le loup solitaire", () -> loup.role(IRole::isSolitary));
+        JoueurTest nouveauLoup = premier.estLoup() ? premier : second;
+        loup.tue(premier.estLoup() ? second : premier);
+        loup.tue(assassin);
+        personneNeGagne(partie);
+        loup.tue(nouveauLoup);
+        partie.attendreVictoire(WEREWOLF);
+    }
+
+    @WereWolfTest(joueurs = 4, evenement = EventBase.DISCORD)
+    @Reglage(cle = ZIZANIE + "timer_start", valeur = 3)
+    @Reglage(cle = ZIZANIE + "period", valeur = 0)
+    public void apresLaZizanieLAssassinGagneAvecLeVillage(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(ASSASSIN) JoueurTest assassin,
+                                                          @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second) {
+        partie.attendre("le loup solitaire", () -> loup.role(IRole::isSolitary));
+        JoueurTest nouveauLoup = premier.estLoup() ? premier : second;
+        assassin.tue(loup);
+        personneNeGagne(partie);
+        assassin.tue(nouveauLoup);
+        partie.attendreVictoire(VILLAGE);
+    }
+
+    @WereWolfTest(joueurs = 4)
+    public void lImitateurGagneSeulAvecLeRoleImite(PartieTest partie, @Joue(IMITATOR) JoueurTest imitateur, @Joue(SEER) JoueurTest voyante,
+                                                   @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest villageois) {
+        imitateur.tue(voyante);
+        imitateur.attendreRole(SEER);
+        villageois.tue(loup);
+        personneNeGagne(partie);
+        imitateur.tue(villageois);
+        partie.attendreVictoire(SEER);
     }
 
     /* ---------- Joueurs qui changent de camp ---------- */
@@ -282,16 +358,77 @@ public class VictoiresTest {
     }
 
     @WereWolfTest(joueurs = 3)
-    public void leRenegatGagneAvecLeCampRejoint(PartieTest partie, @Joue(RENEGADE) JoueurTest renegat, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest villageois) {
-        villageois.placerPresDe(renegat, 5);
-        partie.attendre("son nouveau camp", 60, () -> !partie.recus(RenegadeJoinCampEvent.class).isEmpty());
-        boolean village = partie.attendre(RenegadeJoinCampEvent.class).getCamp() == Camp.VILLAGER;
+    @Reglage(cle = TimerBase.SCAMMER_DELAY, valeur = 1)
+    public void lEscrocGagneAvecLeCampVole(PartieTest partie, @Joue(SCAMMER) JoueurTest escroc, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest villageois) {
+        loup.placerPresDe(escroc, 5);
+        partie.attendre("le vol du rôle", 130, () -> escroc.aLeRole(WEREWOLF));
         personneNeGagne(partie);
-        if (village) {
-            villageois.tue(loup);
-        } else {
-            loup.tue(villageois);
-        }
-        partie.attendreVictoire(village ? VILLAGE : LOUPS);
+        escroc.tue(villageois);
+        partie.attendreVictoire(LOUPS); // sa victime reste un loup, sans pouvoir
+    }
+
+    @WereWolfTest(joueurs = 4)
+    public void romulusGagneAvecLeVillage(PartieTest partie, @Joue(value = ROMULUS_REMUS, nombre = 2) List<JoueurTest> freres, @Joue(WEREWOLF) JoueurTest mere,
+                                          @Joue(VILLAGER) JoueurTest villageois) {
+        JoueurTest remus = tuerLaMere(partie, freres, mere, villageois);
+        personneNeGagne(partie);
+        villageois.tue(remus);
+        partie.attendreVictoire(VILLAGE);
+    }
+
+    @WereWolfTest(joueurs = 4)
+    public void remusGagneAvecLesLoups(PartieTest partie, @Joue(value = ROMULUS_REMUS, nombre = 2) List<JoueurTest> freres, @Joue(WEREWOLF) JoueurTest mere,
+                                       @Joue(VILLAGER) JoueurTest villageois) {
+        JoueurTest remus = tuerLaMere(partie, freres, mere, villageois);
+        remus.tue(villageois);
+        personneNeGagne(partie);
+        remus.tue(remus.est(freres.get(0).joueurWW()) ? freres.get(1) : freres.get(0));
+        partie.attendreVictoire(LOUPS);
+    }
+
+    /**
+     * À la mort de leur mère, un frère rejoint le Village (Romulus) et l'autre les Loups (Remus).
+     */
+    private static JoueurTest tuerLaMere(PartieTest partie, List<JoueurTest> freres, JoueurTest mere, JoueurTest villageois) {
+        partie.attendre("la révélation de la famille", () -> freres.get(0).aPourCible(mere));
+        villageois.tue(mere);
+        partie.attendre("la transformation de Remus", () -> freres.stream().anyMatch(JoueurTest::estLoup));
+        return freres.get(0).estLoup() ? freres.get(0) : freres.get(1);
+    }
+
+    @WereWolfTest(joueurs = 3)
+    public void leRenegatDuVillageGagneAvecLeVillage(PartieTest partie, @Joue(RENEGADE) JoueurTest renegat, @Joue(WEREWOLF) JoueurTest loup,
+                                                     @Joue(VILLAGER) JoueurTest villageois) {
+        rejoindre(partie, renegat, villageois, Camp.VILLAGER);
+        personneNeGagne(partie);
+        villageois.tue(loup);
+        partie.attendreVictoire(VILLAGE);
+    }
+
+    @WereWolfTest(joueurs = 3)
+    public void leRenegatDesLoupsGagneAvecLesLoups(PartieTest partie, @Joue(RENEGADE) JoueurTest renegat, @Joue(WEREWOLF) JoueurTest loup,
+                                                   @Joue(VILLAGER) JoueurTest villageois) {
+        rejoindre(partie, renegat, villageois, Camp.WEREWOLF);
+        personneNeGagne(partie);
+        loup.tue(villageois);
+        partie.attendreVictoire(LOUPS);
+    }
+
+    /**
+     * Le camp de chaque couleur est tiré au sort et n'est pas dans l'API : on choisit celui de la couleur du voisin.
+     */
+    private static void rejoindre(PartieTest partie, JoueurTest renegat, JoueurTest voisin, Camp camp) {
+        partie.surServeur(() -> {
+            IRole role = renegat.joueurWW().getRole();
+            Field couleurs = role.getClass().getDeclaredField("playerColors");
+            couleurs.setAccessible(true);
+            boolean bleu = ((Map<?, ?>) couleurs.get(role)).get(voisin.joueurWW().getUUID()).toString().equals("BLUE");
+            Field bleuEstVillage = role.getClass().getDeclaredField("blueIsVillage");
+            bleuEstVillage.setAccessible(true);
+            bleuEstVillage.setBoolean(role, bleu == (camp == Camp.VILLAGER));
+            return null;
+        });
+        voisin.placerPresDe(renegat, 5);
+        partie.attendre("son nouveau camp", 60, () -> renegat.role(role -> role.isCamp(camp)));
     }
 }
