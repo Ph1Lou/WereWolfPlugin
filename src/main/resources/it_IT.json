@@ -436,8 +436,8 @@
       },
       "raven": {
         "display": "Corvo",
-        "description": "Il vostro voto conta §btriplo§f allo spoglio, ma occupa un solo posto nell'urna. \nPotete votare senza entrare in un seggio elettorale grazie al comando §b/lg vote [Pseudo]§r. \nPotete votare per qualsiasi giocatore, anche se non lo avete incontrato. \nIl giocatore contro cui votate subisce §bDebolezza I§f per 10 minuti. \nSe è anche il giocatore designato dai voti, il suo prossimo voto non sarà conteggiato.",
-        "vote_usage": "Utilizzo : §b/lg vote [Pseudo]§r",
+        "description": "Il vostro voto conta §btriplo§f allo spoglio, ma occupa un solo posto nell'urna. \nPotete votare senza entrare in un seggio elettorale grazie al comando §b/ww voto [Pseudo]§r. \nPotete votare per qualsiasi giocatore, anche se non lo avete incontrato. \nIl giocatore contro cui votate subisce §bDebolezza I§f per 10 minuti. \nSe è anche il giocatore designato dai voti, il suo prossimo voto non sarà conteggiato.",
+        "vote_usage": "Utilizzo : §b/ww voto [Pseudo]§r",
         "vote_perform": "Avete votato contro §b&player&§r a distanza.",
         "penalty_next_vote": "Il giocatore designato dai voti è quello per cui avevate votato (§b&player&§r): il suo prossimo voto non sarà conteggiato durante lo spoglio.",
         "weakness_applied": "Il Corvo ha votato contro di voi. Subite §bDebolezza I§r per 10 minuti."
@@ -729,7 +729,7 @@
       "librarian": {
         "display": "Bibliotecario",
         "items": "4 Bibliotece",
-        "description": "Potete §b&number&§f volte nella partita in corso, chiedere a una persona di scrivere nel vostro libro §b/ww livre§f. Quando morite, il vostro libro è pubblicato",
+        "description": "Potete §b&number&§f volte nella partita in corso, chiedere a una persona di scrivere nel vostro libro §b/ww libro§f. Quando morite, il vostro libro è pubblicato",
         "perform": "Avete appena mandato un libro a §b&player&",
         "message": "Il §bBibliotecario§r desidera che contribuite al suo libro. Clicca qui",
         "contribute": "Avete appena contribuito",
@@ -1315,9 +1315,9 @@
         "strength": "Force permanente\n",
         "mother_message": "Vous sentez l'odeur d'un de vos fils adoptifs. Vous étiez proches de lui il y a §b2§f minutes",
         "killed_brother_strength": "Vous êtes parvenu à tuer votre frère. Vous avez désormais §4Force§r pour le restant de la partie",
-        "mother_dead": "Votre mère est morte. Votre rôle a changé. §b/ww role§r pour en savoir plus.",
-        "family_change": "Un membre de votre famille a changé. §b/ww role§r pour en savoir plus.",
-        "family_init": "Vous connaissez désormais votre famille. §b/ww role§r pour en savoir plus.",
+        "mother_dead": "Votre mère est morte. Votre rôle a changé. §b/ww ruolo§r pour en savoir plus.",
+        "family_change": "Un membre de votre famille a changé. §b/ww ruolo§r pour en savoir plus.",
+        "family_init": "Vous connaissez désormais votre famille. §b/ww ruolo§r pour en savoir plus.",
         "configuration": {
           "distance_brother": "Distance séparant les frères §b&number&§f blocs"
         }
@@ -1385,7 +1385,7 @@
         "display": "Loup Sanguinaire",
         "description_command": "/ww traquer",
         "command": "traquer",
-        "description": "You see red particles on the ground where players with recent wounds walk. A wound heals over time and leaves fewer and fewer traces. With §c/ww track <player>§f, that player's traces are highlighted and last longer. You can track a new player §b&time&§f after your previous target dies.",
+        "description": "You see red particles on the ground where players with recent wounds walk. A wound heals over time and leaves fewer and fewer traces. With §c/ww traquer <player>§f, that player's traces are highlighted and last longer. You can track a new player §b&time&§f after your previous target dies.",
         "power_enable": "Vous pouvez traquer un joueur",
         "power_disable": "Vous ne pouvez pas traquer de joueur pour le moment",
         "power_already_used": "Vous traquez déjà le joueur §b&player&§f",
@@ -1607,7 +1607,7 @@
       "join_spec": "Lo spettatore §b&player&§r raggiunge la partita",
       "join_moderator": "Il moderatore §b&player&§r raggiunge la Partita",
       "queue": "§b&player&§r ha raggiunto la fila di attesa (posizione : §b&number&§r)",
-      "rank": "§b/ww rank per vedere la vostra posizione nella coda",
+      "rank": "§b/ww livello per vedere la vostra posizione nella coda",
       "resurrection": "Siete appena rissorto"
     },
     "end": {
@@ -2124,7 +2124,7 @@
       "bot": "§7Plugin réalizzato da §bPh1Lou"
     },
     "action_bar": {
-      "generation": "Carta §4non generata§r /a generazione",
+      "generation": "Carta §4non generata§r /a generation",
       "progress": "Generazione §b&progress&%",
       "in_game": "§7Centro §b&min& §7à§b &max& §7blocchi | Y §b&height&",
       "create_tp_point": "Creazione dei punti di TP §b&number&§r/§b&sum&§r",
@@ -2679,7 +2679,7 @@
         "not_voted": "Non avete partecipato all'assemblea. §a+1 Onore§r.",
         "targeted": "§cSiete stato mirato dall'assemblea notturna dei Lupi Mannari.§r Subite §cWeakness I§r fino alla fine dell'episodio.",
         "not_active": "Nessuna assemblea notturna in corso.",
-        "description": "I Lupi Mannari ricevono un messaggio \nall'inizio della prima notte di un episodio casuale \na partire dall'episodio 3.\n Avranno allora 1 minuto per mirare un giocatore \ncon il comando /lg assemblee [Giocatore]. \nAlla fine del minuto: i votanti subiscono -1 di Onore \ne ricevono una scia di particelle sulla terra \nche conduce verso la posizione del giocatore più mirato alla fine dell'assemblea; \ni non-votanti ottengono +1 di Onore; \nil giocatore mirato viene informato di essere stato mirato alla fine della notte \ne riceve l'effetto Weakness I fino alla fine dell'episodio.",
+        "description": "I Lupi Mannari ricevono un messaggio \nall'inizio della prima notte di un episodio casuale \na partire dall'episodio 3.\n Avranno allora 1 minuto per mirare un giocatore \ncon il comando /ww assemblee [Giocatore]. \nAlla fine del minuto: i votanti subiscono -1 di Onore \ne ricevono una scia di particelle sulla terra \nche conduce verso la posizione del giocatore più mirato alla fine dell'assemblea; \ni non-votanti ottengono +1 di Onore; \nil giocatore mirato viene informato di essere stato mirato alla fine della notte \ne riceve l'effetto Weakness I fino alla fine dell'episodio.",
         "announce": "§5Assemblea notturna§r! Avete §b1 minuto§r per mirare un giocatore con §b/ww assemblee [Pseudo]§r. I votanti perdono §c-1 Onore§r ma ottengono la direzione del giocatore più mirato. I non-votanti guadagnano §a+1 Onore§r."
       },
       "gri_gri_immunity": {

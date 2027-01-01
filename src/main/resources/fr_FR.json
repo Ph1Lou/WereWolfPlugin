@@ -448,8 +448,8 @@
       },
       "raven": {
         "display": "Corbeau",
-        "description": "Votre vote compte §btriple§f au dépouillement, mais ne prend qu'une place dans l'urne. \nVous pouvez voter sans entrer dans un bureau de vote grâce à la commande §b/lg vote [Pseudo]§r. \nVous pouvez voter pour n'importe quel joueur, peu importe si vous l'avez croisé ou non. \nLe joueur contre lequel vous votez subit §bFaiblesse I§f pendant 10 minutes. \nSi c'est aussi le joueur désigné par les votes, son prochain vote ne sera pas comptabilisé.",
-        "vote_usage": "Utilisation : §b/lg vote [Pseudo]§r",
+        "description": "Votre vote compte §btriple§f au dépouillement, mais ne prend qu'une place dans l'urne. \nVous pouvez voter sans entrer dans un bureau de vote grâce à la commande §b/ww vote [Pseudo]§r. \nVous pouvez voter pour n'importe quel joueur, peu importe si vous l'avez croisé ou non. \nLe joueur contre lequel vous votez subit §bFaiblesse I§f pendant 10 minutes. \nSi c'est aussi le joueur désigné par les votes, son prochain vote ne sera pas comptabilisé.",
+        "vote_usage": "Utilisation : §b/ww vote [Pseudo]§r",
         "vote_perform": "Vous avez voté contre §b&player&§r à distance.",
         "penalty_next_vote": "Le joueur désigné par les votes est celui que vous aviez voté (§b&player&§r) : son prochain bulletin ne sera pas comptabilisé au dépouillement.",
         "weakness_applied": "Le Corbeau a voté contre vous. Vous subissez §bFaiblesse I§r pendant 10 minutes."
@@ -2806,7 +2806,7 @@
       },
       "night_assembly": {
         "name": "Assemblée nocturne",
-        "description": "Les Loups-Garous reçoivent un message \nau début de la première nuit d'un épisode aléatoire \nà partir de l'épisode 3.\n Ils auront alors 1 minute pour cibler un joueur \navec la commande /lg assemblee [Joueur]. \nÀ la fin de la minute : les votants prennent -1 d'Honneur \net reçoivent une droite de particules sur la terre \nqui mène vers la localisation du joueur le plus ciblé à la fin de l'assemblée ; \nles non-votants prennent +1 d'Honneur ; \nle joueur ciblé est mis au courant qu'il était ciblé à la fin de la nuit \net reçoit l'effet Weakness I jusqu'à la fin de l'épisode.",
+        "description": "Les Loups-Garous reçoivent un message \nau début de la première nuit d'un épisode aléatoire \nà partir de l'épisode 3.\n Ils auront alors 1 minute pour cibler un joueur \navec la commande /ww assemblee [Joueur]. \nÀ la fin de la minute : les votants prennent -1 d'Honneur \net reçoivent une droite de particules sur la terre \nqui mène vers la localisation du joueur le plus ciblé à la fin de l'assemblée ; \nles non-votants prennent +1 d'Honneur ; \nle joueur ciblé est mis au courant qu'il était ciblé à la fin de la nuit \net reçoit l'effet Weakness I jusqu'à la fin de l'épisode.",
         "command": "assemblee",
         "announce": "§5Assemblée nocturne§r ! Vous avez §b1 minute§r pour cibler un joueur avec §b/ww assemblee [Pseudo]§r. Les votants perdent §c-1 Honneur§r mais obtiennent la direction du joueur le plus ciblé. Les non-votants gagnent §a+1 Honneur§r.",
         "vote_perform": "Vous avez voté pour cibler §b&player&§r.",

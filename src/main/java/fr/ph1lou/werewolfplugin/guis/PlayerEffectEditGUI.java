@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
@@ -37,7 +38,7 @@ public class PlayerEffectEditGUI implements InventoryProvider {
                 .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
                 .provider(new PlayerEffectEditGUI(targetUUID))
                 .size(1, 9)
-                .title(game.translate("werewolf.menus.player_effects.player", Formatter.player(name)))
+                .title(VersionUtils.getVersionUtils().limitInventoryTitle(game.translate("werewolf.menus.player_effects.player", Formatter.player(name))))
                 .closeable(true)
                 .build();
     }

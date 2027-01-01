@@ -1,0 +1,2983 @@
+{
+  "werewolf": {
+    "name": "WereWolfPlugin",
+    "description_plugin": "Plugin base",
+    "tellable_story": {
+      "analyst_observe": "observa o analiza a un jugador",
+      "analyst_details": "análisis avanzado de un jugador",
+      "regeneration": "regenera a su protegido",
+      "benefactor_give_heart": "da un corazón a un jugador",
+      "devoted_servant": "roba el rol de un jugador muerto",
+      "disloyal_harm": "daña a los jugadores",
+      "use_mask": "se pone una máscara",
+      "begin_sniff": "empieza a olfatear a un jugador",
+      "fruit_merchant_command": "usa su poder de Frutera",
+      "counterfeiter_falsify": "falsifica el rol de un jugador en su mensaje de muerte",
+      "guard_resurrection": "resucita a un jugador",
+      "inquisitor": "investiga a un jugador",
+      "bonesetter_choose": "da su curación a un jugador",
+      "mastermind": "usa su poder de Mastermind",
+      "illusionist_add": "añade un jugador a la lista de Hombres Lobo",
+      "librarian_request": "pide información a la Bibliotecaria",
+      "necromancer_resurrection": "resucita a un jugador",
+      "priestess": "espía a un jugador",
+      "scam": "estafa a un jugador",
+      "infection": "infecta a un jugador",
+      "bloodthirsty_hunt": "da caza a un jugador",
+      "shaman": "habla con un jugador muerto",
+      "tenebrous_blind": "ciega a los jugadores",
+      "sister_see_role": "consulta el rol del asesino de su hermana",
+      "sister_see_name": "consulta el nombre del asesino de su hermana",
+      "begin_charm": "empieza a embrujar a un jugador",
+      "charm": "embruja a un jugador",
+      "voodoo_doll": "crea un muñeco vudú de un jugador",
+      "trouble_maker": "teletransporta a uno o varios jugadores",
+      "witch_resurrection": "resucita a un jugador",
+      "witch_curse": "maldice a un jugador",
+      "will_o_the_wisp_incendiary": "desata la locura incendiaria",
+      "will_o_the_wisp_teleport": "usa su teletransporte",
+      "spy_info": "reúne información sobre un jugador",
+      "guess": "adivina el rol de un jugador",
+      "player_kill": "el jugador mata a otro jugador",
+      "player_resurrection": "el jugador resucita",
+      "silencer_muzzle": "consigue silenciar a un jugador",
+      "avocat_defend": "defiende a un jugador",
+      "bohemian_sacrifice": "obtiene información sobre un jugador",
+      "mesquin_rig_urn": "amaña una urna"
+    },
+    "lovers": {
+      "lover": {
+        "polygamy": "Hay pocos jugadores para tantas parejas: se activa la poligamia",
+        "display": "Amantes",
+        "color": "§d",
+        "random": " Aleatorio",
+        "description": "§6WEREWOLF §7➽§d Te enamoras perdidamente de §b&player&§d.\n§dSi muere, te quitarás la vida de desesperación.\n§dPuedes enviar vida a tu alma gemela con §b/ww donate §d[% de vida a enviar] [opcional: jugador que recibe la vida]",
+        "not_in_pairs": "No estás en pareja",
+        "lover_death": "§d&player&, por amor, se reúne con su pareja en la tumba",
+        "not_enough_players": "no hay suficientes personas para formar una pareja",
+        "not_lover": "Solo puedes compartir corazones con un amante",
+        "received": "Recibes §b&number&§f % de la vida de §b&player&§f",
+        "disconnected": "Tu amante no está conectado",
+        "complete": "Acabas de enviar §b&number&§f % de tu vida a §b&player&§f",
+        "100": "No puedes enviar el 100 % o más de tu vida",
+        "command": "donate",
+        "too_many_heart": "§b&player&§f tiene demasiada vida"
+      },
+      "cursed_lover": {
+        "display": "Amantes Malditos",
+        "color": "§0",
+        "description": "§6WEREWOLF §7➽§c Un vínculo destructivo te une a §6&player&§c. No podéis ganar juntos, aunque seáis del mismo bando.\n §cTenéis un corazón adicional y NoFall mientras ambos sigáis vivos.",
+        "death_cursed_lover": "Tu amante maldito ha muerto, pierdes todas tus ventajas",
+        "not_enough_players": "No hay suficientes jugadores para añadir amantes malditos",
+        "configurations": {
+          "health_bonus": "Vida adicional de la pareja (§b&number&§f)",
+          "health_penalty": "Vida perdida al morir la pareja (§b&number&§f)"
+        }
+      },
+      "amnesiac_lover": {
+        "display": "Amantes Amnésicos",
+        "color": "§5",
+        "not_enough_players": "No hay suficientes jugadores para añadir amantes amnésicos",
+        "configurations": {
+          "distance": "Distancia de los amantes amnésicos §b&number&§f"
+        }
+      },
+      "fake_lover": {
+        "display": "Amantes",
+        "color": "§7"
+      }
+    },
+    "roles": {
+      "innkeeper": {
+        "display": "Posadero",
+        "available": "Tu poder vuelve a estar disponible",
+        "description": "De día, puedes alojar a un jugador con un clic derecho.\nAl día siguiente, otro clic derecho en él te dice con cuántos jugadores se cruzó durante la noche y el nombre de uno de ellos.\nSi un huésped mata a alguien, se te avisa, pero todos los huéspedes son expulsados.\nSi un huésped muere, obtienes el rol del asesino y la habitación se cierra.",
+        "available_room": "Tienes &number& habitación(es) disponible(s)",
+        "dead": "Uno de tus huéspedes ha muerto, su asesino es &role&",
+        "kill": "Uno de tus huéspedes ha matado a alguien, todos los huéspedes son expulsados",
+        "seen_players": "Este huésped (&player1&) se ha cruzado con &number& persona(s), entre ellas &player&",
+        "no_seen_players": "Este jugador no se ha cruzado con nadie esta noche",
+        "already_seen": "Ya has recibido la información de este huésped",
+        "add_client": "Vas a alojar a §b&player&§f",
+        "no_more_room": "No tienes habitaciones libres, no puedes alojar a este jugador",
+        "list": "§bHuésped(es) actual(es)§6: &list&\n §bHuéspedes anteriores§f: &list2&\n",
+        "already": "Ya alojas a este jugador",
+        "configurations": {
+          "detection_radius": "Radio de detección de los jugadores cruzados §b&number&§f"
+        }
+      },
+      "mire": {
+        "display": "Mira",
+        "description": "Al comer una manzana dorada, obtienes el nombre del jugador con menos vida (en % de su vida máxima).\nSe te avisa cuando un jugador cercano (a menos de &number& bloques) baja de 3 ♥.",
+        "effect": "1 ♥ de Absorción al bajar de 3 ♥",
+        "min_health": "El jugador &player& es el que tiene menos % de vida",
+        "all_full": "Todos los jugadores tienen la vida completa o no hay jugadores cerca (§b&number&§f bloques)",
+        "warning_death": "¡Un jugador a menos de &number& bloques está a punto de morir!",
+        "configurations": {
+          "distance": "Distancia de la Mira §b&number&§f"
+        }
+      },
+      "serial_killer": {
+        "display": "Asesino en Serie",
+        "items": "Libros de Filo III, Protección III y Poder III",
+        "effect": "Fuerza hasta tu primera muerte",
+        "hearts": "Corazón(es) adicional(es): §b&heart&§f\n",
+        "power": "Cada vez que matas a un jugador, ganas un corazón permanente y una manzana dorada.",
+        "configurations": {
+          "health_per_kill": "Vida ganada por muerte (§b&number&§f)",
+          "golden_apples": "Manzanas doradas por muerte (§b&number&§f)"
+        }
+      },
+      "amnesiac_werewolf": {
+        "display": "Hombre Lobo Amnésico",
+        "description": "Ganas con los §cHombres Lobo§f. De noche, tienes §bFuerza I§f (su porcentaje depende de tu §bHonor§f).\nNo apareces en la lista de Hombres Lobo hasta un momento aleatorio entre §b&number&§f y §b&number1&§f minutos. Tu propia lista solo contiene al principio tu nombre; se añade cada Hombre Lobo al que te acerques a menos de §b&number2&§f bloques.\nSi matas a un jugador, ganas §bVelocidad I§f y §b2❤ de Absorción§f durante 1 minuto.",
+        "power": "Eres un Hombre Lobo oculto: no apareces en la lista antes de &number&-&number1& min, y tu lista de Hombres Lobo se completa por proximidad (&number2& bloques).",
+        "configurations": {
+          "proximity_range": "Distancia de proximidad (§b&number&§f bloques)"
+        },
+        "timers": {
+          "reveal_min": "Revelación mínima (§b&timer&§f)",
+          "reveal_max": "Revelación máxima (§b&timer&§f)"
+        }
+      },
+      "werewolf": {
+        "display": "Hombre Lobo",
+        "go_to_the_werewolf_camp": "Ahora eres un miembro de los §4Hombres Lobo §b/ww ww§f",
+        "new_werewolf": "Un nuevo jugador se une a la manada §b/ww ww§f",
+        "see_others": "Ya conoces a los Hombres Lobo §b/ww ww§f",
+        "not_werewolf": "No eres un Hombre Lobo",
+        "list_not_revealed": "La lista de Hombres Lobo aún no se ha revelado",
+        "werewolf_list": "Lista de Hombres Lobo: §b&list&§f",
+        "command": "ww"
+      },
+      "grimy_werewolf": {
+        "display": "Hombre Lobo Mugriento",
+        "description": "El primer jugador que mates aparecerá al morir como un Hombre Lobo vivo elegido al azar. Cuando mueras, si has disfrazado a un jugador, aparecerás con su rol; si no, como Hombre Lobo Mugriento.",
+        "perform": "El jugador §b&player&§f era §b&role&§f. Gracias a tu poder, su rol aparece como Hombre Lobo",
+        "actualize": "Ha muerto un Hombre Lobo Mugriento. Había disfrazado la muerte de un jugador con el rol §b&role&§f",
+        "command": "grime",
+        "grime_message": "§b&player&§f ha muerto a tus manos. Para disfrazar su rol, §6haz clic aquí §r(tienes §b7 s§r)",
+        "player_cannot_be_grimed": "Este jugador no puede (o ya no puede) ser disfrazado"
+      },
+      "wild_child": {
+        "display": "Niño Salvaje",
+        "model_none": "§cNinguno§f, elige un modelo con §b/ww choisir§f",
+        "description": "Al principio de la partida, eliges un modelo con §b/ww choisir§f [Player]. Mientras tu modelo viva, ganas con la Aldea. Si muere, te transformas y ganas con los Hombres Lobo. Después, tu ventaja depende del Honor de tu modelo: si era >0, conoces la distancia de cada aullido; si era ≤0, el número de Hombres Lobo alrededor de quien aúlla.",
+        "design_model": "Debes elegir un modelo con §b/ww choisir§f. Tienes §b&timer&§f",
+        "reveal_model": "Tu modelo es §b&player&§f",
+        "model_death": "§cMuerto§f",
+        "model": "§bModelo§f: &player&\n",
+        "command": "choisir",
+        "model_end": " modelo: &player&",
+        "howl_distance": "Un aullido resuena a §b&number&§f bloques de ti",
+        "howl_count": "El aullido viene de un lobo rodeado de §b&number&§f Hombre(s) Lobo",
+        "timers": {
+          "model_duration": "Tiempo para elegir un modelo (§b&timer&§f)"
+        }
+      },
+      "sister": {
+        "display": "Hermana",
+        "effect": "Resistencia a menos de §b&number&§f bloques de una hermana.",
+        "description": "Si una hermana muere, puedes elegir ver el nombre o el rol de su asesino.",
+        "choice": "Haz clic para saber ",
+        "name": "§bel nombre§f",
+        "role": "§bel rol§f",
+        "or": " o ",
+        "see_role": "Ver el rol",
+        "see_name": "Ver el nombre",
+        "already": "Ya has recibido la información",
+        "command_name": "commandseenamesister",
+        "command_role": "commandseerolesister",
+        "end_message": "del asesino de §b&player&§f",
+        "reveal_killer_name": "Tu hermana ha muerto a manos de §b&player&§f",
+        "reveal_killer_role": "El asesino de tu hermana tiene el rol §b&role&§f",
+        "sisters_list": "Lista de tus hermanas: §b&list&§f\n",
+        "sisters": "Hermanas: §b&list&§f",
+        "configurations": {
+          "distance": "Distancia de las hermanas §b&number&§f"
+        }
+      },
+      "wolf_dog": {
+        "display": "Perro Lobo",
+        "command": "change",
+        "description": "Forma de §aAldeano§f: los Hombres Lobo te ven en su lista, pero tú no los conoces. Cuidado, los roles de información te verán como un Hombre Lobo. No tienes acceso al chat de los Hombres Lobo. Tienes Fuerza de noche.",
+        "transform": "Puedes tomar tu forma de lobo con §b/ww change§f (irreversible), tienes §b&timer&§f",
+        "time_over": "Ya no puedes elegir tu forma. Te quedas como Aldeano",
+        "perform": "Has elegido la forma de Hombre Lobo",
+        "aura": "Perro Lobo. Forma de aldeano: aura §cOscura§f, forma de lobo: aura §aLuminosa§f",
+        "description_2": "Forma de §cHombre Lobo§f: los Hombres Lobo no te ven en su lista, pero tú los conoces. Los roles de información te ven como un Aldeano. No tienes Fuerza de noche."
+      },
+      "stud": {
+        "display": "Seductor",
+        "description": "La primera vez que mueres, resucitas en pareja con quien te mató"
+      },
+      "witch": {
+        "display": "Bruja",
+        "description": "Cuando muere un jugador no infectado, puedes usar una de tus dos pociones en §b5 segundos§f. §6Poción de vida§f: resucita al muerto. §6Poción de muerte§f: mientras vivas, reduce en §c1♥§f la Absorción que su asesino gana con cada manzana dorada. Solo conoces la identidad del muerto si está a menos de §b80 bloques§f de ti.",
+        "power": "Poción de vida: &life&. Poción de muerte: &death&.",
+        "potion_available": "§adisponible§f",
+        "potion_used": "§cusada§f",
+        "potion_already_used": "§cYa§f has usado esta poción.",
+        "himself": "§aPuedes§f resucitarte a ti misma",
+        "not_himself": "§cNo puedes§f resucitarte a ti misma",
+        "death_message": "§b&player&§f ha muerto. Tienes §b5 s§f para usar una poción:",
+        "death_message_unknown": "Un jugador ha muerto lejos de ti. Tienes §b5 s§f para usar una poción:",
+        "life_potion": " §a§l[Poción de vida]§r ",
+        "death_potion": " §c§l[Poción de muerte]§r ",
+        "resuscitation_perform": "Has resucitado a §b&player&§f",
+        "curse_perform": "Has maldecido a §b&player&§f. Mientras vivas, ganará §c1♥§f menos de Absorción con cada manzana dorada.",
+        "curse_target_notify": "¡La §6Bruja§f ha usado su §cPoción de muerte§f contra ti! Mientras viva, ganarás §c1♥§f menos de Absorción con cada manzana dorada.",
+        "no_killer": "No se ha identificado a ningún asesino de §b&player&§f. No se puede usar la Poción de muerte.",
+        "too_late": "Has tardado §cdemasiado§f, los §b5 segundos§f han pasado.",
+        "command_life": "save_witch",
+        "command_death": "curse_witch",
+        "configurations": {
+          "auto_rez_witch": "La Bruja puede resucitarse a sí misma"
+        },
+        "powers": {
+          "life": "Poción de vida",
+          "death": "Poción de muerte"
+        }
+      },
+      "little_girl": {
+        "display": "Niña Pequeña",
+        "item": "3 TNT",
+        "effect": "De noche, al quitarte la armadura, te vuelves invisible.",
+        "description": "Mientras eres invisible, dejas partículas azules que ven los Hombres Lobo Pérfidos. A cambio, puedes encontrarlos por las partículas rojas que dejan. También ves el chat de los Hombres Lobo y oyes sus §cAullidos§f",
+        "remove_armor": "Es de noche, quítate la armadura para volverte invisible",
+        "visible": "Ahora eres visible",
+        "remove_armor_perform": "Ahora eres invisible. Ponte la armadura para volver a ser visible",
+        "soon_to_be_day": "Amanecerá en §b30§f segundos",
+        "ability_disabled": "Tu poder ha sido desactivado, vuelves a ser visible"
+      },
+      "troublemaker": {
+        "display": "Alborotador",
+        "description": "Ganas con la Aldea o solo (se decide al anunciar los roles). Una vez por partida, antes de revelarse la lista de Hombres Lobo, puedes intercambiar los roles de 2 jugadores con §b/ww switch§f [Player1] [Player2]. Una vez por partida, puedes dispersar a todos los demás con §b/ww tpall§f; si no, se dispersan cuando mueres.",
+        "chat": "Puedes enviar mensajes al chat de los Hombres Lobo, pero no ver su contenido",
+        "power_solo": "§cModo solitario§f: conoces los 2 roles intercambiados, puedes teletransportar a un jugador con §b/ww tp§f [Player] (una vez) y ganas §b+1 de Filo§f en tu espada.",
+        "solo": "Se ha sorteado tu condición de victoria: eres §csolitario§f, ¡debes ganar solo!",
+        "village": "Se ha sorteado tu condición de victoria: ganas con la §aAldea§f.",
+        "already_used": "Ya has usado este poder.",
+        "too_late": "Se ha revelado la lista de Hombres Lobo: ya no puedes intercambiar roles.",
+        "not_solo": "Este poder solo está disponible en modo solitario.",
+        "switch_perform": "Has intercambiado los roles de §b&player1&§f y §b&player2&§f.",
+        "switch_concerned": "Tu rol ha sido intercambiado en secreto...",
+        "switch_reveal": "Los roles intercambiados son §b&role1&§f y §b&role2&§f.",
+        "tpall_perform": "Has dispersado a todos los demás jugadores por el mapa.",
+        "troublemaker_perform": "Has teletransportado a §b&player&§f",
+        "troublemaker_death": "Ha muerto un Alborotador, todos los jugadores son teletransportados al azar",
+        "get_switch": "Un Alborotador te ha teletransportado",
+        "command": "switch",
+        "command_tp": "tp",
+        "command_tpall": "tpall",
+        "powers": {
+          "switch": "Intercambio de roles",
+          "tpall": "Dispersión",
+          "tp": "Teletransporte"
+        }
+      },
+      "citizen": {
+        "display": "Ciudadano",
+        "description": "Ganas con la Aldea. Votación en urna: puedes anular los votos de una oficina con §b/ww annuler§f (1 vez por votación, cerca de una urna). Al final, si has votado, recibes el número de votos no en blanco y la lista de los votados. Votación abierta: §b&number&§f veces por partida, puedes ver los votos de todos 30 s antes del resultado. Puedes desviar el voto hacia un jugador con §b/ww detourner§f [Player] (1 vez por partida, 30 s antes del resultado).",
+        "description_extra": "Si la composición está oculta, recibes cada mañana una lista de 3 roles: 1 presente en la partida y 2 ausentes.\nSi el evento Rumores está activo, ves al autor de cada rumor.",
+        "see_vote_message": "Puedes ver los votos §b&number&§f vez (veces) más. ",
+        "click": "§bHaz clic aquí ",
+        "see": "Ver los §bvotos",
+        "time_left": ", tienes §b&timer&§f",
+        "count_votes": "Recuento de votos ",
+        "see_vote": "§b&voter&§f ha votado a §b&player&§f",
+        "command_1": "depouiller_citizen",
+        "detourner_command": "detourner",
+        "annuler_command": "annuler",
+        "redirect_window": "Puedes desviar el voto con §b/ww detourner§f [Player]",
+        "redirect_set": "El voto se desviará hacia §b&player&§f en el resultado",
+        "redirect_perform": "El voto se ha desviado hacia §b&player&§f",
+        "redirect_not_now": "Solo puedes desviar el voto en los 30 segundos anteriores al resultado",
+        "urn_info": "Oficina de voto — Votos no en blanco: §b&number&§f. Jugadores votados: §b&list&§f",
+        "urn_no_target": "Ninguno",
+        "urn_not_active": "No hay ninguna votación en urna en curso",
+        "urn_already_canceled": "Ya has anulado los votos de esta votación",
+        "urn_not_near": "Debes estar cerca de una oficina de voto",
+        "urn_cancel_perform": "Se han anulado los votos de la oficina",
+        "hide_composition": "De estos 3 roles, solo uno está en la partida: &role1&, &role2&, &role3&",
+        "rumor": "El jugador §b&player&§f ha escrito el rumor &message&",
+        "configurations": {
+          "vote_see_number": "Número de consultas de votos §b&number&§f",
+          "office_proximity": "Distancia a la oficina de voto (§b&number&§f bloques)",
+          "citizen_every_other_day": "Ciudadano un día de cada dos"
+        },
+        "powers": {
+          "redirect": "Desvío",
+          "see_vote": "Recuento de votos"
+        },
+        "timers": {
+          "redirect_window": "Tiempo para desviar el voto (§b&timer&§f)"
+        }
+      },
+      "angel": {
+        "display": "Ángel",
+        "angel_choice": "Puedes decidir ser ",
+        "angle_choice_click": "Has seleccionado §b&form&§f. Obtendrás tu objetivo o protegido en §b&timer&§f",
+        "or": " o ",
+        "target": "Objetivo: §b&player&§f\n",
+        "time": ", tienes §b&timer&§f (haz clic para elegir)",
+        "fallen_choice": "Si eliges §bÁngel Caído§f,\n tienes 12 corazones y recibes un objetivo al azar.\n Si lo matas, tendrás 15 corazones hasta el final de la partida.",
+        "guardian_choice": "Si eliges §bÁngel de la Guarda§f,\n tienes 15 corazones y debes proteger a un jugador al azar y ganar con él.\n Si muere, bajas a 12 corazones y debes ganar con la Aldea.",
+        "guardian_choice_patch": "Si eliges §bÁngel de la Guarda§f,\n tienes 15 corazones y debes proteger a un jugador al azar y ganar con él.\n Si muere, bajas a 12 corazones y debes ganar solo.",
+        "angel_choice_perform": "Acabas de elegir §b&form&§f",
+        "command_1": "guardian",
+        "command_2": "fallen",
+        "choice": "ha elegido &form&",
+        "choice_form": "Ángel elegido: §b&form&§f",
+        "timers": {
+          "angel_duration": "Tiempo para la elección del Ángel (§b&timer&§f)"
+        },
+        "configurations": {
+          "sweet_angel": "El Ángel de la Guarda gana con la Aldea tras la muerte de su protegido"
+        },
+        "aura": "El §aÁngel§f conserva SIEMPRE un aura Luminosa"
+      },
+      "fallen_angel": {
+        "display": "Ángel Caído",
+        "wait": "Conocerás a tu objetivo en §b&timer&§f",
+        "power": "12 corazones, 15 si matas a tu objetivo.",
+        "deadly_target": "Has matado a tu objetivo, ganas 3 corazones adicionales",
+        "deadly_target_by_other": "Otro jugador ha matado a tu objetivo, ya no puedes obtener tus corazones adicionales",
+        "reveal_target": "Tu objetivo es §b&player&§f",
+        "new_target": "Tu objetivo es ahora §b&player&§f"
+      },
+      "guardian_angel": {
+        "display": "Ángel de la Guarda",
+        "protege": "Protegido: §b&player&§f\n",
+        "wait": "Conocerás a tu protegido en §b&player&§f",
+        "effect": "15 corazones, luego 12 y Debilidad I permanente si tu protegido muere",
+        "show_command": "Una vez por partida, si tu protegido baja de 4 corazones, puedes darle Regeneración I durante 1 minuto con §b/ww regen§f",
+        "description": "Debes proteger a un jugador elegido al azar y ganar con él. Si muere, §lganas con la Aldea.",
+        "description_patch": "Debes proteger a un jugador elegido al azar y ganar con él. Si muere, §ldebes ganar solo.",
+        "protege_death": "Tu protegido ha muerto, pierdes 3 corazones y ahora debes ganar con la Aldea",
+        "protege_death_patch": "Tu protegido ha muerto. Pierdes 3 corazones y ahora debes ganar solo",
+        "reveal_protege": "Tu protegido es §b&player&§f",
+        "get_regeneration": "Recibes Regeneración de tu Ángel de la Guarda durante 1 minuto",
+        "no_protege": "Aún no tienes protegido",
+        "disconnected_protege": "Tu protegido no está conectado",
+        "command": "regen",
+        "perform": "Tu protegido recibe Regeneración, puedes usar este poder §b&number&§f vez (veces) más",
+        "new_protege": "Tu protegido es ahora §b&player&§f",
+        "protege_healthy": "Tu protegido aún tiene al menos 4 corazones"
+      },
+      "mystical_werewolf": {
+        "display": "Hombre Lobo Místico",
+        "no_message": "El Hombre Lobo Místico no puede escribir en el chat de los Hombres Lobo",
+        "description": "Cada vez que muere un Hombre Lobo, obtienes el rol y el nombre de un jugador ajeno a tu bando.",
+        "werewolf_death": "Acaba de morir un Hombre Lobo, descubres que §b&player&§f es §b&role&§f",
+        "ability_disabled": "Tu poder ha sido desactivado, no obtienes ninguna información"
+      },
+      "rival": {
+        "display": "Rival",
+        "description": "Debes matar al menos a uno de los dos Amantes. Si lo consigues, elige una ventaja permanente con §b/ww bonus <1-4>§f (1: 25 manzanas doradas, 2: Velocidad II, 3: Fuerza I, 4: Regeneración I). El Amante superviviente seguirá ganando con su Cupido.\nSi los Amantes mueren sin que mates a ninguno, pierdes §c&number&❤ permanentes§f, pero recuperas §b&number1&❤ cada &timer&§f.\nTienes una brújula hacia Cupido (si lo hay) y, tras adivinar la pareja, hacia los Amantes.",
+        "power": "Mata a un Amante → ventaja. Si no, −5❤ (recuperas 1❤/5 min). Comandos: analyser (3 jugadores/15 min), deviner (la pareja/30 min), isoler (corta los envíos de vida de un Amante 3 min), bonus.",
+        "commands": "§b/ww analyser [P1] [P2] [P3]§f (15 min) — §b/ww deviner [P1] [P2]§f (30 min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
+        "lover": "Los amantes a los que estás asociado son §b&role1&§f y §b&role2&§f.",
+        "error": "No se han encontrado amantes para tu rol (Rival)",
+        "analyser_command": "analyser",
+        "deviner_command": "deviner",
+        "isoler_command": "isoler",
+        "bonus_command": "bonus",
+        "no_couple": "No tienes ninguna pareja asociada.",
+        "cooldown": "Debes esperar §b&number&§f minuto(s) antes de volver a usar este comando.",
+        "analyse_result": "De los 3 jugadores analizados, §b&number&§f forman parte de la pareja.",
+        "already_guessed": "Ya has adivinado la pareja.",
+        "deviner_success": "¡Has adivinado la pareja! Recibes un §b30 % menos de daño§f de cada Amante y tu brújula ahora los señala.",
+        "deviner_fail": "Respuesta incorrecta. Vuelve a intentarlo más tarde.",
+        "isolate_need_guess": "Primero debes adivinar la pareja con §b/ww deviner§f.",
+        "isolate_no_target": "Ningún Amante a menos de §b15 bloques§f.",
+        "isolate_perform": "Aíslas a §b&player&§f: no puede enviar ni recibir vida durante §b3 minutos§f.",
+        "bonus_need_kill": "Primero debes matar a un Amante para elegir una ventaja.",
+        "bonus_already": "Ya has elegido tu ventaja.",
+        "bonus_invalid": "Elección no válida. Usa un número entre 1 y 4.",
+        "bonus_perform": "Has elegido la ventaja §b&number&§f.",
+        "kill_success": "¡Has matado a un Amante! Elige tu ventaja con §b/ww bonus <1-4>§f (1: 25 manzanas doradas, 2: Velocidad II, 3: Fuerza I, 4: Regeneración I).",
+        "survivor_cupid": "El Rival ha matado a tu Amante. Tu pareja se ha roto, pero sigues ganando con tu Cupido.",
+        "survivor_alone": "El Rival ha matado a tu Amante. Tu pareja se ha roto, ahora ganas con tu bando.",
+        "penalty": "La pareja ha muerto sin ti: pierdes §c5❤ permanentes§f, pero recuperas §b1❤ cada 5 minutos§f.",
+        "lover_arrow": "Amante",
+        "configurations": {
+          "isolate_range": "Distancia de aislamiento (§b&number&§f bloques)",
+          "damage_reduction": "Reducción del daño de los amantes (§b&number&§f%)",
+          "penalty_health": "Vida perdida (§b&number&§f)",
+          "isolate_max_use": "Usos máximos del aislamiento (§b&number&§f)",
+          "regen_health": "Vida recuperada (§b&number&§f)",
+          "regen_count": "Número de recuperaciones (§b&number&§f)",
+          "kill_golden_apples": "Manzanas doradas de la ventaja (§b&number&§f)",
+          "speed_amplifier": "Amplificador de Velocidad (§b&number&§f)"
+        },
+        "timers": {
+          "analyse_cooldown": "Espera de analyser (§b&timer&§f)",
+          "deviner_cooldown": "Espera de deviner (§b&timer&§f)",
+          "isolate_duration": "Duración del aislamiento (§b&timer&§f)",
+          "regen_interval": "Intervalo de recuperación (§b&timer&§f)"
+        },
+        "isolate_both": "¡Los dos Amantes están al alcance! Se ha elegido al más cercano (§b&player&§f).",
+        "isolate_no_use": "Ya no te quedan usos de tu poder de aislamiento.",
+        "isolate_targeted": "¡Un Rival te ha señalado! No puedes dar vida por el momento.",
+        "isolate_deceptive": "Tu pareja no parece necesitar tanta vida."
+      },
+      "fox": {
+        "display": "Zorro",
+        "effect": "Velocidad 0,5 de noche",
+        "description": "Tienes Velocidad 0,5 de noche. Puedes olfatear a 3 jugadores en la partida (solo de noche, una vez por noche) con §b/ww smell§f [Player]. Debes permanecer a menos de §b&number&§f bloques del objetivo durante §b&timer&§f. Tras olfatear a §b&number1&§f jugador(es), sabrás cuántos Hombres Lobo hay entre ellos.",
+        "smell_message": "Puedes olfatear a un jugador con §b/ww smell§f. Si ya estás olfateando a alguien, lo sustituye el nuevo objetivo y el progreso vuelve a 0. Te quedan §b&number&§f usos",
+        "smell_beginning": "Has empezado a olfatear a §b&player&§f",
+        "smell_perform": "Has olfateado a §b&player&§f.",
+        "result": "Entre los jugadores olfateados, §b&number&§f son Hombres Lobo",
+        "not_werewolf": "&player& §2no es del bando de los Hombres Lobo",
+        "warn": "En 5 minutos sabrá que lo has olfateado",
+        "werewolf": "&player&§4 es un Hombre Lobo.§f En 5 minutos sabrá que lo has olfateado",
+        "not_enough_near": "No estás lo bastante cerca del jugador que olfateas",
+        "progress": "Progreso del olfateo §b&progress&§f%",
+        "smell": "Un §bZorro§f te olfateó hace 5 minutos",
+        "command": "smell",
+        "timers": {
+          "fox_smell_duration": "Duración del olfateo del Zorro (§b&timer&§f)"
+        },
+        "configurations": {
+          "fox_smell_number": "Número de olfateos del Zorro §b&number&§f",
+          "distance": "Distancia del Zorro §b&number&§f"
+        },
+        "aura": "Cuando el §bZorro§f olfatea a un Hombre Lobo, su aura se vuelve Oscura"
+      },
+      "raven": {
+        "display": "Cuervo",
+        "description": "Tu voto cuenta §btriple§f en el recuento, pero solo ocupa una plaza en la urna. \nPuedes votar sin entrar en una oficina con §b/ww vote§f [Player]. \nPuedes votar contra cualquier jugador, te hayas cruzado con él o no. \nEl jugador contra el que votas sufre §bDebilidad I§f durante 10 minutos. \nSi además es el designado por la votación, su próximo voto no se contará.",
+        "vote_usage": "Uso: §b/ww vote§f [Player]",
+        "vote_perform": "Has votado a distancia contra §b&player&§f.",
+        "penalty_next_vote": "El jugador designado es aquel contra el que votaste (§b&player&§f): su próxima papeleta no se contará.",
+        "weakness_applied": "El Cuervo ha votado contra ti. Sufres §bDebilidad I§f durante 10 minutos."
+      },
+      "village_idiot": {
+        "display": "Tonto del Pueblo",
+        "suffix": "§6Tonto",
+        "power_on": "§aPuedes§f resucitar",
+        "power_off": "§cYa no puedes§f resucitar",
+        "announce": "El Tonto del Pueblo §b&player&§f ha resucitado.",
+        "vote": "Has perdido el derecho a votar tras tu resurrección",
+        "description": "Cuando te mata un jugador que no es Hombre Lobo, resucitas y tu rol se anuncia a todos, pero pierdes dos corazones permanentes.",
+        "configurations": {
+          "health_penalty": "Vida perdida (§b&number&§f)"
+        }
+      },
+      "villager": {
+        "display": "Aldeano",
+        "description": "No tienes ningún poder"
+      },
+      "assassin": {
+        "display": "Asesino",
+        "effect": "Fuerza de día",
+        "items": "Libros de Filo III, Protección III y Poder III",
+        "limit": "Límite de encantamiento de armadura, arco y espada (+1)",
+        "description": "Tienes Fuerza I de día y 3 libros (Protección III, Filo III, Poder III). Eres el único que puede poner Protección III en una pieza de diamante y Filo IV en su espada. Dos veces por partida, puedes borrar a tu víctima con un mensaje en el que se hace clic: su muerte no se anuncia y solo tú conoces su rol.",
+        "command": "assassinate",
+        "assassinate_message": "§b&player&§f ha muerto a tus manos. Para borrar su muerte, §6haz clic aquí §r(tienes §b7 s§r)",
+        "assassinate_perform": "Has borrado la muerte de §b&player&§f. Su rol era §b&role&§f.",
+        "player_cannot_be_assassinated": "La muerte de este jugador no puede (o ya no puede) borrarse"
+      },
+      "falsifier_werewolf": {
+        "display": "Lobo Falsificador",
+        "description": "§fUna vez por episodio, eliges tu rol aparente entre 2 roles aún vivos ajenos a los §cHombres Lobo§f. El que no elijas no volverá a proponerse. Si no eliges, se toma uno al azar.",
+        "role": "§fRol aparente actual: §b&role&§f\n",
+        "display_role_message": "Hoy, tu rol aparente es §b&role&§f",
+        "aura": "El §cLobo Falsificador§f toma el aura predeterminada de su rol aparente",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "Lobo Falsificador un día de cada dos"
+        },
+        "choose": "Elige tu próximo rol aparente, tienes hasta la mañana:",
+        "click": "Haz clic aquí para aparecer como §b&role&§f",
+        "command": "facade"
+      },
+      "counterfeiter_werewolf": {
+        "display": "Hombre Lobo Falsario",
+        "description": "§fGanas con los §cHombres Lobo§f. De noche, tienes §bFuerza I§f (su porcentaje depende de tu §bHonor§f). Si matas a un jugador, ganas §bVelocidad I§f y §b2❤ de Absorción§f durante 1 minuto.\nUna vez por episodio, puedes dar un §brol aparente§f a otro jugador con §b/ww fausser§f [Player]. El rol depende del bando del objetivo y cambia su aura:\n§b•§f Hombre Lobo: rol de aldeano o solitario, aura §aLuminosa§f.\n§b•§f Aldeano o solitario: rol de Hombre Lobo o solitario, aura §8Oscura§f.\nDura hasta el final del episodio. Si el jugador muere mientras tanto, su mensaje de muerte muestra el §brol aparente§f, pero pierdes §c2❤ permanentes§f.",
+        "commands": "§b/ww fausser§f [Player] para falsificar un rol",
+        "aura": "El §cHombre Lobo Falsario§f tiene al principio un aura §7Neutra§f.",
+        "falsify_command": "fausser",
+        "perform": "Has dado el rol aparente §b&role&§f a §b&player&§f.",
+        "already_use_on_player": "Ya estás falsificando el rol de este jugador.",
+        "no_role_available": "No hay ningún rol aparente disponible entre los jugadores vivos.",
+        "lose_health": "Ha muerto un jugador falsificado: pierdes §c&number&❤ permanentes§f.",
+        "configurations": {
+          "heart_loss": "Vida perdida si el objetivo muere (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "Hombre Lobo Falsario un día de cada dos"
+        }
+      },
+      "vaudouiste": {
+        "display": "Vudú",
+        "description": "§fGanas con la §aAldea§f. Puedes crear un §bmuñeco vudú§f de un jugador a menos de §b&range& bloques§f del que hayas estado §b&proximity& segundos§f (en total), con §b/ww vaudou§f [Player]. §b&max_dolls& muñecos como máximo§f a la vez.\nLos muñecos duran §b&duration&§f. Mientras tanto, recibes un mensaje cada vez que el jugador recibe daño (PvP o PvE).\nCuando muere un jugador del que tienes un muñeco, puedes §csacrificar &sacrifice&❤ permanentes§f con §b/ww sacrifier§f para conocer el rol de su asesino.",
+        "power": "Muñecos vudú: §b/ww vaudou§f [Player] (&max_dolls& máx., &duration&). Sacrificio: §b/ww sacrifier§f (-&sacrifice&❤ → rol del asesino).",
+        "commands": "§b/ww vaudou§f [Player] para crear un muñeco — §b/ww sacrifier§f para revelar al asesino.",
+        "vaudou_command": "vaudou",
+        "sacrifice_command": "sacrifier",
+        "perform": "Has creado un muñeco vudú de §b&player&§f.",
+        "already_doll": "Ya tienes un muñeco activo de este jugador.",
+        "not_enough_proximity": "No has estado cerca de §b&player&§f el tiempo suficiente (§b&proximity& segundos§f a menos de §b&range& bloques§f).",
+        "too_many_dolls": "Ya has alcanzado el máximo de §b&number&§f muñecos.",
+        "doll_expired": "Tu muñeco de §b&player&§f ha caducado.",
+        "doll_damaged": "Tu muñeco §b&player&§f ha recibido §c&number&❤§f de daño.",
+        "doll_dead": "Tu muñeco §b&player&§f ha muerto. Usa §b/ww sacrifier§f para perder &sacrifice&❤ y conocer el rol del asesino.",
+        "doll_dead_no_killer": "Tu muñeco §b&player&§f ha muerto, pero no se ha identificado a ningún asesino.",
+        "sacrifice_reveal": "Sacrificas §c&number&❤§f: §b&player&§f ha muerto a manos de §b&killer&§f (§c&role&§f).",
+        "no_pending_sacrifice": "No hay ningún muñeco muerto pendiente de sacrificio.",
+        "proximity_reached": "Has estado cerca de §b&player&§f el tiempo suficiente: ya puedes crear un muñeco vudú.",
+        "configurations": {
+          "proximity_range": "Distancia de proximidad (§b&number&§f bloques)",
+          "proximity_required": "Tiempo de proximidad necesario (§b&number&s§f)",
+          "max_dolls": "Número máximo de muñecos (§b&number&§f)",
+          "sacrifice_health": "Vida sacrificada (§b&number&§f❤)"
+        },
+        "timers": {
+          "doll_duration": "Duración del muñeco (§b&timer&§f)"
+        }
+      },
+      "thief": {
+        "display": "Ladrón",
+        "thief": " §fhas §frobado el rol §b&role&§f",
+        "details": "Para ver los detalles de tu rol, §b/ww role§f",
+        "description": "Obtienes el rol de la primera persona que mates y deberás ganar con su bando.",
+        "effect": "Resistencia hasta tu primera muerte",
+        "realized_theft": "Ahora eres §b&role&§f",
+        "aura": "El §6Ladrón§f toma el aura del jugador al que roba"
+      },
+      "imitator": {
+        "display": "Imitador",
+        "effect": "Fuerza hasta la mitad del episodio 6, o hasta la primera imitación",
+        "description": "Cada vez que matas a un jugador, tienes 10 segundos para elegir imitar su rol. Obtienes sus poderes, pero sigues teniendo que ganar solo. Solo puedes imitar un rol a la vez.",
+        "aura": "El §6Imitador§f toma el aura del jugador al que imita",
+        "command": "imitate",
+        "offer": "§b[Imitar el rol de &player&]§f Haz clic aquí antes de &number& segundos",
+        "cannot_imitate": "No puedes imitar a este jugador"
+      },
+      "detective": {
+        "display": "Detective",
+        "description": "Una vez por episodio (desde el día &number&), puedes investigar a dos jugadores con los que ya te hayas cruzado con §b/ww inspect§f. Recibes un código §bazul§r o §eamarillo§r: uno significa que están en el mismo bando, el otro que no. El significado es fijo toda la partida, pero lo desconoces. Desde el día &number2&, tras cada investigación, puedes intentar adivinarlo con §b/ww guess§f. Si aciertas, conservas tu poder; si fallas, lo pierdes. Puedes no adivinar nunca.",
+        "inspection_message": "Investiga a dos jugadores con los que te hayas cruzado con §b/ww inspect§f, tienes §b&timer&§f",
+        "code": "Recibes el código: &code&",
+        "color_bleu": "§bAzul§r",
+        "color_jaune": "§eAmarillo§r",
+        "same_camp": "&player1& y &player2& §2están en el mismo bando",
+        "opposing_camp": "&player1& y &player2& §2no están en el mismo bando",
+        "already_inspect": "Al menos uno de los jugadores ya ha sido inspeccionado",
+        "not_met": "Aún no te has cruzado con al menos uno de estos jugadores",
+        "command": "inspect",
+        "command_guess": "guess",
+        "guess_available": "Puedes intentar adivinar el significado del código con §b/ww &command&§r",
+        "guess_correct": "¡Has acertado! El código &code& significa que los dos jugadores están en el mismo bando. Conservas tu poder.",
+        "guess_wrong": "Te has equivocado. El código &code& no significa que los dos jugadores estén en el mismo bando. Pierdes tu poder.",
+        "guess_unavailable": "No puedes adivinar ahora",
+        "configurations": {
+          "detective_every_other_day": "Detective un día de cada dos"
+        },
+        "guess_expired": "Se acabó el tiempo para adivinar."
+      },
+      "naughty_little_wolf": {
+        "display": "Lobito Travieso",
+        "effect": "Fuerza 0,5 y Velocidad 0,5 (de noche). 2 corazones de Absorción tras cada muerte"
+      },
+      "chatty_seer": {
+        "extra_description": " El mensaje se mostrará en el chat general.",
+        "see_perform": "Una Vidente Parlanchina ha visto §b&role1&§f o §b&role2&§f"
+      },
+      "infect_father_of_the_wolves": {
+        "display": "Infecto Padre de los Lobos",
+        "power_available": "§aAún§f puedes usar tu poder",
+        "power_not_available": "§cYa§f has usado tu poder",
+        "description": "Corrompes a los jugadores a menos de §b&distance& bloques§f (100 % en §b&number&s§f si estás solo, más rápido con Hombres Lobo cerca). Una vez por partida, puedes infectar a un jugador corrompido que haya matado un Hombre Lobo, con un mensaje en el que se hace clic (5 s). Resucita con sus poderes y se une a los Hombres Lobo. Puedes aullar una vez por partida con §b/ww howl§f.",
+        "infection_message": "§b&player&§f ha muerto. Para infectarlo, §6haz clic aquí §r(tienes §b5 s§r)",
+        "infection_perform": "Has infectado a §b&player&§f",
+        "player_cannot_be_infected": "Este jugador no puede (o ya no puede) ser infectado",
+        "player_not_corrupted": "Este jugador no está corrompido",
+        "corruption_complete": "§b&player&§f está totalmente corrompido. Podrás infectarlo cuando muera (si lo mata un Hombre Lobo).",
+        "command": "infecter_infect",
+        "configurations": {
+          "auto_rez": "El Infecto Padre de los Lobos puede resucitarse a sí mismo",
+          "corruption_time": "Tiempo de corrupción (§b&number&s§f)",
+          "corruption_distance": "Distancia de corrupción (§b&number&§f bloques)"
+        }
+      },
+      "seer": {
+        "display": "Vidente",
+        "items": "4 de obsidiana y 4 estanterías",
+        "disable": "Ayer espiaste a un Aldeano. Tu poder volverá a estar disponible mañana",
+        "description": "Una vez por episodio, puedes usar §b/ww see§f [Player] para obtener dos roles: el del jugador y otro de la composición. Cada vez obtienes al menos 1 rol de la Aldea.",
+        "see_camp_message": "Descubre los roles de un jugador con §b/ww see§f, tienes §b&timer&§f",
+        "see_perform": "Obtienes dos roles: §b&role1&§f o §b&role2&§f",
+        "not_enough_life": "No tienes suficiente vida para espiar a alguien",
+        "see_villager": "Acabas de espiar a un aldeano: pierdes 3 corazones y no podrás usar tu poder la próxima vez",
+        "command": "see",
+        "configurations": {
+          "seer_every_other_day": "Vidente un día de cada dos",
+          "chatty_seer": "Vidente Parlanchina"
+        }
+      },
+      "priestess": {
+        "display": "Sacerdotisa",
+        "description_with_honor": "De día, puedes espiar a un jugador a cambio de dos corazones permanentes. Si es un Hombre Lobo, conoces su rol; si no, no obtienes nada. Si mueres, las probabilidades de ver los roles se invierten. Los solitarios siempre tienen un 95 %",
+        "command": "consulter",
+        "items": "Cuatro bloques de obsidiana",
+        "magic": "§kHola",
+        "message_werewolf": "§b&player&§f es §b&role&§f",
+        "message_no_info": "No obtienes ninguna información sobre §b&player&§f",
+        "not_enough_life": "No tienes suficiente vida para espiar a alguien",
+        "perform": "Espía a un jugador a menos de §b&number&§f bloques de ti con §b/ww consulter§f, tienes §b&timer&§f",
+        "distance": "Debes estar a menos de 10 bloques del jugador",
+        "configurations": {
+          "distance": "Distancia de la Sacerdotisa §b&number&§f"
+        },
+        "aura": "El §aÁngel§f conserva SIEMPRE un aura Luminosa",
+        "spied_death": "Ha muerto un jugador al que espiaste. Recuperas 1 corazón"
+      },
+      "oracle": {
+        "display": "Oráculo",
+        "description": "Puedes conocer el aura actual de un jugador a tu elección, desde el día §b&number&§f.",
+        "command": "oracle",
+        "perform": "Descubre el aura actual de un jugador con §b/ww oracle§f, tienes §b&timer&§f",
+        "message": "El aura de §b&player&§f es &aura&",
+        "light": "§aLuminosa",
+        "neutral": "§7Neutra",
+        "dark": "§4Oscura",
+        "configurations": {
+          "oracle_every_other_day": "Oráculo un día de cada dos"
+        }
+      },
+      "protector": {
+        "display": "Protector",
+        "description": "Una vez por episodio, puedes proteger a un jugador hasta el final del episodio con §b/ww protect§f [Player]. Gana Resistencia I y un 50 % menos de daño por caída. No se le avisa de la protección.",
+        "protection_message": "Protege a un jugador por hoy con §b/ww protect§f, tienes §b&timer&§f",
+        "protection_perform": "Acabas de proteger a §b&player&§f",
+        "get_protection": "El Protector te protege hoy, tienes Resistencia y NoFall",
+        "no_longer_protected": "Ya no estás protegido",
+        "command": "protect",
+        "aura": "Estar protegido por el §bProtector§f da un aura §aLuminosa§f",
+        "configurations": {
+          "fall_reduction": "Reducción del daño por caída (§b&number&§f%)",
+          "protector_every_other_day": "Protector un día de cada dos"
+        }
+      },
+      "guard": {
+        "display": "Guardia",
+        "description": "Puedes proteger a cada jugador una vez por partida durante 10 minutos con §b/ww garder§f [Player]. No puedes protegerte a ti mismo. Si un Hombre Lobo mata al protegido, resucita. Pierdes entonces tu poder y ganas Resistencia 0,5 durante 20 minutos. Tu aura se vuelve Oscura si salvas a un jugador.",
+        "command": "garder",
+        "perform": "Acabas de proteger a §b&player&§f",
+        "protected": "El Guardia acaba de protegerte. Si te mata un §cHombre Lobo§f, resucitarás",
+        "protect": "El Guardia te protege, así que resucitas",
+        "resurrection": "La persona que protegías acaba de resucitar. Ya no tienes poderes, pero obtienes Resistencia 0,5 durante 20 minutos y tu aura se vuelve Oscura",
+        "message": "Protege a un jugador con §b/ww garder§f, tienes §b&timer&§f",
+        "aura": "Estar protegido por el §bGuardia§f da un aura §aLuminosa§f"
+      },
+      "bear_trainer": {
+        "display": "Domador de Osos",
+        "description": "Al amanecer, gruñes una vez por cada Hombre Lobo a menos de §b&number&§f bloques. Los gruñidos se muestran en el chat general.",
+        "growling_message": "&growling&",
+        "no_growl": "No hay Hombres Lobo a tu alrededor",
+        "growling": "Grrrr ",
+        "configurations": {
+          "distance": "Distancia del Domador de Osos §b&number&§f",
+          "bear_trainer_every_other_day": "Gruñido un día de cada dos"
+        },
+        "aura": "El §bDomador de Osos§f cambia de aura según el número de «Grrrr» (§b0§f / §71§f / §c2+§f)"
+      },
+      "avenger_werewolf": {
+        "display": "Hombre Lobo Vengador",
+        "power": "1 corazón permanente por Hombre Lobo muerto, y luego 0,5 a partir de 12 corazones.",
+        "description": "Empiezas con 7 corazones y ganas un corazón permanente cada vez que muere un Hombre Lobo",
+        "remove": "§b&player&§f era un Hombre Lobo, ganas vida permanente",
+        "aura": "Cuando el §cHombre Lobo Vengador§f supera los 10 ♥, su aura se vuelve Oscura"
+      },
+      "white_werewolf": {
+        "display": "Hombre Lobo Blanco",
+        "heart": "Cinco corazones permanentes adicionales",
+        "description": "Estás infiltrado entre los Hombres Lobo.",
+        "configurations": {
+          "health_bonus": "Vida adicional (§b&number&§f)"
+        }
+      },
+      "cupid": {
+        "display": "Cupido",
+        "lover": "§bAmantes§f: &lovers&\n",
+        "none": "§cNinguno§f, para enamorar a dos personas: §b/ww lovers§f",
+        "items": "Un libro de Empuje (arco) I, 64 flechas, 3 hilos",
+        "description": "Debes ganar con tu pareja. Si muere, ganas con la Aldea.",
+        "lover_designation_message": "Debes elegir a dos Amantes con §b/ww lovers§f, tienes §b&timer&§f",
+        "designation_perform": "Has elegido como amantes a §b&player1&§f y §b&player2&§f",
+        "command": "lovers",
+        "wait": "Anuncio de los amantes en §b&timer&§f",
+        "random_cupid_message": "El ajuste Cupido Aleatorio está activado",
+        "configurations": {
+          "random_cupid": "Cupido Aleatorio",
+          "amnesiac_lovers": "Amantes Amnésicos"
+        }
+      },
+      "siamese_twin": {
+        "display": "Hermano Siamés",
+        "power": "Dos corazones adicionales",
+        "description": "Te separaron de tu hermano al nacer, pero conservas un fuerte vínculo con él. Vuestros corazones por encima del quinto están unidos.",
+        "siamese_twin_list": "Lista de tus Hermanos Siameses: §b&list&§f",
+        "siamese_twin": "Hermanos Siameses: §b&list&§f",
+        "configurations": {
+          "health_bonus": "Vida adicional (§b&number&§f)"
+        }
+      },
+      "alpha_werewolf": {
+        "display": "Hombre Lobo Alfa",
+        "description": "Los demás Hombres Lobo ven tu nombre en el chat.",
+        "effect": "2 ♥ de Absorción durante 5 minutos al principio de cada noche.",
+        "prefix": "[§c&alpha&§r] &message&",
+        "configurations": {
+          "absorption_amplifier": "Amplificador de Absorción (§b&number&§f)"
+        },
+        "timers": {
+          "absorption_duration": "Duración de la Absorción (§b&timer&§f)"
+        }
+      },
+      "mischievous_werewolf": {
+        "display": "Hombre Lobo Pérfido",
+        "effect": "Invisibilidad y Fuerza al quitarte la armadura de noche",
+        "description": "Mientras eres invisible, dejas partículas rojas que ve la §bNiña Pequeña§f. A cambio, puedes verla por las partículas azules que deja."
+      },
+      "elder": {
+        "display": "Anciano",
+        "effect": "Resistencia 0,5 mientras no hayas resucitado",
+        "available": "§aAún tienes§f tu segunda vida.",
+        "not_available": "§cYa no tienes§f tu segunda vida.",
+        "description": "Si te mata un Hombre Lobo, resucitas pero pierdes tu §bResistencia§f. Si te mata un aldeano, pierde su poder.",
+        "info_villager": "Has matado al Anciano. Pierdes tus poderes"
+      },
+      "flute_player": {
+        "display": "Flautista",
+        "full": "Este jugador tiene el inventario lleno, no puede recibir una flauta",
+        "wait": "Debes esperar §bun día§f antes de dar otra flauta",
+        "affected": "§bJugadores afectados§f: &list&\n",
+        "craft_description": "Para fabricar una flauta, rodea un palo con 8 lingotes de oro",
+        "description": "Una vez fabricada tu flauta, encantas poco a poco a los jugadores a menos de §b&number&§f bloques (1 % cada &timer& segundos).",
+        "power": "Puedes fabricar flautas §badicionales§f y darlas a otros jugadores una vez al día con un §bclic derecho§f. Quien lleva una flauta encanta §bsin saberlo§f a los jugadores cercanos (3 veces más despacio) y no puede deshacerse de ella. Se le avisa al principio del episodio siguiente. Golpear a un jugador aumenta su encantamiento un §b10 %§f (una vez por jugador).",
+        "enchanted": "Has encantado a §b&player&§f",
+        "transmit": "Has dado una flauta a §b&player&§f, te quedan §b&number&§f flautas",
+        "find": "Descubres una flauta que llevabas, ya no tiene ningún efecto",
+        "find_flute": "§b&player&§f ha descubierto tu §bflauta§f, ya no lo afecta",
+        "hit_progress": "Tus golpes aceleran el encantamiento de §b&player&§f (+10 %).",
+        "fluted_notify": "Has recibido una §bflauta§f sin saberlo. Mientras la lleves, encantas §bsin querer§f a los jugadores cercanos. No puedes deshacerte de ella.",
+        "effect": "Ventajas según el número de encantados: §b3§f → +2❤ permanentes; §b6§f → Fuerza 0,5; §b9§f → Fuerza I y Velocidad 0,5; §b12§f → +1❤ permanente y Velocidad; §btodos§f (mín. 6) → Resistencia I.",
+        "day": "Ya puedes volver a dar una flauta (tienes §b&number&§f flautas)",
+        "craft": "Has fabricado una flauta adicional (tienes §b&number&§f), haz clic derecho en un jugador para dársela. Encantará a los jugadores cercanos mientras no descubra la flauta en su inventario",
+        "perform": "Has fabricado §btu flauta§f, ahora encantas a los jugadores a menos de §b&number&§f bloques",
+        "item": "Flauta mágica",
+        "timers": {
+          "progress": "Encantamiento del 1 % cada §b&timer&§f"
+        },
+        "configurations": {
+          "distance": "Distancia del Flautista §b&number&§f",
+          "flute_player_every_other_day": "Flautista un día de cada dos"
+        }
+      },
+      "librarian": {
+        "display": "Bibliotecaria",
+        "items": "4 estanterías",
+        "description": "§b&number&§f veces por partida, puedes pedir a un jugador que te escriba un libro con §b/ww book§f. Cuando mueres, se publican todos los libros recibidos",
+        "perform": "Acabas de enviar un libro a §b&player&§f",
+        "message": "La §bBibliotecaria§r desea que le escribas un libro. Haz clic aquí",
+        "contribute": "Acabas de escribir un libro",
+        "contribution": "§b&player&§f te ha enviado un libro que contiene §b&message&§f",
+        "prohibit": "No tienes permiso para escribir un libro",
+        "waiting": "Ya esperas un libro de este jugador",
+        "request_command": "write",
+        "death": "Acaba de morir una §bBibliotecaria§r, se revelan los libros que recibió:",
+        "book": "Libro §b&page&§f: &message&",
+        "command": "book"
+      },
+      "comedian": {
+        "display": "Comediante",
+        "masks": "Máscara(s) usada(s): §b&mask&§f",
+        "none": "Ninguno",
+        "description": "Tienes tres máscaras: Fuerza, Resistencia y Velocidad. Cada mañana, puedes ponerte una para el día. Cada máscara solo se usa una vez.",
+        "wear_mask_message": "Puedes ponerte una máscara para el día con §b/ww mask§f 1, 2 o 3 (Resistencia, Velocidad y Fuerza). Tienes §b&timer&§f",
+        "wear_mask_perform": "Acabas de ponerte la máscara de §b&mask&§f",
+        "used_mask": "Ya has usado esta máscara",
+        "mask_unknown": "Máscara desconocida",
+        "1": "Resistencia",
+        "2": "Velocidad",
+        "3": "Fuerza",
+        "command": "mask"
+      },
+      "trapper": {
+        "display": "Trampero",
+        "description": "Cada mañana, puedes seguir la posición de un jugador distinto.",
+        "tracking_message": "Puedes rastrear a un nuevo jugador con §b/ww track§f",
+        "tracking_perform": "Empiezas a rastrear a §b&player&§f",
+        "get_track": "Hoy te rastrea un Trampero",
+        "command": "track"
+      },
+      "astronomer": {
+        "display": "Astrónomo",
+        "description": "Una vez por noche, puedes trazar una trayectoria infinita entre tú y un jugador al azar (a más de 20 bloques) que no es de la Aldea. \nLa trayectoria dura 2 minutos y no se actualiza si el jugador se mueve. ",
+        "command_description": "§b/ww telescope",
+        "tracking_perform": "Empiezas a rastrear a un jugador §cque no es de la Aldea§f durante 2 minutos",
+        "command": "telescope",
+        "aura": "El Astrónomo tiene un aura §aLuminosa§r de noche y §4Oscura§r de día"
+      },
+      "succubus": {
+        "display": "Súcubo",
+        "charm": "Embrujados: §b&list&§f\n",
+        "charm_command": "para embrujar: §b/ww charm§f",
+        "none": "§cNinguno§f",
+        "description": "Puedes embrujar a un jugador, que deberá ganar contigo. Si mueres, el embrujado muere en tu lugar. El tiempo necesario es de §b&timer&§f",
+        "charming_message": "Ya puedes elegir a un jugador para embrujar con §b/ww charm§f",
+        "charming_beginning": "Has empezado a embrujar a §b&player&§f",
+        "charming_perform": "§b&player&§f está totalmente embrujado: si mueres, morirá en tu lugar",
+        "get_charmed": "El Súcubo §b&player&§f te ha embrujado, ahora debes ganar con ella. Si muere, mueres en su lugar.",
+        "free_of_succubus": "Te has liberado de tu Súcubo, pero a qué precio...",
+        "not_enough_near": "No estás lo bastante cerca del jugador que intentas embrujar",
+        "progress_charm": "Progreso del embrujo §b&progress&§f%",
+        "command": "charm",
+        "change": "Tu embrujado es ahora §b&player&§f",
+        "timers": {
+          "succubus_duration": "Duración del embrujo del Súcubo (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "Distancia del Súcubo §b&number&§f"
+        }
+      },
+      "shaman": {
+        "display": "Chamán",
+        "description": "Cuando muere un jugador, tienes 30 segundos para sacrificar §c1§f corazón permanente y obtener 4 nombres, entre ellos el de §csu asesino§f. \nSiempre ves el verdadero rol de un jugador que muere definitivamente",
+        "cannot_use": "Ya no puedes hacer esto",
+        "not_enough_life": "No tienes suficiente vida para hacer esto",
+        "choice_message": "Ha muerto un jugador. §bHaz clic aquí§r para obtener información sobre su asesino a cambio de §c1§f corazón permanente. Tienes §b30§r segundos.",
+        "victim_name": "§b&player&§f es el asesino",
+        "victim_role": "El asesino tiene el rol §b&role&§f",
+        "command": "command_shaman",
+        "aura": "Cuando el §bChamán§f usa su poder, su aura se vuelve Oscura",
+        "hidden_death": "Ha muerto un jugador, pero su muerte está oculta. No puedes obtener ninguna información.",
+        "victim_names": "El asesino se esconde entre: §b&names&§f"
+      },
+      "charmer": {
+        "display": "Hechicera",
+        "description": "Puedes hacer creer a un jugador que está enamorado de ti, pero debes ganar sin él. Si tu hechizado muere antes de que acabe la cuenta atrás, pierdes 3 corazones",
+        "choose": "Usa §b/ww charm§f para hechizar a un jugador, tienes §b&timer&§f",
+        "effects": "Velocidad y 10 corazones de Absorción cuando muere la verdadera pareja",
+        "command": "charm",
+        "timer": "Podrás matar a tu hechizado &player& sin penalización en &timer&",
+        "affected": "Tu hechizado es &player&, puedes matarlo sin penalización",
+        "reveal": "Tu amor con &player& no era real",
+        "before_count_down": "Tu hechizado ha muerto antes de que acabara la cuenta atrás, pierdes 3 corazones",
+        "lover_death": "Recibes §bVelocidad§f y 10 corazones de Absorción porque ha muerto la pareja",
+        "perform": "Has hechizado a &player&",
+        "announcement": "Tu hechizado &player& ya cree que está enamorado de ti",
+        "timers": {
+          "charmer_countdown": "Cuenta atrás de la Hechicera (§b&timer&§f)"
+        }
+      },
+      "fearful_werewolf": {
+        "display": "Hombre Lobo Temeroso",
+        "description": "Tus efectos dependen del número de Hombres Lobo a menos de §b&number&§f bloques (incluido tú). Solo puedes votar en blanco y tu muerte no produce ningún mensaje: la Bruja no puede resucitarte ni el Infecto Padre de los Lobos infectarte. No puedes aullar.",
+        "effects": "Más de 4 lobos: Debilidad; 2 o menos: Resistencia de día, Fuerza de noche; solo: Velocidad 0,5",
+        "configurations": {
+          "distance": "Distancia del Hombre Lobo Temeroso §b&number&§f"
+        }
+      },
+      "hermit": {
+        "display": "Ermitaño",
+        "description": "Tus poderes dependen del número de jugadores a menos de §b&number&§f bloques (incluido tú). Solo puedes votar en blanco y tu muerte no produce ningún mensaje: la Bruja no puede resucitarte ni el Infecto Padre de los Lobos infectarte.",
+        "effects": "5 jugadores o más: Debilidad; 4 o menos: Fuerza I de día, Resistencia I de noche",
+        "configurations": {
+          "distance": "Distancia del Ermitaño §b&number&§f"
+        }
+      },
+      "big_bad_werewolf": {
+        "display": "Gran Lobo Malo",
+        "effects": "Fuerza de día hasta que muera un Hombre Lobo",
+        "werewolf_death": "Acaba de morir un Hombre Lobo, pierdes tu Fuerza de día",
+        "aura": "El §cGran Lobo Malo§f conserva SIEMPRE un aura Oscura"
+      },
+      "will_o_the_wisp": {
+        "display": "Fuego Fatuo",
+        "description": "Mientras eres invisible, ves las partículas azules de la Niña Pequeña y las rojas del Hombre Lobo Pérfido. Una vez por noche, un clic derecho en un jugador mientras eres invisible te da su rol",
+        "effects": "Invisibilidad al quitarte toda la armadura, de día o de noche, durante §b&timer&§f como máximo (la mitad si eres el último que impide que termine la partida). Unas huellas te guían entonces hacia el jugador más cercano en la dirección en la que miras",
+        "command_incendiary": "madness",
+        "feather": "Poder: puedes teletransportarte &number& bloques cada §b&timer&§f con un clic derecho en una pluma\n",
+        "incendiary_madness": "Puedes desatar la locura incendiaria cada §b&timer&§f con §b/ww madness§f. Da Velocidad I e incendia a los jugadores que golpees durante §b&timer2&§f",
+        "perform_madness": "Has desatado tu locura incendiaria. Da Velocidad I durante §b&timer&§f e incendia a los jugadores que golpees ",
+        "colldown_end": "Ya puedes volver a desatar tu locura incendiaria con §b/ww madness§f",
+        "colldown_end_tp": "Ya puedes volver a teletransportarte con tu pluma",
+        "role_reveal": "§b&player&§f es §b&role&§f",
+        "wait_cooldown_tp": "Debes esperar a que termine la recarga",
+        "configurations": {
+          "distance": "Distancia del Fuego Fatuo §b&number&§f",
+          "cooldown_tp": "Recarga del teletransporte (§b&timer&§f)",
+          "duration_madness": "Locura incendiaria (§b&timer&§f)",
+          "cooldown_madness": "Recarga de la locura incendiaria (§b&timer&§f)",
+          "duration_invisibility": "Duración de la invisibilidad (§b&timer&§f)"
+        }
+      },
+      "howling_werewolf": {
+        "display": "Hombre Lobo Aullador",
+        "description": "Puedes aullar §b3 veces§f con §b/ww howl§f. Cada vez que aúlla un Hombre Lobo, obtienes §bRegeneración II§f durante 7 segundos y el nombre de ese Hombre Lobo",
+        "pseudo": "El jugador que ha aullado es §b&player&§f"
+      },
+      "twin": {
+        "display": "Gemelo",
+        "description": "A mitad de cada episodio, desde el episodio 3, si estás a más de §b&number2&§f bloques de tu Gemelo, recibes el rol de uno de los jugadores a menos de §b&number&§f bloques de él, o un bando al que uno de ellos no pertenece. La información alterna entre los dos Gemelos en cada episodio.",
+        "effects": "Cuando muere tu gemelo, obtienes cinco minutos de Fuerza 0,5 y Velocidad 0,5. Si uno come una manzana dorada a más de §b&number&§f bloques del otro, se comparte la Absorción.",
+        "timer": "En &timer& obtendrás el nombre de tu Gemelo.",
+        "twin_list": "Eres Gemelo con: &list&",
+        "too_near": "Estás demasiado cerca de tu gemelo para obtener información",
+        "role_near": "Un jugador a menos de &number& bloques de tu gemelo tiene el rol §b&role&§f",
+        "death": "Tu gemelo &player& ha muerto. Enfurecido, obtienes Fuerza 0,5 y Velocidad 0,5 durante 5 minutos",
+        "absorption_shared": "Tu gemelo &player& ha comido una manzana dorada. Compartes su efecto de §bAbsorción§f.",
+        "configurations": {
+          "distance": "Distancia de los Gemelos §b&number&§f",
+          "twin_every_other_day": "Gemelo un día de cada dos"
+        },
+        "timers": {
+          "twin_duration": "Revelación de los Gemelos (§b&timer&§f)"
+        },
+        "not_camp_near": "Un jugador a menos de &number& bloques de tu Gemelo no pertenece a este bando: §b&camp&§f"
+      },
+      "analyst": {
+        "display": "Analista",
+        "description": "Puedes observar (te quedan §b&number&§f veces) a un jugador con \n§b/ww observe§f para saber si tiene alguno de estos efectos: \nFuerza, Resistencia, Debilidad, Velocidad, Invisibilidad, Absorción. \nDespués puedes analizarlo (1 vez por partida) para conocer exactamente sus efectos. \nSe avisa al jugador analizado y, §csi no es de la Aldea§f, §cobtiene el nombre del Analista§f.",
+        "has_effects": "El jugador §b&player&§f §atiene al menos uno de estos efectos§f: Fuerza, Resistencia, Debilidad, Velocidad, Invisibilidad, Absorción",
+        "no_effects": "El jugador §b&player&§f §cno tiene ninguno de estos efectos§f: Fuerza, Resistencia, Debilidad, Velocidad, Invisibilidad, Absorción",
+        "effects": "El jugador §b&player&§f tiene estos efectos: &list&",
+        "call_back": "Un §bAnalista§f acaba de observar tus efectos",
+        "call_back_no_villager": "El Analista &player& acaba de observar tus efectos",
+        "command_see": "observe",
+        "command_analyse": "analyse",
+        "cooldown": "Hay una espera de §b&timer&§f",
+        "not_affected": "Solo puedes usar este comando con un jugador ya observado con §b/ww observe§f",
+        "timers": {
+          "analyse_duration": "Desbloqueo del poder del Analista (§b&timer&§f)"
+        },
+        "aura": "Cuando el §bAnalista§f usa su poder de análisis, su aura se vuelve Oscura"
+      },
+      "servitor": {
+        "display": "Sirviente",
+        "message": "Tu amo de hoy es §b&player&§f\n",
+        "description": "Desde el episodio 3, tienes un amo elegido al azar en cada episodio. Si te mata, resucitas. Los amos no tienen ninguna información sobre ti",
+        "effects": "Fuerza 0,5 cuando tu amo está a menos de &number& bloques",
+        "effects_death": "Debilidad I cuando tu amo está a menos de &number& bloques",
+        "resurrection": "Tu amo &player& te ha matado. Sigue siendo tu amo para siempre y te da Debilidad I a menos de &number& bloques",
+        "configurations": {
+          "distance": "Distancia del Sirviente §b&number&§f",
+          "servitor_every_other_day": "Sirviente un día de cada dos"
+        }
+      },
+      "scammer": {
+        "display": "Estafador",
+        "message_villager": "El §bEstafador§f te ha estafado, te conviertes en un §bsimple Aldeano§f",
+        "message_werewolf": "El §bEstafador§f te ha estafado, te conviertes en un §bHombre Lobo§f sin poderes",
+        "description": "Robas poco a poco el rol de los jugadores a menos de §b&number&§f bloques, un 1 % cada §b&timer&§f. El primer estafado se convierte en Hombre Lobo sin poderes si era un Hombre Lobo, y en simple Aldeano en caso contrario",
+        "message": "Has robado el rol de &player&",
+        "timers": {
+          "scammer_delay": "Ritmo del Estafador &timer&"
+        },
+        "configurations": {
+          "distance": "Distancia del Estafador §b&number&§f"
+        }
+      },
+      "fruit_merchant": {
+        "display": "Frutera",
+        "perform": "Has usado tu poder, los jugadores a tu alcance son &players&. \nRecibirás la información en §b&timer&§f",
+        "announce_info": "Recibes la información de tu poder",
+        "info": "El jugador &player& tenía &number& manzana(s) dorada(s) cuando usaste tu comando. Ahora tiene &number2&",
+        "command": "count",
+        "recover": "Ya puedes volver a usar tu poder con §b/ww count§f",
+        "description": "Con §b/ww count§f, cuentas las manzanas doradas de los jugadores a menos de §b&number&§f bloques.",
+        "power": "1/4 de probabilidad de curarte 3 ♥ con una manzana dorada, y la comida te da 1 punto más.",
+        "configurations": {
+          "distance": "Distancia de la Frutera §b&number&§f"
+        },
+        "timers": {
+          "fruit_merchant_cooldown": "Espera de la Frutera (§b&timer&§f)"
+        }
+      },
+      "druid": {
+        "display": "Druida",
+        "perform": "Acabas de usar tu poder, hay &number& aura(s) Oscura(s) en &blocks& bloques",
+        "description": "Desde el episodio 3, puedes saber cuántas auras Oscuras hay a menos de &number& bloques comiendo una manzana dorada agachado",
+        "day": "Ya puedes volver a usar tu poder",
+        "configurations": {
+          "distance": "Distancia del Druida §b&number&§f",
+          "druid_every_other_day": "Druida un día de cada dos"
+        }
+      },
+      "wise_elder": {
+        "display": "Viejo Sabio",
+        "description": "Desde el día &day&, tienes un contador por cada tipo de aura\nCada segundo a menos de &number& bloques de un jugador aumenta el contador de su aura.",
+        "end_of_cycle": "Recibes el contenido de tus contadores => \nAura §fNeutra§f: &neutral&§r.\n Aura §0Oscura§f: &dark&§r.\n Aura §eLuminosa§f: &light&",
+        "configurations": {
+          "distance": "Distancia del Viejo Sabio §b&number&§f",
+          "begin_day": "Día de inicio del poder: §b&number&§f",
+          "wise_elder_every_other_day": "Viejo Sabio un día de cada dos"
+        }
+      },
+      "tenebrous_werewolf": {
+        "display": "Lobo Tenebroso",
+        "description": "Una vez por partida, de noche, puedes cegar a todos los que no son lobos a menos de &number& bloques durante &time& segundos, o hasta que un jugador los golpee cuerpo a cuerpo",
+        "description_command": "/ww darkness",
+        "command": "darkness",
+        "darkness": "¡El Lobo Tenebroso te ha sumido en la oscuridad!",
+        "darkness_wolves": "El Lobo Tenebroso ha sumido a parte de la aldea en la oscuridad",
+        "not_night": "No puedes hacer esto de día",
+        "power_available": "§aAún§f puedes usar tu poder",
+        "power_not_available": "§cYa§f has usado tu poder",
+        "timers": {
+          "darkness_duration": "Duración de la oscuridad: §b&timer&§f segundos"
+        },
+        "configurations": {
+          "darkness_distance": "Distancia de la oscuridad: §b&number&§f bloques"
+        },
+        "aura": "Cuando el Lobo Tenebroso usa su poder, su aura se vuelve Oscura"
+      },
+      "gravedigger": {
+        "display": "Sepulturero",
+        "description": "Quédate §b10§f segundos donde murió un jugador para conocer a los últimos §b6§f con los que se cruzó. El cuerpo cambia de estado cada §b7§f minutos: §b0§f = 2/3 de los jugadores y verdadero rol, §b1§f = 2/3, §b2§f = 1/3, §b3§f = nada.",
+        "description_command": "Una vez por episodio, §b/ww dig§f: rastrea la próxima muerte anunciada. El rastreo es más preciso cuanto más se degrada el cuerpo, y obtienes 1/3 más de jugadores en el lugar.",
+        "command": "dig",
+        "tracking_pending": "Rastrearás al próximo jugador cuya muerte se anuncie.",
+        "already_tracking": "Ya hay un rastreo pendiente.",
+        "tracking_started": "Rastreas el cuerpo de §b&player&§f. Sigue las llamas: son más precisas a medida que se degrada.",
+        "state": "Cuerpo de §b&player&§f (estado §b&number&§f).",
+        "crossed": "Últimos jugadores con los que se cruzó: §b&players&§f",
+        "no_information": "El cuerpo está demasiado degradado, no descubres nada.",
+        "true_role": "Su verdadero rol era §b&role&§f.",
+        "clue_player": "§b&player&§f murió aquí, había §b&number&§f jugadores más cerca en ese momento",
+        "clue_role": "§b&victim&§f tenía el rol §b&role&§f. §b&players&§f estaban cerca cuando murió",
+        "clue_nearby": "§b&players&§f estaban cerca de §b&victim&§f cuando murió",
+        "configurations": {
+          "distance": "La investigación revela a los jugadores a menos de §b&number&§f bloques del muerto"
+        }
+      },
+      "occultist": {
+        "display": "Ocultista",
+        "description": "Solo ves los roles de los muertos con aura §8Oscura§f o matados por un jugador con aura §8Oscura§f (el Honor no influye). Con cada muerte, unas partículas negras salen del asesino y pasan a los jugadores con los que se cruza, luego a los que estos se cruzan, y así sucesivamente. Las ves de §b1§f a §b5§f minutos después de la muerte.",
+        "last_wishes": "Estas son las voluntades de los 4 últimos muertos",
+        "self_death": "El Ocultista ha muerto, su última voluntad: &wish&",
+        "command": "El Ocultista está en la partida, puedes escribir tu última voluntad con §b/ww will§f."
+      },
+      "hunter": {
+        "display": "Cazador",
+        "description": "Cada vez que matas a un lobo, el daño que haces a los Hombres Lobo aumenta definitivamente",
+        "effect": "&number& de Fuerza contra los Hombres Lobo",
+        "description_shoot": "Al morir, puedes disparar a un jugador a tu elección que no sea tu asesino",
+        "items": "64 flechas y un libro de Poder IV",
+        "command": "shot",
+        "perform": "Puedes disparar a un jugador que no sea tu asesino para que pierda 6 corazones (conserva al menos 1) con §b/ww shot§f. Tienes 30 segundos",
+        "invalid_target": "No puedes disparar a este objetivo",
+        "success": "El Cazador ha disparado a &target&. Pierde 6 corazones.",
+        "werewolf_slain": "Has matado a un lobo; ahora haces más daño a los Hombres Lobo.",
+        "configurations": {
+          "can_shoot": "El Cazador puede disparar tras su muerte",
+          "base_bonus": "Ventaja inicial contra los lobos (§b&number&§f%)",
+          "bonus_increment": "Aumento por lobo abatido (§b&number&§f%)"
+        },
+        "timers": {
+          "shoot_window": "Tiempo para disparar (§b&timer&§f)"
+        }
+      },
+      "thug": {
+        "display": "Matón",
+        "description": "Puedes ocultar el §bnombre§f de cada jugador una vez, durante 10 minutos. Obtienes la mitad de las manzanas doradas de un muerto si estás a menos de §b&number&§f bloques del cuerpo",
+        "power": "§b&number&%§f de probabilidad de que aparezca tu rol si matas a un §bjugador",
+        "command_message": "Puedes ocultar el §bnombre§f de un jugador con §b/ww mask§f",
+        "effect": "Tras tu primera muerte, §bResistencia§f según cuántos jugadores había matado tu víctima (4 o más: 1,25; 3: I; 2: 0,75; 1 o menos: 0,5). Un corazón permanente por cada víctima que había matado a alguien",
+        "death_message": "El §bMatón§f ha matado a &player&, que era &role&",
+        "new_heart": "Ganas un corazón permanente por matar a &player&, que ya había matado a alguien",
+        "resistance": "Obtienes Resistencia §b&number&§f gracias a tu primera muerte",
+        "get_apple": "Recibes §b&number&§f manzanas doradas del cuerpo de §b&player&§f. La probabilidad de que tu próxima muerte revele tu rol aumenta un §b10%§f, hasta el &number1&%",
+        "perform": "Has ocultado el nombre de §b&player&§f",
+        "alert": "El §bMatón§f ha ocultado tu nombre durante 10 minutos",
+        "command": "mask",
+        "configurations": {
+          "distance": "Distancia del Matón §b&number&§f"
+        }
+      },
+      "barbarian": {
+        "display": "Bárbaro",
+        "description": "Una vez por partida, puedes ocultar el rol de un muerto a menos de &number& bloques",
+        "power": "Haces el doble de daño la primera vez que golpeas a un jugador",
+        "click_message": "Puedes ocultar el rol de &player&, tienes §b14§f segundos",
+        "command": "barbarian_hide",
+        "item": "Libro de Filo III",
+        "perform": "Has ocultado el rol de &player&",
+        "configurations": {
+          "distance": "Distancia del Bárbaro §b&number&§f"
+        }
+      },
+      "necromancer": {
+        "description": "Marcas a todos los jugadores a menos de §b&number&§f bloques durante 5 minutos (con el sufijo §6☠️§f). Una vez por partida, cuando muere un jugador marcado, resucita como muerto viviente y le robas vida",
+        "power_enable": "Progreso del próximo corazón: §b&number&§f / §b&number1&§f",
+        "display": "Nigromante",
+        "perform": "Has resucitado a §b&player&§f con tu poder",
+        "new_victim": "Tu víctima es ahora &player&",
+        "necromancer_steal": "El Nigromante te ha robado un corazón",
+        "steal": "Has robado un corazón a §b&player&§f",
+        "resurrection": "Un §bNigromante§f te ha resucitado",
+        "progress": "§fRobo de corazón: (§b&number&§f / §b&number1&§f)",
+        "pve": "Tu muerto viviente ha muerto por §aPVE§f, recuperas tu poder",
+        "mark": "§6☠️§f",
+        "configurations": {
+          "distance": "Distancia del Nigromante §b&number&§f bloques"
+        }
+      },
+      "devoted_servant": {
+        "display": "Sirvienta Devota",
+        "click": "§bHaz clic aquí§f para robar el rol del Aldeano que acaba de morir",
+        "command": "steal_devoted_servant",
+        "steal": "Has robado el rol de &player&",
+        "perform": "Has pedido robar el rol de &player&",
+        "resurrection": "No has podido robar el rol de &player& porque ha resucitado",
+        "description": "Puedes robar el poder de un Aldeano cuando lo mata otro jugador (una vez por partida). El muerto se anuncia entonces como Sirvienta Devota."
+      },
+      "story_teller": {
+        "display": "Cuentacuentos",
+        "items": "§bDos§f estanterías",
+        "players": "Jugadores que han actuado durante el día: &players&",
+        "day": "Poder activo desde el día §b&number&§f",
+        "description": "Desde el día §b&number&§f, recibes cada mañana la lista de los jugadores que han hecho una acción narrable el día anterior.",
+        "configurations": {
+          "story_teller_every_other_day": "Cuentacuentos un día de cada dos"
+        }
+      },
+      "spy": {
+        "display": "Espía",
+        "command": "spy",
+        "description": "Desde el día §b&number&§f, puedes espiar a uno o dos jugadores durante §b&timer&§f con §b/ww spy§f. Descubres entonces si alguno ha hecho una acción narrable.",
+        "use_power": "Puedes espiar a uno o dos jugadores con §b/ww spy§f",
+        "perform": "Has empezado a espiar a §b&player&§f",
+        "day": "Poder activo desde el día §b&number&§f",
+        "not_consecutive": "No puedes espiar al mismo jugador dos veces seguidas.",
+        "result_action": "Se ha hecho al menos una acción narrable entre: §b&players&§f",
+        "result_no_action": "Ninguna acción narrable por parte de: §b&players&§f",
+        "timers": {
+          "spy_duration": "Duración del espionaje (§b&timer&§f)"
+        }
+      },
+      "benefactor": {
+        "display": "Benefactor",
+        "description": "3 veces por partida (cada &timer&), puedes dar 1 ♥ permanente a otro jugador con §b/ww conferer§f. Lo recibe §b3 minutos§f después.",
+        "effect": "Obtienes una Regeneración lenta (1 ♥/min) una vez agotado tu poder",
+        "items": "2 libros de Protección II",
+        "command": "conferer",
+        "command_description": "/ww conferer",
+        "cooldown": "Debes esperar antes de volver a usar tu poder",
+        "too_many_players": "Ya has usado tu poder en §b3§f jugadores",
+        "already_use_on_player": "Ya has usado tu poder en este jugador",
+        "perform": "¡Has dado §b1 ♥️§f a §b&player&§f!",
+        "target_message": "¡El Benefactor te ha dado §b1 ♥️§f!",
+        "configurations": {
+          "min_clients": "Número mínimo de beneficiarios (§b&number&§f)",
+          "regen_health": "Vida recuperada (§b&number&§f)"
+        },
+        "timers": {
+          "cooldown": "Espera (§b&timer&§f)",
+          "regen_interval": "Intervalo de recuperación (§b&timer&§f)"
+        }
+      },
+      "rabbit": {
+        "display": "Conejo",
+        "description": "Los jugadores de la Aldea a tu alrededor (a menos de &number1& bloques) reciben un &number2&% menos de daño, salvo los que ya tienen Resistencia.",
+        "effects": "Debilidad I de noche. Velocidad según tu vida: 10 % con 3 ♥️ o más | 20 % por debajo de 3 ♥️",
+        "configurations": {
+          "low_health": "Umbral de vida baja (§b&number&§f)",
+          "ally_range": "Distancia de los aliados (§b&number&§f bloques)",
+          "ally_reduction": "Reducción de daño de los aliados (§b&number&§f%)",
+          "low_speed": "Velocidad con vida baja (§b&number&§f%)",
+          "normal_speed": "Velocidad normal (§b&number&§f%)"
+        }
+      },
+      "interpreter": {
+        "display": "Intérprete",
+        "description": "Tienes una lista de 4 roles de la Aldea que no están en la composición: uno con información mayor, uno con información menor y otros dos",
+        "power": "Antes de cada episodio, puedes elegir encarnar uno de estos roles durante todo el episodio: §b&roles&§f. Debes esperar 2 episodios antes de repetir el mismo, y lo recuperas como lo dejaste",
+        "click": "Haz clic aquí para convertirte en §b&role&§f, puedes hacerlo hasta la mañana",
+        "perform": "Te conviertes en §b&role&§f durante este episodio",
+        "command": "changerole",
+        "end": "Vuelves a ser §bIntérprete",
+        "configurations": {
+          "interpreter_every_other_day": "Intérprete un día de cada dos"
+        }
+      },
+      "illusionist": {
+        "display": "Ilusionista",
+        "description": "En la primera muerte tras activar tu poder, el nombre de un jugador al azar se añade a la lista de Hombres Lobo",
+        "power": "Un minuto después, el jugador lo sabrá y recibirás una lista de tres nombres, incluido el suyo.",
+        "activate": "Para activar tu poder, §b/ww activate§f",
+        "already_activate": "Tu poder está §aactivo",
+        "reveal": "Un §bIlusionista§f te ha añadido a la lista de Hombres Lobo",
+        "reveal_pseudos": "El jugador que añadiste a la lista de Hombres Lobo es uno de estos: §b&names&§f",
+        "command": "activate",
+        "perform": "Has activado tu poder"
+      },
+      "poacher": {
+        "display": "Cazador Furtivo",
+        "actionbar_1": "§c========§r",
+        "actionbar_2": "§6========§r",
+        "actionbar_distance": "§6&text&§r",
+        "description": "Ganas con la §aAldea§f. Percibes los cuerpos de los Hombres Lobo: a menos de §b&number1&§f bloques, conoces la distancia (por tramos). A menos de §b&number&§f bloques, tu pantalla se vuelve §croja§f; si te quedas §b&timer&§f, obtienes la piel. Desde la primera piel, pareces un §cHombre Lobo§f para los roles de información y tu aura se vuelve §cOscura§f. Los cuerpos se marcan con una partícula §6naranja§f durante §b&timer1&§f.",
+        "effects": "Primera piel: Resistencia §b0,5§f. Cada piel adicional: §b+0,1§f de Resistencia.",
+        "fur_numbers": "Número de pieles: §b&number&§f",
+        "recover": "Recuperas la piel de §b&player&§f",
+        "timers": {
+          "progress": "Duración de la recogida de la piel §b&timer&§f",
+          "carcass_duration": "Duración del cuerpo (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "Distancia del Cazador Furtivo §b&number&§f bloques",
+          "detection_distance": "Distancia de detección (§b&number&§f bloques)"
+        }
+      },
+      "bonesetter": {
+        "display": "Curandero",
+        "description": "Puedes dar tu protección a 3 jugadores en la partida (salvo a ti) con §b/ww guerir§f. No se les avisa. Cuando un protegido baja de §b4♥️§f, se cura automáticamente §b3♥️§f. Recibes un mensaje cuando hay una curación (sin saber de quién). Te curas §b3♥️§f (en lugar de 2) al comer una manzana dorada.",
+        "command": "guerir",
+        "command_description": "/ww guerir",
+        "too_many_players": "Ya has usado tu poder en §b3§f jugadores",
+        "already_use_on_player": "Ya has usado tu poder en este jugador",
+        "perform": "¡§b&player&§f será curado si pierde demasiada vida!",
+        "target_message": "¡El Curandero te curará §b3 ♥§f si bajas de §b4 ♥§f!",
+        "activate": "Un jugador se ha curado gracias a ti",
+        "receive_heal": "Recibes la curación del §bCurandero",
+        "configurations": {
+          "health_threshold": "Umbral de activación (§b&number&§f)",
+          "regen_duration": "Duración de la Regeneración (§b&number&§f ticks)",
+          "regen_amplifier": "Amplificador de la Regeneración (§b&number&§f)",
+          "bonus_health": "Vida adicional por manzana dorada (§b&number&§f)"
+        }
+      },
+      "witness": {
+        "display": "Testigo",
+        "description": "Al anunciarse la lista de lobos, conoces el nombre de un culpable, miembro del bando de los lobos. Pero si el culpable muere, pierdes &number& corazones permanentes. Además, haces un &number1&% menos de daño al culpable.",
+        "culprit_name": "El culpable es §b&player&§f",
+        "culprit_unknown": "El culpable se revelará en &time&",
+        "culprit_dead": "El culpable ha muerto",
+        "item": "Rol de havwila",
+        "reveal_culprit": "El jugador §b&player&§f pertenece al bando de los Hombres Lobo",
+        "culprit_death": "El culpable ha muerto, así que pierdes 2 corazones permanentes",
+        "change": "La identidad del culpable ha cambiado, es §b&player&§f",
+        "configurations": {
+          "health_penalty": "Vida perdida (§b&number&§f)",
+          "culprit_reduction": "Reducción del daño al culpable (§b&number&§f%)"
+        }
+      },
+      "croupier": {
+        "display": "Crupier",
+        "description": "Cada día puedes elegir a un jugador que recibirá un mensaje con el nombre de un jugador al azar y 3 roles, entre ellos el de ese jugador.",
+        "command": "distribute",
+        "perform": "Puedes dar información a un jugador con §b/ww distribute§f, tienes §b&timer&§f",
+        "not_enough_players": "No quedan suficientes jugadores para usar este comando",
+        "yourself": "No puedes elegirte a ti mismo",
+        "repeated_target": "Solo puedes elegir al mismo jugador una vez",
+        "card": "Gracias al §bCrupier§f, sabes que el rol de §b&player&§f es uno de estos: §b&role1&§f, §b&role2&§f, §b&role3&§f",
+        "confirm": "Mensaje enviado",
+        "problem": "No hay suficientes jugadores para dar los roles",
+        "configurations": {
+          "croupier_every_other_day": "Crupier un día de cada dos"
+        }
+      },
+      "romulus_remus": {
+        "display": "Rómulo o Remo",
+        "description_naive": "Por ahora, puedes ganar con tu hermano y tu madre adoptiva. \nPero si uno de los tres muere, tu objetivo cambiará. \nSolo conoces el rol de tu madre. \nSi pasas cerca de ella, sabrá §b2§f minutos después que se ha cruzado con uno de sus hijos.",
+        "power_naive": "Resistencia cuando estás a más de &number& bloques de tu hermano",
+        "mother_role": "Tu madre tiene el rol §b&role&§f\n",
+        "brother_name": "Tu hermano es §b&name&§f\n",
+        "description_romulus": "Eres Rómulo. Obtendrás Fuerza permanente si consigues matar a tu hermano",
+        "description_remus": "Eres Remo. Obtendrás Fuerza permanente si matas a tu hermano. Los lobos te verán entre ellos en cuanto lo hayas matado",
+        "strength": "Fuerza permanente\n",
+        "mother_message": "Percibes el olor de uno de tus hijos adoptivos. Estuviste cerca de él hace §b2§r minutos",
+        "killed_brother_strength": "Has conseguido matar a tu hermano. Ahora tienes §4Fuerza§r hasta el final de la partida",
+        "mother_dead": "Tu madre ha muerto. Tu objetivo ha cambiado. §b/ww role§f para saber más.",
+        "family_change": "Ha cambiado un miembro de tu familia. §b/ww role§f para saber más.",
+        "family_init": "Ya conoces a tu familia. §b/ww role§f para saber más.",
+        "configuration": {
+          "distance_brother": "Distancia entre los hermanos §b&number&§f bloques"
+        }
+      },
+      "inquisitor": {
+        "display": "Inquisidor",
+        "description": "Al principio del día, puedes castigar a un jugador. Si es un §cHombre Lobo§f, pierde sus poderes y efectos. Si no lo es, pierdes tu poder",
+        "smite_message": "Castiga a un jugador con §b/ww punishment§f, tienes §b&timer&§f",
+        "command": "punishment",
+        "smite_disable": "El §bInquisidor§f te ha castigado. Pierdes tus efectos y poderes definitivamente",
+        "smite_success": "Tu objetivo es un Hombre Lobo, pierde definitivamente todos sus poderes y efectos",
+        "smite_fail": "El jugador elegido no es un Hombre Lobo. Pierdes tu poder definitivamente"
+      },
+      "auramancer": {
+        "display": "Auramante",
+        "description": "Tienes efectos distintos según tu aura. Cuando te afecta un modificador de aura, tomas el aura del modificador. Cuando matas a un jugador con un aura &dark&§r, tu aura mejora un nivel.",
+        "passive_light": "§bPasivo§r: los jugadores cercanos con aura &light&§r tienen 0,5 de Fuerza.\n",
+        "passive_neutral": "§bPasivo§r: cuando matan a un jugador cerca de ti (50 bloques), descubres las auras del muerto y del asesino\n",
+        "passive_dark": "§bPasivo§r: debes ganar §csolo§r. Haces daño de Fuerza a los jugadores con aura &light&§r. Conoces el nombre de un jugador con aura &light&§r. Si no queda ningún jugador con aura &light&§r, tu aura ya no cambia y obtienes Velocidad permanente.\n",
+        "aura_sense": "Un jugador cercano con aura &auraVictim&§r ha muerto a manos de un jugador con aura &auraKiller&",
+        "aura_kill": "Has matado a un jugador con aura &aura_dead&§r. Tu aura es ahora &aura_new&",
+        "aura_change": "Tu aura ha cambiado. Ahora es &aura&",
+        "aura_locked": "Ya no quedan jugadores con aura &aura_light&§r. Conservas el aura &aura&§r hasta el final de la partida.",
+        "light_player": "El jugador §b&player&§f tiene un aura &light&§r.",
+        "no_light": "Ya no quedan jugadores con aura &light&§r.",
+        "configurations": {
+          "distance": "Distancia del Auramante §b&number&§f bloques"
+        }
+      },
+      "mastermind": {
+        "display": "Mastermind",
+        "description": "Puedes adivinar los roles de los jugadores con §b/ww guess§f [Player]. Si aciertas, ganas un corazón permanente; si no, pierdes uno.",
+        "command": "§b/ww mindsilence§f [Player]: por un corazón permanente, desactiva el rol de un jugador que hayas adivinado",
+        "repeat_target": "Ya has intentado adivinar el rol de este jugador",
+        "guess_success": "Has adivinado el rol de &player&. Ganas un corazón permanente",
+        "guess_fail": "Te has equivocado de rol. Pierdes un corazón permanente",
+        "not_guessed": "No has adivinado el rol de &player&. No puedes hacer esto",
+        "command_disable": "mindsilence",
+        "disable_perform": "Has desactivado los poderes de &player&",
+        "disable_target": "Tus poderes han sido desactivados. Pierdes tus efectos y poderes definitivamente",
+        "configurations": {
+          "correct_bonus": "Ganancia si acierta (§b&number&§f❤)",
+          "wrong_penalty": "Pérdida si falla (§b&number&§f❤)"
+        }
+      },
+      "silencer_werewolf": {
+        "display": "Hombre Lobo Silenciador",
+        "description": "Una vez por episodio, puedes señalar a un jugador. Permanece 5 minutos a menos de §b&number&§f bloques de él antes del final del episodio para silenciarlo todo el episodio siguiente. Cada Hombre Lobo más cerca del objetivo lo acelera. Si el objetivo no es un Aldeano, descubre tu identidad. Los demás Hombres Lobo conocen a tu objetivo.",
+        "desc_command": "/ww muzzle [Name]",
+        "disable_target": "El §cHombre Lobo Silenciador§f te ha silenciado: tus poderes están desactivados durante este episodio",
+        "power": "Puedes señalar a un jugador para silenciarlo con §b/ww muzzle§f",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "Hombre Lobo Silenciador un día de cada dos",
+          "distance": "Distancia del Hombre Lobo Silenciador (§b&number&§f bloques)"
+        },
+        "command": "muzzle",
+        "perform": "Señalas a §b&player&§f. Quédate 5 minutos cerca de él para silenciarlo",
+        "wolves_notified": "El §cHombre Lobo Silenciador§f señala a §b&player&§f. Quedarse cerca de él lo acelera",
+        "success": "Has silenciado a §b&player&§f: no podrá usar sus poderes en todo el episodio siguiente",
+        "progress": "§fSilenciando a §b&player&§f: §b&number&§f%",
+        "reveal_identity": "El §cHombre Lobo Silenciador§f es §b&player&§f",
+        "silence_end": "Ya no estás silenciado: tus poderes vuelven a estar activos"
+      },
+      "bloodthirsty_werewolf": {
+        "display": "Hombre Lobo Sanguinario",
+        "description_command": "/ww track",
+        "command": "track",
+        "description": "Ves partículas rojas en el suelo por donde pasan los jugadores heridos recientemente. Una herida se cura con el tiempo y deja cada vez menos rastros. Con §b/ww track§f [Player], los rastros de ese jugador se resaltan y duran más. Puedes rastrear a otro §b&time&§f después de la muerte de tu objetivo.",
+        "power_enable": "Puedes rastrear a un jugador",
+        "power_disable": "No puedes rastrear a nadie por el momento",
+        "power_already_used": "Ya estás rastreando a §b&player&§f",
+        "hunt_down_confirm": "Rastreas al jugador §c&player&",
+        "player_cant_be_traqued": "No puedes rastrear a §b&player&§f",
+        "player_death": "Tu objetivo ha muerto, podrás rastrear a otro jugador en §b&time&§f",
+        "have_deal_damage": "Hiciste daño a un jugador que no es lobo en el episodio anterior, no pierdes vida en este episodio",
+        "havent_deal_damage": "No has hecho daño a ningún jugador que no sea lobo, pierdes 4 corazones",
+        "low_life_players_list": "Esta es la lista de los jugadores con menos del §b&number&%§f de vida\n§b&names&§f",
+        "recover_power": "Ya puedes volver a rastrear a un jugador",
+        "timers": {
+          "cooldown": "Espera: §b&timer&§f"
+        },
+        "configurations": {
+          "max_life": "Vida máxima de detección §b&number&%§r",
+          "speed": "Velocidad aumentada un §b&number&%§f",
+          "life_detect_day": "Empiezas a detectar a los jugadores con poca vida el día §b&number&§f",
+          "take_damage_day": "Recibirás daño desde el día §b&number&§f"
+        }
+      },
+      "scape_goat": {
+        "display": "Chivo Expiatorio",
+        "urn_tie": "Empate entre §b&players&§f: te conviertes en el objetivo de la votación.",
+        "description": "Debes elegir quién será designado en caso de empate; si no, serás designado tú. Si no hay empate, obtienes el rol de un jugador vivo al azar que §4NO§f es el designado por la votación.",
+        "select": "§l§bHaz clic§r aquí para votar a §b&player&§f",
+        "command_name": "scape_command",
+        "multi_vote_equality": "Hay un empate de votos, tú decides:",
+        "vote_no_equality": "La votación ha sido clara, no tienes que decidir.\nRecibes esta información: \n el jugador designado por la votación §cno§f es §b&role&§f",
+        "vote_no_result": "Ningún jugador ha recibido más de un voto, no tienes que decidir.",
+        "perform": "Has elegido a §b&player&§f",
+        "voters": "Estos jugadores han votado contra ti: §b&players&§f",
+        "no_voters": "Ningún jugador ha votado contra ti"
+      },
+      "bohemian": {
+        "display": "Bohemia",
+        "description": "Empiezas la partida con §b1§f de Honor. Puedes sacrificar Honor con §b/ww boheme§f [Player] [1-2-3] (cada §b&timer&§f) para obtener información sobre un jugador:\n§b1§f: su nivel de Honor\n§b2§f: el número de comandos que lo han tenido como objetivo y la naturaleza del último\n§b3§f: su bando (Aldea, Hombres Lobo u otro)\nAl principio de cada episodio, se te informa de tu Honor (actual: §b&number&§f).",
+        "command": "boheme",
+        "honor_level": "Tu nivel de Honor es §b&number&§f",
+        "cooldown": "Debes esperar antes de volver a usar tu poder",
+        "not_enough_honor": "No tienes suficiente Honor (actual: §b&number&§f)",
+        "info_honor": "§b&player&§f tiene un nivel de Honor de §b&number&§f",
+        "info_commands": "§b&player&§f ha sido objetivo de §b&number&§f comando(s). El último era: &nature&",
+        "info_camp": "§b&player&§f pertenece al bando: &camp&",
+        "no_command": "Ninguno",
+        "timers": {
+          "cooldown": "Espera (§b&timer&§f)"
+        }
+      },
+      "disloyal_werewolf": {
+        "display": "Hombre Lobo Desleal",
+        "description": "De noche, tienes Fuerza I (su % depende de tu Honor). Dos veces por partida, puedes reducir en 1 el Honor de los jugadores a menos de §b30§f bloques con §b/ww nuire§f (no te afecta, se avisa a los Hombres Lobo afectados). Una vez por partida, puedes aullar con §b/ww howl§f. Ganas Velocidad I y §b2♥§f de Absorción durante 1 minuto si matas a un jugador.",
+        "nuire_command": "nuire",
+        "nuire_perform": "Has reducido el Honor de §b&number&§f jugador(es) cercano(s)",
+        "nuire_warn": "§b&player&§f (Hombre Lobo Desleal) ha reducido tu Honor en 1"
+      },
+      "avocat": {
+        "display": "Abogado",
+        "description": "Cada §b&number&s§f, puedes impedir que baje el Honor de un jugador durante §b&number2&s§f con §b/ww defendre§f [Player]. Aún puede subir. No puedes defender al mismo jugador dos veces seguidas. Al final de los §b&number2&s§f, descubres cuánto habría bajado su Honor sin tu defensa. Si no ha variado, conoces su valor exacto.",
+        "command": "defendre",
+        "cooldown": "Debes esperar §b&number&§f minuto(s) antes de volver a usar tu poder",
+        "same_target": "No puedes defender al mismo jugador dos veces seguidas",
+        "perform": "Defiendes a §b&player&§f durante §b&number&s§f. Su Honor no puede bajar.",
+        "defense_end_decrease": "La defensa de §b&player&§f ha terminado. Sin ti, su Honor habría bajado §b&number&§f.",
+        "defense_end_exact": "La defensa de §b&player&§f ha terminado. Su Honor no ha variado, es §b&number&§f.",
+        "configurations": {
+          "cooldown": "Espera entre defensas (§b&number&s§f)",
+          "defense_duration": "Duración de la defensa (§b&number&s§f)"
+        },
+        "defense_end_client": "Un §bAbogado§f defendía tu Honor. Su defensa acaba de terminar."
+      },
+      "prophetess": {
+        "display": "Profetisa",
+        "description": "Al principio de cada episodio, recibes la lista de los jugadores cuya aura actual es distinta de la que tenían al principio del episodio anterior. Si un aura cambia varias veces, no lo sabes.",
+        "no_change": "Ningún aura ha cambiado desde el principio del episodio anterior.",
+        "list": "Estos jugadores tienen un aura distinta de la del principio del episodio anterior: §b&list&§f.",
+        "configurations": {
+          "prophetess_every_other_day": "Profetisa un día de cada dos"
+        }
+      },
+      "renegade": {
+        "display": "Renegado",
+        "description": "Cada jugador recibe al azar un color (§9azul§f o §crojo§f) que corresponde a la Aldea o a los Hombres Lobo. Descubres el color de un jugador si permaneces a menos de §b&number&§f bloques de él durante §b&timer&§f. Después puedes intercambiar tu color con el suyo con §b/ww swap§f [Player] (1 vez por episodio). Tienes una barra con un 50 % de cada color. Cerca de un jugador, su color aumenta y el otro baja. Al 100 % de un color, te unes al bando asociado. El día &day&, te unes obligatoriamente al del color mayoritario. Al unirte, descubres cuántos jugadores del bando contrario hay entre los de ese color que has descubierto. Ganas Resistencia 0,5: de noche con la Aldea, de día con los Hombres Lobo.",
+        "command": "swap",
+        "discover": "Has descubierto que §b&player&§f tiene el color &color&.",
+        "blue": "§9Azul§f",
+        "red": "§cRojo§f",
+        "swap_perform": "Has intercambiado tu color con el de §b&player&§f.",
+        "not_discovered": "Aún no has descubierto el color de §b&player&§f.",
+        "already_joined": "Ya te has unido a un bando.",
+        "join": "Te unes al bando §b&camp&§f. Entre los jugadores de ese color que descubriste, §b&number&§f pertenecen al bando contrario.",
+        "actionbar_joined": "Bando: §b&camp&§f",
+        "configurations": {
+          "distance": "Distancia de descubrimiento (§b&number&§f bloques)",
+          "balance_rate": "Ritmo de la barra (§b&number&§f%)",
+          "resistance_levels": "Nivel de Resistencia (§b&number&§f%)",
+          "forced_join_episode": "Día de unión obligatoria (§b&number&§f)",
+          "renegade_every_other_day": "Renegado un día de cada dos"
+        },
+        "timers": {
+          "discovery": "Duración del descubrimiento (§b&timer&§f)"
+        }
+      },
+      "ronin": {
+        "display": "Ronin",
+        "description": "Debes ganar solo. Empiezas con §b&number2&§f de Honor y tienes tu propia tabla, de §b&number2&§f a §b&number3&§f. Obtienes las ventajas del nivel más alto alcanzado (actual: §b&number&§f, máximo: §b&number1&§f). Tus ganancias de Honor se duplican, las pérdidas no. Matar a un rol solitario o visitar los 4 santuarios da §b+2§f. No respetar los grupos cuesta §b-1§f. Siempre ves la polaridad del Honor de los jugadores con partículas (§fblancas§f = positivo, §crojas§f = negativo). Puedes retar a un jugador con §b/ww duel§f [Player] (1 vez por episodio). La fuerza depende de tu Honor y el tipo, de la polaridad del objetivo: blancas → Hemorragia, rojas → Silencio. Hemorragia: cada golpe cuerpo a cuerpo quita §c-0,5♥§f 5 segundos después. Silencio: los poderes del objetivo quedan desactivados.",
+        "command": "duel",
+        "honor_change": "Tu Honor es ahora §b&number&§f",
+        "hemorrhage_start": "¡Retas a §b&player&§f a un duelo (Hemorragia)!",
+        "hemorrhage_target": "¡§b&player&§f te ha retado a un duelo (Hemorragia)!",
+        "silence_start": "¡Silencias a §b&player&§f!",
+        "silence_target": "¡§b&player&§f te ha silenciado! Tus poderes están desactivados.",
+        "silence_end": "Ya no estás silenciado. Recuperas tus poderes.",
+        "actionbar": "Honor: §b&number&§f (máximo: §b&number1&§f)",
+        "configurations": {
+          "ronin_every_other_day": "Ronin un día de cada dos",
+          "hemorrhage_damage": "Daño de la hemorragia (§b&number&§f)",
+          "group_distance": "Distancia de grupo (§b&number&§f bloques)",
+          "honor_max": "Honor máximo (§b&number&§f)",
+          "honor_min": "Honor mínimo (§b&number&§f)"
+        },
+        "timers": {
+          "hemorrhage_delay": "Retraso de la hemorragia (§b&timer&§f)"
+        },
+        "silence_immune": "§b&player&§f no puede ser silenciado"
+      },
+      "pyromane": {
+        "display": "Pirómano",
+        "description": "Debes ganar solo. Puedes rociar con gasolina a 2 jugadores con los que te hayas cruzado con §b/ww recouvrir§f [Player1] [Player2] (cada &timer&). Se les avisa al instante. Puedes prender fuego a todos los rociados con §b/ww enflammer§f (1 vez por episodio). Dejan de estar rociados, pierden §c&number&♥§f durante &timer1& y tienen Resistencia -0,75 contra ti (permanente, -0,25 por cada quemadura más, mínimo -1,5). Puedes poner una trampa en el edificio donde estás con §b/ww trap§f (1 vez por episodio), durante &timer2&. Se incendia en cuanto entra un jugador y queda inutilizable. Quien se acerca queda rociado. Tras el incendio, la urna (si es una oficina de voto) tiene la mitad de plazas. Puedes poner Filo IV en tu espada.",
+        "cover_command": "recouvrir",
+        "ignite_command": "enflammer",
+        "burn_command": "trap",
+        "cooldown": "Debes esperar §b&number&§f minuto(s) antes de volver a rociar",
+        "same_target": "Debes elegir a dos jugadores distintos",
+        "not_met": "Debes haberte cruzado con estos jugadores",
+        "cover_perform": "Has rociado con gasolina a §b&player&§f y §b&player1&§f",
+        "covered_notify": "¡Te han rociado con gasolina!",
+        "no_essence": "No hay ningún jugador rociado con gasolina",
+        "ignited_perform": "Has prendido fuego a §b&number&§f jugador(es)",
+        "ignited_target": "¡§b&player&§f te ha prendido fuego! Pierdes §c2♥§f durante 10 minutos.",
+        "burn_pending": "El edificio tiene una trampa durante §b&timer&§f: arderá si entra un jugador",
+        "burn_start": "¡El edificio está en llamas!",
+        "burn_end": "El incendio ha terminado.",
+        "covered_by_fire": "¡Te has acercado a un edificio en llamas y has quedado rociado con gasolina!",
+        "fire_covered": "§b&player&§f se ha acercado al edificio en llamas y ha quedado rociado con gasolina.",
+        "not_in_building": "Debes estar dentro de un edificio",
+        "burn_used": "Ya hay un edificio con trampa o en llamas",
+        "powers": {
+          "ignite": "Prender fuego",
+          "burn": "Trampa"
+        },
+        "configurations": {
+          "pyromane_every_other_day": "Pirómano un día de cada dos",
+          "heart_loss": "Vida perdida al arder (§b&number&§f)",
+          "fire_proximity": "Distancia del fuego (§b&number&§f bloques)",
+          "min_burn_resistance": "Resistencia mínima a la quemadura (§b&number&§f%)",
+          "burn_initial": "Resistencia inicial a la quemadura (§b&number&§f%)",
+          "burn_increment": "Aumento por quemadura (§b&number&§f%)",
+          "burn_damage_factor": "Factor de daño de la quemadura (§b&number&§f%)"
+        },
+        "timers": {
+          "cover_cooldown": "Espera para rociar (§b&timer&§f)",
+          "heart_loss_duration": "Duración de la pérdida de vida (§b&timer&§f)",
+          "fire_duration": "Duración de la trampa y del fuego (§b&timer&§f)"
+        },
+        "trap_expired": "Nadie ha entrado en el edificio, la trampa ha terminado"
+      },
+      "mesquin_werewolf": {
+        "display": "Hombre Lobo Mezquino",
+        "description": "De noche, tienes §bFuerza I§f (su % depende de tu Honor). §bTres veces por partida§f, puedes §bamañar una urna§f con un clic derecho, incluso fuera de las votaciones. Los aldeanos que votan en una urna amañada §bno ganan Honor§f. Una vez por partida, puedes aullar con §b/ww howl§f. Ganas §bVelocidad I§f y §b2♥§f de Absorción durante 1 minuto si matas a un jugador.",
+        "rig_perform": "Has amañado esta urna. Los aldeanos que voten en ella no ganarán Honor.",
+        "rig_no_use": "Ya no puedes amañar más urnas.",
+        "rig_already": "Esta urna ya está amañada.",
+        "command": "hurler"
+      },
+      "alerter_werewolf": {
+        "display": "Hombre Lobo Alertador",
+        "description": "Una vez por episodio, puedes señalar a un jugador con §b/ww alerte§f. Si permaneces §b&number&§f segundos cerca de él, revelas su rol a otro Hombre Lobo al azar. No puedes alertar sobre un miembro de tu bando. Descubres el nombre del Hombre Lobo alertado, y él el tuyo.",
+        "command": "alerte",
+        "distance": "Distancia de alerta (§b&number&§f bloques)",
+        "perform": "Empiezas a seguir a §b&player&§f. Quédate cerca §b&number&§f segundos para alertar a un Hombre Lobo.",
+        "alert_received": "El Hombre Lobo §b&player&§f te ha alertado: el objetivo tiene el rol §b&role&§f.",
+        "alerter_notified": "Has alertado al Hombre Lobo §b&player&§f.",
+        "alert_no_wolf": "No queda ningún otro Hombre Lobo vivo al que alertar.",
+        "configurations": {
+          "alerter_werewolf_every_other_day": "Hombre Lobo Alertador un día de cada dos",
+          "proximity_required": "Tiempo de proximidad necesario (§b&number&s§f)"
+        }
+      }
+    },
+    "announcement": {
+      "restart": "La partida se reinicia en §b&timer&§f",
+      "pvp": "PVP activado",
+      "border": "El borde empieza a reducirse",
+      "mining": "Minería desactivada",
+      "day": "Es el día §b&number&§f ✸ ",
+      "death_message_with_role": "§b&player&§f ha muerto, era §b&role&§f",
+      "death_message_with_camp": "§b&player&§f ha muerto, era del bando §b&role&§f",
+      "death_message": "§b&player&§f ha muerto",
+      "review_role": "Para volver a ver la descripción de tu rol, §b/ww role§f",
+      "troll": "¡Bueno, ya basta de bromas! Este es tu verdadero rol: ",
+      "lover_troll": "La broma de San Valentín ha terminado, tu amor era una ilusión",
+      "night": "Es la noche §b&number&§f ☼",
+      "start": {
+        "message": "Tienes §b&timer&§f de invulnerabilidad\n§f Más información sobre la partida: §b/ww h§f",
+        "top_title": "La partida empieza",
+        "bot_title": "§bBuena partida"
+      },
+      "potential_revive": "A la espera de una posible resurrección",
+      "invulnerability": "La invulnerabilidad ha terminado",
+      "join_in_game": "§b&player&§f ha reiniciado su router",
+      "join": "[§a&number&/&sum&§r] §b&player&§f se une a la Aldea",
+      "leave": "[§c&number&/&sum&§r] §b&player&§f deja la Aldea",
+      "leave_in_game": "Hay un apagón en el barrio de §b&player&§f",
+      "leave_in_spec": "El alma de §b&player&§f deja la Aldea",
+      "join_in_spec": "El alma de §b&player&§f se une a la partida",
+      "queue_rejoin": "§b&player&§f recupera su puesto en la cola (posición: §b&number&§f)",
+      "spectator_leave": "§b&player&§f sale de la cola",
+      "leave_spec": "El espectador §b&player&§f deja la partida",
+      "join_spec": "El espectador §b&player&§f se une a la partida",
+      "join_moderator": "El moderador §b&player&§f se une a la partida",
+      "queue": "§b&player&§f se ha unido a la cola (posición: §b&number&§f)",
+      "rank": "§b/ww rank§f para ver tu posición en la cola",
+      "resurrection": "Acabas de resucitar"
+    },
+    "end": {
+      "infect": " Infectado",
+      "solitary": " Lobo Solitario",
+      "reveal_death": "§e§m&player& era &role&",
+      "transform": " transformado",
+      "reveal": "§e&player& era &role&",
+      "death": "§cDe la Muerte",
+      "lover": " enamorado de &player&",
+      "fake_lover": " en falsa pareja con &player&",
+      "cursed_lover": " en pareja maldita con &player&",
+      "victory": "Victoria",
+      "message": "Victoria: &winner&",
+      "random_events": "§6Eventos aleatorios activos:§f &events&",
+      "stats_hover_title": "§6§lEstadísticas de &player&"
+    },
+    "commands": {
+      "admin": {
+        "stop": {
+          "command": "stop",
+          "description": "Parar la partida",
+          "send": "§b&player&§f ha parado la partida"
+        },
+        "start": {
+          "command": "start",
+          "description": "Empezar la partida",
+          "too_much_role": "Debes quitar roles para empezar la partida.",
+          "generation_not_finished": "Espera a que termine la generación del mapa (§b&progress&%§r)"
+        },
+        "group": {
+          "command": "group",
+          "description": "Recordar el tamaño de los grupos",
+          "group_change": "El límite de los grupos es ahora de §b&number&§f",
+          "respect_limit": "Respetad el límite, grupos de §b&number&§f",
+          "top_title": "Respetad el límite",
+          "bot_title": "grupos de §b&number&§f"
+        },
+        "set_group": {
+          "command": "setgroup",
+          "description": "Cambiar el tamaño de los grupos"
+        },
+        "info": {
+          "command": "info",
+          "description": "Enviar una información al chat general",
+          "send": "§b§l[Info]§r » §b&message&§f"
+        },
+        "set_game_name": {
+          "command": "name",
+          "description": "Cambiar el nombre de la partida",
+          "send": "Nombre de la partida configurado"
+        },
+        "chat": {
+          "command": "chat",
+          "description": "Activar/desactivar el chat",
+          "on": "El chat está §bactivado",
+          "off": "El chat está §bdesactivado",
+          "template": "&player& : &message&"
+        },
+        "stuff_start": {
+          "command": "lootStart",
+          "valid": "Haz clic aquí para validar el inventario inicial",
+          "perform": "Inventario inicial actualizado"
+        },
+        "loot_death": {
+          "command": "lootDeath",
+          "valid": "Haz clic aquí para validar los objetos que caen al morir",
+          "perform": "Inventario de muerte actualizado"
+        },
+        "loot_role": {
+          "command": "stuffRole",
+          "valid": "Haz clic aquí para confirmar el equipo inicial del rol §b&role&§f",
+          "perform": "Equipo de §b&role&§f actualizado"
+        },
+        "role": {
+          "command": "role",
+          "description": "Ver el rol de un jugador",
+          "in_game": "No puedes ver el rol de un jugador si estás en la partida",
+          "affected": "Afecta a: §b&player&§f",
+          "cursed_lover": "En pareja maldita con: §b&player&§f",
+          "lover": "Enamorado de: §b&player&§f",
+          "fake_lover": "Falsa pareja con: §b&player&§f",
+          "kill_by": "Asesinado por: §b&player&§f",
+          "power": "Poder: §b&on&§f",
+          "powers": "Poderes: §b&list&§f",
+          "role": "§b&player&§f es §b&role&§f",
+          "transformed": "Transformado: §b&on&§f",
+          "yes": "sí",
+          "no": "no",
+          "honor": "Su Honor es: §b&number&§f"
+        },
+        "final_heal": {
+          "command": "fh",
+          "description": "Curar a todos los jugadores",
+          "send": "¡Final Heal!"
+        },
+        "change": {
+          "command": "change",
+          "description": "Cambiar el mapa de la partida",
+          "in_progress": "Cambiando el mapa...",
+          "finished": "Nuevo mapa creado"
+        },
+        "preview": {
+          "command": "preview",
+          "description": "Teletransportarse al mapa de la partida",
+          "map": "Has sido teletransportado al centro del mapa\n §b/a preview§r para volver al lobby",
+          "lobby": "Has vuelto al lobby",
+          "create": "Creando el mapa, espera..."
+        },
+        "tp_group": {
+          "command": "tpgroup",
+          "description": "Teletransportar una parte de un grupo demasiado grande",
+          "broadcast": "§b&players&§f han sido teletransportados por §b&player&§f",
+          "perform": "§b&player&§f te ha teletransportado"
+        },
+        "disconnected": {
+          "command": "disc",
+          "description": "Ver los jugadores desconectados",
+          "send": "§b&player&§f se desconectó hace §b&timer&§f"
+        },
+        "revive": {
+          "command": "revive",
+          "description": "Resucitar a un jugador",
+          "perform": "§b&player&§f ha sido resucitado por §b&admin&§f",
+          "not_death": "El jugador no está muerto"
+        },
+        "size": {
+          "command": "size",
+          "description": "Calcular el tamaño del bioma central",
+          "begin": "Empieza el cálculo de la superficie del bioma central",
+          "result": "El bioma central tiene una superficie de §b&number&§f bloques.",
+          "change": "Haz clic aquí para cambiar el mapa"
+        },
+        "host": {
+          "command": "host",
+          "description": "Añadir un anfitrión",
+          "name": "Anfitrión",
+          "add": "§b&player&§f es ahora anfitrión",
+          "remove": "§b&player&§f ya no es anfitrión",
+          "one": "Se necesita al menos un anfitrión",
+          "tag": "§cHost§r » "
+        },
+        "whitelist": {
+          "command": "whitelist",
+          "description": "Añadir un jugador a la lista blanca",
+          "add": "El jugador se ha añadido a la lista blanca",
+          "remove": "El jugador se ha quitado de la lista blanca",
+          "player_not_whitelisted": "No estás en la lista blanca"
+        },
+        "moderator": {
+          "command": "moderator",
+          "description": "Añadir un moderador",
+          "name": "Moderador",
+          "add": "§b&player&§f es ahora moderador",
+          "remove": "§b&player&§f ya no es moderador",
+          "player_living": "No puedes nombrar moderador a un jugador aún vivo",
+          "tag": "§bModo§r » ",
+          "message": "Estás en modo moderador"
+        },
+        "gamemode": {
+          "command": "gamemode",
+          "description": "Cambiar tu modo de juego",
+          "send": "§b&player&§f ha cambiado su modo de juego a §b&number&§f"
+        },
+        "teleportation": {
+          "command": "tp",
+          "description": "Teletransporte",
+          "send": "Teletransportando a §b&player1&§f hacia §b&player2&§f"
+        },
+        "help": {
+          "command": "h",
+          "help": "Comandos disponibles:\n"
+        },
+        "inventory": {
+          "command": "inv",
+          "description": "Ver el inventario de un jugador"
+        },
+        "kill": {
+          "command": "kill",
+          "description": "Quitar a un jugador de la partida",
+          "on_line": "El jugador está conectado",
+          "remove_role": "Quita un rol de la configuración para compensar al jugador",
+          "not_living": "El jugador no está vivo"
+        },
+        "late": {
+          "command": "late",
+          "description": "Añadir a un jugador que llega tarde",
+          "in_game": "Este jugador ya está en la partida",
+          "launch": "§b&player&§f se ha añadido a la partida",
+          "teleportation": "Espera a que termine el teletransporte antes de añadir a un jugador"
+        },
+        "config": {
+          "command": "config",
+          "description": "Configurar la partida"
+        },
+        "effects": {
+          "command": "effects",
+          "description": "Ajustar el porcentaje de un efecto que ya da el rol",
+          "set": "Efecto de §b&player&§f: &effect&"
+        }
+      },
+      "player": {
+        "anonymous_chat": {
+          "command": "?",
+          "description": "Enviar mensajes anónimos",
+          "send": "[§b&player&§f] &message& (haz clic para responder)",
+          "anonyme": "Anónimo",
+          "failure": "No se ha podido enviar tu mensaje. No hay organizadores conectados",
+          "empty": "Debes escribir un mensaje después del ?"
+        },
+        "ww_chat": {
+          "command": "chatww",
+          "prefix": "[§cChat LG§r] &message&",
+          "modo": "[§c&name&§r] &message&",
+          "announce": "Tienes §b&timer&§f segundos para escribir §b&number&§f mensaje(s) en el chat de los Hombres Lobo con §b/ww chatww§f <mensaje>. Cuidado, algunos roles pueden leerlo",
+          "timer": "Ha terminado el tiempo para escribir en el chat de los Hombres Lobo",
+          "not_access": "No puedes escribir en el chat de los Hombres Lobo",
+          "disable": "El chat de los Hombres Lobo está desactivado",
+          "speak_number": "Solo puedes hablar §b&number&§f veces por ciclo",
+          "drunken": "Cuidado, el Hombre Lobo Borracho está en la partida"
+        },
+        "message": {
+          "send": "[Mensaje enviado a §b&player&§f] » §b&message&§f",
+          "received": "[Mensaje de §b&player&§f] » §b&message&§f"
+        },
+        "compo": {
+          "command": "compo",
+          "description": "Ver la composición",
+          "composition_hide": "La composición está oculta",
+          "_": "§6================================"
+        },
+        "tellable_story": {
+          "command": "tellable",
+          "description": "Ver las acciones narrables de la composición",
+          "_": "§6================================",
+          "header": "Acciones narrables:",
+          "full_list": "§7(Composición oculta: se muestra la lista completa)",
+          "generic": "Acciones genéricas:",
+          "none": "Ninguna acción narrable"
+        },
+        "aura": {
+          "command": "aura",
+          "description": "Explicación de las auras",
+          "specific_use_cases": [
+            "§6Casos especiales§f:",
+            "Matar a un jugador (que no resucita) da un aura §4Oscura§f",
+            "Ser resucitado da un aura §7Neutra§f"
+          ],
+          "prefix": "Descripción de las auras:",
+          "menu_role": "Aura: &aura&"
+        },
+        "doc": {
+          "command": "doc",
+          "description": "Ver la documentación de los roles",
+          "link": "Haz clic aquí para ver la documentación de los roles"
+        },
+        "role": {
+          "command": "role",
+          "description": "Ver la descripción de tu rol"
+        },
+        "help": {
+          "command": "h"
+        },
+        "rank": {
+          "command": "rank",
+          "description": "Ver tu posición en la cola",
+          "perform": "Estás en la posición §b&number&§f de la cola",
+          "not_in_queue": "No estás en la cola",
+          "tag": "§6Cola§r » "
+        },
+        "enchantments": {
+          "command": "enchantment",
+          "description": "Ver los límites de encantamiento",
+          "title": "Límites de encantamiento:",
+          "note": "§oAlgunos roles pueden superar ciertos límites",
+          "iron_diamond_protection": "- Protección de la armadura §6Hierro§f: §b&number&§f / §3Diamante§f: §b&number2&§f",
+          "iron_diamond_sharpness": "- Filo de la espada §6Hierro§f: §b&number&§f / §3Diamante§f: §b&number2&§f",
+          "punch_power": "- Poder del arco: §b&number&§f / Empuje (arco): §b&number2&§f",
+          "knock_back_depth_rider": "- Empuje: §b&number&§f / Agilidad acuática: §b&number2&§f",
+          "knock_back_invisible": "§cEmpuje§f solo para los jugadores §ainvisibles§f"
+        },
+        "timers": {
+          "command": "timers",
+          "description": "Ver los temporizadores",
+          "list": "§bLista de temporizadores:"
+        },
+        "configurations": {
+          "command": "configurations",
+          "description": "Ver la configuración general",
+          "list": "§bLista de configuraciones§f:"
+        },
+        "configurations_roles": {
+          "command": "configroles",
+          "description": "Ver la configuración de los roles",
+          "list": "§bLista de ajustes de los roles:"
+        },
+        "random_events": {
+          "command": "events",
+          "description": "Ver los eventos aleatorios",
+          "list": "Eventos aleatorios §bactivos§f:",
+          "disable": "No se muestran los eventos aleatorios",
+          "command_message": "§b&event& §f(probabilidad §b&number&%§f)"
+        },
+        "scenarios": {
+          "command": "scenarios",
+          "description": "Ver los escenarios",
+          "disable": "No se muestran los escenarios",
+          "list": "Lista de escenarios §bactivos§f:"
+        },
+        "wish": {
+          "command": "will",
+          "description": "Permite escribir tu última voluntad",
+          "change_wish": "Tu última voluntad es: &wish&"
+        },
+        "vote": {
+          "command": "vote",
+          "description": "Permite votar"
+        },
+        "guess": {
+          "command": "guess",
+          "title": "Adivina el rol de §b&player&"
+        },
+        "color": {
+          "command": "color",
+          "description": "Permite colorear el nombre de un jugador",
+          "player_choice": "§bMarcar jugadores",
+          "color_choice": "§bElección del color",
+          "pastille_choice": "§bElección de la insignia",
+          "pastille_mode_on": "§eModo insignia: §aactivado",
+          "pastille_mode_off": "§eModo insignia: §cdesactivado",
+          "pastille_mode_lore": "§7Añade una insignia de color junto al nombre",
+          "pastille_remove": "§cQuitar la insignia"
+        }
+      }
+    },
+    "menus": {
+      "return": "Volver al menú principal",
+      "lore": {
+        "left": "§bClic izquierdo§f » +",
+        "right": "§bClic derecho§f » -",
+        "shift": "§bShift§f-clic » Configuración"
+      },
+      "pagination": {
+        "previous": "Anterior §b&current& §r»§b &previous& ",
+        "next": "Siguiente §b&current& §r»§b &next&",
+        "current": "Página §b&current&§f/§b&sum&§f"
+      },
+      "main": {
+        "name": "Opciones §bWW"
+      },
+      "addon": {
+        "name": "Ajustes de los addons"
+      },
+      "advanced_tool_role": {
+        "menu": "Ajustes §b&role&",
+        "config": "Equipo de §b&role&§f"
+      },
+      "meet_up": {
+        "button": "Modo §bMeetUp§f &on&",
+        "enable": "§aActivar§f el modo MeetUp",
+        "disable": "§cDesactivar§f el modo MeetUp",
+        "name": "Gestión del §bMeetUp",
+        "warning": "§cAtención§f, esto borra tus ajustes actuales"
+      },
+      "advanced_tool": {
+        "name": "Ajustes §bavanzados",
+        "particles": "Partículas de la manzana dorada",
+        "particles_on": "§bActivadas§r para todos",
+        "particles_off": "§4Desactivadas§r para todos",
+        "exception": "§6Desactivadas§f para los jugadores invisibles"
+      },
+      "effect_settings": {
+        "name": "Ajustes de §befectos",
+        "strength": "Fuerza §b&number&%",
+        "speed": "Velocidad §b&number&%",
+        "resistance": "Resistencia §b&number&%",
+        "players": "§bEfectos§f por jugador"
+      },
+      "player_effects": {
+        "name": "§bEfectos§f por jugador",
+        "player": "§b&player&",
+        "strength": "Fuerza §b&number&%",
+        "resistance": "Resistencia §b&number&%",
+        "speed": "Velocidad §b&number&%",
+        "role_only": "§7Solo si el rol ya da el efecto"
+      },
+      "troll": {
+        "name": "Elegir el §brol troleo",
+        "current": "Rol actual §b&role&§f"
+      },
+      "roles": {
+        "need": "§cEste rol necesita el rol §f&role&§c en la composición",
+        "dependant_load": "§cRol dependiente cargado (§f&role&§c)",
+        "name": "Ajustes de §broles",
+        "zero": "Poner a cero",
+        "incompatible": "§cRol incompatible cargado: §b&role&§f",
+        "filters": {
+          "aura": "Filtrar por aura",
+          "category": "Filtrar por categoría",
+          "attribute": "Filtrar por atributos"
+        }
+      },
+      "whitelist": {
+        "name": "Ajustes de la §bWhiteList",
+        "max": "Jugadores máximos §b&number&§f",
+        "spectator_mode": "§fModo espectador:",
+        "open": "§fWhiteList §aabierta",
+        "close": "§fWhiteList §ccerrada",
+        "disable": "§cDesactivado§f para todos",
+        "death_only": "§fSolo para los jugadores §6muertos",
+        "enable": "§aActivado§f para todos"
+      },
+      "scenarios": {
+        "name": "Ajustes de §bescenarios",
+        "incompatible": "§cEscenario incompatible cargado: §b&scenario&§f"
+      },
+      "enchantments": {
+        "name": "Ajustes de §bencantamientos",
+        "iron_protection": "Armadura de §6hierro§f: Protección §b&number&§f",
+        "diamond_protection": "Armadura de §3diamante§f: Protección §b&number&§f",
+        "power": "Poder: §b&number&§f",
+        "sharpness_iron": "Espada de §6hierro§f: Filo §b&number&§f",
+        "sharpness_diamond": "Espada de §3diamante§f: Filo §b&number&§f",
+        "knock_back": "Empuje §b&number&§f",
+        "knock_back_invisible": "§cEmpuje§f solo para los jugadores §ainvisibles§f",
+        "punch": "Empuje (arco): §b&number&§f",
+        "depth_strider": "Agilidad acuática: §b&number&§f"
+      },
+      "timers": {
+        "name": "Ajustes de §btiempos"
+      },
+      "random_events": {
+        "name_fix": "§bEventos aleatorios",
+        "probability": "§fProbabilidad: §b&number&§f%"
+      },
+      "save": {
+        "name": "Ajustes §bguardados",
+        "new": "Crear una copia nueva",
+        "save_name": "copia",
+        "load": "Cargar §b&save&§f",
+        "delete": "Borrar §b&save&§f",
+        "configuration": "Configuración §b&save&§f",
+        "load_message": "Configuración §b&save&§f cargada",
+        "delete_message": "Configuración §b&save&§f borrada",
+        "success": "Ajustes §bguardados",
+        "failure": "No quedan espacios para configuraciones",
+        "save_menu": "§bMenú de copias"
+      },
+      "stuff": {
+        "name": "§bEquipo",
+        "chill": "§bCargar§r el inventario inicial Chill",
+        "delete": "§4Borrar§r los inventarios inicial y de muerte",
+        "death": "Ajustes del §binventario de muerte",
+        "start": "Ajustes del §binventario inicial",
+        "reset": "§aCargar§r el equipo predeterminado de los roles"
+      },
+      "configurations": {
+        "name": "Ajustes §bgenerales",
+        "incompatible": "§cConfiguración incompatible cargada: §b&configuration&§f"
+      },
+      "border": {
+        "name": "Ajustes del §bborde",
+        "radius_border_max": "Tamaño inicial del borde (§b&size&§f)",
+        "radius_border_min": "Tamaño final del borde (§b&size&§f)",
+        "speed": "Velocidad del borde (§b&speed&§f) bloque(s) por segundo"
+      },
+      "maps": {
+        "name": "Ajustes de §bmapas",
+        "map": "Cargar el mundo §b&world&§f",
+        "new": "Crear un §bmundo§f nuevo con un bosque oscuro"
+      },
+      "languages": {
+        "name": "Ajustes de §bidioma"
+      },
+      "start_stop": {
+        "stop": "Parar la partida",
+        "launch": "Empezar la §bpartida"
+      }
+    },
+    "tab": {
+      "top": "§4§lWEREWOLF UHC",
+      "timer": "Tiempo §b&timer&§f - Día §b&day&§f (§b&daystate&§f)\n",
+      "bot": "§7Plugin creado por §bPh1Lou"
+    },
+    "action_bar": {
+      "generation": "Mapa §4no generado§r /a generation",
+      "progress": "Generación §b&progress&%",
+      "in_game": "§7Centro §b&min& §7a§b &max& §7bloques | Y §b&height&",
+      "create_tp_point": "Creación de los puntos de TP: §b&number&§f/§b&sum&§f",
+      "tp": "Teletransporte: §b&number&§f/§b&sum&§f",
+      "complete": "Generación terminada"
+    },
+    "score_board": {
+      "title": "§4§lWEREWOLF UHC",
+      "death": "Muerto",
+      "night": "Noche",
+      "day": "Día",
+      "spectator": "Espectador",
+      "scoreboard_role": [
+        "§3§m------↠§8compo§3§m↞------",
+        "&roles&",
+        "§3§m-----↠§8page &current&/&sum&§3§m↞-----",
+        "§b&name&"
+      ],
+      "scoreboard_lobby": [
+        "§3§m-----↠§8infos§3§m↞------",
+        "Esperando jugadores ",
+        "§3§m------------------",
+        "Jugadores: §b&players&§f/§b&roles_total&§f",
+        "§3§m------------------",
+        "Máximo §b&max&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_game": [
+        "§3§m-----↠§8role§3§m↞-----",
+        "Rol §b&role&",
+        "§3§m----↠§8infos§3§m↞-----",
+        "Tiempo §b&timer&",
+        "Día §b&day& §r(§b&daystate&§r)",
+        "Vivos §b&players&",
+        "Grupos de §b&group&",
+        "§3§m---↠§8border§3§m↞----",
+        "Borde §b&border&",
+        "Tamaño §b&border_size&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_score": [
+        "§3§m-----↠§8score§3§m↞------",
+        "&scores&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "default_game_name": "@Ph1Lou_"
+    },
+    "timers": {
+      "pvp": {
+        "name": "PVP (§b&timer&§f)"
+      },
+      "border_begin": {
+        "name": "Inicio de la reducción del borde (§b&timer&§f)"
+      },
+      "werewolf_list": {
+        "name": "Espera hasta la lista de Hombres Lobo (§b&timer&§f)"
+      },
+      "lover_duration": {
+        "name": "Elección y revelación de los amantes (§b&timer&§f)"
+      },
+      "day_duration": {
+        "name": "Duración del día/de la noche (§b&timer&§f)"
+      },
+      "role_duration": {
+        "name": "Anuncio de los roles (§b&timer&§f)"
+      },
+      "digging_end": {
+        "name": "Fin de la minería (§b&timer&§f)"
+      },
+      "power_duration": {
+        "name": "Tiempo para usar los poderes por la mañana (§b&timer&§f)"
+      },
+      "auto_restart_duration": {
+        "name": "Reinicio del servidor (§b&timer&§f)"
+      },
+      "invulnerability": {
+        "name": "Invulnerabilidad (§b&timer&§f)"
+      }
+    },
+    "configurations": {
+      "victory_lovers": {
+        "name": "Los amantes solo pueden ganar en pareja"
+      },
+      "chat": {
+        "name": "Chat"
+      },
+      "werewolf_chat": {
+        "name": "Chat de los Hombres Lobo",
+        "configurations": {
+          "vote_end": "§b&number&§f mensajes por ciclo en el chat de los Hombres Lobo"
+        },
+        "timers": {
+          "werewolf_chat_duration": "Duración del chat de los Hombres Lobo (§b&timer&§f)"
+        }
+      },
+      "werewolf_howling": {
+        "name": "Aullido de los Hombres Lobo",
+        "action_bar": "§cAullido§f: ",
+        "message": "§b&number&§f lobos a menos de §b50 bloques§f de ti",
+        "command": "howl",
+        "not_allowed": "No tienes derecho a usar el §cAullido",
+        "disabled": "Aullido desactivado",
+        "warn": "Un jugador acaba de usar el §cAullido",
+        "can_use": "Puedes usar el §cAullido§f con §b/ww howl§f"
+      },
+      "show_role_to_death": {
+        "name": "Mostrar el rol al morir"
+      },
+      "show_role_category_to_death": {
+        "name": "Mostrar la categoría del rol al morir"
+      },
+      "vote": {
+        "name": "Votación abierta",
+        "description": "Votación abierta clásica (incompatible con la votación en urna)",
+        "timers": {
+          "vote_duration": {
+            "name": "Duración de la votación (§b&timer&§f)"
+          },
+          "vote_waiting": {
+            "name": "Espera del resultado de la votación (§b&timer&§f)"
+          },
+          "vote_begin": {
+            "name": "Inicio de las votaciones (§b&timer&§f)"
+          }
+        },
+        "configurations": {
+          "vote_end": "Fin de las votaciones con §b&number&§f jugadores",
+          "vote_every_other_day": "Votación un día de cada dos",
+          "distance": "Distancia de encuentro: §b&number&§f bloque(s)"
+        },
+        "already_voted": "Ya has votado hoy",
+        "not_vote_time": "El tiempo de votación ha terminado",
+        "player_already_voted": "Este jugador ya ha sido designado",
+        "perform_vote": "Has votado a §b&player&§f",
+        "vote_disable": "Las votaciones están desactivadas",
+        "vote_deactivate": "Por el número de jugadores, las votaciones están desactivadas",
+        "vote_not_yet_activated": "Las votaciones aún no están activas",
+        "vote_result": "§b&player&§f es quien tiene más votos: §b&number&§f. Sufre Veneno durante 15 segundos",
+        "no_result_more_one": "Ningún jugador ha recibido más de dos votos",
+        "vote_time": "Es hora de votar con §b/ww vote§f. Tienes §b&timer&§f",
+        "not_met": "No puedes votar a un jugador del que no hayas estado a menos de §b&number&§f bloques",
+        "distance_voted": "El jugador votado está a §b&number&§f bloques, +- 100"
+      },
+      "hide_composition": {
+        "name": "Composición oculta"
+      },
+      "red_name_tag": {
+        "name": "Nombre de los Hombres Lobo en rojo"
+      },
+      "hide_scenarios": {
+        "name": "Ocultar los escenarios"
+      },
+      "hide_events": {
+        "name": "Ocultar los eventos"
+      },
+      "proximity_chat": {
+        "name": "Chat de proximidad"
+      },
+      "double_troll": {
+        "name": "Doble troleo"
+      },
+      "new_pack": {
+        "name": "Nueva manada",
+        "description": "La Fuerza de un Hombre Lobo baja con el número de lobos\na menos de §b20§f bloques, y es muy baja con una manada completa.\nUn lobo sin aliados a menos de §b80§f bloques conserva su Fuerza\nsea cual sea su Honor.",
+        "pack_radius": "Radio de la manada §b&number&§f",
+        "lone_radius": "Radio de aislamiento §b&number&§f",
+        "full_pack_size": "Tamaño de una manada completa §b&number&§f",
+        "malus_per_ally": "Fuerza perdida por aliado (%) §b&number&§f",
+        "full_pack_percent": "Fuerza en una manada completa (%) §b&number&§f"
+      },
+      "lone_wolf": {
+        "name": "Lobo Solitario",
+        "message": "Te conviertes en §0Lobo Solitario§f. Ahora debes §ctraicionar a tu bando§f y ganar §csolo§f. Para ello, tienes §b14 corazones permanentes§f."
+      },
+      "new_vote": {
+        "name": "Nueva votación"
+      },
+      "troll_role": {
+        "name": "Rol troleo"
+      },
+      "troll_lover": {
+        "name": "Troleo de San Valentín"
+      },
+      "hidden_roles": {
+        "name": "Ocultar los roles",
+        "description": "Activa el sistema de roles ocultos sin Sacerdotisa en la composición. \nAl principio de la partida se elige al azar a un jugador de la Aldea, sin que lo sepa",
+        "magic": "§kHola"
+      },
+      "thiercelieux": {
+        "name": "Thiercelieux",
+        "description": "Los muertos se anuncian por la mañana"
+      },
+      "honor": {
+        "list_near_player": "Jugadores a menos de §b80 bloques§f: §b&list&§f",
+        "spy_info": "Un jugador ha obtenido información sobre tu §brol§f",
+        "spy_info_role": "El rol §b&role&§f acaba de obtener información sobre tu rol",
+        "villager_count": "Quedan §b&number&§f jugador(es) en la Aldea",
+        "werewolf_count": "Quedan §b&number&§f jugador(es) entre los Hombres Lobo"
+      },
+      "urn_vote": {
+        "name": "Votación en urna",
+        "description": "Votación en las oficinas de voto (incompatible con la votación abierta)"
+      },
+      "buildings": {
+        "name": "Edificios",
+        "description": "Genera edificios alrededor del centro del mapa",
+        "council_chamber": {
+          "description": "Genera salas del consejo para consultar el Honor"
+        },
+        "sanctuary": {
+          "description": "Genera santuarios de colores tras la 2.ª votación"
+        },
+        "configurations": {
+          "council_chamber": "Salas del consejo",
+          "sanctuary": "Santuarios",
+          "radius": "Radio de generación: §b&number&§f bloques",
+          "vote_office_count": "Número de oficinas de voto: §b&number&§f",
+          "council_chamber_count": "Número de salas del consejo: §b&number&§f",
+          "decorative_count": "Número de edificios decorativos: §b&number&§f",
+          "sanctuary_count": "Número de santuarios: §b&number&§f",
+          "urn_capacity": "Capacidad de la urna: §b&number&§f votos"
+        },
+        "timers": {
+          "urn_vote_1_start": {
+            "name": "1.ª votación en urna (§b&timer&§f)"
+          },
+          "urn_vote_2_start": {
+            "name": "2.ª votación en urna (§b&timer&§f)"
+          },
+          "urn_vote_3_start": {
+            "name": "3.ª votación en urna (§b&timer&§f)"
+          },
+          "urn_vote_duration": {
+            "name": "Duración de la votación en urna (§b&timer&§f)"
+          }
+        },
+        "urn_menu": "Urna",
+        "urn_full": "Esta urna está §cllena",
+        "urn_already_voted_against": "Ya has votado contra un jugador",
+        "urn_blank_only": "Solo puedes votar en blanco",
+        "urn_nothing": "No depositar nada",
+        "urn_vote_against": "§cVotar contra un jugador",
+        "urn_vote_blank": "Votar en §fblanco",
+        "urn_vote_blank_again": "Emitir otro §fvoto en blanco",
+        "urn_target_menu": "Votar contra un jugador",
+        "urn_target": "Votar contra §b&player&§f",
+        "urn_voted_against": "Has votado contra §b&player&§f",
+        "urn_ballot_discarded": "Tu papeleta no se ha contado",
+        "urn_voted_blank": "Has §fvotado en blanco",
+        "urn_vote_not_active": "No hay ninguna votación en curso",
+        "burned_unusable": "Este edificio está en llamas y no se puede usar",
+        "urn_vote_begin": "§6Votación n.º &number&§f: las urnas están abiertas, ve a una oficina de voto",
+        "urn_vote_time": "¡La §6votación n.º &number&§f está abierta! Tienes §b&timer&§f",
+        "urn_vote_no_result": "La votación n.º &number& no ha designado a nadie",
+        "urn_vote_result": "§b&player&§f ha recibido más votos: §b&number&§f",
+        "urn_vote_result_role": "§b&player&§f ha recibido más votos: §b&number&§f. Era §c&role&",
+        "urn_vote_exposed_you": "§cLa votación te ha expuesto",
+        "council_wait": "No hay nadie en la otra placa. Espera...",
+        "council_no_use_left": "Has agotado tus consultas del consejo",
+        "council_cooldown": "Debes esperar §b&timer&§f antes de volver a consultar",
+        "council_partner_unavailable": "§b&player&§f no puede consultar el consejo ahora",
+        "council_reveal": "El Honor de §b&player&§f es §b&number&§f",
+        "council_remaining": "Consultas restantes: §b&number&§f",
+        "sanctuary_spawn": "Han aparecido §6&number&§f santuarios en el mapa",
+        "sanctuary_progress": "Visita en curso... Quedan §b&number&§f segundos",
+        "sanctuary_visited": "§a¡Santuario visitado!§f Recibes una manzana dorada",
+        "sanctuary_reward": "§a¡Has visitado todos los santuarios!§f Tu Honor cambia en §b&number&§f"
+      }
+    },
+    "scenarios": {
+      "no_nether": {
+        "name": "NoNether"
+      },
+      "no_end": {
+        "name": "NoEnd"
+      },
+      "diamond_limit": {
+        "name": "DiamondLimit",
+        "configurations": {
+          "limit": "Límite de diamantes: §b&number&§f"
+        }
+      },
+      "no_clean_up": {
+        "name": "NoCleanUp"
+      },
+      "cat_eyes": {
+        "name": "CatEyes"
+      },
+      "vanilla+": {
+        "name": "Vanilla+",
+        "configurations": {
+          "ender_pearl_rate": "Probabilidad de perla de ender §b&number&%",
+          "flint_rate": "Probabilidad de pedernal §b&number&%",
+          "apple_rate": "Probabilidad de manzana §b&number&%"
+        }
+      },
+      "fire_less": {
+        "name": "FireLess"
+      },
+      "no_egg_snowball": {
+        "name": "NoSnowBall"
+      },
+      "no_poison": {
+        "name": "NoPoison"
+      },
+      "horse_less": {
+        "name": "HorseLess"
+      },
+      "cut_clean": {
+        "name": "CutClean"
+      },
+      "no_fall": {
+        "name": "NoFall"
+      },
+      "fast_smelting": {
+        "name": "FastMelting"
+      },
+      "compass_target_last_death": {
+        "name": "DeathCompass"
+      },
+      "xp_boost": {
+        "name": "XPBoost",
+        "configurations": {
+          "xp": "XpBoost: §b&number&%"
+        }
+      },
+      "compass_middle": {
+        "name": "MiddleCompass"
+      },
+      "hastey_boys": {
+        "name": "HasteyBoys"
+      },
+      "no_name_tag": {
+        "name": "NoNameTag"
+      },
+      "rod_less": {
+        "name": "RodLess"
+      },
+      "slow_bow": {
+        "name": "SlowBow"
+      },
+      "no_fire_weapons": {
+        "name": "NoFireWeapons"
+      },
+      "timber": {
+        "name": "Timber"
+      },
+      "double_jump": {
+        "name": "Double Jump"
+      },
+      "hastey_babies": {
+        "name": "Hastey Babies"
+      },
+      "no_extra_stones": {
+        "name": "No Extra Stones"
+      },
+      "safe_miner": {
+        "name": "Safe Miner"
+      },
+      "final_heal": {
+        "name": "Final Heal"
+      },
+      "beta_zombies": {
+        "name": "Beta Zombies"
+      },
+      "auto_break": {
+        "name": "Auto-Break"
+      }
+    },
+    "random_events": {
+      "aurora_borealis": {
+        "name": "Aurora Boreal",
+        "description": "Tras la primera votación, el chat anuncia\ntres parejas de jugadores con la misma aura.\nLas tres auras no están necesariamente representadas.",
+        "message": "[§bAurora Boreal§r] El cielo se ilumina, estos jugadores comparten la misma aura:",
+        "pair": "  §b&player1&§f y §b&player2&§f"
+      },
+      "tombstones": {
+        "name": "Lápidas",
+        "description": "Todas las muertes están ocultas.\nLos muertos dejan una lápida con su nombre\n(salvo si su Honor lo cifra).\nAl acercarte, sabes cuántos jugadores\nhan pasado sin anunciarla.\nUn clic en la lápida anuncia la muerte.",
+        "near": "Aquí hay una lápida. Ya han pasado §b&number&§f jugador(es) sin anunciarla. §7(Clic derecho para anunciar la muerte)",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "Expuesto Inverso",
+        "description": "Una vez por partida, el chat muestra\ncinco nombres junto a un rol,\nque pertenece a uno de ellos.",
+        "message": "[§5Expuesto Inverso§r] El rol §b&role&§f pertenece a uno de estos jugadores: §b&players&§f",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "campfire": {
+        "name": "Hoguera",
+        "description": "La última votación se celebra en urnas\nalrededor de una hoguera, a menos de\n50 bloques del centro (0 0), y no en las oficinas.",
+        "message": "[§6Hoguera§r] La última votación se celebra alrededor de una hoguera en §bx=&x& z=&z&§f. Las oficinas de voto están cerradas.",
+        "old_urn": "Esta oficina está cerrada: la última votación se celebra alrededor de la hoguera."
+      },
+      "not_all_villagers": {
+        "name": "No Todos los Aldeanos",
+        "description": "Cuando muere un jugador de la Aldea\n(salvo los Híbridos), se muestra el rol\n«Aldeano»."
+      },
+      "grumpy_bear": {
+        "name": "Oso Gruñón",
+        "description": "Necesita al Domador de Osos.\nEl oso gruñe una vez más o una vez menos\nde lo previsto, al azar en cada episodio."
+      },
+      "exposed": {
+        "name": "Expuesto",
+        "message": "[§5Expuesto§r] El rol de §b&player&§f es uno de estos: §b&roles&§f",
+        "description": "Dos veces por partida \n(el evento puede activarse durante §b&period&§f, desde §b&timer_start_1&§f después de los roles, \ny una segunda vez §b&timer_start_2&§f después de la primera), \nel chat muestra a un jugador al azar junto a 4\nroles aún presentes en la partida. \nEntre ellos: su rol, un rol de otro bando \ny dos roles al azar, \ncon al menos 2 roles de la Aldea en total.\nUn jugador no puede ser expuesto dos veces.",
+        "timer_start_1": "Inicio de la primera aparición (§b&timer&§f)",
+        "timer_start_2": "Inicio de la segunda aparición (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "loot_box": {
+        "name": "Caja de Botín",
+        "description": "Una vez por partida, al morir un Aldeano, \naparecen varios cofres.\nUno contiene el nombre de un enemigo de la Aldea",
+        "on_sign": "Buen chico",
+        "all_chest_find": "Se han encontrado todos los cofres",
+        "villager_death": "[§5Caja de Botín§r] Antes de morir, §b&player&§f ha hecho aparecer §b&number&§f cofres en el mapa, uno contiene el nombre de un enemigo de la Aldea"
+      },
+      "infection": {
+        "name": "Infección",
+        "description": "Una vez por partida, se infecta a un jugador al azar.\nPuede ocurrir durante §b&period&§f, desde §b&timer_start&§f después de los roles,\nsi menos de la mitad de los jugadores \nson Hombres Lobo.",
+        "message": "[§5Infección§r] Un jugador al azar ha sido infectado",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "amnesic": {
+        "name": "Amnésico",
+        "message": "[§5Amnésico§r] Descubres que en realidad eres un Hombre Lobo. Conocerás a un Hombre Lobo cada cinco minutos",
+        "description": "Al revelarse la lista de lobos,\nse elige al azar a una persona que no es lobo,\nque se vuelve amnésica.\nSi un Hombre Lobo la golpea, \nse une a su bando \ny descubre a un lobo \ncada §b&timer&§f. \nSi no se transforma, \nconserva su bando original",
+        "new": "§b&player&§f es un Hombre Lobo, el próximo nombre en cinco minutos",
+        "timer": "Un nuevo Hombre Lobo cada §b&timer&§f"
+      },
+      "triple": {
+        "name": "Trío Amoroso",
+        "description": "Una tercera persona se une a los amantes",
+        "lover_join": "§b&player&§f se ha unido a tu pareja",
+        "join": "Te has unido a los amantes: §b&player&§f"
+      },
+      "drunken_werewolf": {
+        "name": "Hombre Lobo Borracho",
+        "description": "Un Hombre Lobo elegido al azar \nno tiene la lista correcta \nde Hombres Lobo"
+      },
+      "bearing_ritual": {
+        "name": "Ritual de la Almohadilla",
+        "message": "[§5Ritual de la Almohadilla§r] Durante un día, todos tienen NoFall",
+        "end": "[§5Ritual de la Almohadilla§r] Fin del evento",
+        "description": "Una vez por partida, durante un día, \ntodos los jugadores tienen NoFall. \nEl evento ocurre entre 1 h y 1 h 40",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "putrefaction": {
+        "name": "Putrefacción",
+        "message": "[§5Putrefacción§r] Durante un día, el agua hace daño",
+        "end": "[§5Putrefacción§r] Fin del evento",
+        "description": "Una vez por partida, durante un día, \nel agua hace daño.\nEl evento ocurre entre 1 h y 1 h 20",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "god_miracle": {
+        "name": "Milagro Divino",
+        "message": "[§5Milagro Divino§r] Un jugador ha resucitado",
+        "description": "Una vez por partida,\n resucita un jugador abatido"
+      },
+      "swap": {
+        "name": "Intercambio",
+        "message": "[§5Intercambio§r] Dos personas han intercambiado sus roles",
+        "concerned": "Tu rol ha sido intercambiado, §b/ww role§f para descubrir el nuevo",
+        "description": "Una vez por partida,\n antes de que los Hombres Lobo se conozcan,\n se intercambian 2 roles"
+      },
+      "discord": {
+        "name": "Discordia",
+        "message": "[§5Discordia§r] Un aldeano se une a los Hombres Lobo, un Hombre Lobo pasa a ser solitario y un solitario se une a la Aldea",
+        "description": "Un aldeano se une a los Hombres Lobo, \nun lobo pasa a ser solitario \ny un solitario se une a la Aldea.\nPuede ocurrir durante §b&period&§f, desde §b&timer_start&§f después de los roles",
+        "to_villager": "Te unes a la Aldea",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "sister_misanthrope": {
+        "name": "Hermana Misántropa",
+        "message": "[§5Hermana Misántropa§r] Estás en el bando de los Hombres Lobo, pero no apareces en su lista ni puedes usar su chat.",
+        "description": "Al revelarse la lista de lobos, \nuna de las Hermanas descubre que está con ellos \n(ve la lista y tiene Fuerza I de noche, pero no aparece en la lista \nni puede usar el chat de los lobos)."
+      },
+      "rumors": {
+        "name": "Rumores",
+        "description": "Una vez por partida, durante §b&period&§f, \ndesde §b&timer_start&§f después de los roles,\nlos jugadores tienen 20 segundos \npara escribir un mensaje en el chat.\nDespués se muestran todos de forma anónima\ny en orden aleatorio. Solo el Ciudadano ve\nquién ha escrito cada rumor.",
+        "message": "[§5Rumores§r] Tienes §b20§f segundos para enviar un mensaje, §bhaz clic aquí",
+        "rumors_announcement": "[§5Rumores§r] Los rumores son: &rumors&",
+        "command": "rumor",
+        "no_rumor": "El evento Rumores no está en curso",
+        "perform": "Tu rumor se ha enviado o actualizado",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)"
+      },
+      "not_all_werewolfs": {
+        "name": "No Todos los Lobos",
+        "description": "Cuando muere un lobo (sea cual sea), su mensaje de muerte dice «Hombre Lobo».\nLa composición mostrada solo indica el número total de Hombres Lobo."
+      },
+      "wolf_fleas": {
+        "name": "Pulgas de Lobo",
+        "description": "Cada lobo recibe, \n en un momento al azar desde §b&timer_start&§f y durante §b&period&§f,\n un mensaje que le dice que tiene pulgas.\nTras §b&duration&§f en total cerca de un jugador que no es lobo, \neste sabrá que hay un Hombre Lobo cerca.\nPara librarse de las pulgas, \nun lobo debe sumergirse por completo en agua sin armadura.",
+        "target_message": "Algo te pica...",
+        "werewolf_message": "¡Tienes pulgas! Sumérgete por completo en agua sin armadura para librarte de ellas",
+        "cleaned": "Te libras de tus pulgas",
+        "timer_start": "Inicio de la activación (§b&timer&§f)",
+        "period": "Periodo de activación del evento (§b&timer&§f)",
+        "duration": "Tiempo antes de que se noten las pulgas (§b&timer&§f)",
+        "distance": "Distancia de las pulgas §b&number&§f"
+      },
+      "vaccination": {
+        "name": "Vacunación",
+        "description": "Se informa al jugador infectado por el Infecto Padre de los Lobos\n de que, excepcionalmente, \nno se une a los lobos.\n Aun así, se dice a los lobos que este jugador \nse ha unido a su bando.",
+        "infection_cancelled": "El Infecto Padre de los Lobos te ha infectado, pero excepcionalmente no te unes a los lobos. Ellos te creerán de su bando."
+      },
+      "incomplete_list": {
+        "name": "Lista con Huecos",
+        "description": "Cada lobo solo tiene en su lista \na la mitad de sus compañeros. \nQuien se une más tarde al bando\n tiene la lista\n completa y aparece en la de todos."
+      },
+      "love_at_first_sight": {
+        "name": "Amor a primera vista",
+        "description": "Los amantes solo se descubren \na menos de 40 bloques. \nSi uno muere antes, el otro sobrevive."
+      },
+      "cupid_indecisive": {
+        "name": "Cupido Indeciso",
+        "description": "Este evento cambia la configuración de la partida: \nsi la pareja debía ser aleatoria, la elige Cupido;\n si debía ser elegida, es aleatoria."
+      },
+      "blood_moon": {
+        "name": "Luna de Sangre",
+        "description": "Durante esa noche, los Hombres Lobo tienen partículas rojas \na los pies que solo ven los demás lobos.\n Las muertes de esa noche\n se anuncian a la mañana siguiente",
+        "start": "Comienza la §cLuna de Sangre",
+        "end": "§cFin de la Luna de Sangre",
+        "count": "Inicio de la Luna tras §b&number&§f día(s)"
+      },
+      "cupid_rancunier": {
+        "name": "Cupido Vengativo",
+        "description": "Si la pareja muere a partir del episodio 5, Cupido se vuelve vengativo y debe ganar solo.",
+        "transform": "[§5Cupido Vengativo§r] Tu pareja ha muerto... ¡La venganza te consume! Te vuelves solitario y debes ganar solo. Tu aura es ahora Oscura."
+      },
+      "night_assembly": {
+        "name": "Asamblea Nocturna",
+        "description": "Los Hombres Lobo reciben un mensaje \nal principio de la primera noche de un episodio al azar, \ndesde el episodio 3.\n Tienen 1 minuto para señalar a un jugador \ncon /ww assemblee [Player]. \nAl final, los que han votado pierden 1 de Honor \ny ven un rastro de partículas \nhacia el jugador más señalado; \nlos demás ganan 1 de Honor. \nEl jugador señalado es avisado al final de la noche \ny sufre Debilidad I hasta el final del episodio.",
+        "command": "assemblee",
+        "announce": "¡§5Asamblea Nocturna§r! Tienes §b1 minuto§r para señalar a un jugador con §b/ww assemblee§f [Player]. Quien vota pierde §c1 de Honor§r, pero ve la dirección del más señalado. Quien no vota gana §a1 de Honor§r.",
+        "vote_perform": "Has votado para señalar a §b&player&§f.",
+        "voted": "Has participado en la asamblea. §c-1 de Honor§r. Una flecha te indica al jugador más señalado.",
+        "not_voted": "No has participado en la asamblea. §a+1 de Honor§r.",
+        "targeted": "§cLa Asamblea Nocturna de los Hombres Lobo te ha señalado.§r Sufres §cDebilidad I§r hasta el final del episodio.",
+        "not_active": "No hay ninguna asamblea nocturna en curso."
+      },
+      "gri_gri_immunity": {
+        "name": "Amuleto de Inmunidad",
+        "description": "Un amuleto aparece en el cofre de una oficina de voto. \nSe anulan los votos contra quien lo lleve durante el recuento. \nSe designa entonces al siguiente jugador más votado. \nEl amuleto no desaparece si su portador no es el más votado.",
+        "item_name": "§5Amuleto de Inmunidad",
+        "item_lore": "§7Los votos contra ti se anularán en el recuento.",
+        "appeared": "¡Un §5Amuleto de Inmunidad§r ha aparecido en el cofre de una oficina de voto!",
+        "consumed": "El §5Amuleto de Inmunidad§r ha protegido a §b&player&§f: se anulan sus votos. El siguiente más votado sufre las sanciones.",
+        "timers": {
+          "spawn": {
+            "name": "Aparición del amuleto (§b&timer&§f)"
+          }
+        }
+      }
+    },
+    "check": {
+      "death": "Debes estar vivo para hacer esto",
+      "distance": "Debes estar a menos de §b&number&§f bloques del jugador",
+      "state_player": "No puedes usar este comando en este estado",
+      "game_in_progress": "La partida está en curso",
+      "not_in_game": "No estás en la partida",
+      "power": "Aún no puedes usar tu poder o ya no puedes usarlo",
+      "end_selection": "Hoy no puedes usar tu poder",
+      "ability_disabled": "Tus poderes están desactivados, no puedes hacer esto",
+      "two_distinct_player": "Debes elegir a dos jugadores distintos",
+      "not_yourself": "No puedes elegirte a ti mismo",
+      "player_not_found": "El jugador no existe, está desconectado o ya ha muerto",
+      "parameters": "Número de parámetros necesarios: §b&number&§f",
+      "not_in_judgement": "El jugador no está a la espera de morir",
+      "number_required": "El comando necesita un número",
+      "already_get_power": "Ya usaste tu poder en este jugador ayer",
+      "permission_denied": "No tienes permiso para usar este comando",
+      "death_spectator": "El modo espectador solo está activo para los jugadores muertos",
+      "offline_player": "El jugador está desconectado",
+      "not_in_game_player": "El jugador no está en la partida",
+      "already_begin": "La partida ya ha empezado",
+      "disabled_command": "Comando desactivado",
+      "spectator_disabled": "Los espectadores están desactivados en esta partida",
+      "console": "Este comando no se puede usar desde la consola",
+      "full": "La partida está llena",
+      "cancel": "Tu poder ha sido anulado",
+      "transformation": "Tu transformación ha sido anulada",
+      "invalid_key": "Clave no válida",
+      "night": "Este comando solo se puede usar de noche",
+      "state": "No puedes usar este comando en este momento de la partida"
+    },
+    "update": {
+      "up_to_date": "El plugin WW UHC está actualizado",
+      "out_of_date": "Hay una actualización del plugin disponible",
+      "snapshot": "Tienes una versión Snapshot de WW UHC"
+    },
+    "bug": "Haz clic aquí para informar de un error",
+    "utils": {
+      "disable": "§4Desactivado ",
+      "enable": "§2Activado ",
+      "display": "&field& (§b&value&§r)",
+      "pve": "§bPVE",
+      "on": "§bON",
+      "off": "§cOFF",
+      "debug": "Modo §4Debug",
+      "author": "§fAutor(es):",
+      "bar": "\n§r§b§m§l-+-----------------------------------+-§r§r§r§f\n"
+    },
+    "categories": {
+      "villager": "Aldeanos",
+      "werewolf": "Hombres Lobo",
+      "neutral": "Solitarios",
+      "addons": "Roles de addons",
+      "colors": {
+        "villager": "§a",
+        "werewolf": "§c",
+        "neutral": "§7"
+      }
+    },
+    "attributes": {
+      "menu": "Atributo: &attribute&",
+      "villager": "§aAldeano",
+      "minor_information": "§eInformación menor",
+      "information": "§6Información mayor",
+      "werewolf": "§cHombre Lobo",
+      "hybrid": "§1Híbrido",
+      "neutral": "§7Neutra"
+    },
+    "description": {
+      "_": "§b================================",
+      "doc": "https://werewolf.ph1lou.fr/rules?lang=es",
+      "role": "§fEres §b&role&§f\n",
+      "description": "§bDescripción: §f&text&\n",
+      "camp": "§fBando: §b&camp&§f\n",
+      "power": "§bPoder: §f&on&\n",
+      "aura": "§bAura: §f&aura&\n",
+      "item": "§bObjetos: §f&items&\n",
+      "effect": "§bEfectos: §f&effect&\n",
+      "disable": "Tus poderes están desactivados\n",
+      "equipment": "§bEquipo: §f&equipment&\n",
+      "equipments_attribut": {
+        "sharpness_iron": "Límite de Filo en hierro (§b+&number&§f)",
+        "sharpness_diamond": "Límite de Filo en diamante (§b+&number&§f)",
+        "protection_iron": "Límite de Protección en hierro (§b+&number&§f)",
+        "protection_diamond": "Límite de Protección en diamante (§b+&number&§f)",
+        "power": "Límite de Poder del arco (§b+&number&§f)"
+      },
+      "command": "§bComando: §f&command&\n",
+      "transformed": "Transformado: §b&on&§f\n",
+      "no": "No",
+      "yes": "Sí",
+      "description_message": "&description&",
+      "werewolf": "Fuerza (de noche), 2 corazones de Absorción y un minuto de Velocidad tras cada muerte"
+    },
+    "statistics": {
+      "message": "Descubre el resumen de la partida anterior §bhaciendo clic aquí"
+    },
+    "prefix": {
+      "yellow": "[§eWW UHC§r] ",
+      "red": "[§cWW UHC§r] ",
+      "green": "[§aWW UHC§r] ",
+      "orange": "[§6WW UHC§r] ",
+      "blue": "[§9WW UHC§r] ",
+      "light_blue": "[§3WW UHC§r] "
+    },
+    "elections": {
+      "name": "§fElecciones",
+      "lore": "Permite elegir un Alcalde",
+      "election": {
+        "command": "election",
+        "star": "§6⭐ ",
+        "name": "Elecciones",
+        "regime": {
+          "doctor": {
+            "name": "Doctor",
+            "description": "Tienes una segunda vida",
+            "resurrection": "Resucitas con tu poder de Alcalde §bDoctor"
+          },
+          "farmer": {
+            "name": "Granjero",
+            "description": "Ya no necesitas comer en la partida. Al fabricar una manzana dorada, tienes un 20 % de probabilidad de obtener otra"
+          },
+          "undertaker": {
+            "name": "Enterrador",
+            "description": "Si muere alguien de tu bando, ganas una manzana dorada",
+            "message": "Acaba de morir alguien de tu bando, ganas una manzana dorada"
+          },
+          "black_smith": {
+            "name": "Herrero",
+            "description": "Recibes un 10 % menos de daño"
+          }
+        },
+        "death": "El alcalde ha muerto",
+        "disable": "Las elecciones están desactivadas",
+        "not_begin": "Las elecciones aún no han empezado",
+        "empty": "No has escrito ningún mensaje",
+        "register": "Tu participación ha sido registrada",
+        "change": "Tu participación ha sido modificada",
+        "finish": "Las elecciones han terminado",
+        "menu_title": "§bMenú de votos",
+        "timer": "Inicio de las elecciones (§b&timer&§f)",
+        "timer_application": "Periodo de candidaturas (§b&timer&§f)",
+        "timer_vote_mayor": "Duración de la votación del Alcalde (§b&timer&§f)",
+        "application": "Candidatura: §b&application&§f",
+        "begin": "Empiezan las elecciones a Alcalde. Para presentarte: §b/ww election§f <mensaje para convencer>. Tienes §b&timer&§f",
+        "vote": "Es hora de votar. Vota a tu alcalde con §b/ww election§f, tienes §b&timer&§f",
+        "result": "Se ha elegido al Alcalde &forme& §b&name&§f con §b&votes&§f votos. Tiene voto doble además de su poder"
+      }
+    },
+    "statistics_action": {
+      "alerter_event": "Alerta de un lobo",
+      "all_enchanted": "Todos los jugadores encantados",
+      "amnesiac_lover_death": "Muerte del enamorado amnésico",
+      "amnesiac_lover_revelation": "Revelación de los enamorados amnésicos",
+      "amnesic_design": "Designación del amnésico",
+      "amnesic_transform": "Transformación del amnésico",
+      "analyst_analyst": "Análisis en profundidad",
+      "analyst_see": "Análisis",
+      "angel_choice": "Elección del Ángel",
+      "angel_regeneration": "Regeneración del Ángel",
+      "angel_target": "Objetivo del Ángel",
+      "angel_target_death": "Muerte del objetivo del Ángel",
+      "assassination": "Asesinato",
+      "auramancer_change_aura": "Cambio de aura",
+      "auramancer_event": "Lectura de aura",
+      "avenger_list_death": "Muerte de un lobo registrado",
+      "avenger_list_register": "Registro de un lobo",
+      "avocat_defend": "Defensa del Abogado",
+      "avocat_defense_end": "Fin de la defensa (Abogado)",
+      "barbarian_event": "Ocultación del Bárbaro",
+      "bearing_ritual_event": "Ritual de la Almohadilla",
+      "begin_charm": "Inicio de hechizo",
+      "begin_smell": "Inicio de olfateo",
+      "benefactor_give_heart_event": "Regalo de corazón",
+      "blood_moon_event": "Luna de Sangre",
+      "bloodthirsty_werewolf_hunt_down_event": "Caza del Hombre Lobo Sanguinario",
+      "bloodthirsty_werewolf_low_life_list_display": "Lista de jugadores con poca vida",
+      "bohemian_sacrifice": "Sacrificio de la Bohemia",
+      "bonesetter_choose": "Elección del Curandero",
+      "bonesetter_heal": "Curación del Curandero",
+      "border_start": "Inicio del borde",
+      "border_stop": "Fin del borde",
+      "charmed": "Jugador hechizado",
+      "charmed_death_event": "Muerte de un hechizado",
+      "charmer_charmed": "Encanto de la Hechicera",
+      "charmer_get_effect": "Efecto recuperado (Hechicera)",
+      "citizen_change_vote": "Cambio de voto (Ciudadano)",
+      "corruption_complete": "Corrupción completada",
+      "counterfeiter_falsify_event": "Falsificación del Falsario",
+      "croupier_choose": "Elección del Crupier",
+      "croupier_event": "Poder del Crupier",
+      "cursed": "Jugador maldito",
+      "cursed_lover_death": "Muerte de la pareja maldita",
+      "cursed_lover_revelation": "Revelación de la pareja maldita",
+      "day": "Día",
+      "designed_lover": "Designación de los enamorados",
+      "devoted_servant_event": "Robo de rol (Sirvienta Devota)",
+      "digging_end": "Fin de la minería",
+      "disloyal_harm": "Perjuicio (Hombre Lobo Desleal)",
+      "don": "Donación",
+      "druid_power": "Poder del Druida",
+      "drunken_werewolf": "Hombre Lobo Borracho",
+      "elder_revive": "Resurrección del Anciano",
+      "enchanted": "Jugador encantado",
+      "enquire": "Investigación del Detective",
+      "event_loot_box": "Caja de Botín",
+      "exposed": "Expuesto",
+      "fallen_angel_kill_target": "El Ángel Caído mata a su objetivo",
+      "final_kill": "Muerte definitiva",
+      "find_all_loot_box": "Todas las cajas de botín encontradas",
+      "fruit_merchant_command": "Comando de la Frutera",
+      "fruit_merchant_death": "Muerte de un jugador seguido (Frutera)",
+      "fruit_merchant_recover": "Recuperación (Frutera)",
+      "give_back_book": "Libro devuelto",
+      "give_book": "Libro pedido",
+      "give_flute": "Flauta entregada",
+      "god_miracle_event": "Milagro Divino",
+      "gravedigger_event": "Poder del Sepulturero",
+      "grim": "Maquillaje",
+      "growl": "Gruñido",
+      "guard_event": "Protección del Guardia",
+      "guard_resurrection": "Resurrección por el Guardia",
+      "guess_event": "Adivinanza",
+      "hunter_shoot_event": "Disparo del Cazador",
+      "idiot_village": "Tonto del pueblo",
+      "illusionist_activate_event": "Activación del Ilusionista",
+      "illusionist_add_player_event": "Jugador añadido (Ilusionista)",
+      "illusionist_get_names_event": "Nombres obtenidos (Ilusionista)",
+      "incomplete_list_event": "Lista con Huecos",
+      "infection": "Infección",
+      "innkeeper_host": "Alojamiento (Posadero)",
+      "innkeeper_kill": "Muerte causada por un huésped (Posadero)",
+      "inquisitor_event": "Poder del Inquisidor",
+      "interpret_event": "Interpretación",
+      "invisible": "Invisibilidad",
+      "invulnerability": "Invulnerabilidad",
+      "kill_event": "Muerte",
+      "librarian_death": "Muerte de la Bibliotecaria",
+      "lone_wolf": "Lobo Solitario",
+      "lover_death": "Muerte de la pareja",
+      "lover_revelation": "Revelación de los enamorados",
+      "mask": "Máscara del Comediante",
+      "mastermind_event": "Poder del Mastermind",
+      "mire_eat_gapple": "Come una manzana dorada (Mira)",
+      "mire_nearby_player": "Jugador cercano (Mira)",
+      "mire_under_three_hearts": "Menos de 3 corazones (Mira)",
+      "model": "Modelo",
+      "mysanthrope_sister": "Hermana Misántropa",
+      "mystical_reveal": "Revelación mística",
+      "necromancer_event": "Poder del Nigromante",
+      "new_display_role": "Nuevo rol mostrado",
+      "new_werewolf": "Nuevo lobo",
+      "night": "Noche",
+      "night_assembly_end_event": "Fin de la Asamblea Nocturna",
+      "not_all_werewolf_event": "Lobos enmascarados",
+      "oracle_see": "Visión del Oráculo",
+      "poacher_recover_fur": "Piel obtenida (Cazador Furtivo)",
+      "priestess_spec": "Consulta de la Sacerdotisa",
+      "protection": "Protección",
+      "putrefaction_event": "Putrefacción",
+      "pvp": "PvP",
+      "pyromane_cover": "Rociado de gasolina (Pirómano)",
+      "pyromane_ignite": "Incendiado (Pirómano)",
+      "random_infection": "Infección aleatoria",
+      "renegade_join_camp": "El Renegado se une a un bando",
+      "renegade_swap": "Intercambio del Renegado",
+      "repartition": "Reparto de roles",
+      "reveal_aura_amount": "Revelación de aura",
+      "reveal_wishes_occultist": "Deseos revelados (Ocultista)",
+      "revive": "Resurrección",
+      "rival_lover": "Asesinato de un enamorado (Rival)",
+      "rival_lover_death": "Muerte del enamorado (Rival)",
+      "romulusremus_mother_death": "Muerte de la madre (Rómulo/Remo)",
+      "ronin_duel": "Duelo del Ronin",
+      "rumors_event": "Rumor",
+      "rumors_write_event": "Escritura de un rumor",
+      "sanctuary_visit": "Visita a un santuario",
+      "scam_event": "Estafa",
+      "scape_goat": "Chivo Expiatorio",
+      "see": "Videncia",
+      "see_vote": "Consulta de los votos (Ciudadano)",
+      "servitor_definitive_master": "Amo definitivo (Sirviente)",
+      "servitor_master_chosen": "Amo elegido (Sirviente)",
+      "shaman": "Poder del Chamán",
+      "sister_death": "Muerte de una Hermana",
+      "sister_role_name": "Rol visto por la Hermana",
+      "sister_see_name": "Nombre visto por la Hermana",
+      "sk_target_death": "Muerte del objetivo (Asesino en Serie)",
+      "sniff": "Olfateo",
+      "spy_choose_event": "Elección del Espía",
+      "spy_result_event": "Resultado del Espía",
+      "steal": "Robo",
+      "story_teller_event": "Poder de la Cuentacuentos",
+      "stud_lover": "Pareja del Seductor",
+      "succubus_resurrection": "Resurrección de la Súcubo",
+      "swap_event": "Intercambio de roles",
+      "tenebrous": "Poder del Lobo Tenebroso",
+      "thug_command": "Comando del Matón",
+      "thug_recover_golden_apple": "Manzana dorada obtenida (Matón)",
+      "thug_reveal_event": "Revelación del Matón",
+      "track": "Rastreo",
+      "troll": "Troll",
+      "troll_lover": "Enamorados troll",
+      "trouble": "Alboroto",
+      "trouble_maker_death": "Muerte del Alborotador",
+      "trouple_event": "Trío Amoroso",
+      "twin_list": "Lista de los Gemelos",
+      "twin_reveal": "Revelación de los Gemelos",
+      "twin_role": "Rol de los Gemelos",
+      "urn_vote_cast": "Voto en la urna",
+      "urn_vote_result": "Resultado del voto en urna",
+      "villager_kit": "Equipo del Aldeano",
+      "voodoo_create_doll_event": "Muñeco vudú creado",
+      "vote": "Voto",
+      "vote_result": "Resultado del voto",
+      "werewolf_howler": "Aullido",
+      "werewolf_list": "Lista de los lobos",
+      "werewolf_message": "Mensaje de los lobos",
+      "wild_child_transformation": "Transformación del Niño Salvaje",
+      "will_o_the_wisp_incendiary_madness": "Locura incendiaria (Fuego Fatuo)",
+      "will_o_the_wisp_recover_role": "Rol descubierto (Fuego Fatuo)",
+      "will_o_the_wisp_teleport": "Teletransporte (Fuego Fatuo)",
+      "win": "Victoria",
+      "wish_change": "Cambio de deseo",
+      "witch_curse": "Maldición de la Bruja",
+      "witch_revive": "Resurrección por la Bruja",
+      "wolf_dog_choose_wolf": "El Perro Lobo elige a los lobos",
+      "wolf_fleas_event": "Pulgas de Lobo",
+      "elections.mayor_death": "Muerte del Alcalde",
+      "elections.mayor_extra_golden_apple": "Manzana dorada extra (Alcalde)",
+      "elections.mayor_golden_apple": "Manzana dorada del Alcalde",
+      "elections.mayor_resurrection": "Resurrección del Alcalde",
+      "elections.mayor_selection": "Elección del Alcalde",
+      "elections.mayor_vote": "Voto al Alcalde",
+      "innkeeper.client_death": "Muerte de un huésped (Posadero)",
+      "innkeeper.meet": "Encuentro (Posadero)",
+      "innkeeper.speed": "Velocidad (Posadero)",
+      "track.astronomer": "Rastreo (Astrónomo)",
+      "random_events.vaccination": "Vacunación aleatoria",
+      "silencer_muzzle": "Jugador silenciado"
+    }
+  }
+}

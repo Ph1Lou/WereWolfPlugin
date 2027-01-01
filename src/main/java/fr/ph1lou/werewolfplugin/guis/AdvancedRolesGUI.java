@@ -51,8 +51,8 @@ public class AdvancedRolesGUI implements InventoryProvider {
                         (register.configurations().length
                                 + register.timers().length +
                                 register.configValues().length + 1) * 2, true), 9)
-                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(register.key()))))
+                .title(VersionUtils.getVersionUtils().limitInventoryTitle(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(register.key())))))
                 .closeable(true)
                 .build();
     }

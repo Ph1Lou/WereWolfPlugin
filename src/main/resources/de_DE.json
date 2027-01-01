@@ -1,0 +1,2983 @@
+{
+  "werewolf": {
+    "name": "WereWolfPlugin",
+    "description_plugin": "Basis-Plugin",
+    "tellable_story": {
+      "analyst_observe": "beobachtet oder analysiert einen Spieler",
+      "analyst_details": "gründliche Analyse eines Spielers",
+      "regeneration": "regeneriert seinen Schützling",
+      "benefactor_give_heart": "gibt einem Spieler ein Herz",
+      "devoted_servant": "stiehlt die Rolle eines toten Spielers",
+      "disloyal_harm": "schadet Spielern",
+      "use_mask": "setzt eine Maske auf",
+      "begin_sniff": "beginnt, an einem Spieler zu schnüffeln",
+      "fruit_merchant_command": "nutzt die Kraft der Obsthändlerin",
+      "counterfeiter_falsify": "fälscht die Rolle eines Spielers in der Todesnachricht",
+      "guard_resurrection": "erweckt einen Spieler",
+      "inquisitor": "ermittelt gegen einen Spieler",
+      "bonesetter_choose": "gibt einem Spieler seine Heilung",
+      "mastermind": "nutzt die Kraft des Masterminds",
+      "illusionist_add": "setzt einen Spieler auf die Werwolfliste",
+      "librarian_request": "bittet die Bibliothekarin um Informationen",
+      "necromancer_resurrection": "erweckt einen Spieler",
+      "priestess": "späht einen Spieler aus",
+      "scam": "betrügt einen Spieler",
+      "infection": "infiziert einen Spieler",
+      "bloodthirsty_hunt": "jagt einen Spieler",
+      "shaman": "spricht mit einem toten Spieler",
+      "tenebrous_blind": "blendet Spieler",
+      "sister_see_role": "erfährt die Rolle des Mörders ihrer Schwester",
+      "sister_see_name": "erfährt den Namen des Mörders ihrer Schwester",
+      "begin_charm": "beginnt, einen Spieler zu betören",
+      "charm": "betört einen Spieler",
+      "voodoo_doll": "erschafft eine Voodoo-Puppe eines Spielers",
+      "trouble_maker": "teleportiert einen oder mehrere Spieler",
+      "witch_resurrection": "erweckt einen Spieler",
+      "witch_curse": "verflucht einen Spieler",
+      "will_o_the_wisp_incendiary": "löst den Feuerwahn aus",
+      "will_o_the_wisp_teleport": "nutzt seine Teleportation",
+      "spy_info": "sammelt Informationen über einen Spieler",
+      "guess": "errät die Rolle eines Spielers",
+      "player_kill": "der Spieler tötet einen anderen Spieler",
+      "player_resurrection": "der Spieler steht wieder auf",
+      "silencer_muzzle": "bringt einen Spieler zum Schweigen",
+      "avocat_defend": "verteidigt einen Spieler",
+      "bohemian_sacrifice": "erhält Informationen über einen Spieler",
+      "mesquin_rig_urn": "manipuliert eine Urne"
+    },
+    "lovers": {
+      "lover": {
+        "polygamy": "Für so viele Paare gibt es zu wenige Spieler: Polygamie ist aktiviert",
+        "display": "Liebespaar",
+        "color": "§d",
+        "random": " Zufällig",
+        "description": "§6WEREWOLF §7➽§d Du verliebst dich unsterblich in §b&player&§d.\n§dStirbt dein Partner, nimmst du dir aus Verzweiflung das Leben.\n§dDu kannst deinem Partner Leben schicken mit §b/ww donate §d[% des Lebens] [optional: Spieler, der es erhält]",
+        "not_in_pairs": "Du bist in keinem Paar",
+        "lover_death": "§d&player& folgt dem geliebten Partner aus Liebe ins Grab",
+        "not_enough_players": "es gibt nicht genug Personen, um ein Paar zu bilden",
+        "not_lover": "Du kannst Herzen nur mit deinem Partner teilen",
+        "received": "Du erhältst §b&number&§f % des Lebens von §b&player&§f",
+        "disconnected": "Dein Partner ist nicht verbunden",
+        "complete": "Du hast gerade §b&number&§f % deines Lebens an §b&player&§f geschickt",
+        "100": "Du kannst nicht 100 % oder mehr deines Lebens schicken",
+        "command": "donate",
+        "too_many_heart": "§b&player&§f hat zu viel Leben"
+      },
+      "cursed_lover": {
+        "display": "Verfluchtes Liebespaar",
+        "color": "§0",
+        "description": "§6WEREWOLF §7➽§c Eine zerstörerische Verbindung besteht zwischen dir und §6&player&§c. Ihr könnt nicht gemeinsam gewinnen, auch nicht im selben Lager.\n §cSolange ihr beide lebt, habt ihr ein zusätzliches Herz und NoFall.",
+        "death_cursed_lover": "Dein verfluchter Partner ist tot, du verlierst alle Vorteile",
+        "not_enough_players": "Es gibt nicht genug Spieler für ein verfluchtes Liebespaar",
+        "configurations": {
+          "health_bonus": "Zusätzliches Leben des Paares (§b&number&§f)",
+          "health_penalty": "Lebensverlust beim Tod des Partners (§b&number&§f)"
+        }
+      },
+      "amnesiac_lover": {
+        "display": "Amnesisches Liebespaar",
+        "color": "§5",
+        "not_enough_players": "Es gibt nicht genug Spieler für ein amnesisches Liebespaar",
+        "configurations": {
+          "distance": "Reichweite des amnesischen Liebespaars §b&number&§f"
+        }
+      },
+      "fake_lover": {
+        "display": "Liebespaar",
+        "color": "§7"
+      }
+    },
+    "roles": {
+      "innkeeper": {
+        "display": "Gastwirt",
+        "available": "Deine Kraft ist wieder verfügbar",
+        "description": "Am Tag kannst du einen Spieler per Rechtsklick beherbergen.\nAm nächsten Tag erfährst du mit einem weiteren Rechtsklick, wie vielen Spielern er nachts begegnet ist, und den Namen eines davon.\nTötet ein Gast jemanden, erfährst du es, aber alle Gäste werden hinausgeworfen.\nStirbt ein Gast, erhältst du die Rolle des Mörders, und das Zimmer wird geschlossen.",
+        "available_room": "Du hast &number& freie(s) Zimmer",
+        "dead": "Einer deiner Gäste ist gestorben, sein Mörder hat die Rolle &role&",
+        "kill": "Einer deiner Gäste hat getötet, alle Gäste werden hinausgeworfen",
+        "seen_players": "Dieser Gast (&player1&) ist &number& Person(en) begegnet, darunter &player&",
+        "no_seen_players": "Dieser Spieler ist letzte Nacht niemandem begegnet",
+        "already_seen": "Du hast die Information dieses Gastes bereits erhalten",
+        "add_client": "Du wirst §b&player&§f beherbergen",
+        "no_more_room": "Du hast kein freies Zimmer, du kannst diesen Spieler nicht beherbergen",
+        "list": "§bAktuelle Gäste§6: &list&\n §bFrühere Gäste§f: &list2&\n",
+        "already": "Du beherbergst diesen Spieler bereits",
+        "configurations": {
+          "detection_radius": "Erkennungsradius für Begegnungen §b&number&§f"
+        }
+      },
+      "mire": {
+        "display": "Mire",
+        "description": "Isst du einen goldenen Apfel, erfährst du, welcher Spieler am wenigsten Leben hat (in % seines Maximums).\nDu wirst informiert, wenn ein naher Spieler (weniger als &number& Blöcke) unter 3 ♥ fällt.",
+        "effect": "1 ♥ Absorption, wenn du unter 3 ♥ fällst",
+        "min_health": "Der Spieler &player& hat prozentual am wenigsten Leben",
+        "all_full": "Alle Spieler haben volles Leben, oder es ist niemand in der Nähe (§b&number&§f Blöcke)",
+        "warning_death": "Ein Spieler weniger als &number& Blöcke entfernt ist dem Tod nahe!",
+        "configurations": {
+          "distance": "Reichweite der Mire §b&number&§f"
+        }
+      },
+      "serial_killer": {
+        "display": "Serienmörder",
+        "items": "Bücher mit Schärfe III, Schutz III und Stärke (Bogen) III",
+        "effect": "Stärke bis zur ersten Tötung",
+        "hearts": "Zusätzliche(s) Herz(en): §b&heart&§f\n",
+        "power": "Für jeden getöteten Spieler erhältst du ein dauerhaftes Herz und einen goldenen Apfel.",
+        "configurations": {
+          "health_per_kill": "Leben pro Tötung (§b&number&§f)",
+          "golden_apples": "Goldene Äpfel pro Tötung (§b&number&§f)"
+        }
+      },
+      "amnesiac_werewolf": {
+        "display": "Amnesischer Werwolf",
+        "description": "Du gewinnst mit den §cWerwölfen§f. Nachts hast du §bStärke I§f (ihr Prozentsatz hängt von deiner §bEhre§f ab).\nDu erscheinst erst zu einem zufälligen Zeitpunkt zwischen §b&number&§f und §b&number1&§f Minuten in der Werwolfliste. Deine eigene Liste enthält zuerst nur deinen Namen; jeder Werwolf, dem du auf weniger als §b&number2&§f Blöcke nahe kommst, kommt hinzu.\nTötest du einen Spieler, erhältst du 1 Minute lang §bSchnelligkeit I§f und §b2❤ Absorption§f.",
+        "power": "Du bist ein verborgener Werwolf: Du erscheinst erst nach &number&-&number1& min in der Liste, und deine Liste der Werwölfe füllt sich durch Nähe (&number2& Blöcke).",
+        "configurations": {
+          "proximity_range": "Nähe-Entfernung (§b&number&§f Blöcke)"
+        },
+        "timers": {
+          "reveal_min": "Früheste Enthüllung (§b&timer&§f)",
+          "reveal_max": "Späteste Enthüllung (§b&timer&§f)"
+        }
+      },
+      "werewolf": {
+        "display": "Werwolf",
+        "go_to_the_werewolf_camp": "Du gehörst jetzt zu den §4Werwölfen §b/ww ww§f",
+        "new_werewolf": "Ein neuer Spieler ist dem Rudel beigetreten §b/ww ww§f",
+        "see_others": "Du kennst jetzt die Werwölfe §b/ww ww§f",
+        "not_werewolf": "Du bist kein Werwolf",
+        "list_not_revealed": "Die Werwolfliste wurde noch nicht enthüllt",
+        "werewolf_list": "Werwolfliste: §b&list&§f",
+        "command": "ww"
+      },
+      "grimy_werewolf": {
+        "display": "Schmink-Werwolf",
+        "description": "Der erste Spieler, den du tötest, erscheint bei seinem Tod als zufälliger lebender Werwolf. Hast du jemanden geschminkt, erscheinst du bei deinem Tod mit dessen Rolle, sonst als Schmink-Werwolf.",
+        "perform": "Der Spieler §b&player&§f hatte die Rolle §b&role&§f. Dank deiner Kraft erscheint er als Werwolf",
+        "actualize": "Ein Schmink-Werwolf ist gestorben. Er hatte den Tod eines Spielers mit der Rolle §b&role&§f verschleiert",
+        "command": "grime",
+        "grime_message": "§b&player&§f ist durch deine Hand gestorben. Um die Rolle zu verschleiern, §6klicke hier §r(du hast §b7 s§r)",
+        "player_cannot_be_grimed": "Dieser Spieler kann nicht (mehr) geschminkt werden"
+      },
+      "wild_child": {
+        "display": "Wildes Kind",
+        "model_none": "§cKeines§f, wähle ein Vorbild mit §b/ww choisir§f",
+        "description": "Zu Beginn der Partie wählst du mit §b/ww choisir§f [Player] ein Vorbild. Solange es lebt, gewinnst du mit dem Dorf. Stirbt es, verwandelst du dich und gewinnst mit den Werwölfen. Danach hängt dein Vorteil von der Ehre deines Vorbilds ab: War sie >0, kennst du die Entfernung jedes Heulens; war sie ≤0, die Zahl der Werwölfe um den Heulenden.",
+        "design_model": "Du musst ein Vorbild wählen mit §b/ww choisir§f. Du hast §b&timer&§f",
+        "reveal_model": "Dein Vorbild ist §b&player&§f",
+        "model_death": "§cTot§f",
+        "model": "§bVorbild§f: &player&\n",
+        "command": "choisir",
+        "model_end": " Vorbild: &player&",
+        "howl_distance": "Ein Heulen ertönt §b&number&§f Blöcke von dir entfernt",
+        "howl_count": "Das Heulen kommt von einem Wolf, um den §b&number&§f Werwolf/Werwölfe sind",
+        "timers": {
+          "model_duration": "Zeit zur Wahl eines Vorbilds (§b&timer&§f)"
+        }
+      },
+      "sister": {
+        "display": "Schwester",
+        "effect": "Resistenz bei weniger als §b&number&§f Blöcken zu einer Schwester.",
+        "description": "Stirbt eine Schwester, kannst du den Namen oder die Rolle ihres Mörders erfahren.",
+        "choice": "Klicke, um zu erfahren: ",
+        "name": "§bden Namen§f",
+        "role": "§bdie Rolle§f",
+        "or": " oder ",
+        "see_role": "Die Rolle ansehen",
+        "see_name": "Den Namen ansehen",
+        "already": "Du hast die Information bereits erhalten",
+        "command_name": "commandseenamesister",
+        "command_role": "commandseerolesister",
+        "end_message": "des Mörders von §b&player&§f",
+        "reveal_killer_name": "Deine Schwester wurde von §b&player&§f getötet",
+        "reveal_killer_role": "Der Mörder deiner Schwester hat die Rolle §b&role&§f",
+        "sisters_list": "Liste deiner Schwestern: §b&list&§f\n",
+        "sisters": "Schwestern: §b&list&§f",
+        "configurations": {
+          "distance": "Reichweite der Schwestern §b&number&§f"
+        }
+      },
+      "wolf_dog": {
+        "display": "Wolfshund",
+        "command": "change",
+        "description": "§aDorfbewohner§fgestalt: Die Werwölfe sehen dich in ihrer Liste, aber du kennst sie nicht. Vorsicht, Informationsrollen sehen dich als Werwolf. Du hast keinen Zugang zum Werwolf-Chat. Nachts hast du Stärke.",
+        "transform": "Du kannst mit §b/ww change§f deine Wolfsgestalt annehmen (unumkehrbar), du hast §b&timer&§f",
+        "time_over": "Du kannst deine Gestalt nicht mehr wählen. Du bleibst Dorfbewohner",
+        "perform": "Du hast die Werwolfgestalt gewählt",
+        "aura": "Wolfshund. Dorfbewohnergestalt: §cdunkle§f Aura, Wolfsgestalt: §aleuchtende§f Aura",
+        "description_2": "§cWerwolf§fgestalt: Die Werwölfe sehen dich nicht in ihrer Liste, aber du kennst sie. Informationsrollen sehen dich als Dorfbewohner. Nachts hast du keine Stärke."
+      },
+      "stud": {
+        "display": "Herzensbrecher",
+        "description": "Stirbst du zum ersten Mal, stehst du als Liebespaar mit deinem Mörder wieder auf"
+      },
+      "witch": {
+        "display": "Hexe",
+        "description": "Stirbt ein nicht infizierter Spieler, kannst du binnen §b5 Sekunden§f einen deiner zwei Tränke nutzen. §6Lebenstrank§f: erweckt den Toten. §6Todestrank§f: Solange du lebst, erhält der Mörder aus jedem goldenen Apfel §c1♥§f weniger Absorption. Du erfährst nur, wer gestorben ist, wenn es im Umkreis von §b80 Blöcken§f geschah.",
+        "power": "Lebenstrank: &life&. Todestrank: &death&.",
+        "potion_available": "§averfügbar§f",
+        "potion_used": "§cbenutzt§f",
+        "potion_already_used": "Du hast diesen Trank §cbereits§f benutzt.",
+        "himself": "Du §akannst§f dich selbst erwecken",
+        "not_himself": "Du kannst dich §cnicht§f selbst erwecken",
+        "death_message": "§b&player&§f ist tot. Du hast §b5 s§f, um einen Trank zu benutzen:",
+        "death_message_unknown": "Ein Spieler ist weit von dir gestorben. Du hast §b5 s§f, um einen Trank zu benutzen:",
+        "life_potion": " §a§l[Lebenstrank]§r ",
+        "death_potion": " §c§l[Todestrank]§r ",
+        "resuscitation_perform": "Du hast §b&player&§f erweckt",
+        "curse_perform": "Du hast §b&player&§f verflucht. Solange du lebst, gibt jeder goldene Apfel dort §c1♥§f weniger Absorption.",
+        "curse_target_notify": "Die §6Hexe§f hat ihren §cTodestrank§f gegen dich benutzt! Solange sie lebt, erhältst du aus jedem goldenen Apfel §c1♥§f weniger Absorption.",
+        "no_killer": "Für §b&player&§f wurde kein Mörder gefunden. Der Todestrank kann nicht benutzt werden.",
+        "too_late": "Du warst §czu langsam§f, die §b5 Sekunden§f sind vorbei.",
+        "command_life": "save_witch",
+        "command_death": "curse_witch",
+        "configurations": {
+          "auto_rez_witch": "Die Hexe kann sich selbst erwecken"
+        },
+        "powers": {
+          "life": "Lebenstrank",
+          "death": "Todestrank"
+        }
+      },
+      "little_girl": {
+        "display": "Kleines Mädchen",
+        "item": "3 TNT",
+        "effect": "Legst du nachts deine Rüstung ab, wirst du unsichtbar.",
+        "description": "Bist du unsichtbar, hinterlässt du blaue Partikel, die hinterhältige Werwölfe sehen. Im Gegenzug findest du sie durch ihre roten Partikel. Du siehst auch den Werwolf-Chat und hörst ihr §cHeulen§f",
+        "remove_armor": "Es ist Nacht, lege deine Rüstung ab, um unsichtbar zu werden",
+        "visible": "Du bist jetzt sichtbar",
+        "remove_armor_perform": "Du bist jetzt unsichtbar. Lege deine Rüstung an, um wieder sichtbar zu sein",
+        "soon_to_be_day": "In §b30§f Sekunden wird es Tag",
+        "ability_disabled": "Deine Kraft wurde deaktiviert, du wirst wieder sichtbar"
+      },
+      "troublemaker": {
+        "display": "Unruhestifter",
+        "description": "Du gewinnst mit dem Dorf oder allein (entschieden bei der Bekanntgabe der Rollen). Einmal pro Partie, vor der Enthüllung der Werwolfliste, kannst du mit §b/ww switch§f [Player1] [Player2] die Rollen von 2 Spielern vertauschen. Einmal pro Partie kannst du mit §b/ww tpall§f alle anderen zerstreuen; sonst geschieht es bei deinem Tod.",
+        "chat": "Du kannst Nachrichten in den Werwolf-Chat schreiben, aber seinen Inhalt nicht sehen",
+        "power_solo": "§cSolomodus§f: Du kennst die 2 vertauschten Rollen, kannst mit §b/ww tp§f [Player] einen Spieler teleportieren (einmal) und erhältst §b+1 Schärfe§f auf deinem Schwert.",
+        "solo": "Deine Siegbedingung wurde gezogen: Du bist §cEinzelgänger§f, du musst allein gewinnen!",
+        "village": "Deine Siegbedingung wurde gezogen: Du gewinnst mit dem §aDorf§f.",
+        "already_used": "Du hast diese Kraft bereits benutzt.",
+        "too_late": "Die Werwolfliste wurde enthüllt: Du kannst keine Rollen mehr vertauschen.",
+        "not_solo": "Diese Kraft gibt es nur im Solomodus.",
+        "switch_perform": "Du hast die Rollen von §b&player1&§f und §b&player2&§f vertauscht.",
+        "switch_concerned": "Deine Rolle wurde heimlich vertauscht...",
+        "switch_reveal": "Die vertauschten Rollen sind §b&role1&§f und §b&role2&§f.",
+        "tpall_perform": "Du hast alle anderen Spieler auf der Karte zerstreut.",
+        "troublemaker_perform": "Du hast §b&player&§f teleportiert",
+        "troublemaker_death": "Ein Unruhestifter ist gestorben, alle Spieler werden zufällig teleportiert",
+        "get_switch": "Ein Unruhestifter hat dich teleportiert",
+        "command": "switch",
+        "command_tp": "tp",
+        "command_tpall": "tpall",
+        "powers": {
+          "switch": "Rollentausch",
+          "tpall": "Zerstreuung",
+          "tp": "Teleportation"
+        }
+      },
+      "citizen": {
+        "display": "Bürger",
+        "description": "Du gewinnst mit dem Dorf. Urnenabstimmung: Mit §b/ww annuler§f kannst du die Stimmen eines Wahlbüros annullieren (1x pro Abstimmung, nahe einer Urne). Am Ende erhältst du, falls du abgestimmt hast, die Zahl der nicht leeren Stimmen und die Liste der Spieler, gegen die gestimmt wurde. Offene Abstimmung: §b&number&§f Mal pro Partie siehst du 30 s vor dem Ergebnis alle Stimmen. Mit §b/ww detourner§f [Player] kannst du die Abstimmung umlenken (1x pro Partie, 30 s vor dem Ergebnis).",
+        "description_extra": "Ist die Zusammenstellung verborgen, erhältst du jeden Morgen eine Liste von 3 Rollen: 1 in der Partie und 2 nicht.\nIst das Ereignis Gerüchte aktiv, siehst du den Verfasser jedes Gerüchts.",
+        "see_vote_message": "Du kannst die Stimmen noch §b&number&§f Mal ansehen. ",
+        "click": "§bKlicke hier ",
+        "see": "Die §bStimmen§f ansehen",
+        "time_left": ", du hast §b&timer&§f",
+        "count_votes": "Auszählung der Stimmen ",
+        "see_vote": "§b&voter&§f hat für §b&player&§f gestimmt",
+        "command_1": "depouiller_citizen",
+        "detourner_command": "detourner",
+        "annuler_command": "annuler",
+        "redirect_window": "Du kannst die Abstimmung umlenken mit §b/ww detourner§f [Player]",
+        "redirect_set": "Die Abstimmung wird beim Ergebnis auf §b&player&§f umgelenkt",
+        "redirect_perform": "Die Abstimmung wurde auf §b&player&§f umgelenkt",
+        "redirect_not_now": "Du kannst die Abstimmung nur in den 30 Sekunden vor dem Ergebnis umlenken",
+        "urn_info": "Wahlbüro — Nicht leere Stimmen: §b&number&§f. Stimmen gegen: §b&list&§f",
+        "urn_no_target": "Keine",
+        "urn_not_active": "Es läuft keine Urnenabstimmung",
+        "urn_already_canceled": "Du hast die Stimmen dieser Abstimmung bereits annulliert",
+        "urn_not_near": "Du musst nahe einem Wahlbüro sein",
+        "urn_cancel_perform": "Die Stimmen des Wahlbüros wurden annulliert",
+        "hide_composition": "Von diesen 3 Rollen ist nur eine in der Partie: &role1&, &role2&, &role3&",
+        "rumor": "Der Spieler §b&player&§f hat das Gerücht &message& geschrieben",
+        "configurations": {
+          "vote_see_number": "Anzahl der Stimmeinsichten §b&number&§f",
+          "office_proximity": "Nähe zum Wahlbüro (§b&number&§f Blöcke)",
+          "citizen_every_other_day": "Bürger jeden zweiten Tag"
+        },
+        "powers": {
+          "redirect": "Umlenkung",
+          "see_vote": "Auszählung der Stimmen"
+        },
+        "timers": {
+          "redirect_window": "Zeit zum Umlenken (§b&timer&§f)"
+        }
+      },
+      "angel": {
+        "display": "Engel",
+        "angel_choice": "Du kannst entscheiden, was du wirst: ",
+        "angle_choice_click": "Du hast §b&form&§f gewählt. Du erhältst dein Ziel oder deinen Schützling in §b&timer&§f",
+        "or": " oder ",
+        "target": "Ziel: §b&player&§f\n",
+        "time": ", du hast §b&timer&§f (klicke zum Wählen)",
+        "fallen_choice": "Wählst du §bgefallener Engel§f,\n hast du 12 Herzen und erhältst ein zufälliges Ziel.\n Tötest du es, hast du bis zum Ende der Partie 15 Herzen.",
+        "guardian_choice": "Wählst du §bSchutzengel§f,\n hast du 15 Herzen und musst einen zufälligen Schützling beschützen und mit ihm gewinnen.\n Stirbt er, fällst du auf 12 Herzen und musst mit dem Dorf gewinnen.",
+        "guardian_choice_patch": "Wählst du §bSchutzengel§f,\n hast du 15 Herzen und musst einen zufälligen Schützling beschützen und mit ihm gewinnen.\n Stirbt er, fällst du auf 12 Herzen und musst allein gewinnen.",
+        "angel_choice_perform": "Du hast §b&form&§f gewählt",
+        "command_1": "guardian",
+        "command_2": "fallen",
+        "choice": "hat &form& gewählt",
+        "choice_form": "Gewählter Engel: §b&form&§f",
+        "timers": {
+          "angel_duration": "Zeit für die Wahl des Engels (§b&timer&§f)"
+        },
+        "configurations": {
+          "sweet_angel": "Der Schutzengel gewinnt nach dem Tod seines Schützlings mit dem Dorf"
+        },
+        "aura": "Der §aEngel§f behält IMMER eine leuchtende Aura"
+      },
+      "fallen_angel": {
+        "display": "Gefallener Engel",
+        "wait": "Du erfährst dein Ziel in §b&timer&§f",
+        "power": "12 Herzen, 15, wenn du dein Ziel tötest.",
+        "deadly_target": "Du hast dein Ziel getötet, du erhältst 3 zusätzliche Herzen",
+        "deadly_target_by_other": "Dein Ziel wurde von einem anderen Spieler getötet, du kannst deine zusätzlichen Herzen nicht mehr bekommen",
+        "reveal_target": "Dein Ziel ist §b&player&§f",
+        "new_target": "Dein Ziel ist jetzt §b&player&§f"
+      },
+      "guardian_angel": {
+        "display": "Schutzengel",
+        "protege": "Schützling: §b&player&§f\n",
+        "wait": "Du erfährst deinen Schützling in §b&player&§f",
+        "effect": "15 Herzen, dann 12 und dauerhafte Schwäche I, wenn dein Schützling stirbt",
+        "show_command": "Einmal pro Partie, wenn dein Schützling unter 4 Herzen fällt, kannst du ihm 1 Minute Regeneration I geben mit §b/ww regen§f",
+        "description": "Du musst einen zufälligen Schützling beschützen und mit ihm gewinnen. Stirbt er, §lgewinnst du mit dem Dorf.",
+        "description_patch": "Du musst einen zufälligen Schützling beschützen und mit ihm gewinnen. Stirbt er, §lmusst du allein gewinnen.",
+        "protege_death": "Dein Schützling ist tot, du verlierst 3 Herzen und musst jetzt mit dem Dorf gewinnen",
+        "protege_death_patch": "Dein Schützling wurde getötet. Du verlierst 3 Herzen und musst jetzt allein gewinnen",
+        "reveal_protege": "Dein Schützling ist §b&player&§f",
+        "get_regeneration": "Du erhältst 1 Minute Regeneration von deinem Schutzengel",
+        "no_protege": "Du hast noch keinen Schützling",
+        "disconnected_protege": "Dein Schützling ist nicht verbunden",
+        "command": "regen",
+        "perform": "Dein Schützling erhält Regeneration, du kannst diese Kraft noch §b&number&§f Mal nutzen",
+        "new_protege": "Dein Schützling ist jetzt §b&player&§f",
+        "protege_healthy": "Dein Schützling hat noch mindestens 4 Herzen"
+      },
+      "mystical_werewolf": {
+        "display": "Mystischer Werwolf",
+        "no_message": "Der mystische Werwolf kann nicht im Werwolf-Chat schreiben",
+        "description": "Bei jedem Tod eines Werwolfs erfährst du Rolle und Namen eines Spielers, der nicht zu deinem Lager gehört.",
+        "werewolf_death": "Ein Werwolf ist gerade gestorben, du erfährst, dass §b&player&§f die Rolle §b&role&§f hat",
+        "ability_disabled": "Deine Kraft wurde deaktiviert, du erhältst keine Information"
+      },
+      "rival": {
+        "display": "Rivale",
+        "description": "Du musst mindestens einen der zwei Liebenden töten. Gelingt es dir, wähle mit §b/ww bonus <1-4>§f einen dauerhaften Vorteil (1: 25 goldene Äpfel, 2: Schnelligkeit II, 3: Stärke I, 4: Regeneration I). Der überlebende Liebende gewinnt weiterhin mit seinem Amor.\nSterben die Liebenden ohne dein Zutun, verlierst du §c&number&❤ dauerhaft§f, erhältst aber §b&number1&❤ alle &timer&§f zurück.\nEin Kompass zeigt dir Amor (falls vorhanden) und nach dem Erraten des Paares die Liebenden.",
+        "power": "Töte einen Liebenden → Vorteil. Sonst −5❤ (1❤/5 min zurück). Befehle: analyser (3 Spieler/15 min), deviner (das Paar/30 min), isoler (sperrt 3 min die Lebensgaben eines Liebenden), bonus.",
+        "commands": "§b/ww analyser [P1] [P2] [P3]§f (15 min) — §b/ww deviner [P1] [P2]§f (30 min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
+        "lover": "Die dir zugeordneten Liebenden haben die Rollen §b&role1&§f und §b&role2&§f.",
+        "error": "Für deine Rolle (Rivale) wurde kein Liebespaar gefunden",
+        "analyser_command": "analyser",
+        "deviner_command": "deviner",
+        "isoler_command": "isoler",
+        "bonus_command": "bonus",
+        "no_couple": "Dir ist kein Paar zugeordnet.",
+        "cooldown": "Du musst §b&number&§f Minute(n) warten, bevor du diesen Befehl wieder nutzt.",
+        "analyse_result": "Von den 3 analysierten Spielern gehören §b&number&§f zum Paar.",
+        "already_guessed": "Du hast das Paar bereits erraten.",
+        "deviner_success": "Du hast das Paar erraten! Du erleidest durch jeden Liebenden §b30 % weniger Schaden§f, und dein Kompass zeigt jetzt auf sie.",
+        "deviner_fail": "Falsche Antwort. Versuche es später noch einmal.",
+        "isolate_need_guess": "Du musst zuerst das Paar erraten mit §b/ww deviner§f.",
+        "isolate_no_target": "Kein Liebender im Umkreis von §b15 Blöcken§f.",
+        "isolate_perform": "Du isolierst §b&player&§f: §b3 Minuten§f lang kein Senden oder Empfangen von Leben.",
+        "bonus_need_kill": "Du musst zuerst einen Liebenden töten, um einen Vorteil zu wählen.",
+        "bonus_already": "Du hast deinen Vorteil bereits gewählt.",
+        "bonus_invalid": "Ungültige Wahl. Nimm eine Zahl von 1 bis 4.",
+        "bonus_perform": "Du hast den Vorteil §b&number&§f gewählt.",
+        "kill_success": "Du hast einen Liebenden getötet! Wähle deinen Vorteil mit §b/ww bonus <1-4>§f (1: 25 goldene Äpfel, 2: Schnelligkeit II, 3: Stärke I, 4: Regeneration I).",
+        "survivor_cupid": "Der Rivale hat deinen Partner getötet. Dein Paar ist zerbrochen, aber du gewinnst weiterhin mit deinem Amor.",
+        "survivor_alone": "Der Rivale hat deinen Partner getötet. Dein Paar ist zerbrochen, du gewinnst jetzt mit deinem Lager.",
+        "penalty": "Das Paar ist ohne dich gestorben: Du verlierst §c5❤ dauerhaft§f, erhältst aber §b1❤ alle 5 Minuten§f zurück.",
+        "lover_arrow": "Liebender",
+        "configurations": {
+          "isolate_range": "Reichweite der Isolierung (§b&number&§f Blöcke)",
+          "damage_reduction": "Weniger Schaden durch Liebende (§b&number&§f%)",
+          "penalty_health": "Lebensverlust (§b&number&§f)",
+          "isolate_max_use": "Höchstzahl der Isolierungen (§b&number&§f)",
+          "regen_health": "Zurückgewonnenes Leben (§b&number&§f)",
+          "regen_count": "Anzahl der Regenerationen (§b&number&§f)",
+          "kill_golden_apples": "Goldene Äpfel des Vorteils (§b&number&§f)",
+          "speed_amplifier": "Verstärker der Schnelligkeit (§b&number&§f)"
+        },
+        "timers": {
+          "analyse_cooldown": "Wartezeit von analyser (§b&timer&§f)",
+          "deviner_cooldown": "Wartezeit von deviner (§b&timer&§f)",
+          "isolate_duration": "Dauer der Isolierung (§b&timer&§f)",
+          "regen_interval": "Regenerationsabstand (§b&timer&§f)"
+        },
+        "isolate_both": "Beide Liebenden sind in Reichweite! Der nächste (§b&player&§f) wurde gewählt.",
+        "isolate_no_use": "Du kannst deine Isolierung nicht mehr einsetzen.",
+        "isolate_targeted": "Ein Rivale hat es auf dich abgesehen! Du kannst gerade kein Leben geben.",
+        "isolate_deceptive": "Dein Partner scheint nicht so viel Leben zu brauchen."
+      },
+      "fox": {
+        "display": "Fuchs",
+        "effect": "Schnelligkeit 0,5 bei Nacht",
+        "description": "Nachts hast du Schnelligkeit 0,5. Du kannst in der Partie an 3 Spielern schnüffeln (nur nachts, einmal pro Nacht) mit §b/ww smell§f [Player]. Du musst §b&timer&§f lang weniger als §b&number&§f Blöcke vom Ziel entfernt bleiben. Nach §b&number1&§f beschnüffelten Spieler(n) erfährst du, wie viele Werwölfe darunter sind.",
+        "smell_message": "Du kannst an einem Spieler schnüffeln mit §b/ww smell§f. Schnüffelst du bereits an jemandem, wird er durch das neue Ziel ersetzt, und der Fortschritt beginnt bei 0. Noch §b&number&§f Mal möglich",
+        "smell_beginning": "Du beginnst, an §b&player&§f zu schnüffeln",
+        "smell_perform": "Du hast an §b&player&§f geschnüffelt.",
+        "result": "Unter den beschnüffelten Spielern sind §b&number&§f Werwölfe",
+        "not_werewolf": "&player& §2gehört nicht zu den Werwölfen",
+        "warn": "Er erfährt in 5 Minuten, dass du an ihm geschnüffelt hast",
+        "werewolf": "&player&§4 gehört zu den Werwölfen.§f In 5 Minuten erfährt der Spieler, dass du geschnüffelt hast",
+        "not_enough_near": "Du bist nicht nah genug an dem Spieler, an dem du schnüffelst",
+        "progress": "Fortschritt des Schnüffelns §b&progress&§f%",
+        "smell": "Ein §bFuchs§f hat vor 5 Minuten an dir geschnüffelt",
+        "command": "smell",
+        "timers": {
+          "fox_smell_duration": "Schnüffeldauer des Fuchses (§b&timer&§f)"
+        },
+        "configurations": {
+          "fox_smell_number": "Anzahl der Schnüffler des Fuchses §b&number&§f",
+          "distance": "Reichweite des Fuchses §b&number&§f"
+        },
+        "aura": "Beschnüffelt der §bFuchs§f einen Werwolf, wird seine Aura dunkel"
+      },
+      "raven": {
+        "display": "Rabe",
+        "description": "Deine Stimme zählt §bdreifach§f, belegt aber nur einen Platz in der Urne. \nDu kannst ohne Wahlbüro abstimmen mit §b/ww vote§f [Player]. \nDu kannst gegen jeden Spieler stimmen, ob du ihm begegnet bist oder nicht. \nDer Spieler, gegen den du stimmst, erhält 10 Minuten §bSchwäche I§f. \nWird er auch durch die Abstimmung bestimmt, zählt seine nächste Stimme nicht.",
+        "vote_usage": "Verwendung: §b/ww vote§f [Player]",
+        "vote_perform": "Du hast aus der Ferne gegen §b&player&§f gestimmt.",
+        "penalty_next_vote": "Bestimmt wurde der Spieler, gegen den du gestimmt hast (§b&player&§f): Seine nächste Stimme zählt nicht.",
+        "weakness_applied": "Der Rabe hat gegen dich gestimmt. Du erleidest 10 Minuten §bSchwäche I§f."
+      },
+      "village_idiot": {
+        "display": "Dorftrottel",
+        "suffix": "§6Trottel",
+        "power_on": "Du §akannst§f wieder aufstehen",
+        "power_off": "Du kannst §cnicht mehr§f wieder aufstehen",
+        "announce": "Der Dorftrottel §b&player&§f ist wieder aufgestanden.",
+        "vote": "Du hast nach deiner Auferstehung dein Stimmrecht verloren",
+        "description": "Tötet dich ein Spieler, der kein Werwolf ist, stehst du wieder auf, und deine Rolle wird allen verkündet, aber du verlierst zwei dauerhafte Herzen.",
+        "configurations": {
+          "health_penalty": "Lebensverlust (§b&number&§f)"
+        }
+      },
+      "villager": {
+        "display": "Dorfbewohner",
+        "description": "Du hast keine Kraft"
+      },
+      "assassin": {
+        "display": "Assassine",
+        "effect": "Stärke am Tag",
+        "items": "Bücher mit Schärfe III, Schutz III und Stärke (Bogen) III",
+        "limit": "Verzauberungsgrenze für Rüstung, Bogen und Schwert (+1)",
+        "description": "Tagsüber hast du Stärke I, dazu 3 Bücher (Schutz III, Schärfe III, Stärke (Bogen) III). Nur du kannst Schutz III auf ein Diamantteil und Schärfe IV auf dein Schwert legen. Zweimal pro Partie kannst du über eine anklickbare Nachricht dein Opfer auslöschen: Der Tod wird nicht verkündet, und nur du kennst die Rolle.",
+        "command": "assassinate",
+        "assassinate_message": "§b&player&§f ist durch deine Hand gestorben. Um den Tod auszulöschen, §6klicke hier §r(du hast §b7 s§r)",
+        "assassinate_perform": "Du hast den Tod von §b&player&§f ausgelöscht. Die Rolle war §b&role&§f.",
+        "player_cannot_be_assassinated": "Der Tod dieses Spielers kann nicht (mehr) ausgelöscht werden"
+      },
+      "falsifier_werewolf": {
+        "display": "Fälscher-Wolf",
+        "description": "§fEinmal pro Episode wählst du deine Scheinrolle aus 2 noch lebenden Rollen außerhalb der §cWerwölfe§f. Die nicht gewählte wird nie wieder angeboten. Wählst du nicht, wird eine zufällig genommen.",
+        "role": "§fAktuelle Scheinrolle: §b&role&§f\n",
+        "display_role_message": "Deine heutige Scheinrolle ist §b&role&§f",
+        "aura": "Der §cFälscher-Wolf§f erhält die Standard-Aura seiner Scheinrolle",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "Fälscher-Wolf jeden zweiten Tag"
+        },
+        "choose": "Wähle deine nächste Scheinrolle, du hast bis zum Morgen Zeit:",
+        "click": "Klicke hier, um als §b&role&§f zu erscheinen",
+        "command": "facade"
+      },
+      "counterfeiter_werewolf": {
+        "display": "Falschspieler-Werwolf",
+        "description": "§fDu gewinnst mit den §cWerwölfen§f. Nachts hast du §bStärke I§f (ihr Prozentsatz hängt von deiner §bEhre§f ab). Tötest du einen Spieler, erhältst du 1 Minute lang §bSchnelligkeit I§f und §b2❤ Absorption§f.\nEinmal pro Episode kannst du einem anderen Spieler mit §b/ww fausser§f [Player] eine §bScheinrolle§f geben. Sie hängt vom Lager des Ziels ab und ändert seine Aura:\n§b•§f Werwolf: Scheinrolle Dorfbewohner oder Einzelgänger, §aleuchtende§f Aura.\n§b•§f Dorfbewohner oder Einzelgänger: Scheinrolle Werwolf oder Einzelgänger, §8dunkle§f Aura.\nSie hält bis zum Ende der Episode. Stirbt der Spieler in dieser Zeit, zeigt die Todesnachricht die §bScheinrolle§f, aber du verlierst §c2❤ dauerhaft§f.",
+        "commands": "§b/ww fausser§f [Player], um eine Rolle zu fälschen",
+        "aura": "Der §cFalschspieler-Werwolf§f hat anfangs eine §7neutrale§f Aura.",
+        "falsify_command": "fausser",
+        "perform": "Du hast §b&player&§f die Scheinrolle §b&role&§f gegeben.",
+        "already_use_on_player": "Du fälschst die Rolle dieses Spielers bereits.",
+        "no_role_available": "Unter den lebenden Spielern ist keine Scheinrolle verfügbar.",
+        "lose_health": "Ein gefälschter Spieler ist gestorben: Du verlierst §c&number&❤ dauerhaft§f.",
+        "configurations": {
+          "heart_loss": "Lebensverlust beim Tod des Ziels (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "Falschspieler-Werwolf jeden zweiten Tag"
+        }
+      },
+      "vaudouiste": {
+        "display": "Voodoo-Priester",
+        "description": "§fDu gewinnst mit dem §aDorf§f. Du kannst eine §bVoodoo-Puppe§f eines Spielers erschaffen, dem du insgesamt §b&proximity& Sekunden§f im Umkreis von §b&range& Blöcken§f nahe warst, mit §b/ww vaudou§f [Player]. Höchstens §b&max_dolls& Puppen§f gleichzeitig.\nPuppen halten §b&duration&§f. In dieser Zeit erhältst du eine Nachricht, wenn der Spieler Schaden erleidet (PvP oder PvE).\nStirbt ein Spieler, dessen Puppe du hast, kannst du mit §b/ww sacrifier§f §c&sacrifice&❤ dauerhaft opfern§f, um die Rolle des Mörders zu erfahren.",
+        "power": "Voodoo-Puppen: §b/ww vaudou§f [Player] (max. &max_dolls&, &duration&). Opfer: §b/ww sacrifier§f (-&sacrifice&❤ → Rolle des Mörders).",
+        "commands": "§b/ww vaudou§f [Player], um eine Puppe zu erschaffen — §b/ww sacrifier§f, um den Mörder zu enthüllen.",
+        "vaudou_command": "vaudou",
+        "sacrifice_command": "sacrifier",
+        "perform": "Du hast eine Voodoo-Puppe von §b&player&§f erschaffen.",
+        "already_doll": "Du hast bereits eine aktive Puppe dieses Spielers.",
+        "not_enough_proximity": "Du warst §b&player&§f nicht lange genug nahe (§b&proximity& Sekunden§f im Umkreis von §b&range& Blöcken§f nötig).",
+        "too_many_dolls": "Du hast bereits die Höchstzahl von §b&number&§f Puppen erreicht.",
+        "doll_expired": "Deine Puppe von §b&player&§f ist abgelaufen.",
+        "doll_damaged": "Deine Puppe §b&player&§f hat §c&number&❤§f Schaden erlitten.",
+        "doll_dead": "Deine Puppe §b&player&§f ist gestorben. Nutze §b/ww sacrifier§f, um &sacrifice&❤ zu verlieren und die Rolle des Mörders zu erfahren.",
+        "doll_dead_no_killer": "Deine Puppe §b&player&§f ist gestorben, aber es wurde kein Mörder gefunden.",
+        "sacrifice_reveal": "Du opferst §c&number&❤§f: §b&player&§f wurde von §b&killer&§f getötet (§c&role&§f).",
+        "no_pending_sacrifice": "Keine tote Puppe wartet auf ein Opfer.",
+        "proximity_reached": "Du warst §b&player&§f lange genug nahe: Du kannst jetzt eine Voodoo-Puppe erschaffen.",
+        "configurations": {
+          "proximity_range": "Nähe-Entfernung (§b&number&§f Blöcke)",
+          "proximity_required": "Nötige Zeit in der Nähe (§b&number&s§f)",
+          "max_dolls": "Höchstzahl der Puppen (§b&number&§f)",
+          "sacrifice_health": "Geopfertes Leben (§b&number&§f❤)"
+        },
+        "timers": {
+          "doll_duration": "Dauer der Puppe (§b&timer&§f)"
+        }
+      },
+      "thief": {
+        "display": "Dieb",
+        "thief": " §fdu hast die Rolle §b&role&§f gestohlen",
+        "details": "Details zu deiner Rolle: §b/ww role§f",
+        "description": "Du erhältst die Rolle der ersten Person, die du tötest, und musst mit deren Lager gewinnen.",
+        "effect": "Resistenz bis zur ersten Tötung",
+        "realized_theft": "Du hast jetzt die Rolle §b&role&§f",
+        "aura": "Der §6Dieb§f erhält die Aura des bestohlenen Spielers"
+      },
+      "imitator": {
+        "display": "Imitator",
+        "effect": "Stärke bis zur Mitte von Episode 6 oder bis zur ersten Imitation",
+        "description": "Nach jeder Tötung hast du 10 Sekunden, um die Rolle des Opfers zu imitieren. Du erhältst ihre Kräfte, musst aber weiterhin allein gewinnen. Du kannst immer nur eine Rolle imitieren.",
+        "aura": "Der §6Imitator§f erhält die Aura des imitierten Spielers",
+        "command": "imitate",
+        "offer": "§b[Rolle von &player& imitieren]§f Klicke hier innerhalb von &number& Sekunden",
+        "cannot_imitate": "Du kannst diesen Spieler nicht imitieren"
+      },
+      "detective": {
+        "display": "Detektiv",
+        "description": "Einmal pro Episode (ab Tag &number&) kannst du mit §b/ww inspect§f gegen zwei Spieler ermitteln, denen du schon begegnet bist. Du erhältst einen §bblauen§r oder §egelben§r Code: Einer bedeutet dasselbe Lager, der andere nicht. Die Bedeutung steht für die Partie fest, ist dir aber unbekannt. Ab Tag &number2& kannst du nach jeder Ermittlung versuchen, sie zu erraten, mit §b/ww guess§f. Richtig: Du behältst deine Kraft. Falsch: Du verlierst sie. Du musst nie raten.",
+        "inspection_message": "Ermittle gegen zwei Spieler, denen du begegnet bist: §b/ww inspect§f, du hast §b&timer&§f",
+        "code": "Du erhältst den Code: &code&",
+        "color_bleu": "§bBlau§r",
+        "color_jaune": "§eGelb§r",
+        "same_camp": "&player1& und &player2& §2sind im selben Lager",
+        "opposing_camp": "&player1& und &player2& §2sind nicht im selben Lager",
+        "already_inspect": "Mindestens einer dieser Spieler wurde bereits untersucht",
+        "not_met": "Mindestens einem dieser Spieler bist du noch nicht begegnet",
+        "command": "inspect",
+        "command_guess": "guess",
+        "guess_available": "Du kannst die Bedeutung des Codes erraten mit §b/ww &command&§r",
+        "guess_correct": "Richtig geraten! Der Code &code& bedeutet, dass beide Spieler im selben Lager sind. Du behältst deine Kraft.",
+        "guess_wrong": "Falsch geraten. Der Code &code& bedeutet nicht, dass beide Spieler im selben Lager sind. Du verlierst deine Kraft.",
+        "guess_unavailable": "Du kannst gerade nicht raten",
+        "configurations": {
+          "detective_every_other_day": "Detektiv jeden zweiten Tag"
+        },
+        "guess_expired": "Die Zeit zum Raten ist abgelaufen."
+      },
+      "naughty_little_wolf": {
+        "display": "Ungezogener kleiner Wolf",
+        "effect": "Stärke 0,5 und Schnelligkeit 0,5 (nachts). 2 Herzen Absorption nach jeder Tötung"
+      },
+      "chatty_seer": {
+        "extra_description": " Die Nachricht erscheint im allgemeinen Chat.",
+        "see_perform": "Eine geschwätzige Seherin hat §b&role1&§f oder §b&role2&§f gesehen"
+      },
+      "infect_father_of_the_wolves": {
+        "display": "Infektiöser Vater der Wölfe",
+        "power_available": "Du kannst deine Kraft §anoch§f nutzen",
+        "power_not_available": "Du hast deine Kraft §cbereits§f genutzt",
+        "description": "Du verdirbst Spieler im Umkreis von §b&distance& Blöcken§f (100 % in §b&number&s§f allein, schneller mit Werwölfen in der Nähe). Einmal pro Partie kannst du einen verdorbenen, von einem Werwolf getöteten Spieler über eine anklickbare Nachricht infizieren (5 s). Er steht mit seinen Kräften auf und schließt sich den Werwölfen an. Einmal pro Partie kannst du heulen mit §b/ww howl§f.",
+        "infection_message": "§b&player&§f ist tot. Zum Infizieren §6klicke hier §r(du hast §b5 s§r)",
+        "infection_perform": "Du hast §b&player&§f infiziert",
+        "player_cannot_be_infected": "Dieser Spieler kann nicht (mehr) infiziert werden",
+        "player_not_corrupted": "Dieser Spieler ist nicht verdorben",
+        "corruption_complete": "§b&player&§f ist vollständig verdorben. Du kannst ihn bei seinem Tod infizieren (wenn ihn ein Werwolf tötet).",
+        "command": "infecter_infect",
+        "configurations": {
+          "auto_rez": "Der infektiöse Vater der Wölfe kann sich selbst erwecken",
+          "corruption_time": "Dauer der Verderbnis (§b&number&s§f)",
+          "corruption_distance": "Reichweite der Verderbnis (§b&number&§f Blöcke)"
+        }
+      },
+      "seer": {
+        "display": "Seherin",
+        "items": "4 Obsidian und 4 Bücherregale",
+        "disable": "Du hast gestern einen Dorfbewohner ausgespäht. Deine Kraft ist morgen wieder verfügbar",
+        "description": "Einmal pro Episode erhältst du mit §b/ww see§f [Player] zwei Rollen: die des Spielers und eine andere aus der Zusammenstellung. Mindestens eine gehört jedes Mal zum Dorf.",
+        "see_camp_message": "Entdecke die Rollen eines Spielers mit §b/ww see§f, du hast §b&timer&§f",
+        "see_perform": "Du erhältst zwei Rollen: §b&role1&§f oder §b&role2&§f",
+        "not_enough_life": "Du hast nicht genug Leben, um jemanden auszuspähen",
+        "see_villager": "Du hast einen Dorfbewohner ausgespäht: Du verlierst 3 Herzen und kannst deine Kraft beim nächsten Mal nicht nutzen",
+        "command": "see",
+        "configurations": {
+          "seer_every_other_day": "Seherin jeden zweiten Tag",
+          "chatty_seer": "Geschwätzige Seherin"
+        }
+      },
+      "priestess": {
+        "display": "Priesterin",
+        "description_with_honor": "Tagsüber kannst du für zwei dauerhafte Herzen einen Spieler ausspähen. Ist er ein Werwolf, erfährst du seine Rolle, sonst nichts. Stirbst du, kehren sich die Chancen um, die Rollen zu sehen. Einzelgänger haben immer 95 %",
+        "command": "consulter",
+        "items": "Vier Obsidianblöcke",
+        "magic": "§kHallo",
+        "message_werewolf": "§b&player&§f hat die Rolle §b&role&§f",
+        "message_no_info": "Du erhältst keine Information über §b&player&§f",
+        "not_enough_life": "Du hast nicht genug Leben, um jemanden auszuspionieren",
+        "perform": "Spähe einen Spieler aus, der weniger als §b&number&§f Blöcke entfernt ist: §b/ww consulter§f, du hast §b&timer&§f",
+        "distance": "Du musst weniger als 10 Blöcke vom Spieler entfernt sein",
+        "configurations": {
+          "distance": "Reichweite der Priesterin §b&number&§f"
+        },
+        "aura": "Der §aEngel§f behält IMMER eine leuchtende Aura",
+        "spied_death": "Ein Spieler, den du ausgespäht hast, ist gestorben. Du erhältst 1 Herz zurück"
+      },
+      "oracle": {
+        "display": "Orakel",
+        "description": "Ab Tag §b&number&§f kannst du die aktuelle Aura eines Spielers deiner Wahl erfahren.",
+        "command": "oracle",
+        "perform": "Entdecke die aktuelle Aura eines Spielers mit §b/ww oracle§f, du hast §b&timer&§f",
+        "message": "Die Aura von §b&player&§f ist &aura&",
+        "light": "§aLeuchtend",
+        "neutral": "§7Neutral",
+        "dark": "§4Dunkel",
+        "configurations": {
+          "oracle_every_other_day": "Orakel jeden zweiten Tag"
+        }
+      },
+      "protector": {
+        "display": "Beschützer",
+        "description": "Einmal pro Episode kannst du mit §b/ww protect§f [Player] einen Spieler bis zum Ende der Episode beschützen. Er erhält Resistenz I und 50 % weniger Fallschaden. Er wird nicht benachrichtigt.",
+        "protection_message": "Beschütze heute einen Spieler mit §b/ww protect§f, du hast §b&timer&§f",
+        "protection_perform": "Du beschützt jetzt §b&player&§f",
+        "get_protection": "Der Beschützer schützt dich heute, du hast Resistenz und NoFall",
+        "no_longer_protected": "Du bist nicht mehr geschützt",
+        "command": "protect",
+        "aura": "Der Schutz des §bBeschützers§f gibt eine §aleuchtende§f Aura",
+        "configurations": {
+          "fall_reduction": "Weniger Fallschaden (§b&number&§f%)",
+          "protector_every_other_day": "Beschützer jeden zweiten Tag"
+        }
+      },
+      "guard": {
+        "display": "Wache",
+        "description": "Du kannst jeden Spieler einmal pro Partie 10 Minuten lang schützen mit §b/ww garder§f [Player]. Dich selbst kannst du nicht schützen. Tötet ein Werwolf den Geschützten, steht er wieder auf. Du verlierst dann deine Kraft und erhältst 20 Minuten Resistenz 0,5. Rettest du einen Spieler, wird deine Aura dunkel.",
+        "command": "garder",
+        "perform": "Du beschützt jetzt §b&player&§f",
+        "protected": "Die Wache schützt dich jetzt. Tötet dich ein §cWerwolf§f, stehst du wieder auf",
+        "protect": "Die Wache schützt dich, deshalb stehst du wieder auf",
+        "resurrection": "Die von dir geschützte Person ist auferstanden. Du hast keine Kräfte mehr, erhältst aber 20 Minuten Resistenz 0,5, und deine Aura wird dunkel",
+        "message": "Schütze einen Spieler mit §b/ww garder§f, du hast §b&timer&§f",
+        "aura": "Der Schutz der §bWache§f gibt eine §aleuchtende§f Aura"
+      },
+      "bear_trainer": {
+        "display": "Bärenführer",
+        "description": "Im Morgengrauen knurrst du einmal für jeden Werwolf im Umkreis von §b&number&§f Blöcken. Das Knurren erscheint im allgemeinen Chat.",
+        "growling_message": "&growling&",
+        "no_growl": "Um dich herum sind keine Werwölfe",
+        "growling": "Grrrr ",
+        "configurations": {
+          "distance": "Reichweite des Bärenführers §b&number&§f",
+          "bear_trainer_every_other_day": "Knurren jeden zweiten Tag"
+        },
+        "aura": "Die Aura des §bBärenführers§f hängt von der Zahl der „Grrrr“ ab (§b0§f / §71§f / §c2+§f)"
+      },
+      "avenger_werewolf": {
+        "display": "Rächer-Werwolf",
+        "power": "1 dauerhaftes Herz pro totem Werwolf, ab 12 Herzen nur 0,5.",
+        "description": "Du beginnst mit 7 Herzen und erhältst bei jedem Tod eines Werwolfs ein dauerhaftes Herz",
+        "remove": "§b&player&§f war ein Werwolf, du erhältst dauerhaft Leben",
+        "aura": "Hat der §cRächer-Werwolf§f mehr als 10 ♥, wird seine Aura dunkel"
+      },
+      "white_werewolf": {
+        "display": "Weißer Werwolf",
+        "heart": "Fünf zusätzliche dauerhafte Herzen",
+        "description": "Du hast dich unter die Werwölfe gemischt.",
+        "configurations": {
+          "health_bonus": "Zusätzliches Leben (§b&number&§f)"
+        }
+      },
+      "cupid": {
+        "display": "Amor",
+        "lover": "§bLiebende§f: &lovers&\n",
+        "none": "§cKeine§f, um zwei Personen verliebt zu machen: §b/ww lovers§f",
+        "items": "Ein Buch mit Schlag I, 64 Pfeile, 3 Fäden",
+        "description": "Du musst mit deinem Liebespaar gewinnen. Stirbt es, gewinnst du mit dem Dorf.",
+        "lover_designation_message": "Du musst zwei Liebende bestimmen: §b/ww lovers§f, du hast §b&timer&§f",
+        "designation_perform": "Deine gewählten Liebenden sind §b&player1&§f und §b&player2&§f",
+        "command": "lovers",
+        "wait": "Bekanntgabe der Liebenden in §b&timer&§f",
+        "random_cupid_message": "Die Einstellung Zufälliger Amor ist aktiv",
+        "configurations": {
+          "random_cupid": "Zufälliger Amor",
+          "amnesiac_lovers": "Amnesisches Liebespaar"
+        }
+      },
+      "siamese_twin": {
+        "display": "Siamesischer Zwilling",
+        "power": "Zwei zusätzliche Herzen",
+        "description": "Du wurdest bei der Geburt von deinem Bruder getrennt, bist ihm aber eng verbunden. Eure Herzen über dem fünften sind verbunden.",
+        "siamese_twin_list": "Liste deiner siamesischen Zwillinge: §b&list&§f",
+        "siamese_twin": "Siamesische Zwillinge: §b&list&§f",
+        "configurations": {
+          "health_bonus": "Zusätzliches Leben (§b&number&§f)"
+        }
+      },
+      "alpha_werewolf": {
+        "display": "Alpha-Werwolf",
+        "description": "Die anderen Werwölfe sehen deinen Namen im Werwolf-Chat.",
+        "effect": "2 ♥ Absorption für 5 Minuten zu Beginn jeder Nacht.",
+        "prefix": "[§c&alpha&§r] &message&",
+        "configurations": {
+          "absorption_amplifier": "Verstärker der Absorption (§b&number&§f)"
+        },
+        "timers": {
+          "absorption_duration": "Dauer der Absorption (§b&timer&§f)"
+        }
+      },
+      "mischievous_werewolf": {
+        "display": "Hinterhältiger Werwolf",
+        "effect": "Unsichtbarkeit und Stärke, wenn du nachts die Rüstung ablegst",
+        "description": "Bist du unsichtbar, hinterlässt du rote Partikel, die das §bkleine Mädchen§f sieht. Im Gegenzug siehst du es durch seine blauen Partikel."
+      },
+      "elder": {
+        "display": "Ältester",
+        "effect": "Resistenz 0,5, solange du nicht auferstanden bist",
+        "available": "Du hast §anoch§f dein zweites Leben.",
+        "not_available": "Du hast dein zweites Leben §cnicht mehr§f.",
+        "description": "Tötet dich ein Werwolf, stehst du wieder auf, verlierst aber deine §bResistenz§f. Tötet dich ein Dorfbewohner, verliert er seine Kraft.",
+        "info_villager": "Du hast den Ältesten getötet. Du verlierst deine Kräfte"
+      },
+      "flute_player": {
+        "display": "Flötenspieler",
+        "full": "Das Inventar dieses Spielers ist voll, er kann keine Flöte erhalten",
+        "wait": "Du musst §beinen Tag§f warten, bevor du eine weitere Flöte gibst",
+        "affected": "§bBetroffene Spieler§f: &list&\n",
+        "craft_description": "Um eine Flöte herzustellen, umgib einen Stock mit 8 Goldbarren",
+        "description": "Ist deine Flöte fertig, verzauberst du langsam alle Spieler im Umkreis von §b&number&§f Blöcken (1 % alle &timer& Sekunden).",
+        "power": "Du kannst §bweitere§f Flöten herstellen und einmal am Tag per §bRechtsklick§f einem Spieler geben. Wer eine Flöte trägt, verzaubert §bunwissentlich§f die Umstehenden (3x langsamer) und kann sie nicht loswerden. Zu Beginn der nächsten Episode wird er benachrichtigt. Ein Treffer erhöht die Verzauberung eines Spielers um §b10 %§f (einmal pro Spieler).",
+        "enchanted": "Du hast §b&player&§f verzaubert",
+        "transmit": "Du hast §b&player&§f eine Flöte gegeben, dir bleiben §b&number&§f Flöten",
+        "find": "Du entdeckst eine Flöte, die du getragen hast, sie wirkt nicht mehr",
+        "find_flute": "§b&player&§f hat deine §bFlöte§f entdeckt, sie wirkt nicht mehr",
+        "hit_progress": "Deine Treffer beschleunigen die Verzauberung von §b&player&§f (+10 %).",
+        "fluted_notify": "Du hast unwissentlich eine §bFlöte§f erhalten. Solange du sie trägst, verzauberst du §bungewollt§f die Umstehenden. Du kannst sie nicht loswerden.",
+        "effect": "Vorteile nach Zahl der Verzauberten: §b3§f → +2❤ dauerhaft; §b6§f → Stärke 0,5; §b9§f → Stärke I und Schnelligkeit 0,5; §b12§f → +1❤ dauerhaft und Schnelligkeit; §balle§f (min. 6) → Resistenz I.",
+        "day": "Du kannst wieder jemandem eine Flöte geben (du hast §b&number&§f Flöten)",
+        "craft": "Du hast eine weitere Flöte hergestellt (du hast §b&number&§f), gib sie einem Spieler per Rechtsklick. Er verzaubert die Spieler in seiner Nähe, solange er die Flöte nicht in seinem Inventar entdeckt",
+        "perform": "Du hast §bdeine Flöte§f hergestellt, du verzauberst jetzt Spieler im Umkreis von §b&number&§f Blöcken",
+        "item": "Magische Flöte",
+        "timers": {
+          "progress": "Verzauberung von 1 % alle §b&timer&§f"
+        },
+        "configurations": {
+          "distance": "Reichweite des Flötenspielers §b&number&§f",
+          "flute_player_every_other_day": "Flötenspieler jeden zweiten Tag"
+        }
+      },
+      "librarian": {
+        "display": "Bibliothekarin",
+        "items": "4 Bücherregale",
+        "description": "§b&number&§f Mal pro Partie kannst du einen Spieler bitten, dir ein Buch zu schreiben: §b/ww book§f. Stirbst du, werden alle erhaltenen Bücher veröffentlicht",
+        "perform": "Du hast gerade ein Buch an §b&player&§f geschickt",
+        "message": "Die §bBibliothekarin§r wünscht sich ein Buch von dir. Klicke hier",
+        "contribute": "Du hast gerade ein Buch geschrieben",
+        "contribution": "§b&player&§f hat dir ein Buch mit diesem Inhalt geschickt: §b&message&§f",
+        "prohibit": "Du darfst kein Buch schreiben",
+        "waiting": "Du wartest bereits auf ein Buch dieses Spielers",
+        "request_command": "write",
+        "death": "Eine §bBibliothekarin§r ist gestorben, ihre Bücher werden enthüllt:",
+        "book": "Buch §b&page&§f: &message&",
+        "command": "book"
+      },
+      "comedian": {
+        "display": "Komödiant",
+        "masks": "Benutzte Maske(n): §b&mask&§f",
+        "none": "Keine",
+        "description": "Du hast drei Masken: Stärke, Resistenz und Schnelligkeit. Jeden Morgen kannst du eine für den Tag aufsetzen. Jede Maske ist nur einmal verwendbar.",
+        "wear_mask_message": "Du kannst jetzt eine Maske für den Tag aufsetzen mit §b/ww mask§f 1, 2 oder 3 (Resistenz, Schnelligkeit und Stärke). Du hast §b&timer&§f",
+        "wear_mask_perform": "Du hast gerade diese Maske aufgesetzt: §b&mask&§f",
+        "used_mask": "Du hast diese Maske bereits benutzt",
+        "mask_unknown": "Unbekannte Maske",
+        "1": "Resistenz",
+        "2": "Schnelligkeit",
+        "3": "Stärke",
+        "command": "mask"
+      },
+      "trapper": {
+        "display": "Fallensteller",
+        "description": "Jeden Morgen kannst du die Position eines anderen Spielers verfolgen.",
+        "tracking_message": "Du kannst einen neuen Spieler verfolgen mit §b/ww track§f",
+        "tracking_perform": "Du beginnst, §b&player&§f zu verfolgen",
+        "get_track": "Heute verfolgt dich ein Fallensteller",
+        "command": "track"
+      },
+      "astronomer": {
+        "display": "Astronom",
+        "description": "Einmal pro Nacht kannst du eine unendliche Linie zwischen dir und einem zufälligen Spieler (mehr als 20 Blöcke entfernt) ziehen, der nicht zum Dorf gehört. \nDie Linie hält 2 Minuten und folgt den Bewegungen des Spielers nicht. ",
+        "command_description": "§b/ww telescope",
+        "tracking_perform": "Du beginnst, 2 Minuten lang einen Spieler zu verfolgen, §cder nicht zum Dorf gehört§f",
+        "command": "telescope",
+        "aura": "Der Astronom hat nachts eine §aleuchtende§r und tagsüber eine §4dunkle§r Aura"
+      },
+      "succubus": {
+        "display": "Sukkubus",
+        "charm": "Betört: §b&list&§f\n",
+        "charm_command": "zum Betören: §b/ww charm§f",
+        "none": "§cNiemand§f",
+        "description": "Du kannst einen Spieler betören, der dann mit dir gewinnen muss. Stirbst du, stirbt er an deiner Stelle. Nötige Zeit: §b&timer&§f",
+        "charming_message": "Du kannst jetzt einen Spieler zum Betören wählen: §b/ww charm§f",
+        "charming_beginning": "Du beginnst, §b&player&§f zu betören",
+        "charming_perform": "§b&player&§f ist völlig betört: Stirbst du, stirbt dieser Spieler an deiner Stelle",
+        "get_charmed": "Der Sukkubus §b&player&§f hat dich betört, du musst jetzt mit ihr gewinnen. Stirbt sie, stirbst du an ihrer Stelle.",
+        "free_of_succubus": "Du bist von deinem Sukkubus befreit, aber zu welchem Preis...",
+        "not_enough_near": "Du bist nicht nah genug an dem Spieler, den du betören willst",
+        "progress_charm": "Fortschritt der Betörung §b&progress&§f%",
+        "command": "charm",
+        "change": "Dein Betörter ist jetzt §b&player&§f",
+        "timers": {
+          "succubus_duration": "Dauer der Betörung des Sukkubus (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "Reichweite des Sukkubus §b&number&§f"
+        }
+      },
+      "shaman": {
+        "display": "Schamane",
+        "description": "Stirbt ein Spieler, kannst du binnen 30 Sekunden §c1§f dauerhaftes Herz opfern, um 4 Namen zu erhalten, darunter den §cdes Mörders§f. \nDu siehst immer die wahre Rolle eines endgültig toten Spielers",
+        "cannot_use": "Das kannst du nicht mehr tun",
+        "not_enough_life": "Dafür hast du nicht genug Leben",
+        "choice_message": "Ein Spieler ist gestorben. §bKlicke hier§r, um für §c1§f dauerhaftes Herz Informationen über den Mörder zu erhalten. Du hast §b30§r Sekunden.",
+        "victim_name": "§b&player&§f ist der Mörder",
+        "victim_role": "Der Mörder hat die Rolle §b&role&§f",
+        "command": "command_shaman",
+        "aura": "Nutzt der §bSchamane§f seine Kraft, wird seine Aura dunkel",
+        "hidden_death": "Ein Spieler ist gestorben, aber sein Tod ist verborgen. Du kannst keine Information erhalten.",
+        "victim_names": "Der Mörder verbirgt sich unter: §b&names&§f"
+      },
+      "charmer": {
+        "display": "Verführerin",
+        "description": "Du kannst einen Spieler glauben lassen, er sei in dich verliebt, musst aber ohne ihn gewinnen. Stirbt der Verführte vor Ablauf des Countdowns, verlierst du 3 Herzen",
+        "choose": "Nutze §b/ww charm§f, um einen Spieler zu verführen, du hast §b&timer&§f",
+        "effects": "Schnelligkeit und 10 Herzen Absorption, wenn das echte Liebespaar stirbt",
+        "command": "charm",
+        "timer": "Du kannst deinen Verführten &player& in &timer& ohne Strafe töten",
+        "affected": "Dein Verführter ist &player&, du kannst ihn ohne Strafe töten",
+        "reveal": "Deine Liebe zu &player& war nicht echt",
+        "before_count_down": "Dein Verführter ist vor Ablauf des Countdowns gestorben, du verlierst 3 Herzen",
+        "lover_death": "Du erhältst §bSchnelligkeit§f und 10 Herzen Absorption, weil das Liebespaar tot ist",
+        "perform": "Du hast &player& verführt",
+        "announcement": "Dein Verführter &player& glaubt jetzt, in dich verliebt zu sein",
+        "timers": {
+          "charmer_countdown": "Countdown der Verführerin (§b&timer&§f)"
+        }
+      },
+      "fearful_werewolf": {
+        "display": "Ängstlicher Werwolf",
+        "description": "Deine Effekte hängen von der Zahl der Werwölfe im Umkreis von §b&number&§f Blöcken ab (dich eingeschlossen). Du kannst nur leer abstimmen, und dein Tod erzeugt keine Nachricht: Weder die Hexe kann dich erwecken noch der infektiöse Vater der Wölfe dich infizieren. Du kannst nicht heulen.",
+        "effects": "Mehr als 4 WW: Schwäche; 2 WW oder weniger: Resistenz am Tag, Stärke bei Nacht; allein: Schnelligkeit 0,5",
+        "configurations": {
+          "distance": "Reichweite des ängstlichen Werwolfs §b&number&§f"
+        }
+      },
+      "hermit": {
+        "display": "Eremit",
+        "description": "Deine Kräfte hängen von der Zahl der Spieler im Umkreis von §b&number&§f Blöcken ab (dich eingeschlossen). Du kannst nur leer abstimmen, und dein Tod erzeugt keine Nachricht: Weder die Hexe kann dich erwecken noch der infektiöse Vater der Wölfe dich infizieren.",
+        "effects": "5 Spieler oder mehr: Schwäche; 4 oder weniger: Stärke I am Tag, Resistenz I bei Nacht",
+        "configurations": {
+          "distance": "Reichweite des Eremiten §b&number&§f"
+        }
+      },
+      "big_bad_werewolf": {
+        "display": "Großer böser Wolf",
+        "effects": "Stärke am Tag, bis ein Werwolf gestorben ist",
+        "werewolf_death": "Ein Werwolf ist gestorben, du verlierst deine Stärke am Tag",
+        "aura": "Der §cgroße böse Wolf§f behält IMMER eine dunkle Aura"
+      },
+      "will_o_the_wisp": {
+        "display": "Irrlicht",
+        "description": "Unsichtbar siehst du die blauen Partikel des kleinen Mädchens und die roten des hinterhältigen Werwolfs. Einmal pro Nacht erfährst du unsichtbar per Rechtsklick die Rolle eines Spielers",
+        "effects": "Unsichtbarkeit ohne Rüstung, Tag und Nacht, höchstens §b&timer&§f lang (halb so lang, wenn nur noch du das Ende der Partie verhinderst). Fußspuren führen dich dann zum nächsten Spieler in Blickrichtung",
+        "command_incendiary": "madness",
+        "feather": "Kraft: Alle §b&timer&§f kannst du dich per Rechtsklick mit einer Feder &number& Blöcke weit teleportieren\n",
+        "incendiary_madness": "Alle §b&timer&§f kannst du den Feuerwahn auslösen mit §b/ww madness§f. Er gibt Schnelligkeit I und setzt getroffene Spieler §b&timer2&§f in Brand",
+        "perform_madness": "Du hast deinen Feuerwahn ausgelöst. Er gibt §b&timer&§f Schnelligkeit I und setzt getroffene Spieler in Brand ",
+        "colldown_end": "Du kannst deinen Feuerwahn wieder auslösen mit §b/ww madness§f",
+        "colldown_end_tp": "Du kannst dich wieder mit deiner Feder teleportieren",
+        "role_reveal": "§b&player&§f hat die Rolle §b&role&§f",
+        "wait_cooldown_tp": "Du musst die Abklingzeit abwarten",
+        "configurations": {
+          "distance": "Reichweite des Irrlichts §b&number&§f",
+          "cooldown_tp": "Abklingzeit der Teleportation (§b&timer&§f)",
+          "duration_madness": "Feuerwahn (§b&timer&§f)",
+          "cooldown_madness": "Abklingzeit des Feuerwahns (§b&timer&§f)",
+          "duration_invisibility": "Dauer der Unsichtbarkeit (§b&timer&§f)"
+        }
+      },
+      "howling_werewolf": {
+        "display": "Heulender Werwolf",
+        "description": "Du kannst §b3 Mal§f heulen mit §b/ww howl§f. Heult ein Werwolf, erhältst du 7 Sekunden §bRegeneration II§f und seinen Namen",
+        "pseudo": "Geheult hat §b&player&§f"
+      },
+      "twin": {
+        "display": "Zwilling",
+        "description": "In der Mitte jeder Episode, ab Episode 3, erhältst du, wenn du mehr als §b&number2&§f Blöcke von deinem Zwilling entfernt bist, die Rolle eines Spielers im Umkreis von §b&number&§f Blöcken um ihn oder ein Lager, zu dem einer von ihnen nicht gehört. Die Information wechselt jede Episode zwischen den Zwillingen.",
+        "effects": "Stirbt dein Zwilling, erhältst du fünf Minuten Stärke 0,5 und Schnelligkeit 0,5. Isst einer von euch mehr als §b&number&§f Blöcke vom anderen entfernt einen goldenen Apfel, wird die Absorption geteilt.",
+        "timer": "In &timer& erfährst du den Namen deines Zwillings.",
+        "twin_list": "Du bist Zwilling von: &list&",
+        "too_near": "Du bist zu nah an deinem Zwilling, um Informationen zu erhalten",
+        "role_near": "Ein Spieler im Umkreis von &number& Blöcken um deinen Zwilling hat die Rolle §b&role&§f",
+        "death": "Dein Zwilling &player& ist tot. Vor Wut erhältst du 5 Minuten Stärke 0,5 und Schnelligkeit 0,5",
+        "absorption_shared": "Dein Zwilling &player& hat einen goldenen Apfel gegessen. Du teilst seine §bAbsorption§f.",
+        "configurations": {
+          "distance": "Reichweite der Zwillinge §b&number&§f",
+          "twin_every_other_day": "Zwilling jeden zweiten Tag"
+        },
+        "timers": {
+          "twin_duration": "Enthüllung der Zwillinge (§b&timer&§f)"
+        },
+        "not_camp_near": "Ein Spieler im Umkreis von &number& Blöcken um deinen Zwilling gehört nicht zu diesem Lager: §b&camp&§f"
+      },
+      "analyst": {
+        "display": "Analytiker",
+        "description": "Du kannst einen Spieler (noch §b&number&§f Mal) beobachten mit \n§b/ww observe§f, um zu erfahren, ob er einen dieser Effekte hat: \nStärke, Resistenz, Schwäche, Schnelligkeit, Unsichtbarkeit, Absorption. \nDanach kannst du ihn analysieren (1x pro Partie), um seine genauen Effekte zu erfahren. \nDer analysierte Spieler wird benachrichtigt und §cerfährt, wenn er nicht zum Dorf gehört,§f §cden Namen des Analytikers§f.",
+        "has_effects": "Der Spieler §b&player&§f §ahat mindestens einen dieser Effekte§f: Stärke, Resistenz, Schwäche, Schnelligkeit, Unsichtbarkeit, Absorption",
+        "no_effects": "Der Spieler §b&player&§f §chat keinen dieser Effekte§f: Stärke, Resistenz, Schwäche, Schnelligkeit, Unsichtbarkeit, Absorption",
+        "effects": "Der Spieler §b&player&§f hat diese Effekte: &list&",
+        "call_back": "Ein §bAnalytiker§f hat gerade deine Effekte beobachtet",
+        "call_back_no_villager": "Der Analytiker &player& hat gerade deine Effekte beobachtet",
+        "command_see": "observe",
+        "command_analyse": "analyse",
+        "cooldown": "Es gibt eine Wartezeit von §b&timer&§f",
+        "not_affected": "Du kannst diesen Befehl nur bei einem Spieler nutzen, den du beobachtet hast: §b/ww observe§f",
+        "timers": {
+          "analyse_duration": "Freischaltung der Kraft des Analytikers (§b&timer&§f)"
+        },
+        "aura": "Nutzt der §bAnalytiker§f seine Analyse, wird seine Aura dunkel"
+      },
+      "servitor": {
+        "display": "Diener",
+        "message": "Dein heutiger Herr ist §b&player&§f\n",
+        "description": "Ab Episode 3 hast du jede Episode einen zufälligen Herrn. Tötet er dich, stehst du wieder auf. Die Herren wissen nichts von dir",
+        "effects": "Stärke 0,5, wenn dein Herr weniger als &number& Blöcke entfernt ist",
+        "effects_death": "Schwäche I, wenn dein Herr weniger als &number& Blöcke entfernt ist",
+        "resurrection": "Dein Herr &player& hat dich getötet. Er bleibt für immer dein Herr und gibt dir Schwäche I bei weniger als &number& Blöcken",
+        "configurations": {
+          "distance": "Reichweite des Dieners §b&number&§f",
+          "servitor_every_other_day": "Diener jeden zweiten Tag"
+        }
+      },
+      "scammer": {
+        "display": "Betrüger",
+        "message_villager": "Der §bBetrüger§f hat dich betrogen, du wirst ein §beinfacher Dorfbewohner§f",
+        "message_werewolf": "Der §bBetrüger§f hat dich betrogen, du wirst ein §bWerwolf§f ohne Kräfte",
+        "description": "Du stiehlst nach und nach die Rolle der Spieler im Umkreis von §b&number&§f Blöcken, 1 % alle §b&timer&§f. Der erste Betrogene wird Werwolf ohne Kräfte, wenn er Werwolf war, sonst einfacher Dorfbewohner",
+        "message": "Du hast die Rolle von &player& gestohlen",
+        "timers": {
+          "scammer_delay": "Takt des Betrügers &timer&"
+        },
+        "configurations": {
+          "distance": "Reichweite des Betrügers §b&number&§f"
+        }
+      },
+      "fruit_merchant": {
+        "display": "Obsthändlerin",
+        "perform": "Du hast deine Kraft genutzt, in Reichweite sind &players&. \nDu erhältst die Information in §b&timer&§f",
+        "announce_info": "Du erhältst die Informationen deiner Kraft",
+        "info": "Der Spieler &player& hatte &number& goldene(n) Apfel/Äpfel, als du deinen Befehl genutzt hast. Jetzt hat er &number2&",
+        "command": "count",
+        "recover": "Du kannst deine Kraft wieder nutzen mit §b/ww count§f",
+        "description": "Mit §b/ww count§f zählst du die goldenen Äpfel der Spieler im Umkreis von §b&number&§f Blöcken.",
+        "power": "Chance von 1/4, mit einem goldenen Apfel 3 ♥ zu heilen, und Nahrung gibt dir 1 Punkt mehr.",
+        "configurations": {
+          "distance": "Reichweite der Obsthändlerin §b&number&§f"
+        },
+        "timers": {
+          "fruit_merchant_cooldown": "Wartezeit der Obsthändlerin (§b&timer&§f)"
+        }
+      },
+      "druid": {
+        "display": "Druide",
+        "perform": "Du hast deine Kraft genutzt, es gibt &number& dunkle Aura/Auren im Umkreis von &blocks& Blöcken",
+        "description": "Ab Episode 3 erfährst du, wie viele dunkle Auren im Umkreis von &number& Blöcken sind, wenn du geduckt einen goldenen Apfel isst",
+        "day": "Du kannst deine Kraft wieder nutzen",
+        "configurations": {
+          "distance": "Reichweite des Druiden §b&number&§f",
+          "druid_every_other_day": "Druide jeden zweiten Tag"
+        }
+      },
+      "wise_elder": {
+        "display": "Alter Weiser",
+        "description": "Ab Tag &day& hast du einen Zähler für jede Art von Aura\nJede Sekunde im Umkreis von &number& Blöcken um einen Spieler erhöht den Zähler seiner Aura.",
+        "end_of_cycle": "Du erhältst den Inhalt deiner Zähler => \n§fNeutrale§f Aura: &neutral&§r.\n §0Dunkle§f Aura: &dark&§r.\n §eLeuchtende§f Aura: &light&",
+        "configurations": {
+          "distance": "Reichweite des alten Weisen §b&number&§f",
+          "begin_day": "Beginn der Kraft an Tag: §b&number&§f",
+          "wise_elder_every_other_day": "Alter Weiser jeden zweiten Tag"
+        }
+      },
+      "tenebrous_werewolf": {
+        "display": "Finsterer Wolf",
+        "description": "Einmal pro Partie, nachts, kannst du alle Nicht-Wölfe im Umkreis von &number& Blöcken für &time& Sekunden blenden, oder bis ein Spieler sie im Nahkampf trifft",
+        "description_command": "/ww darkness",
+        "command": "darkness",
+        "darkness": "Der finstere Wolf hat dich in Dunkelheit gestürzt!",
+        "darkness_wolves": "Der finstere Wolf hat einen Teil des Dorfes in Dunkelheit gestürzt",
+        "not_night": "Das kannst du nicht am Tag tun",
+        "power_available": "Du kannst deine Kraft §anoch§f nutzen",
+        "power_not_available": "Du hast deine Kraft §cbereits§f genutzt",
+        "timers": {
+          "darkness_duration": "Dauer der Dunkelheit: §b&timer&§f Sekunden"
+        },
+        "configurations": {
+          "darkness_distance": "Reichweite der Dunkelheit: §b&number&§f Blöcke"
+        },
+        "aura": "Nutzt der finstere Wolf seine Kraft, wird seine Aura dunkel"
+      },
+      "gravedigger": {
+        "display": "Totengräber",
+        "description": "Bleibe §b10§f Sekunden an einer Todesstelle, um die letzten §b6§f Spieler zu erfahren, denen das Opfer begegnet ist. Die Leiche ändert alle §b7§f Minuten ihren Zustand: §b0§f = 2/3 der Spieler und wahre Rolle, §b1§f = 2/3, §b2§f = 1/3, §b3§f = nichts.",
+        "description_command": "Einmal pro Episode, §b/ww dig§f: verfolge den nächsten Spieler, dessen Tod verkündet wird. Je stärker die Leiche verfällt, desto genauer die Spur, und vor Ort erhältst du 1/3 der Spieler mehr.",
+        "command": "dig",
+        "tracking_pending": "Du wirst den nächsten Spieler verfolgen, dessen Tod verkündet wird.",
+        "already_tracking": "Eine Verfolgung steht bereits aus.",
+        "tracking_started": "Du verfolgst die Leiche von §b&player&§f. Folge den Flammen: Sie werden mit dem Verfall genauer.",
+        "state": "Leiche von §b&player&§f (Zustand §b&number&§f).",
+        "crossed": "Letzte Begegnungen: §b&players&§f",
+        "no_information": "Die Leiche ist zu stark verfallen, du erfährst nichts.",
+        "true_role": "Die wahre Rolle war §b&role&§f.",
+        "clue_player": "§b&player&§f ist hier gestorben, §b&number&§f andere Spieler waren dabei in der Nähe",
+        "clue_role": "§b&victim&§f hatte die Rolle §b&role&§f. §b&players&§f waren beim Tod in der Nähe",
+        "clue_nearby": "§b&players&§f waren beim Tod von §b&victim&§f in der Nähe",
+        "configurations": {
+          "distance": "Die Untersuchung enthüllt die Spieler im Umkreis von §b&number&§f Blöcken um den Toten"
+        }
+      },
+      "occultist": {
+        "display": "Okkultist",
+        "description": "Du siehst nur die Rollen von Toten mit §8dunkler§f Aura oder deren Mörder eine §8dunkle§f Aura hat (die Ehre spielt keine Rolle). Bei jeder Tötung kommen schwarze Partikel aus dem Mörder und gehen auf die Spieler über, denen er begegnet, dann auf die, denen diese begegnen, und so weiter. Du siehst sie §b1§f bis §b5§f Minuten nach dem Tod.",
+        "last_wishes": "Hier sind die letzten Wünsche der 4 letzten Toten",
+        "self_death": "Der Okkultist ist gestorben, sein letzter Wunsch: &wish&",
+        "command": "Der Okkultist ist in der Partie, du kannst deinen letzten Wunsch schreiben mit §b/ww will§f."
+      },
+      "hunter": {
+        "display": "Jäger",
+        "description": "Jedes Mal, wenn du einen Wolf tötest, steigt dein Schaden gegen Werwölfe dauerhaft",
+        "effect": "&number& Stärke gegen Werwölfe",
+        "description_shoot": "Bei deinem Tod kannst du auf einen Spieler deiner Wahl außer deinem Mörder schießen",
+        "items": "64 Pfeile und ein Buch mit Stärke (Bogen) IV",
+        "command": "shot",
+        "perform": "Du kannst auf einen Spieler außer deinem Mörder schießen, der dann 6 Herzen verliert (mindestens 1 bleibt): §b/ww shot§f. Du hast 30 Sekunden",
+        "invalid_target": "Du kannst nicht auf dieses Ziel schießen",
+        "success": "Der Jäger hat auf &target& geschossen. Das Ziel verliert 6 Herzen.",
+        "werewolf_slain": "Du hast einen Wolf getötet; du verursachst jetzt mehr Schaden gegen Werwölfe.",
+        "configurations": {
+          "can_shoot": "Der Jäger kann nach seinem Tod schießen",
+          "base_bonus": "Grundbonus gegen Wölfe (§b&number&§f%)",
+          "bonus_increment": "Steigerung pro getötetem Wolf (§b&number&§f%)"
+        },
+        "timers": {
+          "shoot_window": "Zeit zum Schießen (§b&timer&§f)"
+        }
+      },
+      "thug": {
+        "display": "Rowdy",
+        "description": "Du kannst das §bNamensschild§f jedes Spielers einmal für 10 Minuten verbergen. Du erhältst die Hälfte der goldenen Äpfel eines Toten, wenn du weniger als §b&number&§f Blöcke von der Leiche entfernt bist",
+        "power": "§b&number&%§f Chance, dass deine Rolle erscheint, wenn du einen §bSpieler§f tötest",
+        "command_message": "Du kannst das §bNamensschild§f eines Spielers verbergen mit §b/ww mask§f",
+        "effect": "Nach deiner ersten Tötung §bResistenz§f je nachdem, wie viele Spieler dein Opfer getötet hatte (4 oder mehr: 1,25; 3: I; 2: 0,75; 1 oder weniger: 0,5). Ein dauerhaftes Herz pro Opfer, das jemanden getötet hatte",
+        "death_message": "Der §bRowdy§f hat &player& getötet, Rolle: &role&",
+        "new_heart": "Du erhältst ein dauerhaftes Herz für die Tötung von &player&, der schon jemanden getötet hatte",
+        "resistance": "Du erhältst Resistenz §b&number&§f dank deiner ersten Tötung",
+        "get_apple": "Du erhältst §b&number&§f goldene Äpfel von der Leiche von §b&player&§f. Die Chance, dass deine nächste Tötung deine Rolle verrät, steigt um §b10%§f auf &number1&%",
+        "perform": "Du hast das Namensschild von §b&player&§f verborgen",
+        "alert": "Der §bRowdy§f hat dein Namensschild für 10 Minuten verborgen",
+        "command": "mask",
+        "configurations": {
+          "distance": "Reichweite des Rowdys §b&number&§f"
+        }
+      },
+      "barbarian": {
+        "display": "Barbar",
+        "description": "Einmal pro Partie kannst du die Rolle eines Toten im Umkreis von &number& Blöcken verbergen",
+        "power": "Dein erster Treffer gegen einen Spieler verursacht doppelten Schaden",
+        "click_message": "Du kannst die Rolle von &player& verbergen, du hast §b14§f Sekunden",
+        "command": "barbarian_hide",
+        "item": "Buch mit Schärfe III",
+        "perform": "Du hast die Rolle von &player& verborgen",
+        "configurations": {
+          "distance": "Reichweite des Barbaren §b&number&§f"
+        }
+      },
+      "necromancer": {
+        "description": "Du markierst für 5 Minuten alle Spieler im Umkreis von §b&number&§f Blöcken (mit dem Suffix §6☠️§f). Einmal pro Partie steht ein sterbender markierter Spieler als Untoter wieder auf, und du stiehlst ihm Leben",
+        "power_enable": "Fortschritt zum nächsten Herz: §b&number&§f / §b&number1&§f",
+        "display": "Nekromant",
+        "perform": "Du hast §b&player&§f mit deiner Kraft erweckt",
+        "new_victim": "Dein Opfer ist jetzt &player&",
+        "necromancer_steal": "Der Nekromant hat dir ein Herz gestohlen",
+        "steal": "Du hast §b&player&§f ein Herz gestohlen",
+        "resurrection": "Ein §bNekromant§f hat dich erweckt",
+        "progress": "§fHerzdiebstahl: (§b&number&§f / §b&number1&§f)",
+        "pve": "Dein Untoter ist durch §aPVE§f gestorben, du erhältst deine Kraft zurück",
+        "mark": "§6☠️§f",
+        "configurations": {
+          "distance": "Reichweite des Nekromanten §b&number&§f Blöcke"
+        }
+      },
+      "devoted_servant": {
+        "display": "Ergebene Magd",
+        "click": "§bKlicke hier§f, um die Rolle des gerade gestorbenen Dorfbewohners zu stehlen",
+        "command": "steal_devoted_servant",
+        "steal": "Du hast die Rolle von &player& gestohlen",
+        "perform": "Du willst die Rolle von &player& stehlen",
+        "resurrection": "Du konntest die Rolle von &player& nicht stehlen, weil der Spieler auferstanden ist",
+        "description": "Du kannst die Kraft eines Dorfbewohners stehlen, wenn ihn ein anderer Spieler tötet (einmal pro Partie). Der Tote wird als ergebene Magd verkündet."
+      },
+      "story_teller": {
+        "display": "Erzählerin",
+        "items": "§bZwei§f Bücherregale",
+        "players": "Spieler, die am Tag gehandelt haben: &players&",
+        "day": "Kraft aktiv ab Tag §b&number&§f",
+        "description": "Ab Tag §b&number&§f erhältst du jeden Morgen die Liste der Spieler, die am Vortag eine erzählbare Aktion ausgeführt haben.",
+        "configurations": {
+          "story_teller_every_other_day": "Erzählerin jeden zweiten Tag"
+        }
+      },
+      "spy": {
+        "display": "Spion",
+        "command": "spy",
+        "description": "Ab Tag §b&number&§f kannst du einen oder zwei Spieler §b&timer&§f lang ausspähen mit §b/ww spy§f. Danach erfährst du, ob einer von ihnen eine erzählbare Aktion ausgeführt hat.",
+        "use_power": "Du kannst einen oder zwei Spieler ausspähen mit §b/ww spy§f",
+        "perform": "Du beginnst, §b&player&§f auszuspähen",
+        "day": "Kraft aktiv ab Tag §b&number&§f",
+        "not_consecutive": "Du kannst denselben Spieler nicht zweimal hintereinander ausspähen.",
+        "result_action": "Mindestens eine erzählbare Aktion unter: §b&players&§f",
+        "result_no_action": "Keine erzählbare Aktion von: §b&players&§f",
+        "timers": {
+          "spy_duration": "Dauer des Ausspähens (§b&timer&§f)"
+        }
+      },
+      "benefactor": {
+        "display": "Wohltäter",
+        "description": "3 Mal pro Partie (alle &timer&) kannst du einem anderen Spieler 1 dauerhaftes ♥ geben mit §b/ww conferer§f. Er erhält es §b3 Minuten§f später.",
+        "effect": "Du erhältst eine langsame Regeneration (1 ♥/min), sobald deine Kraft aufgebraucht ist",
+        "items": "2 Bücher mit Schutz II",
+        "command": "conferer",
+        "command_description": "/ww conferer",
+        "cooldown": "Du musst warten, bevor du deine Kraft wieder nutzt",
+        "too_many_players": "Du hast deine Kraft bereits bei §b3§f Spielern genutzt",
+        "already_use_on_player": "Du hast deine Kraft bei diesem Spieler bereits genutzt",
+        "perform": "Du hast §b&player&§f §b1 ♥️§f gegeben!",
+        "target_message": "Der Wohltäter hat dir §b1 ♥️§f gegeben!",
+        "configurations": {
+          "min_clients": "Mindestzahl der Beschenkten (§b&number&§f)",
+          "regen_health": "Zurückgewonnenes Leben (§b&number&§f)"
+        },
+        "timers": {
+          "cooldown": "Wartezeit (§b&timer&§f)",
+          "regen_interval": "Regenerationsabstand (§b&timer&§f)"
+        }
+      },
+      "rabbit": {
+        "display": "Hase",
+        "description": "Alle Spieler des Dorfes um dich herum (weniger als &number1& Blöcke) erleiden &number2&% weniger Schaden, außer sie haben schon Resistenz.",
+        "effects": "Schwäche I bei Nacht. Schnelligkeit je nach Leben: 10 % ab 3 ♥️ | 20 % unter 3 ♥️",
+        "configurations": {
+          "low_health": "Schwelle für wenig Leben (§b&number&§f)",
+          "ally_range": "Reichweite der Verbündeten (§b&number&§f Blöcke)",
+          "ally_reduction": "Weniger Schaden für Verbündete (§b&number&§f%)",
+          "low_speed": "Schnelligkeit bei wenig Leben (§b&number&§f%)",
+          "normal_speed": "Normale Schnelligkeit (§b&number&§f%)"
+        }
+      },
+      "interpreter": {
+        "display": "Darsteller",
+        "description": "Du hast eine Liste von 4 Dorfrollen, die nicht in der Zusammenstellung sind: eine mit großer Information, eine mit kleiner Information und zwei weitere",
+        "power": "Vor jeder Episode kannst du eine dieser Rollen für die ganze Episode verkörpern: §b&roles&§f. Bis zur selben Rolle musst du 2 Episoden warten, und du findest sie vor, wie du sie verlassen hast",
+        "click": "Klicke hier, um §b&role&§f zu werden, du hast bis zum Morgen Zeit",
+        "perform": "Du spielst in dieser Episode §b&role&§f",
+        "command": "changerole",
+        "end": "Du bist wieder §bDarsteller",
+        "configurations": {
+          "interpreter_every_other_day": "Darsteller jeden zweiten Tag"
+        }
+      },
+      "illusionist": {
+        "display": "Illusionist",
+        "description": "Beim ersten Tod nach der Aktivierung deiner Kraft kommt der Name eines zufälligen Spielers auf die Werwolfliste",
+        "power": "Eine Minute später erfährt es der Spieler, und du erhältst drei Namen, darunter seinen.",
+        "activate": "Um deine Kraft zu aktivieren: §b/ww activate§f",
+        "already_activate": "Deine Kraft ist §aaktiv",
+        "reveal": "Ein §bIllusionist§f hat dich auf die Werwolfliste gesetzt",
+        "reveal_pseudos": "Der Spieler, den du auf die Werwolfliste gesetzt hast, ist einer von: §b&names&§f",
+        "command": "activate",
+        "perform": "Du hast deine Kraft aktiviert"
+      },
+      "poacher": {
+        "display": "Wilderer",
+        "actionbar_1": "§c========§r",
+        "actionbar_2": "§6========§r",
+        "actionbar_distance": "§6&text&§r",
+        "description": "Du gewinnst mit dem §aDorf§f. Du spürst die Leichen der Werwölfe: Im Umkreis von §b&number1&§f Blöcken erfährst du die Entfernung (in Stufen). Im Umkreis von §b&number&§f Blöcken wird dein Bildschirm §crot§f; bleibst du §b&timer&§f, erhältst du das Fell. Ab dem ersten Fell wirkst du auf Informationsrollen wie ein §cWerwolf§f, und deine Aura wird §cdunkel§f. Leichen sind §b&timer1&§f lang mit einem §6orangen§f Partikel markiert.",
+        "effects": "Erstes Fell: Resistenz §b0,5§f. Jedes weitere Fell: §b+0,1§f Resistenz.",
+        "fur_numbers": "Anzahl der Felle: §b&number&§f",
+        "recover": "Du nimmst das Fell von §b&player&§f",
+        "timers": {
+          "progress": "Dauer der Fellgewinnung §b&timer&§f",
+          "carcass_duration": "Dauer der Leiche (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "Reichweite des Wilderers §b&number&§f Blöcke",
+          "detection_distance": "Erkennungsreichweite (§b&number&§f Blöcke)"
+        }
+      },
+      "bonesetter": {
+        "display": "Knocheneinrenker",
+        "description": "Du kannst 3 Spielern in der Partie (außer dir) deinen Schutz geben mit §b/ww guerir§f. Sie werden nicht benachrichtigt. Fällt ein Geschützter unter §b4♥️§f, heilt er automatisch §b3♥️§f. Du erhältst bei einer Heilung eine Nachricht (ohne zu wissen, bei wem). Goldene Äpfel heilen dich um §b3♥️§f (statt 2).",
+        "command": "guerir",
+        "command_description": "/ww guerir",
+        "too_many_players": "Du hast deine Kraft bereits bei §b3§f Spielern genutzt",
+        "already_use_on_player": "Du hast deine Kraft bei diesem Spieler bereits genutzt",
+        "perform": "§b&player&§f wird geheilt, wenn zu viel Leben verloren geht!",
+        "target_message": "Der Knocheneinrenker heilt dich um §b3 ♥§f, wenn du unter §b4 ♥§f fällst!",
+        "activate": "Ein Spieler wurde dank dir geheilt",
+        "receive_heal": "Du erhältst die Heilung des §bKnocheneinrenkers",
+        "configurations": {
+          "health_threshold": "Auslöseschwelle (§b&number&§f)",
+          "regen_duration": "Dauer der Regeneration (§b&number&§f Ticks)",
+          "regen_amplifier": "Verstärker der Regeneration (§b&number&§f)",
+          "bonus_health": "Bonus pro goldenem Apfel (§b&number&§f)"
+        }
+      },
+      "witness": {
+        "display": "Zeuge",
+        "description": "Bei der Bekanntgabe der Werwolfliste erfährst du den Namen eines Schuldigen aus dem Lager der Wölfe. Stirbt er, verlierst du &number& dauerhafte Herzen. Außerdem fügst du ihm &number1&% weniger Schaden zu.",
+        "culprit_name": "Der Schuldige ist §b&player&§f",
+        "culprit_unknown": "Der Schuldige wird in &time& enthüllt",
+        "culprit_dead": "Der Schuldige ist tot",
+        "item": "Rolle von havwila",
+        "reveal_culprit": "Der Spieler §b&player&§f gehört zu den Werwölfen",
+        "culprit_death": "Der Schuldige ist tot, du verlierst 2 dauerhafte Herzen",
+        "change": "Der Schuldige ist jetzt ein anderer: §b&player&§f",
+        "configurations": {
+          "health_penalty": "Lebensverlust (§b&number&§f)",
+          "culprit_reduction": "Weniger Schaden gegen den Schuldigen (§b&number&§f%)"
+        }
+      },
+      "croupier": {
+        "display": "Croupier",
+        "description": "Jeden Tag kannst du einen Spieler wählen, der eine Nachricht mit dem Namen eines zufälligen Spielers und 3 Rollen erhält, darunter dessen Rolle.",
+        "command": "distribute",
+        "perform": "Du kannst einem Spieler Informationen geben mit §b/ww distribute§f, du hast §b&timer&§f",
+        "not_enough_players": "Es gibt nicht mehr genug Spieler für diesen Befehl",
+        "yourself": "Du kannst dich nicht selbst wählen",
+        "repeated_target": "Du kannst denselben Spieler nur einmal wählen",
+        "card": "Dank des §bCroupiers§f weißt du, dass §b&player&§f eine dieser Rollen hat: §b&role1&§f, §b&role2&§f, §b&role3&§f",
+        "confirm": "Nachricht gesendet",
+        "problem": "Es gibt nicht genug Spieler, um Rollen zu nennen",
+        "configurations": {
+          "croupier_every_other_day": "Croupier jeden zweiten Tag"
+        }
+      },
+      "romulus_remus": {
+        "display": "Romulus oder Remus",
+        "description_naive": "Im Moment kannst du mit deinem Bruder und deiner Adoptivmutter gewinnen. \nStirbt aber einer von euch dreien, ändert sich dein Ziel. \nDu kennst nur die Rolle deiner Mutter. \nGehst du an ihr vorbei, erfährt sie §b2§f Minuten später, dass sie einem ihrer Söhne begegnet ist.",
+        "power_naive": "Resistenz, wenn du mehr als &number& Blöcke von deinem Bruder entfernt bist",
+        "mother_role": "Deine Mutter hat die Rolle §b&role&§f\n",
+        "brother_name": "Dein Bruder ist §b&name&§f\n",
+        "description_romulus": "Du bist Romulus. Du erhältst dauerhaft Stärke, wenn du deinen Bruder tötest",
+        "description_remus": "Du bist Remus. Du erhältst dauerhaft Stärke, wenn du deinen Bruder tötest. Die Wölfe sehen dich unter ihnen, sobald du ihn getötet hast",
+        "strength": "Dauerhafte Stärke\n",
+        "mother_message": "Du riechst einen deiner Adoptivsöhne. Du warst ihm vor §b2§r Minuten nahe",
+        "killed_brother_strength": "Du hast deinen Bruder getötet. Du hast jetzt §4Stärke§r bis zum Ende der Partie",
+        "mother_dead": "Deine Mutter ist tot. Dein Ziel hat sich geändert. Mehr dazu: §b/ww role§f.",
+        "family_change": "Ein Familienmitglied hat sich geändert. Mehr dazu: §b/ww role§f.",
+        "family_init": "Du kennst jetzt deine Familie. Mehr dazu: §b/ww role§f.",
+        "configuration": {
+          "distance_brother": "Entfernung zwischen den Brüdern §b&number&§f Blöcke"
+        }
+      },
+      "inquisitor": {
+        "display": "Inquisitor",
+        "description": "Zu Beginn des Tages kannst du einen Spieler bestrafen. Ist er ein §cWerwolf§f, verliert er seine Kräfte und Effekte. Ist er keiner, verlierst du deine Kraft",
+        "smite_message": "Bestrafe einen Spieler mit §b/ww punishment§f, du hast §b&timer&§f",
+        "command": "punishment",
+        "smite_disable": "Der §bInquisitor§f hat dich bestraft. Du verlierst deine Effekte und Kräfte endgültig",
+        "smite_success": "Dein Ziel ist ein Werwolf und verliert endgültig alle Kräfte und Effekte",
+        "smite_fail": "Dein Ziel ist kein Werwolf. Du verlierst deine Kraft endgültig"
+      },
+      "auramancer": {
+        "display": "Auramant",
+        "description": "Deine Effekte hängen von deiner Aura ab. Wirkt etwas auf deine Aura, nimmst du die neue Aura an. Tötest du einen Spieler mit der Aura &dark&§r, verbessert sich deine Aura um eine Stufe.",
+        "passive_light": "§bPassiv§r: Nahe Spieler mit der Aura &light&§r haben 0,5 Stärke.\n",
+        "passive_neutral": "§bPassiv§r: Wird ein Spieler in deiner Nähe (50 Blöcke) getötet, erfährst du die Auren des Toten und des Mörders\n",
+        "passive_dark": "§bPassiv§r: Du musst §callein§r gewinnen. Du hast Stärke gegen Spieler mit der Aura &light&§r. Du kennst den Namen eines Spielers mit der Aura &light&§r. Gibt es keinen Spieler mit der Aura &light&§r mehr, ändert sich deine Aura nicht mehr, und du erhältst dauerhaft Schnelligkeit.\n",
+        "aura_sense": "Ein naher Spieler mit der Aura &auraVictim&§r wurde von einem Spieler mit der Aura &auraKiller&§r getötet",
+        "aura_kill": "Du hast einen Spieler mit der Aura &aura_dead&§r getötet. Deine Aura ist jetzt &aura_new&",
+        "aura_change": "Deine Aura hat sich geändert. Sie ist jetzt &aura&",
+        "aura_locked": "Kein Spieler hat mehr die Aura &aura_light&§r. Du behältst die Aura &aura&§r bis zum Ende der Partie.",
+        "light_player": "Der Spieler §b&player&§f hat die Aura &light&§r.",
+        "no_light": "Kein Spieler hat mehr die Aura &light&§r.",
+        "configurations": {
+          "distance": "Reichweite des Auramanten §b&number&§f Blöcke"
+        }
+      },
+      "mastermind": {
+        "display": "Mastermind",
+        "description": "Du kannst die Rollen der Spieler erraten mit §b/ww guess§f [Player]. Richtig geraten erhältst du ein dauerhaftes Herz, sonst verlierst du eins.",
+        "command": "§b/ww mindsilence§f [Player]: deaktiviert für ein dauerhaftes Herz die Rolle eines Spielers, den du erraten hast",
+        "repeat_target": "Du hast schon versucht, die Rolle dieses Spielers zu erraten",
+        "guess_success": "Du hast die Rolle von &player& erraten. Du erhältst ein dauerhaftes Herz",
+        "guess_fail": "Die Rolle war falsch. Du verlierst ein dauerhaftes Herz",
+        "not_guessed": "Du hast die Rolle von &player& nicht erraten. Das kannst du nicht tun",
+        "command_disable": "mindsilence",
+        "disable_perform": "Du hast die Kräfte von &player& deaktiviert",
+        "disable_target": "Deine Kräfte wurden deaktiviert. Du verlierst deine Effekte und Kräfte endgültig",
+        "configurations": {
+          "correct_bonus": "Gewinn, wenn richtig (§b&number&§f❤)",
+          "wrong_penalty": "Verlust, wenn falsch (§b&number&§f❤)"
+        }
+      },
+      "silencer_werewolf": {
+        "display": "Knebel-Werwolf",
+        "description": "Einmal pro Episode kannst du einen Spieler bestimmen. Bleibe vor dem Ende der Episode 5 Minuten im Umkreis von §b&number&§f Blöcken, um ihn für die ganze nächste Episode zum Schweigen zu bringen. Jeder weitere Werwolf nahe am Ziel beschleunigt es. Gehört das Ziel nicht zum Dorf, erfährt es, wer du bist. Die anderen Werwölfe kennen dein Ziel.",
+        "desc_command": "/ww muzzle [Name]",
+        "disable_target": "Der §cKnebel-Werwolf§f hat dich zum Schweigen gebracht: Deine Kräfte sind in dieser Episode deaktiviert",
+        "power": "Du kannst einen Spieler zum Schweigen bringen mit §b/ww muzzle§f",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "Knebel-Werwolf jeden zweiten Tag",
+          "distance": "Reichweite des Knebel-Werwolfs (§b&number&§f Blöcke)"
+        },
+        "command": "muzzle",
+        "perform": "Dein Ziel ist §b&player&§f. Bleibe 5 Minuten in der Nähe, um es zum Schweigen zu bringen",
+        "wolves_notified": "Das Ziel des §cKnebel-Werwolfs§f ist §b&player&§f. Nähe zu diesem Spieler beschleunigt es",
+        "success": "Du hast §b&player&§f zum Schweigen gebracht: Die Kräfte sind für die ganze nächste Episode deaktiviert",
+        "progress": "§fKnebelung von §b&player&§f: §b&number&§f%",
+        "reveal_identity": "Der §cKnebel-Werwolf§f ist §b&player&§f",
+        "silence_end": "Dein Schweigen ist vorbei: Deine Kräfte sind wieder aktiv"
+      },
+      "bloodthirsty_werewolf": {
+        "display": "Blutrünstiger Werwolf",
+        "description_command": "/ww track",
+        "command": "track",
+        "description": "Du siehst rote Partikel am Boden, wo kürzlich verletzte Spieler laufen. Eine Wunde heilt mit der Zeit und hinterlässt immer weniger Spuren. Mit §b/ww track§f [Player] werden die Spuren dieses Spielers hervorgehoben und halten länger. §b&time&§f nach dem Tod deines Ziels kannst du jemand anderen verfolgen.",
+        "power_enable": "Du kannst einen Spieler verfolgen",
+        "power_disable": "Du kannst gerade niemanden verfolgen",
+        "power_already_used": "Du verfolgst bereits §b&player&§f",
+        "hunt_down_confirm": "Du verfolgst den Spieler §c&player&",
+        "player_cant_be_traqued": "Du kannst §b&player&§f nicht verfolgen",
+        "player_death": "Dein Ziel ist tot, du kannst in §b&time&§f einen anderen Spieler verfolgen",
+        "have_deal_damage": "Du hast in der vorigen Episode einem Nicht-Wolf Schaden zugefügt, du verlierst in dieser Episode kein Leben",
+        "havent_deal_damage": "Du hast keinem Nicht-Wolf Schaden zugefügt, du verlierst 4 Herzen",
+        "low_life_players_list": "Diese Spieler haben weniger als §b&number&%§f Leben\n§b&names&§f",
+        "recover_power": "Du kannst wieder einen Spieler verfolgen",
+        "timers": {
+          "cooldown": "Wartezeit: §b&timer&§f"
+        },
+        "configurations": {
+          "max_life": "Höchstes Leben für die Bluterkennung §b&number&%§r",
+          "speed": "Schnelligkeit um §b&number&%§f erhöht",
+          "life_detect_day": "Ab Tag §b&number&§f erkennst du Spieler mit wenig Leben",
+          "take_damage_day": "Ab Tag §b&number&§f erleidest du Schaden"
+        }
+      },
+      "scape_goat": {
+        "display": "Sündenbock",
+        "urn_tie": "Gleichstand zwischen §b&players&§f: Du wirst das Ziel der Abstimmung.",
+        "description": "Du musst bei Gleichstand wählen, wer bestimmt wird, sonst trifft es dich. Ohne Gleichstand erfährst du die Rolle eines zufälligen lebenden Spielers, der §4NICHT§f der bestimmte ist.",
+        "select": "§l§bKlicke§r hier, um für §b&player&§f zu stimmen",
+        "command_name": "scape_command",
+        "multi_vote_equality": "Es herrscht Gleichstand, du entscheidest:",
+        "vote_no_equality": "Die Abstimmung war eindeutig, du musst nicht entscheiden.\nDu erhältst diese Information: \n Der bestimmte Spieler hat §cnicht§f die Rolle §b&role&§f",
+        "vote_no_result": "Niemand hat mehr als eine Stimme erhalten, du musst nicht entscheiden.",
+        "perform": "Du hast §b&player&§f gewählt",
+        "voters": "Diese Spieler haben gegen dich gestimmt: §b&players&§f",
+        "no_voters": "Niemand hat gegen dich gestimmt"
+      },
+      "bohemian": {
+        "display": "Wahrsagerin",
+        "description": "Du beginnst die Partie mit §b1§f Ehre. Mit §b/ww boheme§f [Player] [1-2-3] (alle §b&timer&§f) opferst du Ehre für Informationen über einen Spieler:\n§b1§f: seine Ehre\n§b2§f: die Zahl der auf ihn gerichteten Befehle und die Art des letzten\n§b3§f: sein Lager (Dorf, Werwölfe oder anderes)\nZu Beginn jeder Episode erfährst du deine Ehre (aktuell: §b&number&§f).",
+        "command": "boheme",
+        "honor_level": "Deine aktuelle Ehre ist §b&number&§f",
+        "cooldown": "Du musst warten, bevor du deine Kraft wieder nutzt",
+        "not_enough_honor": "Du hast nicht genug Ehre (aktuell: §b&number&§f)",
+        "info_honor": "§b&player&§f hat eine Ehre von §b&number&§f",
+        "info_commands": "Auf §b&player&§f waren §b&number&§f Befehl(e) gerichtet. Der letzte war: &nature&",
+        "info_camp": "§b&player&§f gehört zu diesem Lager: &camp&",
+        "no_command": "Keine",
+        "timers": {
+          "cooldown": "Wartezeit (§b&timer&§f)"
+        }
+      },
+      "disloyal_werewolf": {
+        "display": "Treuloser Werwolf",
+        "description": "Nachts hast du Stärke I (der %-Wert hängt von deiner Ehre ab). Zweimal pro Partie senkst du mit §b/ww nuire§f die Ehre der Spieler im Umkreis von §b30§f Blöcken um 1 (dich selbst nicht, betroffene Werwölfe werden benachrichtigt). Einmal pro Partie kannst du heulen mit §b/ww howl§f. Tötest du einen Spieler, erhältst du 1 Minute Schnelligkeit I und §b2♥§f Absorption.",
+        "nuire_command": "nuire",
+        "nuire_perform": "Du hast die Ehre von §b&number&§f nahen Spieler(n) gesenkt",
+        "nuire_warn": "§b&player&§f (treuloser Werwolf) hat deine Ehre um 1 gesenkt"
+      },
+      "avocat": {
+        "display": "Anwalt",
+        "description": "Alle §b&number&s§f kannst du mit §b/ww defendre§f [Player] verhindern, dass die Ehre eines Spielers §b&number2&s§f lang sinkt. Steigen kann sie weiterhin. Du kannst nicht zweimal hintereinander denselben Spieler verteidigen. Nach den §b&number2&s§f erfährst du, wie stark seine Ehre ohne dich gesunken wäre. Hat sie sich nicht verändert, erfährst du ihren genauen Wert.",
+        "command": "defendre",
+        "cooldown": "Du musst §b&number&§f Minute(n) warten, bevor du deine Kraft wieder nutzt",
+        "same_target": "Du kannst nicht zweimal hintereinander denselben Spieler verteidigen",
+        "perform": "Du verteidigst §b&player&§f §b&number&s§f lang. Die Ehre kann nicht sinken.",
+        "defense_end_decrease": "Die Verteidigung von §b&player&§f ist vorbei. Ohne dich wäre die Ehre um §b&number&§f gesunken.",
+        "defense_end_exact": "Die Verteidigung von §b&player&§f ist vorbei. Die Ehre hat sich nicht verändert, sie ist §b&number&§f.",
+        "configurations": {
+          "cooldown": "Wartezeit der Verteidigung (§b&number&s§f)",
+          "defense_duration": "Dauer der Verteidigung (§b&number&s§f)"
+        },
+        "defense_end_client": "Ein §bAnwalt§f hat deine Ehre verteidigt. Die Verteidigung ist gerade zu Ende."
+      },
+      "prophetess": {
+        "display": "Prophetin",
+        "description": "Zu Beginn jeder Episode erhältst du die Liste der Spieler, deren Aura anders ist als zu Beginn der vorigen Episode. Ändert sich eine Aura mehrmals, erfährst du es nicht.",
+        "no_change": "Seit Beginn der vorigen Episode hat sich keine Aura verändert.",
+        "list": "Diese Spieler haben eine andere Aura als zu Beginn der vorigen Episode: §b&list&§f.",
+        "configurations": {
+          "prophetess_every_other_day": "Prophetin jeden zweiten Tag"
+        }
+      },
+      "renegade": {
+        "display": "Abtrünniger",
+        "description": "Jeder Spieler erhält zufällig eine Farbe (§9Blau§f oder §cRot§f), die für das Dorf oder die Werwölfe steht. Bleibst du §b&timer&§f im Umkreis von §b&number&§f Blöcken, entdeckst du die Farbe eines Spielers. Danach kannst du deine Farbe mit seiner tauschen: §b/ww swap§f [Player] (1x pro Episode). Deine Leiste beginnt bei 50 % jeder Farbe. Nahe einem Spieler steigt seine Farbe, und die andere sinkt. Bei 100 % einer Farbe schließt du dich dem passenden Lager an. An Tag &day& schließt du dich zwingend dem Lager der Mehrheitsfarbe an. Dann erfährst du, wie viele Spieler des gegnerischen Lagers unter den entdeckten dieser Farbe sind. Du erhältst Resistenz 0,5: nachts beim Dorf, tagsüber bei den Werwölfen.",
+        "command": "swap",
+        "discover": "Du hast entdeckt, dass §b&player&§f die Farbe &color& hat.",
+        "blue": "§9Blau§f",
+        "red": "§cRot§f",
+        "swap_perform": "Du hast deine Farbe mit der von §b&player&§f getauscht.",
+        "not_discovered": "Du hast die Farbe von §b&player&§f noch nicht entdeckt.",
+        "already_joined": "Du hast dich bereits einem Lager angeschlossen.",
+        "join": "Du schließt dich diesem Lager an: §b&camp&§f. Von den entdeckten Spielern dieser Farbe gehören §b&number&§f zum gegnerischen Lager.",
+        "actionbar_joined": "Lager: §b&camp&§f",
+        "configurations": {
+          "distance": "Entdeckungsreichweite (§b&number&§f Blöcke)",
+          "balance_rate": "Tempo der Leiste (§b&number&§f%)",
+          "resistance_levels": "Stärke der Resistenz (§b&number&§f%)",
+          "forced_join_episode": "Tag des Pflichtbeitritts (§b&number&§f)",
+          "renegade_every_other_day": "Abtrünniger jeden zweiten Tag"
+        },
+        "timers": {
+          "discovery": "Dauer der Entdeckung (§b&timer&§f)"
+        }
+      },
+      "ronin": {
+        "display": "Ronin",
+        "description": "Du musst allein gewinnen. Du beginnst mit Ehre §b&number2&§f und hast eine eigene Tabelle von §b&number2&§f bis §b&number3&§f. Du erhältst die Vorteile der höchsten erreichten Stufe (aktuell: §b&number&§f, Höchstwert: §b&number1&§f). Deine Ehre-Gewinne sind verdoppelt, Verluste unverändert. Einen Einzelgänger zu töten oder alle 4 Heiligtümer zu besuchen gibt §b+2§f. Die Gruppengröße zu missachten kostet §b-1§f. Du siehst ständig an Partikeln, ob die Ehre der Spieler positiv (§fweiß§f) oder negativ (§crot§f) ist. Mit §b/ww duel§f [Player] forderst du einen Spieler heraus (1x pro Episode). Die Wirkung hängt von deiner Ehre ab, die Art vom Ziel: weiß → Blutung, rot → Schweigen. Blutung: Jeder Nahkampftreffer nimmt 5 Sekunden später §c0,5♥§f. Schweigen: Die Kräfte des Ziels sind deaktiviert.",
+        "command": "duel",
+        "honor_change": "Deine Ehre ist jetzt §b&number&§f",
+        "hemorrhage_start": "Du forderst §b&player&§f zum Duell (Blutung)!",
+        "hemorrhage_target": "§b&player&§f fordert dich zum Duell (Blutung)!",
+        "silence_start": "Du bringst §b&player&§f zum Schweigen!",
+        "silence_target": "§b&player&§f hat dich zum Schweigen gebracht! Deine Kräfte sind deaktiviert.",
+        "silence_end": "Dein Schweigen ist vorbei. Du hast deine Kräfte zurück.",
+        "actionbar": "Ehre: §b&number&§f (Höchstwert: §b&number1&§f)",
+        "configurations": {
+          "ronin_every_other_day": "Ronin jeden zweiten Tag",
+          "hemorrhage_damage": "Schaden der Blutung (§b&number&§f)",
+          "group_distance": "Gruppenentfernung (§b&number&§f Blöcke)",
+          "honor_max": "Höchste Ehre (§b&number&§f)",
+          "honor_min": "Niedrigste Ehre (§b&number&§f)"
+        },
+        "timers": {
+          "hemorrhage_delay": "Verzögerung der Blutung (§b&timer&§f)"
+        },
+        "silence_immune": "§b&player&§f kann nicht zum Schweigen gebracht werden"
+      },
+      "pyromane": {
+        "display": "Pyromane",
+        "description": "Du musst allein gewinnen. Mit §b/ww recouvrir§f [Player1] [Player2] übergießt du 2 Spieler, denen du begegnet bist, mit Benzin (alle &timer&). Sie werden sofort benachrichtigt. Mit §b/ww enflammer§f (1x pro Episode) zündest du alle Übergossenen an. Sie sind dann nicht mehr übergossen, verlieren &timer1& lang §c&number&♥§f und haben gegen dich Resistenz -0,75 (dauerhaft, -0,25 je weiterem Brand, mindestens -1,5). Mit §b/ww trap§f (1x pro Episode) machst du das Gebäude, in dem du bist, &timer2& lang zur Falle. Es brennt, sobald ein Spieler eintritt, und ist dann unbenutzbar. Wer sich nähert, wird mit Benzin übergossen. Nach dem Brand hat die Urne (bei einem Wahlbüro) nur halb so viele Plätze. Du kannst Schärfe IV auf dein Schwert legen.",
+        "cover_command": "recouvrir",
+        "ignite_command": "enflammer",
+        "burn_command": "trap",
+        "cooldown": "Du musst §b&number&§f Minute(n) warten, bevor du wieder jemanden übergießt",
+        "same_target": "Du musst zwei verschiedene Spieler wählen",
+        "not_met": "Du musst diesen Spielern begegnet sein",
+        "cover_perform": "Du hast §b&player&§f und §b&player1&§f mit Benzin übergossen",
+        "covered_notify": "Du wurdest mit Benzin übergossen!",
+        "no_essence": "Kein Spieler ist mit Benzin übergossen",
+        "ignited_perform": "Du hast §b&number&§f Spieler angezündet",
+        "ignited_target": "§b&player&§f hat dich angezündet! Du verlierst 10 Minuten lang §c2♥§f.",
+        "burn_pending": "Das Gebäude ist §b&timer&§f lang eine Falle: Es brennt, wenn ein Spieler eintritt",
+        "burn_start": "Das Gebäude brennt!",
+        "burn_end": "Das Feuer ist erloschen.",
+        "covered_by_fire": "Du bist einem brennenden Gebäude zu nahe gekommen und wurdest mit Benzin übergossen!",
+        "fire_covered": "§b&player&§f kam dem brennenden Gebäude zu nahe und wurde mit Benzin übergossen.",
+        "not_in_building": "Du musst in einem Gebäude sein",
+        "burn_used": "Ein Gebäude ist bereits eine Falle oder brennt",
+        "powers": {
+          "ignite": "Anzünden",
+          "burn": "Falle"
+        },
+        "configurations": {
+          "pyromane_every_other_day": "Pyromane jeden zweiten Tag",
+          "heart_loss": "Lebensverlust beim Anzünden (§b&number&§f)",
+          "fire_proximity": "Reichweite des Feuers (§b&number&§f Blöcke)",
+          "min_burn_resistance": "Niedrigste Brandresistenz (§b&number&§f%)",
+          "burn_initial": "Anfängliche Brandresistenz (§b&number&§f%)",
+          "burn_increment": "Steigerung pro Brand (§b&number&§f%)",
+          "burn_damage_factor": "Schadensfaktor des Brandes (§b&number&§f%)"
+        },
+        "timers": {
+          "cover_cooldown": "Wartezeit beim Übergießen (§b&timer&§f)",
+          "heart_loss_duration": "Dauer des Lebensverlusts (§b&timer&§f)",
+          "fire_duration": "Dauer von Falle und Feuer (§b&timer&§f)"
+        },
+        "trap_expired": "Niemand hat das Gebäude betreten, die Falle ist vorbei"
+      },
+      "mesquin_werewolf": {
+        "display": "Gemeiner Werwolf",
+        "description": "Nachts hast du §bStärke I§f (der %-Wert hängt von deiner Ehre ab). §bDreimal pro Partie§f kannst du §beine Urne manipulieren§f (Rechtsklick), auch außerhalb der Abstimmungen. Dorfbewohner, die dort abstimmen, §berhalten keine Ehre§f. Einmal pro Partie kannst du heulen mit §b/ww howl§f. Tötest du einen Spieler, erhältst du 1 Minute §bSchnelligkeit I§f und §b2♥§f Absorption.",
+        "rig_perform": "Du hast diese Urne manipuliert. Dorfbewohner, die hier abstimmen, erhalten keine Ehre.",
+        "rig_no_use": "Du kannst keine Urne mehr manipulieren.",
+        "rig_already": "Diese Urne ist bereits manipuliert.",
+        "command": "hurler"
+      },
+      "alerter_werewolf": {
+        "display": "Alarm-Werwolf",
+        "description": "Einmal pro Episode kannst du einen Spieler bestimmen mit §b/ww alerte§f. Bleibst du §b&number&§f Sekunden in seiner Nähe, enthüllst du seine Rolle einem anderen zufälligen Werwolf. Bei Mitgliedern deines Lagers geht das nicht. Ihr erfahrt beide den Namen des anderen.",
+        "command": "alerte",
+        "distance": "Alarmreichweite (§b&number&§f Blöcke)",
+        "perform": "Du folgst jetzt §b&player&§f. Bleibe §b&number&§f Sekunden in der Nähe, um einen Werwolf zu alarmieren.",
+        "alert_received": "Der Werwolf §b&player&§f hat dich alarmiert: Das Ziel hat die Rolle §b&role&§f.",
+        "alerter_notified": "Du hast den Werwolf §b&player&§f alarmiert.",
+        "alert_no_wolf": "Kein anderer Werwolf lebt mehr, den du alarmieren könntest.",
+        "configurations": {
+          "alerter_werewolf_every_other_day": "Alarm-Werwolf jeden zweiten Tag",
+          "proximity_required": "Nötige Zeit in der Nähe (§b&number&s§f)"
+        }
+      }
+    },
+    "announcement": {
+      "restart": "Die Partie startet neu in §b&timer&§f",
+      "pvp": "PVP aktiviert",
+      "border": "Die Grenze beginnt zu schrumpfen",
+      "mining": "Bergbau deaktiviert",
+      "day": "Es ist Tag §b&number&§f ✸ ",
+      "death_message_with_role": "§b&player&§f ist tot, Rolle: §b&role&§f",
+      "death_message_with_camp": "§b&player&§f ist tot, Lager: §b&role&§f",
+      "death_message": "§b&player&§f ist tot",
+      "review_role": "Beschreibung deiner Rolle noch einmal ansehen: §b/ww role§f",
+      "troll": "Genug gescherzt! Hier ist deine echte Rolle: ",
+      "lover_troll": "Der Valentinsscherz ist vorbei, deine Liebe war eine Illusion",
+      "night": "Es ist Nacht §b&number&§f ☼",
+      "start": {
+        "message": "Du bist §b&timer&§f lang unverwundbar\n§f Mehr zur Partie: §b/ww h§f",
+        "top_title": "Die Partie beginnt",
+        "bot_title": "§bViel Spaß"
+      },
+      "potential_revive": "Warten auf eine mögliche Auferstehung",
+      "invulnerability": "Die Unverwundbarkeit ist vorbei",
+      "join_in_game": "§b&player&§f hat den Router neu gestartet",
+      "join": "[§a&number&/&sum&§r] §b&player&§f ist dem Dorf beigetreten",
+      "leave": "[§c&number&/&sum&§r] §b&player&§f hat das Dorf verlassen",
+      "leave_in_game": "Bei §b&player&§f ist der Strom ausgefallen",
+      "leave_in_spec": "Die Seele von §b&player&§f verlässt das Dorf",
+      "join_in_spec": "Die Seele von §b&player&§f tritt der Partie bei",
+      "queue_rejoin": "§b&player&§f hat den Platz in der Warteschlange zurück (Position: §b&number&§f)",
+      "spectator_leave": "§b&player&§f verlässt die Warteschlange",
+      "leave_spec": "Der Zuschauer §b&player&§f verlässt die Partie",
+      "join_spec": "Der Zuschauer §b&player&§f tritt der Partie bei",
+      "join_moderator": "Der Moderator §b&player&§f tritt der Partie bei",
+      "queue": "§b&player&§f ist in der Warteschlange (Position: §b&number&§f)",
+      "rank": "Deine Position in der Warteschlange: §b/ww rank§f",
+      "resurrection": "Du bist gerade wieder aufgestanden"
+    },
+    "end": {
+      "infect": " Infiziert",
+      "solitary": " Einzelgänger-Wolf",
+      "reveal_death": "§e§m&player&: &role&",
+      "transform": " verwandelt",
+      "reveal": "§e&player&: &role&",
+      "death": "§cDes Todes",
+      "lover": " verliebt in &player&",
+      "fake_lover": " falsches Paar mit &player&",
+      "cursed_lover": " verfluchtes Paar mit &player&",
+      "victory": "Sieg",
+      "message": "Sieg: &winner&",
+      "random_events": "§6Aktive Zufallsereignisse:§f &events&",
+      "stats_hover_title": "§6§lStatistiken von &player&"
+    },
+    "commands": {
+      "admin": {
+        "stop": {
+          "command": "stop",
+          "description": "Die Partie stoppen",
+          "send": "§b&player&§f hat die Partie gestoppt"
+        },
+        "start": {
+          "command": "start",
+          "description": "Die Partie starten",
+          "too_much_role": "Du musst Rollen entfernen, um die Partie zu starten.",
+          "generation_not_finished": "Warte auf das Ende der Kartenerzeugung (§b&progress&%§r)"
+        },
+        "group": {
+          "command": "group",
+          "description": "An die Gruppengröße erinnern",
+          "group_change": "Die Gruppengrenze liegt jetzt bei §b&number&§f",
+          "respect_limit": "Haltet die Grenze ein, Gruppen von §b&number&§f",
+          "top_title": "Haltet die Grenze ein",
+          "bot_title": "Gruppen von §b&number&§f"
+        },
+        "set_group": {
+          "command": "setgroup",
+          "description": "Die Gruppengröße ändern"
+        },
+        "info": {
+          "command": "info",
+          "description": "Eine Information in den allgemeinen Chat senden",
+          "send": "§b§l[Info]§r » §b&message&§f"
+        },
+        "set_game_name": {
+          "command": "name",
+          "description": "Den Namen der Partie ändern",
+          "send": "Name der Partie festgelegt"
+        },
+        "chat": {
+          "command": "chat",
+          "description": "Chat aktivieren/deaktivieren",
+          "on": "Der Chat ist §baktiviert",
+          "off": "Der Chat ist §bdeaktiviert",
+          "template": "&player& : &message&"
+        },
+        "stuff_start": {
+          "command": "lootStart",
+          "valid": "Klicke hier, um das Startinventar zu bestätigen",
+          "perform": "Startinventar aktualisiert"
+        },
+        "loot_death": {
+          "command": "lootDeath",
+          "valid": "Klicke hier, um die beim Tod fallenden Gegenstände zu bestätigen",
+          "perform": "Todesinventar aktualisiert"
+        },
+        "loot_role": {
+          "command": "stuffRole",
+          "valid": "Klicke hier, um die Startausrüstung der Rolle §b&role&§f zu bestätigen",
+          "perform": "Ausrüstung §b&role&§f aktualisiert"
+        },
+        "role": {
+          "command": "role",
+          "description": "Die Rolle eines Spielers ansehen",
+          "in_game": "Du kannst keine Rollen ansehen, wenn du in der Partie bist",
+          "affected": "Betrifft: §b&player&§f",
+          "cursed_lover": "Verfluchtes Paar mit: §b&player&§f",
+          "lover": "Verliebt in: §b&player&§f",
+          "fake_lover": "Falsches Paar mit: §b&player&§f",
+          "kill_by": "Getötet von: §b&player&§f",
+          "power": "Kraft: §b&on&§f",
+          "powers": "Kräfte: §b&list&§f",
+          "role": "§b&player&§f hat die Rolle §b&role&§f",
+          "transformed": "Verwandelt: §b&on&§f",
+          "yes": "ja",
+          "no": "nein",
+          "honor": "Ehre: §b&number&§f"
+        },
+        "final_heal": {
+          "command": "fh",
+          "description": "Alle Spieler heilen",
+          "send": "Final Heal!"
+        },
+        "change": {
+          "command": "change",
+          "description": "Die Karte der Partie wechseln",
+          "in_progress": "Kartenwechsel läuft...",
+          "finished": "Neue Karte erstellt"
+        },
+        "preview": {
+          "command": "preview",
+          "description": "Zur Karte der Partie teleportieren",
+          "map": "Du wurdest in die Mitte der Karte teleportiert\n §b/a preview§r führt zurück zur Lobby",
+          "lobby": "Du bist zurück in der Lobby",
+          "create": "Karte wird erstellt, bitte warten..."
+        },
+        "tp_group": {
+          "command": "tpgroup",
+          "description": "Einen Teil einer zu großen Gruppe teleportieren",
+          "broadcast": "§b&players&§f wurden von §b&player&§f teleportiert",
+          "perform": "§b&player&§f hat dich teleportiert"
+        },
+        "disconnected": {
+          "command": "disc",
+          "description": "Getrennte Spieler ansehen",
+          "send": "§b&player&§f ist seit §b&timer&§f getrennt"
+        },
+        "revive": {
+          "command": "revive",
+          "description": "Einen Spieler wiederbeleben",
+          "perform": "§b&player&§f wurde von §b&admin&§f wiederbelebt",
+          "not_death": "Der Spieler ist nicht tot"
+        },
+        "size": {
+          "command": "size",
+          "description": "Die Größe des zentralen Bioms berechnen",
+          "begin": "Die Fläche des zentralen Bioms wird berechnet",
+          "result": "Das zentrale Biom hat eine Fläche von §b&number&§f Blöcken.",
+          "change": "Klicke hier, um die Karte zu wechseln"
+        },
+        "host": {
+          "command": "host",
+          "description": "Einen Host hinzufügen",
+          "name": "Host",
+          "add": "§b&player&§f ist jetzt Host",
+          "remove": "§b&player&§f ist nicht mehr Host",
+          "one": "Es wird mindestens ein Host benötigt",
+          "tag": "§cHost§r » "
+        },
+        "whitelist": {
+          "command": "whitelist",
+          "description": "Einen Spieler auf die Whitelist setzen",
+          "add": "Der Spieler steht jetzt auf der Whitelist",
+          "remove": "Der Spieler wurde von der Whitelist entfernt",
+          "player_not_whitelisted": "Du stehst nicht auf der Whitelist"
+        },
+        "moderator": {
+          "command": "moderator",
+          "description": "Einen Moderator hinzufügen",
+          "name": "Moderator",
+          "add": "§b&player&§f ist jetzt Moderator",
+          "remove": "§b&player&§f ist nicht mehr Moderator",
+          "player_living": "Ein noch lebender Spieler kann nicht Moderator werden",
+          "tag": "§bModo§r » ",
+          "message": "Du bist im Moderatormodus"
+        },
+        "gamemode": {
+          "command": "gamemode",
+          "description": "Deinen Spielmodus ändern",
+          "send": "§b&player&§f hat den Spielmodus auf §b&number&§f geändert"
+        },
+        "teleportation": {
+          "command": "tp",
+          "description": "Teleportation",
+          "send": "§b&player1&§f wird zu §b&player2&§f teleportiert"
+        },
+        "help": {
+          "command": "h",
+          "help": "Verfügbare Befehle:\n"
+        },
+        "inventory": {
+          "command": "inv",
+          "description": "Das Inventar eines Spielers ansehen"
+        },
+        "kill": {
+          "command": "kill",
+          "description": "Einen Spieler aus der Partie entfernen",
+          "on_line": "Der Spieler ist verbunden",
+          "remove_role": "Entferne zum Ausgleich eine Rolle aus der Konfiguration",
+          "not_living": "Der Spieler lebt nicht"
+        },
+        "late": {
+          "command": "late",
+          "description": "Einen verspäteten Spieler hinzufügen",
+          "in_game": "Dieser Spieler ist schon in der Partie",
+          "launch": "§b&player&§f wurde zur Partie hinzugefügt",
+          "teleportation": "Warte das Ende der Teleportation ab, bevor du einen Spieler hinzufügst"
+        },
+        "config": {
+          "command": "config",
+          "description": "Die Partie konfigurieren"
+        },
+        "effects": {
+          "command": "effects",
+          "description": "Den Prozentsatz eines Effekts einstellen, den die Rolle schon gibt",
+          "set": "Effekt von §b&player&§f: &effect&"
+        }
+      },
+      "player": {
+        "anonymous_chat": {
+          "command": "?",
+          "description": "Anonyme Nachrichten senden",
+          "send": "[§b&player&§f] &message& (Klicken zum Antworten)",
+          "anonyme": "Anonym",
+          "failure": "Deine Nachricht konnte nicht gesendet werden. Keine Spielleitung online",
+          "empty": "Nach dem ? musst du eine Nachricht schreiben"
+        },
+        "ww_chat": {
+          "command": "chatww",
+          "prefix": "[§cChat LG§r] &message&",
+          "modo": "[§c&name&§r] &message&",
+          "announce": "Du hast §b&timer&§f Sekunden, um §b&number&§f Nachricht(en) in den Werwolf-Chat zu schreiben: §b/ww chatww§f <Nachricht>. Vorsicht, manche Rollen können ihn lesen",
+          "timer": "Die Zeit für den Werwolf-Chat ist vorbei",
+          "not_access": "Du kannst nicht im Werwolf-Chat schreiben",
+          "disable": "Der Werwolf-Chat ist deaktiviert",
+          "speak_number": "Du darfst pro Zyklus nur §b&number&§f Mal schreiben",
+          "drunken": "Vorsicht, der betrunkene Werwolf ist in der Partie"
+        },
+        "message": {
+          "send": "[Nachricht an §b&player&§f] » §b&message&§f",
+          "received": "[Nachricht von §b&player&§f] » §b&message&§f"
+        },
+        "compo": {
+          "command": "compo",
+          "description": "Die Zusammenstellung ansehen",
+          "composition_hide": "Die Zusammenstellung ist verborgen",
+          "_": "§6================================"
+        },
+        "tellable_story": {
+          "command": "tellable",
+          "description": "Die erzählbaren Aktionen der Zusammenstellung ansehen",
+          "_": "§6================================",
+          "header": "Erzählbare Aktionen:",
+          "full_list": "§7(Verborgene Zusammenstellung — vollständige Liste)",
+          "generic": "Allgemeine Aktionen:",
+          "none": "Keine erzählbare Aktion"
+        },
+        "aura": {
+          "command": "aura",
+          "description": "Erklärungen zu den Auren",
+          "specific_use_cases": [
+            "§6Sonderfälle§f:",
+            "Einen Spieler (der nicht aufersteht) zu töten gibt eine §4dunkle§f Aura",
+            "Auferstehen gibt eine §7neutrale§f Aura"
+          ],
+          "prefix": "Beschreibung der Auren:",
+          "menu_role": "Aura: &aura&"
+        },
+        "doc": {
+          "command": "doc",
+          "description": "Die Dokumentation der Rollen ansehen",
+          "link": "Klicke hier für die Dokumentation der Rollen"
+        },
+        "role": {
+          "command": "role",
+          "description": "Die Beschreibung deiner Rolle ansehen"
+        },
+        "help": {
+          "command": "h"
+        },
+        "rank": {
+          "command": "rank",
+          "description": "Deine Position in der Warteschlange ansehen",
+          "perform": "Du bist auf Position §b&number&§f der Warteschlange",
+          "not_in_queue": "Du bist nicht in der Warteschlange",
+          "tag": "§6Warteschlange§r » "
+        },
+        "enchantments": {
+          "command": "enchantment",
+          "description": "Die Grenzen der Verzauberungen ansehen",
+          "title": "Grenzen der Verzauberungen:",
+          "note": "§oManche Rollen können bestimmte Grenzen überschreiten",
+          "iron_diamond_protection": "- Schutz der Rüstung §6Eisen§f: §b&number&§f / §3Diamant§f: §b&number2&§f",
+          "iron_diamond_sharpness": "- Schärfe des Schwerts §6Eisen§f: §b&number&§f / §3Diamant§f: §b&number2&§f",
+          "punch_power": "- Stärke (Bogen): §b&number&§f / Schlag: §b&number2&§f",
+          "knock_back_depth_rider": "- Rückstoß: §b&number&§f / Wasserläufer: §b&number2&§f",
+          "knock_back_invisible": "§cRückstoß§f nur für §aunsichtbare§f Spieler"
+        },
+        "timers": {
+          "command": "timers",
+          "description": "Die Zeiten ansehen",
+          "list": "§bListe der Zeiten:"
+        },
+        "configurations": {
+          "command": "configurations",
+          "description": "Die allgemeine Konfiguration ansehen",
+          "list": "§bListe der Konfigurationen§f:"
+        },
+        "configurations_roles": {
+          "command": "configroles",
+          "description": "Die Konfiguration der Rollen ansehen",
+          "list": "§bListe der Rolleneinstellungen:"
+        },
+        "random_events": {
+          "command": "events",
+          "description": "Die Zufallsereignisse ansehen",
+          "list": "§bAktive§f Zufallsereignisse:",
+          "disable": "Die Zufallsereignisse werden nicht angezeigt",
+          "command_message": "§b&event& §f(Wahrscheinlichkeit §b&number&%§f)"
+        },
+        "scenarios": {
+          "command": "scenarios",
+          "description": "Die Szenarien ansehen",
+          "disable": "Die Szenarien werden nicht angezeigt",
+          "list": "Liste der §baktiven§f Szenarien:"
+        },
+        "wish": {
+          "command": "will",
+          "description": "Deinen letzten Wunsch festlegen",
+          "change_wish": "Dein letzter Wunsch ist: &wish&"
+        },
+        "vote": {
+          "command": "vote",
+          "description": "Abstimmen"
+        },
+        "guess": {
+          "command": "guess",
+          "title": "Rolle von §b&player&"
+        },
+        "color": {
+          "command": "color",
+          "description": "Den Namen eines Spielers einfärben",
+          "player_choice": "§bSpieler markieren",
+          "color_choice": "§bFarbwahl",
+          "pastille_choice": "§bWahl des Abzeichens",
+          "pastille_mode_on": "§eAbzeichenmodus: §aaktiviert",
+          "pastille_mode_off": "§eAbzeichenmodus: §cdeaktiviert",
+          "pastille_mode_lore": "§7Fügt neben dem Namen ein farbiges Abzeichen hinzu",
+          "pastille_remove": "§cAbzeichen entfernen"
+        }
+      }
+    },
+    "menus": {
+      "return": "Zurück zum Hauptmenü",
+      "lore": {
+        "left": "§bLinks§fklick » +",
+        "right": "§bRechts§fklick » -",
+        "shift": "§bShift§f-Klick » Konfiguration"
+      },
+      "pagination": {
+        "previous": "Zurück §b&current& §r»§b &previous& ",
+        "next": "Weiter §b&current& §r»§b &next&",
+        "current": "Seite §b&current&§f/§b&sum&§f"
+      },
+      "main": {
+        "name": "Optionen §bWW"
+      },
+      "addon": {
+        "name": "Addon-Einstellungen"
+      },
+      "advanced_tool_role": {
+        "menu": "Optionen §b&role&",
+        "config": "Ausrüstung §b&role&§f"
+      },
+      "meet_up": {
+        "button": "§bMeetUp§f-Modus &on&",
+        "enable": "MeetUp-Modus §aaktivieren",
+        "disable": "MeetUp-Modus §cdeaktivieren",
+        "name": "§bMeetUp§r verwalten",
+        "warning": "§cAchtung§f, das löscht deine aktuellen Einstellungen"
+      },
+      "advanced_tool": {
+        "name": "§bErweiterte§r Einstellungen",
+        "particles": "Partikel des goldenen Apfels",
+        "particles_on": "Für alle §baktiviert",
+        "particles_off": "Für alle §4deaktiviert",
+        "exception": "Für unsichtbare Spieler §6deaktiviert"
+      },
+      "effect_settings": {
+        "name": "§bEffekt§r-Einstellungen",
+        "strength": "Stärke §b&number&%",
+        "speed": "Schnelligkeit §b&number&%",
+        "resistance": "Resistenz §b&number&%",
+        "players": "§bEffekte§f pro Spieler"
+      },
+      "player_effects": {
+        "name": "§bEffekte§f pro Spieler",
+        "player": "§b&player&",
+        "strength": "Stärke §b&number&%",
+        "resistance": "Resistenz §b&number&%",
+        "speed": "Schnelligkeit §b&number&%",
+        "role_only": "§7Nur wenn die Rolle den Effekt schon gibt"
+      },
+      "troll": {
+        "name": "§bTroll-Rolle§r wählen",
+        "current": "Aktuelle Rolle §b&role&§f"
+      },
+      "roles": {
+        "need": "§cDiese Rolle braucht die Rolle §f&role&§c in der Zusammenstellung",
+        "dependant_load": "§cAbhängige Rolle geladen (§f&role&§c)",
+        "name": "§bRollen§r-Einstellungen",
+        "zero": "Auf null setzen",
+        "incompatible": "§cUnvereinbare Rolle geladen: §b&role&§f",
+        "filters": {
+          "aura": "Nach Aura filtern",
+          "category": "Nach Kategorie filtern",
+          "attribute": "Nach Attributen filtern"
+        }
+      },
+      "whitelist": {
+        "name": "§bWhitelist§r-Einstellungen",
+        "max": "Höchstzahl Spieler §b&number&§f",
+        "spectator_mode": "§fZuschauermodus:",
+        "open": "§fWhitelist §aoffen",
+        "close": "§fWhitelist §cgeschlossen",
+        "disable": "Für alle §cdeaktiviert",
+        "death_only": "§6Nur§f für tote Spieler",
+        "enable": "Für alle §aaktiviert"
+      },
+      "scenarios": {
+        "name": "§bSzenarien§r-Einstellungen",
+        "incompatible": "§cUnvereinbares Szenario geladen: §b&scenario&§f"
+      },
+      "enchantments": {
+        "name": "§bVerzauberungen",
+        "iron_protection": "§6Eisen§früstung: Schutz §b&number&§f",
+        "diamond_protection": "§3Diamant§früstung: Schutz §b&number&§f",
+        "power": "Stärke (Bogen): §b&number&§f",
+        "sharpness_iron": "§6Eisen§fschwert: Schärfe §b&number&§f",
+        "sharpness_diamond": "§3Diamant§fschwert: Schärfe §b&number&§f",
+        "knock_back": "Rückstoß §b&number&§f",
+        "knock_back_invisible": "§cRückstoß§f nur für §aunsichtbare§f Spieler",
+        "punch": "Schlag: §b&number&§f",
+        "depth_strider": "Wasserläufer: §b&number&§f"
+      },
+      "timers": {
+        "name": "§bZeit§r-Einstellungen"
+      },
+      "random_events": {
+        "name_fix": "§bZufallsereignisse",
+        "probability": "§fWahrscheinlichkeit: §b&number&§f%"
+      },
+      "save": {
+        "name": "§bSicherungen",
+        "new": "Eine neue Sicherung anlegen",
+        "save_name": "sicherung",
+        "load": "§b&save&§f laden",
+        "delete": "§b&save&§f löschen",
+        "configuration": "Konfiguration §b&save&§f",
+        "load_message": "Konfiguration §b&save&§f geladen",
+        "delete_message": "Konfiguration §b&save&§f gelöscht",
+        "success": "Einstellungen §bgespeichert",
+        "failure": "Alle Konfigurationsplätze sind belegt",
+        "save_menu": "§bSicherungsmenü"
+      },
+      "stuff": {
+        "name": "§bAusrüstung",
+        "chill": "Chill-Startinventar §bladen",
+        "delete": "Start- und Todesinventar §4löschen",
+        "death": "§bTodesinventar§r einstellen",
+        "start": "§bStartinventar§r einstellen",
+        "reset": "Standardausrüstung der Rollen §aladen"
+      },
+      "configurations": {
+        "name": "§bAllgemeine§r Einstellungen",
+        "incompatible": "§cUnvereinbare Konfiguration geladen: §b&configuration&§f"
+      },
+      "border": {
+        "name": "§bGrenz§r-Einstellungen",
+        "radius_border_max": "Anfangsgröße der Grenze (§b&size&§f)",
+        "radius_border_min": "Endgröße der Grenze (§b&size&§f)",
+        "speed": "Tempo der Grenze (§b&speed&§f) Block/Blöcke pro Sekunde"
+      },
+      "maps": {
+        "name": "§bKarten§r-Einstellungen",
+        "map": "Welt §b&world&§f laden",
+        "new": "Eine neue §bWelt§f mit dichtem Wald erstellen"
+      },
+      "languages": {
+        "name": "§bSprach§r-Einstellungen"
+      },
+      "start_stop": {
+        "stop": "Die Partie stoppen",
+        "launch": "§bPartie§r starten"
+      }
+    },
+    "tab": {
+      "top": "§4§lWEREWOLF UHC",
+      "timer": "Zeit §b&timer&§f - Tag §b&day&§f (§b&daystate&§f)\n",
+      "bot": "§7Plugin von §bPh1Lou"
+    },
+    "action_bar": {
+      "generation": "Karte §4nicht erzeugt§r /a generation",
+      "progress": "Erzeugung §b&progress&%",
+      "in_game": "§7Mitte §b&min& §7bis§b &max& §7Blöcke | Y §b&height&",
+      "create_tp_point": "Erstellung der TP-Punkte: §b&number&§f/§b&sum&§f",
+      "tp": "Teleportation: §b&number&§f/§b&sum&§f",
+      "complete": "Erzeugung abgeschlossen"
+    },
+    "score_board": {
+      "title": "§4§lWEREWOLF UHC",
+      "death": "Tot",
+      "night": "Nacht",
+      "day": "Tag",
+      "spectator": "Zuschauer",
+      "scoreboard_role": [
+        "§3§m------↠§8compo§3§m↞------",
+        "&roles&",
+        "§3§m-----↠§8page &current&/&sum&§3§m↞-----",
+        "§b&name&"
+      ],
+      "scoreboard_lobby": [
+        "§3§m-----↠§8infos§3§m↞------",
+        "Warten auf Spieler ",
+        "§3§m------------------",
+        "Spieler: §b&players&§f/§b&roles_total&§f",
+        "§3§m------------------",
+        "Max. Spieler §b&max&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_game": [
+        "§3§m-----↠§8role§3§m↞-----",
+        "Rolle §b&role&",
+        "§3§m----↠§8infos§3§m↞-----",
+        "Zeit §b&timer&",
+        "Tag §b&day& §r(§b&daystate&§r)",
+        "Lebend §b&players&",
+        "Gruppen von §b&group&",
+        "§3§m---↠§8border§3§m↞----",
+        "Grenze §b&border&",
+        "Größe §b&border_size&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_score": [
+        "§3§m-----↠§8score§3§m↞------",
+        "&scores&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "default_game_name": "@Ph1Lou_"
+    },
+    "timers": {
+      "pvp": {
+        "name": "PVP (§b&timer&§f)"
+      },
+      "border_begin": {
+        "name": "Beginn der Schrumpfung der Grenze (§b&timer&§f)"
+      },
+      "werewolf_list": {
+        "name": "Wartezeit bis zur Werwolfliste (§b&timer&§f)"
+      },
+      "lover_duration": {
+        "name": "Wahl und Enthüllung der Liebenden (§b&timer&§f)"
+      },
+      "day_duration": {
+        "name": "Dauer von Tag/Nacht (§b&timer&§f)"
+      },
+      "role_duration": {
+        "name": "Bekanntgabe der Rollen (§b&timer&§f)"
+      },
+      "digging_end": {
+        "name": "Ende des Bergbaus (§b&timer&§f)"
+      },
+      "power_duration": {
+        "name": "Zeit für die Kräfte am Morgen (§b&timer&§f)"
+      },
+      "auto_restart_duration": {
+        "name": "Neustart des Servers (§b&timer&§f)"
+      },
+      "invulnerability": {
+        "name": "Unverwundbarkeit (§b&timer&§f)"
+      }
+    },
+    "configurations": {
+      "victory_lovers": {
+        "name": "Liebende können nur als Paar gewinnen"
+      },
+      "chat": {
+        "name": "Chat"
+      },
+      "werewolf_chat": {
+        "name": "Werwolf-Chat",
+        "configurations": {
+          "vote_end": "§b&number&§f Nachrichten pro Zyklus im Werwolf-Chat"
+        },
+        "timers": {
+          "werewolf_chat_duration": "Dauer des Werwolf-Chats (§b&timer&§f)"
+        }
+      },
+      "werewolf_howling": {
+        "name": "Heulen der Werwölfe",
+        "action_bar": "§cHeulen§f: ",
+        "message": "§b&number&§f Wölfe im Umkreis von §b50 Blöcken§f um dich",
+        "command": "howl",
+        "not_allowed": "Du darfst das §cHeulen§f nicht nutzen",
+        "disabled": "Heulen deaktiviert",
+        "warn": "Ein Spieler hat gerade §cgeheult",
+        "can_use": "Du kannst §cheulen§f mit §b/ww howl§f"
+      },
+      "show_role_to_death": {
+        "name": "Rolle beim Tod anzeigen"
+      },
+      "show_role_category_to_death": {
+        "name": "Rollenkategorie beim Tod anzeigen"
+      },
+      "vote": {
+        "name": "Offene Abstimmung",
+        "description": "Klassische offene Abstimmung (unvereinbar mit der Urnenabstimmung)",
+        "timers": {
+          "vote_duration": {
+            "name": "Dauer der Abstimmung (§b&timer&§f)"
+          },
+          "vote_waiting": {
+            "name": "Wartezeit auf das Ergebnis (§b&timer&§f)"
+          },
+          "vote_begin": {
+            "name": "Beginn der Abstimmungen (§b&timer&§f)"
+          }
+        },
+        "configurations": {
+          "vote_end": "Ende der Abstimmungen bei §b&number&§f Spielern",
+          "vote_every_other_day": "Abstimmung jeden zweiten Tag",
+          "distance": "Begegnungsentfernung: §b&number&§f Block/Blöcke"
+        },
+        "already_voted": "Du hast heute schon abgestimmt",
+        "not_vote_time": "Die Zeit zum Abstimmen ist vorbei",
+        "player_already_voted": "Dieser Spieler wurde bereits bestimmt",
+        "perform_vote": "Du hast für §b&player&§f gestimmt",
+        "vote_disable": "Abstimmungen sind deaktiviert",
+        "vote_deactivate": "Wegen der Spielerzahl sind Abstimmungen deaktiviert",
+        "vote_not_yet_activated": "Abstimmungen sind noch nicht aktiv",
+        "vote_result": "§b&player&§f hat die meisten Stimmen: §b&number&§f. Folge: 15 Sekunden Gift",
+        "no_result_more_one": "Kein Spieler hat mehr als zwei Stimmen",
+        "vote_time": "Es ist Zeit abzustimmen: §b/ww vote§f. Du hast §b&timer&§f",
+        "not_met": "Du kannst nur gegen Spieler stimmen, denen du auf weniger als §b&number&§f Blöcke nahe gekommen bist",
+        "distance_voted": "Der gewählte Spieler ist §b&number&§f Blöcke entfernt, +- 100"
+      },
+      "hide_composition": {
+        "name": "Verborgene Zusammenstellung"
+      },
+      "red_name_tag": {
+        "name": "Namen der Werwölfe in Rot"
+      },
+      "hide_scenarios": {
+        "name": "Szenarien verbergen"
+      },
+      "hide_events": {
+        "name": "Ereignisse verbergen"
+      },
+      "proximity_chat": {
+        "name": "Nähe-Chat"
+      },
+      "double_troll": {
+        "name": "Doppelter Troll"
+      },
+      "new_pack": {
+        "name": "Neues Rudel",
+        "description": "Die Stärke eines Werwolfs sinkt mit der Zahl der Wölfe\nim Umkreis von §b20§f Blöcken und ist bei vollem Rudel sehr gering.\nEin Wolf ohne Verbündete im Umkreis von §b80§f Blöcken behält seine Stärke,\negal wie hoch seine Ehre ist.",
+        "pack_radius": "Radius des Rudels §b&number&§f",
+        "lone_radius": "Radius der Isolation §b&number&§f",
+        "full_pack_size": "Größe eines vollen Rudels §b&number&§f",
+        "malus_per_ally": "Stärkeverlust pro Verbündetem (%) §b&number&§f",
+        "full_pack_percent": "Stärke im vollen Rudel (%) §b&number&§f"
+      },
+      "lone_wolf": {
+        "name": "Einzelgänger-Wolf",
+        "message": "Du wirst §0Einzelgänger-Wolf§f. Ab jetzt musst du §cdein Lager verraten§f und §callein§f gewinnen. Dafür hast du §b14 dauerhafte Herzen§f."
+      },
+      "new_vote": {
+        "name": "Neue Abstimmung"
+      },
+      "troll_role": {
+        "name": "Troll-Rolle"
+      },
+      "troll_lover": {
+        "name": "Valentinstags-Troll"
+      },
+      "hidden_roles": {
+        "name": "Rollen verbergen",
+        "description": "Aktiviert das System der verborgenen Rollen ohne Priesterin in der Zusammenstellung. \nZu Beginn der Partie wird zufällig ein Spieler des Dorfes gewählt, ohne es zu wissen",
+        "magic": "§kHallo"
+      },
+      "thiercelieux": {
+        "name": "Thiercelieux",
+        "description": "Die Toten werden am Morgen verkündet"
+      },
+      "honor": {
+        "list_near_player": "Spieler im Umkreis von §b80 Blöcken§f: §b&list&§f",
+        "spy_info": "Ein Spieler hat eine Information über deine §bRolle§f erhalten",
+        "spy_info_role": "Die Rolle §b&role&§f hat gerade eine Information über deine Rolle erhalten",
+        "villager_count": "Im Dorf sind noch §b&number&§f Spieler",
+        "werewolf_count": "Bei den Werwölfen sind noch §b&number&§f Spieler"
+      },
+      "urn_vote": {
+        "name": "Urnenabstimmung",
+        "description": "Abstimmung in Wahlbüros (unvereinbar mit der offenen Abstimmung)"
+      },
+      "buildings": {
+        "name": "Gebäude",
+        "description": "Erzeugt Gebäude rund um die Mitte der Karte",
+        "council_chamber": {
+          "description": "Erzeugt Ratskammern, um die Ehre zu erfragen"
+        },
+        "sanctuary": {
+          "description": "Erzeugt nach der 2. Abstimmung farbige Heiligtümer"
+        },
+        "configurations": {
+          "council_chamber": "Ratskammern",
+          "sanctuary": "Heiligtümer",
+          "radius": "Erzeugungsradius: §b&number&§f Blöcke",
+          "vote_office_count": "Anzahl der Wahlbüros: §b&number&§f",
+          "council_chamber_count": "Anzahl der Ratskammern: §b&number&§f",
+          "decorative_count": "Anzahl der Ziergebäude: §b&number&§f",
+          "sanctuary_count": "Anzahl der Heiligtümer: §b&number&§f",
+          "urn_capacity": "Fassungsvermögen der Urne: §b&number&§f Stimmen"
+        },
+        "timers": {
+          "urn_vote_1_start": {
+            "name": "1. Urnenabstimmung (§b&timer&§f)"
+          },
+          "urn_vote_2_start": {
+            "name": "2. Urnenabstimmung (§b&timer&§f)"
+          },
+          "urn_vote_3_start": {
+            "name": "3. Urnenabstimmung (§b&timer&§f)"
+          },
+          "urn_vote_duration": {
+            "name": "Dauer der Urnenabstimmung (§b&timer&§f)"
+          }
+        },
+        "urn_menu": "Urne",
+        "urn_full": "Diese Urne ist §cvoll",
+        "urn_already_voted_against": "Du hast schon gegen einen Spieler gestimmt",
+        "urn_blank_only": "Du kannst nur leer abstimmen",
+        "urn_nothing": "Nichts einwerfen",
+        "urn_vote_against": "§cGegen einen Spieler stimmen",
+        "urn_vote_blank": "§fLeer§r abstimmen",
+        "urn_vote_blank_again": "Noch eine §fleere Stimme§r abgeben",
+        "urn_target_menu": "Gegen einen Spieler stimmen",
+        "urn_target": "Gegen §b&player&§f stimmen",
+        "urn_voted_against": "Du hast gegen §b&player&§f gestimmt",
+        "urn_ballot_discarded": "Deine Stimme wurde nicht gezählt",
+        "urn_voted_blank": "Du hast §fleer abgestimmt",
+        "urn_vote_not_active": "Zurzeit läuft keine Abstimmung",
+        "burned_unusable": "Dieses Gebäude brennt und ist nicht benutzbar",
+        "urn_vote_begin": "§6Abstimmung Nr. &number&§f: Die Urnen sind offen, geh zu einem Wahlbüro",
+        "urn_vote_time": "Die §6Abstimmung Nr. &number&§f ist offen! Du hast §b&timer&§f",
+        "urn_vote_no_result": "Abstimmung Nr. &number& hat niemanden bestimmt",
+        "urn_vote_result": "§b&player&§f hat die meisten Stimmen: §b&number&§f",
+        "urn_vote_result_role": "§b&player&§f hat die meisten Stimmen: §b&number&§f. Rolle: §c&role&",
+        "urn_vote_exposed_you": "§cDie Abstimmung hat dich bloßgestellt",
+        "council_wait": "Niemand steht auf der anderen Platte. Bitte warten...",
+        "council_no_use_left": "Du hast alle deine Ratsbefragungen verbraucht",
+        "council_cooldown": "Du musst §b&timer&§f warten, bevor du den Rat wieder befragst",
+        "council_partner_unavailable": "§b&player&§f kann den Rat gerade nicht befragen",
+        "council_reveal": "Die Ehre von §b&player&§f ist §b&number&§f",
+        "council_remaining": "Verbleibende Befragungen: §b&number&§f",
+        "sanctuary_spawn": "§6&number&§f Heiligtümer sind auf der Karte erschienen",
+        "sanctuary_progress": "Besuch läuft... noch §b&number&§f Sekunden",
+        "sanctuary_visited": "§aHeiligtum besucht!§f Du erhältst einen goldenen Apfel",
+        "sanctuary_reward": "§aDu hast alle Heiligtümer besucht!§f Deine Ehre ändert sich um §b&number&§f"
+      }
+    },
+    "scenarios": {
+      "no_nether": {
+        "name": "NoNether"
+      },
+      "no_end": {
+        "name": "NoEnd"
+      },
+      "diamond_limit": {
+        "name": "DiamondLimit",
+        "configurations": {
+          "limit": "Diamantengrenze: §b&number&§f"
+        }
+      },
+      "no_clean_up": {
+        "name": "NoCleanUp"
+      },
+      "cat_eyes": {
+        "name": "CatEyes"
+      },
+      "vanilla+": {
+        "name": "Vanilla+",
+        "configurations": {
+          "ender_pearl_rate": "Chance auf Enderperlen §b&number&%",
+          "flint_rate": "Chance auf Feuerstein §b&number&%",
+          "apple_rate": "Chance auf Äpfel §b&number&%"
+        }
+      },
+      "fire_less": {
+        "name": "FireLess"
+      },
+      "no_egg_snowball": {
+        "name": "NoSnowBall"
+      },
+      "no_poison": {
+        "name": "NoPoison"
+      },
+      "horse_less": {
+        "name": "HorseLess"
+      },
+      "cut_clean": {
+        "name": "CutClean"
+      },
+      "no_fall": {
+        "name": "NoFall"
+      },
+      "fast_smelting": {
+        "name": "FastMelting"
+      },
+      "compass_target_last_death": {
+        "name": "DeathCompass"
+      },
+      "xp_boost": {
+        "name": "XPBoost",
+        "configurations": {
+          "xp": "XpBoost: §b&number&%"
+        }
+      },
+      "compass_middle": {
+        "name": "MiddleCompass"
+      },
+      "hastey_boys": {
+        "name": "HasteyBoys"
+      },
+      "no_name_tag": {
+        "name": "NoNameTag"
+      },
+      "rod_less": {
+        "name": "RodLess"
+      },
+      "slow_bow": {
+        "name": "SlowBow"
+      },
+      "no_fire_weapons": {
+        "name": "NoFireWeapons"
+      },
+      "timber": {
+        "name": "Timber"
+      },
+      "double_jump": {
+        "name": "Double Jump"
+      },
+      "hastey_babies": {
+        "name": "Hastey Babies"
+      },
+      "no_extra_stones": {
+        "name": "No Extra Stones"
+      },
+      "safe_miner": {
+        "name": "Safe Miner"
+      },
+      "final_heal": {
+        "name": "Final Heal"
+      },
+      "beta_zombies": {
+        "name": "Beta Zombies"
+      },
+      "auto_break": {
+        "name": "Auto-Break"
+      }
+    },
+    "random_events": {
+      "aurora_borealis": {
+        "name": "Polarlicht",
+        "description": "Nach der ersten Abstimmung nennt der Chat\ndrei Spielerpaare mit derselben Aura.\nNicht alle drei Auren sind zwingend vertreten.",
+        "message": "[§bPolarlicht§r] Der Himmel leuchtet auf, diese Spieler haben dieselbe Aura:",
+        "pair": "  §b&player1&§f und §b&player2&§f"
+      },
+      "tombstones": {
+        "name": "Grabsteine",
+        "description": "Alle Todesfälle sind verborgen.\nDie Toten hinterlassen einen Grabstein mit ihrem Namen\n(außer ihre Ehre verschlüsselt ihn).\nWer sich nähert, erfährt, wie viele Spieler\nvorbeigingen, ohne ihn zu melden.\nEin Klick auf den Grabstein verkündet den Tod.",
+        "near": "Hier steht ein Grabstein. §b&number&§f Spieler ging(en) bereits vorbei, ohne ihn zu melden. §7(Rechtsklick, um den Tod zu verkünden)",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "Umgekehrt bloßgestellt",
+        "description": "Einmal pro Partie zeigt der Chat\nfünf Namen neben einer Rolle,\ndie einem von ihnen gehört.",
+        "message": "[§5Umgekehrt bloßgestellt§r] Die Rolle §b&role&§f gehört einem dieser Spieler: §b&players&§f",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "campfire": {
+        "name": "Lagerfeuer",
+        "description": "Die letzte Abstimmung findet in Urnen\num ein Lagerfeuer statt, im Umkreis von\n50 Blöcken um die Mitte (0 0), nicht in den Wahlbüros.",
+        "message": "[§6Lagerfeuer§r] Die letzte Abstimmung findet am Lagerfeuer bei §bx=&x& z=&z&§f statt. Die Wahlbüros sind geschlossen.",
+        "old_urn": "Dieses Büro ist geschlossen: Die letzte Abstimmung findet am Lagerfeuer statt."
+      },
+      "not_all_villagers": {
+        "name": "Nicht alle Dorfbewohner",
+        "description": "Stirbt ein Spieler des Dorfes\n(außer Hybriden), wird die Rolle\n„Dorfbewohner“ angezeigt."
+      },
+      "grumpy_bear": {
+        "name": "Mürrischer Bär",
+        "description": "Braucht den Bärenführer.\nDer Bär knurrt in jeder Episode zufällig\neinmal mehr oder weniger als erwartet."
+      },
+      "exposed": {
+        "name": "Bloßgestellt",
+        "message": "[§5Bloßgestellt§r] §b&player&§f hat eine dieser Rollen: §b&roles&§f",
+        "description": "Zweimal pro Partie \n(möglich während §b&period&§f, ab §b&timer_start_1&§f nach den Rollen, \nund ein zweites Mal §b&timer_start_2&§f nach dem ersten) \nzeigt der Chat einen zufälligen Spieler neben 4\nnoch vertretenen Rollen. \nDarunter: seine Rolle, eine Rolle eines anderen Lagers \nund zwei zufällige Rollen, \ninsgesamt mindestens 2 Dorfrollen.\nNiemand kann zweimal bloßgestellt werden.",
+        "timer_start_1": "Beginn des ersten Auftretens (§b&timer&§f)",
+        "timer_start_2": "Beginn des zweiten Auftretens (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "loot_box": {
+        "name": "Beutekiste",
+        "description": "Einmal pro Partie erscheinen beim Tod \neines Dorfbewohners mehrere Truhen.\nEine enthält den Namen eines Feindes des Dorfes",
+        "on_sign": "Braver Hund",
+        "all_chest_find": "Alle Truhen wurden gefunden",
+        "villager_death": "[§5Beutekiste§r] Vor dem Tod hat §b&player&§f §b&number&§f Truhen auf der Karte erscheinen lassen, eine enthält den Namen eines Feindes des Dorfes"
+      },
+      "infection": {
+        "name": "Infektion",
+        "description": "Einmal pro Partie wird ein zufälliger Spieler infiziert.\nMöglich während §b&period&§f, ab §b&timer_start&§f nach den Rollen,\nwenn weniger als die Hälfte der Spieler \nWerwölfe sind.",
+        "message": "[§5Infektion§r] Ein zufälliger Spieler wurde infiziert",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "amnesic": {
+        "name": "Amnesischer",
+        "message": "[§5Amnesischer§r] Du entdeckst, dass du in Wahrheit ein Werwolf bist. Alle fünf Minuten lernst du einen Werwolf kennen",
+        "description": "Bei der Enthüllung der Werwolfliste\nwird zufällig ein Nicht-Wolf gewählt,\nder das Gedächtnis verliert.\nSchlägt ihn ein Werwolf, \nwechselt er in dessen Lager \nund lernt alle §b&timer&§f \neinen Wolf kennen. \nWird er nicht verwandelt, \nbehält er sein Lager",
+        "new": "§b&player&§f ist ein Werwolf, der nächste Name folgt in fünf Minuten",
+        "timer": "Neuer Werwolf alle §b&timer&§f"
+      },
+      "triple": {
+        "name": "Dreiecksbeziehung",
+        "description": "Eine dritte Person schließt sich den Liebenden an",
+        "lover_join": "§b&player&§f hat sich deinem Paar angeschlossen",
+        "join": "Du hast dich den Liebenden angeschlossen: §b&player&§f"
+      },
+      "drunken_werewolf": {
+        "name": "Betrunkener Werwolf",
+        "description": "Ein zufälliger Werwolf \nhat nicht die richtige \nWerwolfliste"
+      },
+      "bearing_ritual": {
+        "name": "Pfotenritual",
+        "message": "[§5Pfotenritual§r] Einen Tag lang haben alle NoFall",
+        "end": "[§5Pfotenritual§r] Ende des Ereignisses",
+        "description": "Einmal pro Partie haben alle Spieler \neinen Tag lang NoFall. \nDas Ereignis tritt zwischen 1 h und 1 h 40 ein",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "putrefaction": {
+        "name": "Verwesung",
+        "message": "[§5Verwesung§r] Einen Tag lang verursacht Wasser Schaden",
+        "end": "[§5Verwesung§r] Ende des Ereignisses",
+        "description": "Einmal pro Partie verursacht Wasser \neinen Tag lang Schaden.\nDas Ereignis tritt zwischen 1 h und 1 h 20 ein",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "god_miracle": {
+        "name": "Göttliches Wunder",
+        "message": "[§5Göttliches Wunder§r] Ein Spieler ist auferstanden",
+        "description": "Einmal pro Partie\n steht ein getöteter Spieler wieder auf"
+      },
+      "swap": {
+        "name": "Tausch",
+        "message": "[§5Tausch§r] Zwei Personen haben ihre Rollen getauscht",
+        "concerned": "Deine Rolle wurde getauscht, entdecke die neue: §b/ww role§f",
+        "description": "Einmal pro Partie,\n bevor die Werwölfe einander kennen,\n werden 2 Rollen getauscht"
+      },
+      "discord": {
+        "name": "Zwietracht",
+        "message": "[§5Zwietracht§r] Ein Dorfbewohner geht zu den Werwölfen, ein Werwolf wird Einzelgänger, und ein Einzelgänger geht zum Dorf",
+        "description": "Ein Dorfbewohner geht zu den Werwölfen, \nein Wolf wird Einzelgänger, \nund ein Einzelgänger geht zum Dorf.\nMöglich während §b&period&§f, ab §b&timer_start&§f nach den Rollen",
+        "to_villager": "Du wechselst ins Lager des Dorfes",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "sister_misanthrope": {
+        "name": "Misanthropische Schwester",
+        "message": "[§5Misanthropische Schwester§r] Du gehörst zu den Werwölfen, stehst aber nicht in ihrer Liste und kannst ihren Chat nicht nutzen.",
+        "description": "Bei der Enthüllung der Werwolfliste \nerfährt eine der Schwestern, dass sie zu den Wölfen gehört \n(sie sieht die Liste und hat nachts Stärke I, steht aber nicht darin \nund kann den Werwolf-Chat nicht nutzen)."
+      },
+      "rumors": {
+        "name": "Gerüchte",
+        "description": "Einmal pro Partie, während §b&period&§f, \nab §b&timer_start&§f nach den Rollen,\nhaben die Spieler 20 Sekunden, \num eine Nachricht in den Chat zu schreiben.\nDanach werden alle anonym und in zufälliger\nReihenfolge gezeigt. Nur der Bürger sieht,\nwer welches Gerücht geschrieben hat.",
+        "message": "[§5Gerüchte§r] Du hast §b20§f Sekunden, um eine Nachricht zu senden, §bklicke hier",
+        "rumors_announcement": "[§5Gerüchte§r] Die Gerüchte lauten: &rumors&",
+        "command": "rumor",
+        "no_rumor": "Das Ereignis Gerüchte läuft nicht",
+        "perform": "Dein Gerücht wurde gesendet oder aktualisiert",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)"
+      },
+      "not_all_werewolfs": {
+        "name": "Nicht alle Wölfe",
+        "description": "Stirbt ein Wolf (egal welcher), nennt die Todesnachricht „Werwolf“.\nDie gezeigte Zusammenstellung nennt nur die Gesamtzahl der Werwölfe."
+      },
+      "wolf_fleas": {
+        "name": "Wolfsflöhe",
+        "description": "Jeder Wolf erhält \n zu einem zufälligen Zeitpunkt ab §b&timer_start&§f und während §b&period&§f\n eine Nachricht, dass er Flöhe hat.\nNach insgesamt §b&duration&§f nahe einem Nicht-Wolf \nerfährt dieser, dass ein Werwolf in der Nähe ist.\nUm die Flöhe loszuwerden, \nmuss ein Wolf ohne Rüstung ganz in Wasser tauchen.",
+        "target_message": "Etwas juckt dich...",
+        "werewolf_message": "Du hast Flöhe! Tauche ohne Rüstung ganz in Wasser, um sie loszuwerden",
+        "cleaned": "Du bist deine Flöhe los",
+        "timer_start": "Beginn der Auslösung (§b&timer&§f)",
+        "period": "Zeitraum der Auslösung (§b&timer&§f)",
+        "duration": "Zeit, bis die Flöhe auffallen (§b&timer&§f)",
+        "distance": "Reichweite der Flöhe §b&number&§f"
+      },
+      "vaccination": {
+        "name": "Impfung",
+        "description": "Der vom infektiösen Vater der Wölfe infizierte Spieler\n erfährt, dass er ausnahmsweise \nnicht zu den Wölfen wechselt.\n Den Wölfen wird trotzdem gemeldet, \ndass er sich ihnen angeschlossen hat.",
+        "infection_cancelled": "Der infektiöse Vater der Wölfe hat dich infiziert, aber ausnahmsweise wechselst du nicht zu den Wölfen. Sie halten dich für einen der Ihren."
+      },
+      "incomplete_list": {
+        "name": "Lückenhafte Liste",
+        "description": "Die Wölfe haben in ihrer Liste nur \ndie Hälfte ihrer Mitstreiter. \nWer später zum Lager stößt,\n hat die ganze\n Liste und steht in der Liste aller anderen."
+      },
+      "love_at_first_sight": {
+        "name": "Liebe auf den ersten Blick",
+        "description": "Die Liebenden entdecken einander erst \nim Umkreis von 40 Blöcken. \nStirbt einer vorher, überlebt der andere."
+      },
+      "cupid_indecisive": {
+        "name": "Unentschlossener Amor",
+        "description": "Dieses Ereignis ändert die Konfiguration der Partie: \nSollte das Paar zufällig sein, wählt es Amor;\n sollte es gewählt werden, ist es zufällig."
+      },
+      "blood_moon": {
+        "name": "Blutmond",
+        "description": "In dieser Nacht haben die Werwölfe rote Partikel zu \nFüßen, die nur die anderen Wölfe sehen.\n Todesfälle dieser Nacht\n werden erst am nächsten Morgen verkündet",
+        "start": "Der §cBlutmond§r beginnt",
+        "end": "§cEnde des Blutmonds",
+        "count": "Beginn des Mondes nach §b&number&§f Tag(en)"
+      },
+      "cupid_rancunier": {
+        "name": "Rachsüchtiger Amor",
+        "description": "Stirbt das Paar ab Episode 5, wird Amor rachsüchtig und muss allein gewinnen.",
+        "transform": "[§5Rachsüchtiger Amor§r] Dein Paar ist tot... Die Rache verzehrt dich! Du wirst Einzelgänger und musst allein gewinnen. Deine Aura ist jetzt dunkel."
+      },
+      "night_assembly": {
+        "name": "Nächtliche Versammlung",
+        "description": "Die Werwölfe erhalten eine Nachricht \nzu Beginn der ersten Nacht einer zufälligen Episode \nab Episode 3.\n Sie haben 1 Minute, um einen Spieler zu bestimmen: \n/ww assemblee [Player]. \nDanach verlieren Abstimmende 1 Ehre \nund sehen eine Partikelspur \nzum meistgewählten Spieler; \nalle anderen erhalten 1 Ehre. \nDer Gewählte erfährt es am Ende der Nacht \nund hat bis zum Ende der Episode Schwäche I.",
+        "command": "assemblee",
+        "announce": "§5Nächtliche Versammlung§r! Du hast §b1 Minute§r, um einen Spieler zu bestimmen: §b/ww assemblee§f [Player]. Wer abstimmt, verliert §c1 Ehre§r, sieht aber die Richtung des meistgewählten Spielers. Wer nicht abstimmt, erhält §a1 Ehre§r.",
+        "vote_perform": "Du hast für §b&player&§f als Ziel gestimmt.",
+        "voted": "Du hast an der Versammlung teilgenommen. §c-1 Ehre§r. Ein Pfeil zeigt dir den meistgewählten Spieler.",
+        "not_voted": "Du hast nicht an der Versammlung teilgenommen. §a+1 Ehre§r.",
+        "targeted": "§cDie nächtliche Versammlung der Werwölfe hat dich gewählt.§r Du hast bis zum Ende der Episode §cSchwäche I§r.",
+        "not_active": "Zurzeit findet keine nächtliche Versammlung statt."
+      },
+      "gri_gri_immunity": {
+        "name": "Immunitätsamulett",
+        "description": "Ein Amulett erscheint in der Truhe eines Wahlbüros. \nDie Stimmen gegen seinen Träger werden bei der Auszählung gestrichen. \nBestimmt wird dann der Spieler mit den nächstmeisten Stimmen. \nDas Amulett bleibt erhalten, wenn sein Träger nicht die meisten Stimmen hat.",
+        "item_name": "§5Immunitätsamulett",
+        "item_lore": "§7Die Stimmen gegen dich werden bei der Auszählung gestrichen.",
+        "appeared": "Ein §5Immunitätsamulett§r ist in der Truhe eines Wahlbüros erschienen!",
+        "consumed": "Das §5Immunitätsamulett§r hat §b&player&§f geschützt: Die Stimmen sind gestrichen. Die Strafen treffen den Nächsten.",
+        "timers": {
+          "spawn": {
+            "name": "Erscheinen des Amuletts (§b&timer&§f)"
+          }
+        }
+      }
+    },
+    "check": {
+      "death": "Dafür musst du am Leben sein",
+      "distance": "Du musst weniger als §b&number&§f Blöcke vom Spieler entfernt sein",
+      "state_player": "Du kannst diesen Befehl in diesem Zustand nicht nutzen",
+      "game_in_progress": "Die Partie läuft",
+      "not_in_game": "Du bist nicht in der Partie",
+      "power": "Deine Kraft ist noch nicht oder nicht mehr nutzbar",
+      "end_selection": "Du kannst deine Kraft heute nicht nutzen",
+      "ability_disabled": "Deine Kräfte sind deaktiviert, das kannst du nicht tun",
+      "two_distinct_player": "Du musst zwei verschiedene Spieler wählen",
+      "not_yourself": "Du kannst dich nicht selbst wählen",
+      "player_not_found": "Der Spieler existiert nicht, ist getrennt oder bereits tot",
+      "parameters": "Anzahl der nötigen Parameter: §b&number&§f",
+      "not_in_judgement": "Der Spieler wartet nicht auf seinen Tod",
+      "number_required": "Der Befehl braucht eine Zahl",
+      "already_get_power": "Du hast deine Kraft gestern schon bei diesem Spieler genutzt",
+      "permission_denied": "Du hast keine Berechtigung für diesen Befehl",
+      "death_spectator": "Der Zuschauermodus ist nur für tote Spieler aktiv",
+      "offline_player": "Der Spieler ist getrennt",
+      "not_in_game_player": "Der Spieler ist nicht in der Partie",
+      "already_begin": "Die Partie hat schon begonnen",
+      "disabled_command": "Befehl deaktiviert",
+      "spectator_disabled": "Zuschauer sind in dieser Partie deaktiviert",
+      "console": "Dieser Befehl ist in der Konsole nicht nutzbar",
+      "full": "Die Partie ist voll",
+      "cancel": "Deine Kraft wurde aufgehoben",
+      "transformation": "Deine Verwandlung wurde aufgehoben",
+      "invalid_key": "Ungültiger Schlüssel",
+      "night": "Dieser Befehl ist nur nachts nutzbar",
+      "state": "Du kannst diesen Befehl zu diesem Zeitpunkt nicht nutzen"
+    },
+    "update": {
+      "up_to_date": "Das Plugin WW UHC ist aktuell",
+      "out_of_date": "Ein Update des Plugins ist verfügbar",
+      "snapshot": "Du nutzt eine Snapshot-Version von WW UHC"
+    },
+    "bug": "Klicke hier, um Fehler zu melden",
+    "utils": {
+      "disable": "§4Deaktiviert ",
+      "enable": "§2Aktiviert ",
+      "display": "&field& (§b&value&§r)",
+      "pve": "§bPVE",
+      "on": "§bON",
+      "off": "§cOFF",
+      "debug": "§4Debug§f-Modus",
+      "author": "§fAutor(en):",
+      "bar": "\n§r§b§m§l-+-----------------------------------+-§r§r§r§f\n"
+    },
+    "categories": {
+      "villager": "Dorf",
+      "werewolf": "Werwölfe",
+      "neutral": "Einzelgänger",
+      "addons": "Addon-Rollen",
+      "colors": {
+        "villager": "§a",
+        "werewolf": "§c",
+        "neutral": "§7"
+      }
+    },
+    "attributes": {
+      "menu": "Attribut: &attribute&",
+      "villager": "§aDorfbewohner",
+      "minor_information": "§eKleine Information",
+      "information": "§6Große Information",
+      "werewolf": "§cWerwolf",
+      "hybrid": "§1Hybrid",
+      "neutral": "§7Neutral"
+    },
+    "description": {
+      "_": "§b================================",
+      "doc": "https://werewolf.ph1lou.fr/rules?lang=de",
+      "role": "§fDeine Rolle: §b&role&§f\n",
+      "description": "§bBeschreibung: §f&text&\n",
+      "camp": "§fLager: §b&camp&§f\n",
+      "power": "§bKraft: §f&on&\n",
+      "aura": "§bAura: §f&aura&\n",
+      "item": "§bGegenstände: §f&items&\n",
+      "effect": "§bEffekte: §f&effect&\n",
+      "disable": "Deine Kräfte sind deaktiviert\n",
+      "equipment": "§bAusrüstung: §f&equipment&\n",
+      "equipments_attribut": {
+        "sharpness_iron": "Grenze für Schärfe auf Eisen (§b+&number&§f)",
+        "sharpness_diamond": "Grenze für Schärfe auf Diamant (§b+&number&§f)",
+        "protection_iron": "Grenze für Schutz auf Eisen (§b+&number&§f)",
+        "protection_diamond": "Grenze für Schutz auf Diamant (§b+&number&§f)",
+        "power": "Grenze für Stärke (Bogen) (§b+&number&§f)"
+      },
+      "command": "§bBefehl: §f&command&\n",
+      "transformed": "Verwandelt: §b&on&§f\n",
+      "no": "Nein",
+      "yes": "Ja",
+      "description_message": "&description&",
+      "werewolf": "Stärke (nachts), nach jeder Tötung 2 Herzen Absorption und eine Minute Schnelligkeit"
+    },
+    "statistics": {
+      "message": "Sieh dir die Zusammenfassung der letzten Partie an: §bHier klicken"
+    },
+    "prefix": {
+      "yellow": "[§eWW UHC§r] ",
+      "red": "[§cWW UHC§r] ",
+      "green": "[§aWW UHC§r] ",
+      "orange": "[§6WW UHC§r] ",
+      "blue": "[§9WW UHC§r] ",
+      "light_blue": "[§3WW UHC§r] "
+    },
+    "elections": {
+      "name": "§fWahlen",
+      "lore": "Ermöglicht die Wahl eines Bürgermeisters",
+      "election": {
+        "command": "election",
+        "star": "§6⭐ ",
+        "name": "Wahlen",
+        "regime": {
+          "doctor": {
+            "name": "Doktor",
+            "description": "Du hast ein zweites Leben",
+            "resurrection": "Du stehst dank deiner Kraft als Bürgermeister §bDoktor§r wieder auf"
+          },
+          "farmer": {
+            "name": "Bauer",
+            "description": "Du musst in der Partie nichts mehr essen. Beim Herstellen eines goldenen Apfels hast du 20 % Chance auf einen zweiten"
+          },
+          "undertaker": {
+            "name": "Bestatter",
+            "description": "Stirbt jemand aus deinem Lager, erhältst du einen goldenen Apfel",
+            "message": "Jemand aus deinem Lager ist gestorben, du erhältst einen goldenen Apfel"
+          },
+          "black_smith": {
+            "name": "Schmied",
+            "description": "Du erleidest 10 % weniger Schaden"
+          }
+        },
+        "death": "Der Bürgermeister ist tot",
+        "disable": "Die Wahlen sind deaktiviert",
+        "not_begin": "Die Wahlen haben noch nicht begonnen",
+        "empty": "Du hast keine Nachricht geschrieben",
+        "register": "Deine Teilnahme wurde gespeichert",
+        "change": "Deine Teilnahme wurde geändert",
+        "finish": "Die Wahlen sind beendet",
+        "menu_title": "§bAbstimmungsmenü",
+        "timer": "Beginn der Wahlen (§b&timer&§f)",
+        "timer_application": "Zeit für Kandidaturen (§b&timer&§f)",
+        "timer_vote_mayor": "Dauer der Bürgermeisterwahl (§b&timer&§f)",
+        "application": "Kandidatur: §b&application&§f",
+        "begin": "Die Bürgermeisterwahl beginnt. Um zu kandidieren: §b/ww election§f <Nachricht, um zu überzeugen>. Du hast §b&timer&§f",
+        "vote": "Es ist Zeit abzustimmen. Wähle deinen Bürgermeister mit §b/ww election§f, du hast §b&timer&§f",
+        "result": "Bürgermeister &forme& §b&name&§f wurde mit §b&votes&§f Stimmen gewählt. Seine Stimme zählt doppelt, zusätzlich zu seiner Kraft"
+      }
+    },
+    "statistics_action": {
+      "alerter_event": "Alarm eines Wolfs",
+      "all_enchanted": "Alle Spieler verzaubert",
+      "amnesiac_lover_death": "Tod des amnesischen Liebenden",
+      "amnesiac_lover_revelation": "Enthüllung der amnesischen Liebenden",
+      "amnesic_design": "Bestimmung des Amnesischen",
+      "amnesic_transform": "Verwandlung des Amnesischen",
+      "analyst_analyst": "Gründliche Analyse",
+      "analyst_see": "Analyse",
+      "angel_choice": "Wahl des Engels",
+      "angel_regeneration": "Regeneration des Engels",
+      "angel_target": "Ziel des Engels",
+      "angel_target_death": "Tod des Ziels des Engels",
+      "assassination": "Meuchelmord",
+      "auramancer_change_aura": "Aurawechsel",
+      "auramancer_event": "Aura gelesen",
+      "avenger_list_death": "Tod eines erfassten Wolfs",
+      "avenger_list_register": "Erfassung eines Wolfs",
+      "avocat_defend": "Verteidigung des Anwalts",
+      "avocat_defense_end": "Ende der Verteidigung (Anwalt)",
+      "barbarian_event": "Verschleierung des Barbaren",
+      "bearing_ritual_event": "Pfotenritual",
+      "begin_charm": "Beginn der Betörung",
+      "begin_smell": "Beginn des Schnüffelns",
+      "benefactor_give_heart_event": "Herz verschenkt",
+      "blood_moon_event": "Blutmond",
+      "bloodthirsty_werewolf_hunt_down_event": "Jagd des blutrünstigen Werwolfs",
+      "bloodthirsty_werewolf_low_life_list_display": "Liste der Spieler mit wenig Leben",
+      "bohemian_sacrifice": "Opfer der Wahrsagerin",
+      "bonesetter_choose": "Wahl des Knocheneinrenkers",
+      "bonesetter_heal": "Heilung des Knocheneinrenkers",
+      "border_start": "Grenze beginnt",
+      "border_stop": "Grenze stoppt",
+      "charmed": "Spieler betört",
+      "charmed_death_event": "Tod eines Betörten",
+      "charmer_charmed": "Verführung der Verführerin",
+      "charmer_get_effect": "Effekt erhalten (Verführerin)",
+      "citizen_change_vote": "Stimmänderung (Bürger)",
+      "corruption_complete": "Verderbnis abgeschlossen",
+      "counterfeiter_falsify_event": "Fälschung des Falschspielers",
+      "croupier_choose": "Wahl des Croupiers",
+      "croupier_event": "Kraft des Croupiers",
+      "cursed": "Spieler verflucht",
+      "cursed_lover_death": "Tod des verfluchten Paares",
+      "cursed_lover_revelation": "Enthüllung des verfluchten Paares",
+      "day": "Tag",
+      "designed_lover": "Bestimmung der Liebenden",
+      "devoted_servant_event": "Rollendiebstahl (ergebene Magd)",
+      "digging_end": "Ende des Bergbaus",
+      "disloyal_harm": "Schaden (treuloser Werwolf)",
+      "don": "Lebensgabe",
+      "druid_power": "Kraft des Druiden",
+      "drunken_werewolf": "Betrunkener Werwolf",
+      "elder_revive": "Auferstehung des Ältesten",
+      "enchanted": "Spieler verzaubert",
+      "enquire": "Ermittlung des Detektivs",
+      "event_loot_box": "Beutekiste",
+      "exposed": "Bloßgestellt",
+      "fallen_angel_kill_target": "Gefallener Engel tötet sein Ziel",
+      "final_kill": "Endgültiger Tod",
+      "find_all_loot_box": "Alle Beutekisten gefunden",
+      "fruit_merchant_command": "Befehl der Obsthändlerin",
+      "fruit_merchant_death": "Tod eines beobachteten Spielers (Obsthändlerin)",
+      "fruit_merchant_recover": "Information erhalten (Obsthändlerin)",
+      "give_back_book": "Buch zurückgegeben",
+      "give_book": "Buch gegeben",
+      "give_flute": "Flöte gegeben",
+      "god_miracle_event": "Göttliches Wunder",
+      "gravedigger_event": "Kraft des Totengräbers",
+      "grim": "Schminken",
+      "growl": "Knurren",
+      "guard_event": "Schutz der Wache",
+      "guard_resurrection": "Erweckung durch die Wache",
+      "guess_event": "Rateversuch",
+      "hunter_shoot_event": "Schuss des Jägers",
+      "idiot_village": "Dorftrottel",
+      "illusionist_activate_event": "Aktivierung des Illusionisten",
+      "illusionist_add_player_event": "Spieler hinzugefügt (Illusionist)",
+      "illusionist_get_names_event": "Namen erhalten (Illusionist)",
+      "incomplete_list_event": "Lückenhafte Liste",
+      "infection": "Infektion",
+      "innkeeper_host": "Beherbergung (Gastwirt)",
+      "innkeeper_kill": "Tötung durch einen Gast (Gastwirt)",
+      "inquisitor_event": "Kraft des Inquisitors",
+      "interpret_event": "Darstellung",
+      "invisible": "Unsichtbarkeit",
+      "invulnerability": "Unverwundbarkeit",
+      "kill_event": "Tötung",
+      "librarian_death": "Tod der Bibliothekarin",
+      "lone_wolf": "Einzelgänger-Wolf",
+      "lover_death": "Tod des Paares",
+      "lover_revelation": "Enthüllung der Liebenden",
+      "mask": "Maske des Komödianten",
+      "mastermind_event": "Kraft des Masterminds",
+      "mire_eat_gapple": "Isst einen goldenen Apfel (Mire)",
+      "mire_nearby_player": "Spieler in der Nähe (Mire)",
+      "mire_under_three_hearts": "Unter 3 Herzen (Mire)",
+      "model": "Vorbild",
+      "mysanthrope_sister": "Misanthropische Schwester",
+      "mystical_reveal": "Mystische Enthüllung",
+      "necromancer_event": "Kraft des Nekromanten",
+      "new_display_role": "Neue Scheinrolle",
+      "new_werewolf": "Neuer Wolf",
+      "night": "Nacht",
+      "night_assembly_end_event": "Ende der nächtlichen Versammlung",
+      "not_all_werewolf_event": "Maskierte Wölfe",
+      "oracle_see": "Vision des Orakels",
+      "poacher_recover_fur": "Fell erhalten (Wilderer)",
+      "priestess_spec": "Ausspähung der Priesterin",
+      "protection": "Schutz",
+      "putrefaction_event": "Verwesung",
+      "pvp": "PvP",
+      "pyromane_cover": "Mit Benzin übergossen (Pyromane)",
+      "pyromane_ignite": "Angezündet (Pyromane)",
+      "random_infection": "Zufällige Infektion",
+      "renegade_join_camp": "Abtrünniger schließt sich einem Lager an",
+      "renegade_swap": "Tausch des Abtrünnigen",
+      "repartition": "Rollenverteilung",
+      "reveal_aura_amount": "Enthüllung der Aura",
+      "reveal_wishes_occultist": "Wünsche enthüllt (Okkultist)",
+      "revive": "Auferstehung",
+      "rival_lover": "Mord an einem Liebenden (Rivale)",
+      "rival_lover_death": "Tod des Liebenden (Rivale)",
+      "romulusremus_mother_death": "Tod der Mutter (Romulus/Remus)",
+      "ronin_duel": "Duell des Ronins",
+      "rumors_event": "Gerücht",
+      "rumors_write_event": "Gerücht geschrieben",
+      "sanctuary_visit": "Besuch eines Heiligtums",
+      "scam_event": "Betrug",
+      "scape_goat": "Sündenbock",
+      "see": "Hellsehen",
+      "see_vote": "Stimmen angesehen (Bürger)",
+      "servitor_definitive_master": "Endgültiger Herr (Diener)",
+      "servitor_master_chosen": "Herr bestimmt (Diener)",
+      "shaman": "Kraft des Schamanen",
+      "sister_death": "Tod einer Schwester",
+      "sister_role_name": "Rolle (Schwester)",
+      "sister_see_name": "Name (Schwester)",
+      "sk_target_death": "Tod des Ziels (Serienmörder)",
+      "sniff": "Schnüffeln",
+      "spy_choose_event": "Wahl des Spions",
+      "spy_result_event": "Ergebnis des Spions",
+      "steal": "Diebstahl",
+      "story_teller_event": "Kraft der Erzählerin",
+      "stud_lover": "Paar des Herzensbrechers",
+      "succubus_resurrection": "Auferstehung des Sukkubus",
+      "swap_event": "Rollentausch",
+      "tenebrous": "Kraft des finsteren Wolfs",
+      "thug_command": "Befehl des Rowdys",
+      "thug_recover_golden_apple": "Goldener Apfel erhalten (Rowdy)",
+      "thug_reveal_event": "Enthüllung des Rowdys",
+      "track": "Verfolgung",
+      "troll": "Troll",
+      "troll_lover": "Troll-Liebespaar",
+      "trouble": "Unruhe",
+      "trouble_maker_death": "Tod des Unruhestifters",
+      "trouple_event": "Dreiecksbeziehung",
+      "twin_list": "Liste der Zwillinge",
+      "twin_reveal": "Enthüllung der Zwillinge",
+      "twin_role": "Rolle (Zwillinge)",
+      "urn_vote_cast": "Stimme in der Urne",
+      "urn_vote_result": "Ergebnis der Urnenabstimmung",
+      "villager_kit": "Ausrüstung des Dorfbewohners",
+      "voodoo_create_doll_event": "Voodoo-Puppe erschaffen",
+      "vote": "Stimme",
+      "vote_result": "Ergebnis der Abstimmung",
+      "werewolf_howler": "Heulen",
+      "werewolf_list": "Liste der Wölfe",
+      "werewolf_message": "Nachricht der Wölfe",
+      "wild_child_transformation": "Verwandlung des wilden Kindes",
+      "will_o_the_wisp_incendiary_madness": "Feuerwahn (Irrlicht)",
+      "will_o_the_wisp_recover_role": "Rolle entdeckt (Irrlicht)",
+      "will_o_the_wisp_teleport": "Teleportation (Irrlicht)",
+      "win": "Sieg",
+      "wish_change": "Wunsch geändert",
+      "witch_curse": "Fluch der Hexe",
+      "witch_revive": "Erweckung durch die Hexe",
+      "wolf_dog_choose_wolf": "Wolfshund wählt die Wölfe",
+      "wolf_fleas_event": "Wolfsflöhe",
+      "elections.mayor_death": "Tod des Bürgermeisters",
+      "elections.mayor_extra_golden_apple": "Zusätzlicher goldener Apfel (Bürgermeister)",
+      "elections.mayor_golden_apple": "Goldener Apfel des Bürgermeisters",
+      "elections.mayor_resurrection": "Auferstehung des Bürgermeisters",
+      "elections.mayor_selection": "Wahl des Bürgermeisters",
+      "elections.mayor_vote": "Stimme für den Bürgermeister",
+      "innkeeper.client_death": "Tod eines Gastes (Gastwirt)",
+      "innkeeper.meet": "Begegnung (Gastwirt)",
+      "innkeeper.speed": "Schnelligkeit (Gastwirt)",
+      "track.astronomer": "Verfolgung (Astronom)",
+      "random_events.vaccination": "Zufällige Impfung",
+      "silencer_muzzle": "Spieler geknebelt"
+    }
+  }
+}

@@ -1,0 +1,2983 @@
+{
+  "werewolf": {
+    "name": "WereWolfPlugin",
+    "description_plugin": "الإضافة الأساسية",
+    "tellable_story": {
+      "analyst_observe": "يراقب لاعبًا أو يحلله",
+      "analyst_details": "تحليل معمق للاعب",
+      "regeneration": "يجدد حياة محميّه",
+      "benefactor_give_heart": "يعطي قلبًا للاعب",
+      "devoted_servant": "يسرق دور لاعب ميت",
+      "disloyal_harm": "يضر باللاعبين",
+      "use_mask": "يرتدي قناعًا",
+      "begin_sniff": "يبدأ بشم لاعب",
+      "fruit_merchant_command": "يستخدم قدرة بائعة الفاكهة",
+      "counterfeiter_falsify": "يزوّر دور لاعب في رسالة الموت",
+      "guard_resurrection": "يعيد لاعبًا إلى الحياة",
+      "inquisitor": "يحقق مع لاعب",
+      "bonesetter_choose": "يعطي شفاءه للاعب",
+      "mastermind": "يستخدم قدرة العقل المدبر",
+      "illusionist_add": "يضيف لاعبًا إلى قائمة المستذئبين",
+      "librarian_request": "يطلب معلومات من أمينة المكتبة",
+      "necromancer_resurrection": "يعيد لاعبًا إلى الحياة",
+      "priestess": "يتجسس على لاعب",
+      "scam": "يحتال على لاعب",
+      "infection": "يصيب لاعبًا بالعدوى",
+      "bloodthirsty_hunt": "يصطاد لاعبًا",
+      "shaman": "يتحدث مع لاعب ميت",
+      "tenebrous_blind": "يعمي اللاعبين",
+      "sister_see_role": "تعرف دور قاتل أختها",
+      "sister_see_name": "تعرف اسم قاتل أختها",
+      "begin_charm": "يبدأ بإغواء لاعب",
+      "charm": "يغوي لاعبًا",
+      "voodoo_doll": "يصنع دمية فودو للاعب",
+      "trouble_maker": "ينقل لاعبًا أو عدة لاعبين",
+      "witch_resurrection": "يعيد لاعبًا إلى الحياة",
+      "witch_curse": "يلعن لاعبًا",
+      "will_o_the_wisp_incendiary": "يطلق الجنون الحارق",
+      "will_o_the_wisp_teleport": "يستخدم انتقاله الفوري",
+      "spy_info": "يجمع معلومات عن لاعب",
+      "guess": "يخمن دور لاعب",
+      "player_kill": "اللاعب يقتل لاعبًا آخر",
+      "player_resurrection": "اللاعب يعود إلى الحياة",
+      "silencer_muzzle": "يُسكت لاعبًا",
+      "avocat_defend": "يدافع عن لاعب",
+      "bohemian_sacrifice": "يحصل على معلومات عن لاعب",
+      "mesquin_rig_urn": "يتلاعب بصندوق اقتراع"
+    },
+    "lovers": {
+      "lover": {
+        "polygamy": "عدد اللاعبين قليل جدًا لهذا العدد من الثنائيات: تم تفعيل تعدد العشاق",
+        "display": "العاشقان",
+        "color": "§d",
+        "random": " عشوائي",
+        "description": "§6WEREWOLF §7➽§d وقعت في حب §b&player&§d بجنون.\n§dإذا مات حبيبك فستنهي حياتك يأسًا.\n§dيمكنك إرسال الحياة إلى حبيبك عبر §b/ww donate §d[% الحياة] [اختياري: اللاعب الذي يتلقاها]",
+        "not_in_pairs": "لست ضمن ثنائي",
+        "lover_death": "§d&player& يلحق بحبيبه إلى القبر من شدة الحب",
+        "not_enough_players": "لا يوجد عدد كافٍ من الأشخاص لتكوين ثنائي",
+        "not_lover": "لا يمكنك مشاركة القلوب إلا مع حبيبك",
+        "received": "تتلقى §b&number&§f % من الحياة من §b&player&§f",
+        "disconnected": "حبيبك غير متصل",
+        "complete": "أرسلت للتو §b&number&§f % من حياتك إلى §b&player&§f",
+        "100": "لا يمكنك إرسال 100% من حياتك أو أكثر",
+        "command": "donate",
+        "too_many_heart": "لدى §b&player&§f حياة أكثر من اللازم"
+      },
+      "cursed_lover": {
+        "display": "العاشقان الملعونان",
+        "color": "§0",
+        "description": "§6WEREWOLF §7➽§c تجمعك رابطة مدمرة مع §6&player&§c. لا يمكنكما الفوز معًا، حتى لو كنتما من المعسكر نفسه.\n §cلديكما قلب إضافي وNoFall ما دمتما على قيد الحياة.",
+        "death_cursed_lover": "مات حبيبك الملعون، وتفقد كل المزايا",
+        "not_enough_players": "لا يوجد عدد كافٍ من اللاعبين لإضافة عاشقين ملعونين",
+        "configurations": {
+          "health_bonus": "الحياة الإضافية للثنائي (§b&number&§f)",
+          "health_penalty": "الحياة المفقودة عند موت الحبيب (§b&number&§f)"
+        }
+      },
+      "amnesiac_lover": {
+        "display": "العاشقان الفاقدان للذاكرة",
+        "color": "§5",
+        "not_enough_players": "لا يوجد عدد كافٍ من اللاعبين لإضافة عاشقين فاقدين للذاكرة",
+        "configurations": {
+          "distance": "مسافة العاشقين الفاقدين للذاكرة §b&number&§f"
+        }
+      },
+      "fake_lover": {
+        "display": "العاشقان",
+        "color": "§7"
+      }
+    },
+    "roles": {
+      "innkeeper": {
+        "display": "صاحب النُّزل",
+        "available": "قدرتك متاحة من جديد",
+        "description": "نهارًا، يمكنك استضافة لاعب بالنقر عليه بالزر الأيمن.\nفي اليوم التالي، تعطيك نقرة أخرى عليه عدد اللاعبين الذين التقاهم ليلًا واسم أحدهم.\nإذا قتل نزيل أحدًا تُبلَّغ بذلك، لكن يُطرد كل النزلاء.\nإذا مات نزيل تحصل على دور القاتل، وتُغلق الغرفة.",
+        "available_room": "الغرف المتاحة: &number&",
+        "dead": "مات أحد نزلائك، ودور قاتله &role&",
+        "kill": "قتل أحد نزلائك لاعبًا، ويُطرد كل النزلاء",
+        "seen_players": "عدد من التقاهم هذا النزيل (&player1&): &number&، ومنهم &player&",
+        "no_seen_players": "لم يلتقِ هذا اللاعب أحدًا الليلة الماضية",
+        "already_seen": "سبق أن حصلت على معلومات هذا النزيل",
+        "add_client": "ستستضيف §b&player&§f",
+        "no_more_room": "ليس لديك غرفة متاحة، لا يمكنك استضافة هذا اللاعب",
+        "list": "§bالنزلاء الحاليون§6: &list&\n §bالنزلاء السابقون§f: &list2&\n",
+        "already": "أنت تستضيف هذا اللاعب بالفعل",
+        "configurations": {
+          "detection_radius": "نطاق كشف اللقاءات §b&number&§f"
+        }
+      },
+      "mire": {
+        "display": "المراقِبة",
+        "description": "بأكل تفاحة ذهبية، تحصل على اسم اللاعب الأقل حياة (نسبةً إلى حياته القصوى).\nتُبلَّغ عندما تقل حياة لاعب قريب (أقل من &number& كتلة) عن 3 ♥.",
+        "effect": "1 ♥ امتصاص عندما تقل حياتك عن 3 ♥",
+        "min_health": "اللاعب &player& لديه أقل نسبة حياة",
+        "all_full": "كل اللاعبين بحياة كاملة أو لا يوجد أحد قريب (§b&number&§f كتلة)",
+        "warning_death": "لاعب على بعد أقل من &number& كتلة يوشك على الموت!",
+        "configurations": {
+          "distance": "مسافة المراقِبة §b&number&§f"
+        }
+      },
+      "serial_killer": {
+        "display": "القاتل المتسلسل",
+        "items": "كتب الحدة III والحماية III وقوة القوس III",
+        "effect": "القوة حتى أول قتل",
+        "hearts": "القلوب الإضافية: §b&heart&§f\n",
+        "power": "كلما قتلت لاعبًا، تحصل على قلب دائم وتفاحة ذهبية.",
+        "configurations": {
+          "health_per_kill": "الحياة لكل قتل (§b&number&§f)",
+          "golden_apples": "التفاح الذهبي لكل قتل (§b&number&§f)"
+        }
+      },
+      "amnesiac_werewolf": {
+        "display": "المستذئب الفاقد للذاكرة",
+        "description": "تفوز مع §cالمستذئبين§f. ليلًا، لديك §bالقوة I§f (تعتمد نسبتها على §bشرفك§f).\nلا تظهر في قائمة المستذئبين إلا في لحظة عشوائية بين §b&number&§f و§b&number1&§f دقيقة. لا تحوي قائمتك في البداية سوى اسمك؛ ويُضاف إليها كل مستذئب تقترب منه إلى أقل من §b&number2&§f كتلة.\nإذا قتلت لاعبًا، تكسب §bالسرعة I§f و§b2❤ امتصاص§f لمدة دقيقة.",
+        "power": "أنت مستذئب خفي: لن تظهر في القائمة قبل &number&-&number1& دقيقة، وتكتمل قائمتك بالاقتراب (&number2& كتلة).",
+        "configurations": {
+          "proximity_range": "مسافة الاقتراب (§b&number&§f كتلة)"
+        },
+        "timers": {
+          "reveal_min": "أبكر كشف (§b&timer&§f)",
+          "reveal_max": "آخر كشف (§b&timer&§f)"
+        }
+      },
+      "werewolf": {
+        "display": "المستذئب",
+        "go_to_the_werewolf_camp": "أنت الآن من §4المستذئبين §b/ww ww§f",
+        "new_werewolf": "انضم لاعب جديد إلى القطيع §b/ww ww§f",
+        "see_others": "أنت تعرف المستذئبين الآن §b/ww ww§f",
+        "not_werewolf": "لست مستذئبًا",
+        "list_not_revealed": "لم تُكشف قائمة المستذئبين بعد",
+        "werewolf_list": "قائمة المستذئبين: §b&list&§f",
+        "command": "ww"
+      },
+      "grimy_werewolf": {
+        "display": "المستذئب المتنكر",
+        "description": "سيظهر أول لاعب تقتله عند موته كمستذئب حي عشوائي. إذا نكّرت لاعبًا، ستظهر بدوره عند موتك، وإلا فكالمستذئب المتنكر.",
+        "perform": "كان دور اللاعب §b&player&§f هو §b&role&§f. بفضل قدرتك يظهر كمستذئب",
+        "actualize": "مات مستذئب متنكر. كان قد موّه موت لاعب دوره §b&role&§f",
+        "command": "grime",
+        "grime_message": "مات §b&player&§f على يدك. لتمويه دوره §6انقر هنا §r(لديك §b7 ث§r)",
+        "player_cannot_be_grimed": "لا يمكن (أو لم يعد ممكنًا) تنكير هذا اللاعب"
+      },
+      "wild_child": {
+        "display": "الطفل البري",
+        "model_none": "§cلا أحد§f، اختر قدوة عبر §b/ww choisir§f",
+        "description": "في بداية المباراة، تختار قدوة عبر §b/ww choisir§f [Player]. ما دام قدوتك حيًا تفوز مع القرية. إذا مات تتحول وتفوز مع المستذئبين. بعدها تعتمد ميزتك على شرف قدوتك: إذا كان >0 تعرف مسافة كل عواء؛ وإذا كان ≤0 تعرف عدد المستذئبين حول من يعوي.",
+        "design_model": "يجب أن تختار قدوة عبر §b/ww choisir§f. لديك §b&timer&§f",
+        "reveal_model": "قدوتك هو §b&player&§f",
+        "model_death": "§cميت§f",
+        "model": "§bالقدوة§f: &player&\n",
+        "command": "choisir",
+        "model_end": " القدوة: &player&",
+        "howl_distance": "يدوي عواء على بعد §b&number&§f كتلة منك",
+        "howl_count": "يأتي العواء من ذئب محاط بعدد من المستذئبين: §b&number&§f",
+        "timers": {
+          "model_duration": "مهلة اختيار القدوة (§b&timer&§f)"
+        }
+      },
+      "sister": {
+        "display": "الأخت",
+        "effect": "المقاومة على بعد أقل من §b&number&§f كتلة من أخت.",
+        "description": "إذا ماتت أخت، يمكنك معرفة اسم قاتلها أو دوره.",
+        "choice": "انقر لتعرف ",
+        "name": "§bالاسم§f",
+        "role": "§bالدور§f",
+        "or": " أو ",
+        "see_role": "معرفة الدور",
+        "see_name": "معرفة الاسم",
+        "already": "سبق أن حصلت على المعلومة",
+        "command_name": "commandseenamesister",
+        "command_role": "commandseerolesister",
+        "end_message": "لقاتل §b&player&§f",
+        "reveal_killer_name": "قُتلت أختك على يد §b&player&§f",
+        "reveal_killer_role": "دور قاتل أختك هو §b&role&§f",
+        "sisters_list": "قائمة أخواتك: §b&list&§f\n",
+        "sisters": "الأخوات: §b&list&§f",
+        "configurations": {
+          "distance": "مسافة الأخوات §b&number&§f"
+        }
+      },
+      "wolf_dog": {
+        "display": "الكلب الذئب",
+        "command": "change",
+        "description": "هيئة §aالقروي§f: يراك المستذئبون في قائمتهم لكنك لا تعرفهم. انتبه، ستراك أدوار المعلومات مستذئبًا. لا يمكنك الوصول إلى دردشة المستذئبين. لديك القوة ليلًا.",
+        "transform": "يمكنك اتخاذ هيئة الذئب عبر §b/ww change§f (لا رجعة فيه)، لديك §b&timer&§f",
+        "time_over": "لم يعد بإمكانك اختيار هيئتك. ستبقى قرويًا",
+        "perform": "اخترت هيئة المستذئب",
+        "aura": "الكلب الذئب. هيئة القروي: هالة §cمظلمة§f، هيئة الذئب: هالة §aمضيئة§f",
+        "description_2": "هيئة §cالمستذئب§f: لا يراك المستذئبون في قائمتهم لكنك تعرفهم. تراك أدوار المعلومات قرويًا. ليست لديك القوة ليلًا."
+      },
+      "stud": {
+        "display": "زير النساء",
+        "description": "في المرة الأولى التي تموت فيها، تعود إلى الحياة وتشكل ثنائيًا مع قاتلك"
+      },
+      "witch": {
+        "display": "الساحرة",
+        "description": "عندما يموت لاعب غير مصاب بالعدوى، يمكنك استخدام إحدى جرعتيك خلال §b5 ثوانٍ§f. §6جرعة الحياة§f: تعيد الميت إلى الحياة. §6جرعة الموت§f: ما دمتِ حية، يكسب القاتل امتصاصًا أقل بمقدار §c1♥§f من كل تفاحة ذهبية. لا تعرفين من مات إلا إذا كان على بعد أقل من §b80 كتلة§f.",
+        "power": "جرعة الحياة: &life&. جرعة الموت: &death&.",
+        "potion_available": "§aمتاحة§f",
+        "potion_used": "§cمستخدمة§f",
+        "potion_already_used": "§cسبق§f أن استخدمتِ هذه الجرعة.",
+        "himself": "§aيمكنك§f إعادة نفسك إلى الحياة",
+        "not_himself": "§cلا يمكنك§f إعادة نفسك إلى الحياة",
+        "death_message": "مات §b&player&§f. لديك §b5 ث§f لاستخدام جرعة:",
+        "death_message_unknown": "مات لاعب بعيدًا عنك. لديك §b5 ث§f لاستخدام جرعة:",
+        "life_potion": " §a§l[جرعة الحياة]§r ",
+        "death_potion": " §c§l[جرعة الموت]§r ",
+        "resuscitation_perform": "أعدتِ §b&player&§f إلى الحياة",
+        "curse_perform": "لعنتِ §b&player&§f. ما دمتِ حية، يكسب امتصاصًا أقل بمقدار §c1♥§f من كل تفاحة ذهبية.",
+        "curse_target_notify": "استخدمت §6الساحرة§f §cجرعة الموت§f عليك! ما دامت حية، تكسب امتصاصًا أقل بمقدار §c1♥§f من كل تفاحة ذهبية.",
+        "no_killer": "لم يُحدد قاتل §b&player&§f. لا يمكن استخدام جرعة الموت.",
+        "too_late": "§cتأخرتِ§f، انتهت §b5 ثوانٍ§f.",
+        "command_life": "save_witch",
+        "command_death": "curse_witch",
+        "configurations": {
+          "auto_rez_witch": "يمكن للساحرة إعادة نفسها إلى الحياة"
+        },
+        "powers": {
+          "life": "جرعة الحياة",
+          "death": "جرعة الموت"
+        }
+      },
+      "little_girl": {
+        "display": "الفتاة الصغيرة",
+        "item": "3 TNT",
+        "effect": "ليلًا، تصبحين غير مرئية بخلع درعك.",
+        "description": "أثناء الاختفاء، تتركين جسيمات زرقاء يراها المستذئبون الخبثاء. وبالمقابل يمكنك العثور عليهم بجسيماتهم الحمراء. ترين أيضًا دردشة المستذئبين وتسمعين §cعواءهم§f",
+        "remove_armor": "حل الليل، اخلعي درعك لتصبحي غير مرئية",
+        "visible": "أنتِ مرئية الآن",
+        "remove_armor_perform": "أنتِ غير مرئية الآن. ارتدي درعك لتصبحي مرئية من جديد",
+        "soon_to_be_day": "يطلع النهار بعد §b30§f ثانية",
+        "ability_disabled": "عُطلت قدرتك، وأصبحتِ مرئية من جديد"
+      },
+      "troublemaker": {
+        "display": "مثير المتاعب",
+        "description": "تفوز مع القرية أو وحدك (يتقرر عند إعلان الأدوار). مرة في كل مباراة، قبل كشف قائمة المستذئبين، يمكنك تبديل دوري لاعبين عبر §b/ww switch§f [Player1] [Player2]. مرة في كل مباراة، يمكنك بعثرة كل الآخرين عبر §b/ww tpall§f؛ وإلا حدث ذلك عند موتك.",
+        "chat": "يمكنك إرسال رسائل في دردشة المستذئبين لكن لا يمكنك رؤية محتواها",
+        "power_solo": "§cالوضع المنفرد§f: تعرف الدورين المبدَّلين، ويمكنك نقل لاعب عبر §b/ww tp§f [Player] (مرة واحدة)، وتكسب §b+1 حدة§f لسيفك.",
+        "solo": "سُحب شرط فوزك: أنت §cمنفرد§f، ويجب أن تفوز وحدك!",
+        "village": "سُحب شرط فوزك: تفوز مع §aالقرية§f.",
+        "already_used": "سبق أن استخدمت هذه القدرة.",
+        "too_late": "كُشفت قائمة المستذئبين: لم يعد بإمكانك تبديل الأدوار.",
+        "not_solo": "هذه القدرة متاحة في الوضع المنفرد فقط.",
+        "switch_perform": "بدّلت دوري §b&player1&§f و§b&player2&§f.",
+        "switch_concerned": "بُدّل دورك سرًا...",
+        "switch_reveal": "الدوران المبدَّلان هما §b&role1&§f و§b&role2&§f.",
+        "tpall_perform": "بعثرت كل اللاعبين الآخرين على الخريطة.",
+        "troublemaker_perform": "نقلت §b&player&§f",
+        "troublemaker_death": "مات مثير متاعب، ويُنقل كل اللاعبين عشوائيًا",
+        "get_switch": "نقلك مثير متاعب",
+        "command": "switch",
+        "command_tp": "tp",
+        "command_tpall": "tpall",
+        "powers": {
+          "switch": "تبديل الأدوار",
+          "tpall": "البعثرة",
+          "tp": "الانتقال الفوري"
+        }
+      },
+      "citizen": {
+        "display": "المواطن",
+        "description": "تفوز مع القرية. تصويت الصناديق: يمكنك إلغاء أصوات مكتب عبر §b/ww annuler§f (مرة لكل تصويت، قرب صندوق). في النهاية، إذا صوّتّ، تحصل على عدد الأصوات غير البيضاء وقائمة من صُوّت ضدهم. التصويت المفتوح: §b&number&§f مرة في كل مباراة، يمكنك رؤية أصوات الجميع قبل النتيجة بـ 30 ث. يمكنك تحويل التصويت نحو لاعب عبر §b/ww detourner§f [Player] (مرة في كل مباراة، قبل النتيجة بـ 30 ث).",
+        "description_extra": "إذا كانت التشكيلة مخفية، تتلقى كل صباح قائمة من 3 أدوار: 1 موجود في المباراة و2 غائبان.\nإذا كان حدث «الشائعات» مفعلًا، ترى كاتب كل شائعة.",
+        "see_vote_message": "عدد المرات المتبقية لرؤية الأصوات: §b&number&§f. ",
+        "click": "§bانقر هنا ",
+        "see": "رؤية §bالأصوات",
+        "time_left": "، لديك §b&timer&§f",
+        "count_votes": "فرز الأصوات ",
+        "see_vote": "صوّت §b&voter&§f ضد §b&player&§f",
+        "command_1": "depouiller_citizen",
+        "detourner_command": "detourner",
+        "annuler_command": "annuler",
+        "redirect_window": "يمكنك تحويل التصويت عبر §b/ww detourner§f [Player]",
+        "redirect_set": "سيُحوَّل التصويت نحو §b&player&§f عند النتيجة",
+        "redirect_perform": "حُوِّل التصويت نحو §b&player&§f",
+        "redirect_not_now": "لا يمكنك تحويل التصويت إلا في آخر 30 ثانية قبل النتيجة",
+        "urn_info": "مكتب التصويت — الأصوات غير البيضاء: §b&number&§f. من صُوّت ضدهم: §b&list&§f",
+        "urn_no_target": "لا أحد",
+        "urn_not_active": "لا يوجد تصويت صناديق جارٍ",
+        "urn_already_canceled": "سبق أن ألغيت أصوات هذا التصويت",
+        "urn_not_near": "يجب أن تكون قرب مكتب تصويت",
+        "urn_cancel_perform": "أُلغيت أصوات المكتب",
+        "hide_composition": "من هذه الأدوار الثلاثة، واحد فقط في المباراة: &role1&، &role2&، &role3&",
+        "rumor": "كتب اللاعب §b&player&§f الشائعة &message&",
+        "configurations": {
+          "vote_see_number": "عدد مرات رؤية الأصوات §b&number&§f",
+          "office_proximity": "القرب من مكتب التصويت (§b&number&§f كتلة)",
+          "citizen_every_other_day": "المواطن يومًا بعد يوم"
+        },
+        "powers": {
+          "redirect": "التحويل",
+          "see_vote": "فرز الأصوات"
+        },
+        "timers": {
+          "redirect_window": "مهلة تحويل التصويت (§b&timer&§f)"
+        }
+      },
+      "angel": {
+        "display": "الملاك",
+        "angel_choice": "يمكنك أن تقرر أن تكون ",
+        "angle_choice_click": "اخترت §b&form&§f. ستعرف هدفك أو محميّك بعد §b&timer&§f",
+        "or": " أو ",
+        "target": "الهدف: §b&player&§f\n",
+        "time": "، لديك §b&timer&§f (انقر للاختيار)",
+        "fallen_choice": "إذا اخترت §bالملاك الساقط§f،\n يكون لديك 12 قلبًا وتحصل على هدف عشوائي.\n إذا قتلته يصبح لديك 15 قلبًا حتى نهاية المباراة.",
+        "guardian_choice": "إذا اخترت §bالملاك الحارس§f،\n يكون لديك 15 قلبًا ويجب أن تحمي لاعبًا عشوائيًا وتفوز معه.\n إذا مات تهبط إلى 12 قلبًا ويجب أن تفوز مع القرية.",
+        "guardian_choice_patch": "إذا اخترت §bالملاك الحارس§f،\n يكون لديك 15 قلبًا ويجب أن تحمي لاعبًا عشوائيًا وتفوز معه.\n إذا مات تهبط إلى 12 قلبًا ويجب أن تفوز وحدك.",
+        "angel_choice_perform": "اخترت للتو §b&form&§f",
+        "command_1": "guardian",
+        "command_2": "fallen",
+        "choice": "اختار &form&",
+        "choice_form": "الملاك المختار: §b&form&§f",
+        "timers": {
+          "angel_duration": "مهلة اختيار الملاك (§b&timer&§f)"
+        },
+        "configurations": {
+          "sweet_angel": "يفوز الملاك الحارس مع القرية بعد موت محميّه"
+        },
+        "aura": "يحتفظ §aالملاك§f دائمًا بهالة مضيئة"
+      },
+      "fallen_angel": {
+        "display": "الملاك الساقط",
+        "wait": "ستعرف هدفك بعد §b&timer&§f",
+        "power": "12 قلبًا، و15 إذا قتلت هدفك.",
+        "deadly_target": "قتلت هدفك، وتكسب 3 قلوب إضافية",
+        "deadly_target_by_other": "قتل لاعب آخر هدفك، ولم يعد بإمكانك الحصول على القلوب الإضافية",
+        "reveal_target": "هدفك هو §b&player&§f",
+        "new_target": "هدفك الآن هو §b&player&§f"
+      },
+      "guardian_angel": {
+        "display": "الملاك الحارس",
+        "protege": "المحمي: §b&player&§f\n",
+        "wait": "ستعرف محميّك بعد §b&player&§f",
+        "effect": "15 قلبًا، ثم 12 مع الضعف I الدائم إذا مات محميّك",
+        "show_command": "مرة في كل مباراة، إذا قلّت حياة محميّك عن 4 قلوب، يمكنك منحه التجدد I لمدة دقيقة عبر §b/ww regen§f",
+        "description": "يجب أن تحمي لاعبًا عشوائيًا وتفوز معه. إذا مات، §lتفوز مع القرية.",
+        "description_patch": "يجب أن تحمي لاعبًا عشوائيًا وتفوز معه. إذا مات، §lيجب أن تفوز وحدك.",
+        "protege_death": "مات محميّك، وتفقد 3 قلوب ويجب الآن أن تفوز مع القرية",
+        "protege_death_patch": "قُتل محميّك. تفقد 3 قلوب ويجب الآن أن تفوز وحدك",
+        "reveal_protege": "محميّك هو §b&player&§f",
+        "get_regeneration": "يمنحك ملاكك الحارس التجدد لمدة دقيقة",
+        "no_protege": "ليس لديك محمي بعد",
+        "disconnected_protege": "محميّك غير متصل",
+        "command": "regen",
+        "perform": "يتلقى محميّك التجدد، الاستخدامات المتبقية: §b&number&§f",
+        "new_protege": "محميّك الآن هو §b&player&§f",
+        "protege_healthy": "ما زال لدى محميّك 4 قلوب على الأقل"
+      },
+      "mystical_werewolf": {
+        "display": "المستذئب الغامض",
+        "no_message": "لا يمكن للمستذئب الغامض الكتابة في دردشة المستذئبين",
+        "description": "كلما مات مستذئب، تعرف دور لاعب من خارج معسكرك واسمه.",
+        "werewolf_death": "مات مستذئب للتو، وتعرف أن دور §b&player&§f هو §b&role&§f",
+        "ability_disabled": "عُطلت قدرتك، ولا تحصل على أي معلومة"
+      },
+      "rival": {
+        "display": "الغريم",
+        "description": "يجب أن تقتل أحد العاشقين على الأقل. إذا نجحت، اختر ميزة دائمة عبر §b/ww bonus <1-4>§f (1: 25 تفاحة ذهبية، 2: السرعة II، 3: القوة I، 4: التجدد I). يظل العاشق الناجي يفوز مع كيوبيد الخاص به.\nإذا مات العاشقان دون أن تقتل أحدهما، تفقد §c&number&❤ دائمة§f، لكنك تستعيد §b&number1&❤ كل &timer&§f.\nلديك بوصلة نحو كيوبيد (إن وُجد)، ثم نحو العاشقين بعد تخمين الثنائي.",
+        "power": "اقتل عاشقًا ← ميزة. وإلا −5❤ (تستعيد 1❤/5 د). الأوامر: analyser (3 لاعبين/15 د)، deviner (الثنائي/30 د)، isoler (يمنع عاشقًا من تبادل الحياة 3 د)، bonus.",
+        "commands": "§b/ww analyser [P1] [P2] [P3]§f (15 د) — §b/ww deviner [P1] [P2]§f (30 د) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
+        "lover": "دورا العاشقين المرتبطين بك هما §b&role1&§f و§b&role2&§f.",
+        "error": "لم يُعثر على ثنائي لدورك (الغريم)",
+        "analyser_command": "analyser",
+        "deviner_command": "deviner",
+        "isoler_command": "isoler",
+        "bonus_command": "bonus",
+        "no_couple": "لا يوجد ثنائي مرتبط بك.",
+        "cooldown": "الدقائق المتبقية قبل استخدام هذا الأمر مجددًا: §b&number&§f.",
+        "analyse_result": "من اللاعبين الثلاثة المحلَّلين، عدد أفراد الثنائي: §b&number&§f.",
+        "already_guessed": "سبق أن خمنت الثنائي.",
+        "deviner_success": "خمنت الثنائي! تتلقى §bضررًا أقل بنسبة 30%§f من كل عاشق، وتشير بوصلتك إليهما الآن.",
+        "deviner_fail": "إجابة خاطئة. حاول لاحقًا.",
+        "isolate_need_guess": "يجب أولًا أن تخمن الثنائي عبر §b/ww deviner§f.",
+        "isolate_no_target": "لا يوجد عاشق على بعد أقل من §b15 كتلة§f.",
+        "isolate_perform": "تعزل §b&player&§f: لا إرسال للحياة ولا استقبال لمدة §b3 دقائق§f.",
+        "bonus_need_kill": "يجب أولًا أن تقتل عاشقًا لتختار ميزة.",
+        "bonus_already": "سبق أن اخترت ميزتك.",
+        "bonus_invalid": "اختيار غير صالح. استخدم رقمًا من 1 إلى 4.",
+        "bonus_perform": "اخترت الميزة §b&number&§f.",
+        "kill_success": "قتلت عاشقًا! اختر ميزتك عبر §b/ww bonus <1-4>§f (1: 25 تفاحة ذهبية، 2: السرعة II، 3: القوة I، 4: التجدد I).",
+        "survivor_cupid": "قتل الغريم حبيبك. انفصل ثنائيك، لكنك ما زلت تفوز مع كيوبيد الخاص بك.",
+        "survivor_alone": "قتل الغريم حبيبك. انفصل ثنائيك، وتفوز الآن مع معسكرك.",
+        "penalty": "مات الثنائي من دونك: تفقد §c5❤ دائمة§f، لكنك تستعيد §b1❤ كل 5 دقائق§f.",
+        "lover_arrow": "عاشق",
+        "configurations": {
+          "isolate_range": "مسافة العزل (§b&number&§f كتلة)",
+          "damage_reduction": "تقليل ضرر العاشقين (§b&number&§f%)",
+          "penalty_health": "الحياة المفقودة (§b&number&§f)",
+          "isolate_max_use": "الحد الأقصى لمرات العزل (§b&number&§f)",
+          "regen_health": "الحياة المستعادة (§b&number&§f)",
+          "regen_count": "عدد مرات الاستعادة (§b&number&§f)",
+          "kill_golden_apples": "التفاح الذهبي للميزة (§b&number&§f)",
+          "speed_amplifier": "مضاعف السرعة (§b&number&§f)"
+        },
+        "timers": {
+          "analyse_cooldown": "مهلة analyser (§b&timer&§f)",
+          "deviner_cooldown": "مهلة deviner (§b&timer&§f)",
+          "isolate_duration": "مدة العزل (§b&timer&§f)",
+          "regen_interval": "فاصل الاستعادة (§b&timer&§f)"
+        },
+        "isolate_both": "العاشقان كلاهما في المدى! اختير الأقرب (§b&player&§f).",
+        "isolate_no_use": "لم تعد لديك استخدامات للعزل.",
+        "isolate_targeted": "استهدفك غريم! لا يمكنك إعطاء الحياة حاليًا.",
+        "isolate_deceptive": "لا يبدو أن حبيبك يحتاج إلى كل هذه الحياة."
+      },
+      "fox": {
+        "display": "الثعلب",
+        "effect": "سرعة 0.5 ليلًا",
+        "description": "لديك السرعة 0.5 ليلًا. يمكنك شم 3 لاعبين في المباراة (ليلًا فقط، مرة كل ليلة) عبر §b/ww smell§f [Player]. يجب أن تبقى على بعد أقل من §b&number&§f كتلة من الهدف لمدة §b&timer&§f. بعد شم عدد من اللاعبين (§b&number1&§f)، تعرف كم مستذئبًا بينهم.",
+        "smell_message": "يمكنك شم لاعب عبر §b/ww smell§f. إذا كنت تشم أحدًا بالفعل، يحل الهدف الجديد محله ويعود التقدم إلى 0. الاستخدامات المتبقية: §b&number&§f",
+        "smell_beginning": "بدأت بشم §b&player&§f",
+        "smell_perform": "شممت §b&player&§f.",
+        "result": "عدد المستذئبين بين من شممتهم: §b&number&§f",
+        "not_werewolf": "&player& §2ليس من معسكر المستذئبين",
+        "warn": "سيعلم بعد 5 دقائق أنك شممته",
+        "werewolf": "&player&§4 مستذئب.§f بعد 5 دقائق سيعرف أنك شممته",
+        "not_enough_near": "لست قريبًا بما يكفي من اللاعب الذي تشمه",
+        "progress": "تقدم الشم §b&progress&§f%",
+        "smell": "شمك §bثعلب§f قبل 5 دقائق",
+        "command": "smell",
+        "timers": {
+          "fox_smell_duration": "مدة شم الثعلب (§b&timer&§f)"
+        },
+        "configurations": {
+          "fox_smell_number": "عدد مرات شم الثعلب §b&number&§f",
+          "distance": "مسافة الثعلب §b&number&§f"
+        },
+        "aura": "عندما يشم §bالثعلب§f مستذئبًا تصبح هالته مظلمة"
+      },
+      "raven": {
+        "display": "الغراب",
+        "description": "يُحتسب صوتك §bثلاث مرات§f عند الفرز لكنه يشغل مكانًا واحدًا في الصندوق. \nيمكنك التصويت دون دخول مكتب عبر §b/ww vote§f [Player]. \nيمكنك التصويت ضد أي لاعب، سواء التقيته أم لا. \nيصاب من تصوّت ضده بـ §bالضعف I§f لمدة 10 دقائق. \nإذا اختاره التصويت أيضًا فلن يُحتسب صوته التالي.",
+        "vote_usage": "الاستخدام: §b/ww vote§f [Player]",
+        "vote_perform": "صوّت عن بعد ضد §b&player&§f.",
+        "penalty_next_vote": "اختار التصويت من صوّت ضده (§b&player&§f): لن تُحتسب ورقته التالية.",
+        "weakness_applied": "صوّت الغراب ضدك. تصاب بـ §bالضعف I§f لمدة 10 دقائق."
+      },
+      "village_idiot": {
+        "display": "أحمق القرية",
+        "suffix": "§6الأحمق",
+        "power_on": "§aيمكنك§f العودة إلى الحياة",
+        "power_off": "§cلم يعد بإمكانك§f العودة إلى الحياة",
+        "announce": "عاد أحمق القرية §b&player&§f إلى الحياة.",
+        "vote": "فقدت حق التصويت بعد عودتك إلى الحياة",
+        "description": "عندما يقتلك لاعب ليس مستذئبًا، تعود إلى الحياة ويُعلن دورك للجميع، لكنك تفقد قلبين دائمين.",
+        "configurations": {
+          "health_penalty": "الحياة المفقودة (§b&number&§f)"
+        }
+      },
+      "villager": {
+        "display": "القروي",
+        "description": "ليست لديك أي قدرة"
+      },
+      "assassin": {
+        "display": "المغتال",
+        "effect": "القوة نهارًا",
+        "items": "كتب الحدة III والحماية III وقوة القوس III",
+        "limit": "حد سحر الدرع والقوس والسيف (+1)",
+        "description": "لديك القوة I نهارًا، و3 كتب (الحماية III والحدة III وقوة القوس III). وحدك يمكنك وضع الحماية III على قطعة ألماس والحدة IV على سيفك. مرتين في كل مباراة، يمكنك محو ضحيتك برسالة قابلة للنقر: لا يُعلن موتها، ووحدك تعرف دورها.",
+        "command": "assassinate",
+        "assassinate_message": "مات §b&player&§f على يدك. لمحو هذا الموت §6انقر هنا §r(لديك §b7 ث§r)",
+        "assassinate_perform": "محوت موت §b&player&§f. كان دوره §b&role&§f.",
+        "player_cannot_be_assassinated": "لا يمكن (أو لم يعد ممكنًا) محو موت هذا اللاعب"
+      },
+      "falsifier_werewolf": {
+        "display": "الذئب المزيِّف",
+        "description": "§fمرة في كل حلقة، تختار دورك الظاهري من دورين حيين من غير §cالمستذئبين§f. لن يُعرض الدور الذي لا تختاره مجددًا. إذا لم تختر يُؤخذ أحدهما عشوائيًا.",
+        "role": "§fالدور الظاهري الحالي: §b&role&§f\n",
+        "display_role_message": "دورك الظاهري اليوم هو §b&role&§f",
+        "aura": "يتخذ §cالذئب المزيِّف§f الهالة الافتراضية لدوره الظاهري",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "الذئب المزيِّف يومًا بعد يوم"
+        },
+        "choose": "اختر دورك الظاهري التالي، أمامك حتى الصباح:",
+        "click": "انقر هنا لتظهر كـ §b&role&§f",
+        "command": "facade"
+      },
+      "counterfeiter_werewolf": {
+        "display": "المستذئب المزوِّر",
+        "description": "§fتفوز مع §cالمستذئبين§f. ليلًا، لديك §bالقوة I§f (تعتمد نسبتها على §bشرفك§f). إذا قتلت لاعبًا، تكسب §bالسرعة I§f و§b2❤ امتصاص§f لمدة دقيقة.\nمرة في كل حلقة، يمكنك إعطاء لاعب آخر §bدورًا ظاهريًا§f عبر §b/ww fausser§f [Player]. يعتمد على معسكر الهدف ويغير هالته:\n§b•§f مستذئب: دور قروي أو منفرد، هالة §aمضيئة§f.\n§b•§f قروي أو منفرد: دور مستذئب أو منفرد، هالة §8مظلمة§f.\nيدوم حتى نهاية الحلقة. إذا مات اللاعب في هذه الأثناء، تعرض رسالة الموت §bالدور الظاهري§f، لكنك تفقد §c2❤ دائمين§f.",
+        "commands": "§b/ww fausser§f [Player] لتزوير دور",
+        "aura": "يبدأ §cالمستذئب المزوِّر§f بهالة §7محايدة§f.",
+        "falsify_command": "fausser",
+        "perform": "أعطيت الدور الظاهري §b&role&§f إلى §b&player&§f.",
+        "already_use_on_player": "أنت تزوّر دور هذا اللاعب بالفعل.",
+        "no_role_available": "لا يوجد دور ظاهري متاح بين اللاعبين الأحياء.",
+        "lose_health": "مات لاعب مزوَّر الدور: تفقد §c&number&❤ دائمة§f.",
+        "configurations": {
+          "heart_loss": "الحياة المفقودة عند موت الهدف (§b&number&§f❤)",
+          "counterfeiter_werewolf_every_other_day": "المستذئب المزوِّر يومًا بعد يوم"
+        }
+      },
+      "vaudouiste": {
+        "display": "كاهن الفودو",
+        "description": "§fتفوز مع §aالقرية§f. يمكنك صنع §bدمية فودو§f للاعب بقيت على بعد أقل من §b&range& كتلة§f منه لمدة §b&proximity& ثانية§f (إجمالًا)، عبر §b/ww vaudou§f [Player]. الحد الأقصى للدمى في الوقت نفسه: §b&max_dolls&§f.\nتدوم الدمى §b&duration&§f. في هذه المدة تتلقى رسالة كلما تلقى اللاعب ضررًا (PvP أو PvE).\nعندما يموت لاعب لديك دميته، يمكنك §cالتضحية بـ &sacrifice&❤ دائمة§f عبر §b/ww sacrifier§f لمعرفة دور القاتل.",
+        "power": "دمى الفودو: §b/ww vaudou§f [Player] (الحد &max_dolls&، &duration&). التضحية: §b/ww sacrifier§f (-&sacrifice&❤ ← دور القاتل).",
+        "commands": "§b/ww vaudou§f [Player] لصنع دمية — §b/ww sacrifier§f لكشف القاتل.",
+        "vaudou_command": "vaudou",
+        "sacrifice_command": "sacrifier",
+        "perform": "صنعت دمية فودو لـ §b&player&§f.",
+        "already_doll": "لديك بالفعل دمية فعالة لهذا اللاعب.",
+        "not_enough_proximity": "لم تبقَ قرب §b&player&§f مدة كافية (يلزم §b&proximity& ثانية§f على بعد أقل من §b&range& كتلة§f).",
+        "too_many_dolls": "بلغت الحد الأقصى من الدمى: §b&number&§f.",
+        "doll_expired": "انتهت صلاحية دميتك لـ §b&player&§f.",
+        "doll_damaged": "تلقت دميتك §b&player&§f ضررًا قدره §c&number&❤§f.",
+        "doll_dead": "ماتت دميتك §b&player&§f. استخدم §b/ww sacrifier§f لتفقد &sacrifice&❤ وتعرف دور القاتل.",
+        "doll_dead_no_killer": "ماتت دميتك §b&player&§f، لكن لم يُحدد أي قاتل.",
+        "sacrifice_reveal": "تضحي بـ §c&number&❤§f: قُتل §b&player&§f على يد §b&killer&§f (§c&role&§f).",
+        "no_pending_sacrifice": "لا توجد دمية ميتة تنتظر تضحية.",
+        "proximity_reached": "بقيت قرب §b&player&§f مدة كافية: يمكنك الآن صنع دمية فودو.",
+        "configurations": {
+          "proximity_range": "مسافة الاقتراب (§b&number&§f كتلة)",
+          "proximity_required": "مدة القرب اللازمة (§b&number&ث§f)",
+          "max_dolls": "الحد الأقصى للدمى (§b&number&§f)",
+          "sacrifice_health": "الحياة المضحى بها (§b&number&§f❤)"
+        },
+        "timers": {
+          "doll_duration": "مدة الدمية (§b&timer&§f)"
+        }
+      },
+      "thief": {
+        "display": "اللص",
+        "thief": " §fسرقت الدور §b&role&§f",
+        "details": "لرؤية تفاصيل دورك، §b/ww role§f",
+        "description": "تحصل على دور أول شخص تقتله ويجب أن تفوز مع معسكره.",
+        "effect": "المقاومة حتى أول قتل",
+        "realized_theft": "دورك الآن هو §b&role&§f",
+        "aura": "يتخذ §6اللص§f هالة اللاعب الذي يسرقه"
+      },
+      "imitator": {
+        "display": "المقلِّد",
+        "effect": "القوة حتى منتصف الحلقة 6، أو حتى أول تقليد",
+        "description": "كلما قتلت لاعبًا، لديك 10 ثوانٍ لتختار تقليد دوره. تحصل على قدراته، لكن ما زال يجب أن تفوز وحدك. لا يمكنك تقليد سوى دور واحد في كل مرة.",
+        "aura": "يتخذ §6المقلِّد§f هالة اللاعب الذي يقلده",
+        "command": "imitate",
+        "offer": "§b[تقليد دور &player&]§f انقر هنا خلال &number& ثوانٍ",
+        "cannot_imitate": "لا يمكنك تقليد هذا اللاعب"
+      },
+      "detective": {
+        "display": "المحقق",
+        "description": "مرة في كل حلقة (ابتداءً من اليوم &number&)، يمكنك التحقيق مع لاعبين التقيتهما عبر §b/ww inspect§f. تحصل على رمز §bأزرق§r أو §eأصفر§r: أحدهما يعني أنهما من المعسكر نفسه، والآخر العكس. المعنى ثابت طوال المباراة لكنك لا تعرفه. ابتداءً من اليوم &number2&، بعد كل تحقيق، يمكنك محاولة تخمينه عبر §b/ww guess§f. إذا أصبت تحتفظ بقدرتك؛ وإذا أخطأت تفقدها. يمكنك ألا تخمن أبدًا.",
+        "inspection_message": "حقق مع لاعبين التقيتهما عبر §b/ww inspect§f، لديك §b&timer&§f",
+        "code": "تحصل على الرمز: &code&",
+        "color_bleu": "§bأزرق§r",
+        "color_jaune": "§eأصفر§r",
+        "same_camp": "&player1& و&player2& §2من المعسكر نفسه",
+        "opposing_camp": "&player1& و&player2& §2ليسا من المعسكر نفسه",
+        "already_inspect": "تم فحص واحد على الأقل من هؤلاء اللاعبين من قبل",
+        "not_met": "لم تلتقِ بعد بواحد على الأقل من هؤلاء اللاعبين",
+        "command": "inspect",
+        "command_guess": "guess",
+        "guess_available": "يمكنك محاولة تخمين معنى الرمز عبر §b/ww &command&§r",
+        "guess_correct": "أصبت! الرمز &code& يعني أن اللاعبين من المعسكر نفسه. تحتفظ بقدرتك.",
+        "guess_wrong": "أخطأت. الرمز &code& لا يعني أن اللاعبين من المعسكر نفسه. تفقد قدرتك.",
+        "guess_unavailable": "لا يمكنك التخمين الآن",
+        "configurations": {
+          "detective_every_other_day": "المحقق يومًا بعد يوم"
+        },
+        "guess_expired": "انتهى وقت التخمين."
+      },
+      "naughty_little_wolf": {
+        "display": "الذئب الصغير المشاغب",
+        "effect": "القوة 0.5 والسرعة 0.5 (ليلًا). قلبان من الامتصاص بعد كل قتل"
+      },
+      "chatty_seer": {
+        "extra_description": " ستظهر الرسالة في الدردشة العامة.",
+        "see_perform": "رأت عرافة ثرثارة §b&role1&§f أو §b&role2&§f"
+      },
+      "infect_father_of_the_wolves": {
+        "display": "أبو الذئاب المُعدي",
+        "power_available": "§aما زال§f بإمكانك استخدام قدرتك",
+        "power_not_available": "§cسبق§f أن استخدمت قدرتك",
+        "description": "تفسد اللاعبين على بعد أقل من §b&distance& كتلة§f (100% في §b&number&ث§f وحدك، وأسرع مع وجود مستذئبين قربهم). مرة في كل مباراة، يمكنك إصابة لاعب فاسد قتله مستذئب بالعدوى، برسالة قابلة للنقر (5 ث). يعود إلى الحياة بقدراته وينضم إلى المستذئبين. يمكنك العواء مرة في كل مباراة عبر §b/ww howl§f.",
+        "infection_message": "مات §b&player&§f. لإصابته بالعدوى §6انقر هنا §r(لديك §b5 ث§r)",
+        "infection_perform": "أصبت §b&player&§f بالعدوى",
+        "player_cannot_be_infected": "لا يمكن (أو لم يعد ممكنًا) إصابة هذا اللاعب بالعدوى",
+        "player_not_corrupted": "هذا اللاعب ليس فاسدًا",
+        "corruption_complete": "اكتمل فساد §b&player&§f. يمكنك إصابته بالعدوى عند موته (إذا قتله مستذئب).",
+        "command": "infecter_infect",
+        "configurations": {
+          "auto_rez": "يمكن لأبي الذئاب المُعدي إعادة نفسه إلى الحياة",
+          "corruption_time": "مدة الإفساد (§b&number&ث§f)",
+          "corruption_distance": "مسافة الإفساد (§b&number&§f كتلة)"
+        }
+      },
+      "seer": {
+        "display": "العرافة",
+        "items": "4 سبج و4 رفوف كتب",
+        "disable": "تجسست على قروي أمس. ستتاح قدرتك من جديد غدًا",
+        "description": "مرة في كل حلقة، يمكنك استخدام §b/ww see§f [Player] لمعرفة دورين: دور اللاعب ودور آخر من التشكيلة. تحصل كل مرة على دور واحد من القرية على الأقل.",
+        "see_camp_message": "اكتشف أدوار لاعب عبر §b/ww see§f، لديك §b&timer&§f",
+        "see_perform": "تحصل على دورين: §b&role1&§f أو §b&role2&§f",
+        "not_enough_life": "ليست لديك حياة كافية للتجسس على أحد",
+        "see_villager": "تجسست للتو على قروي: تفقد 3 قلوب ولن تتمكن من استخدام قدرتك في المرة القادمة",
+        "command": "see",
+        "configurations": {
+          "seer_every_other_day": "العرافة يومًا بعد يوم",
+          "chatty_seer": "العرافة الثرثارة"
+        }
+      },
+      "priestess": {
+        "display": "الكاهنة",
+        "description_with_honor": "نهارًا، يمكنك التجسس على لاعب مقابل قلبين دائمين. إذا كان مستذئبًا تعرف دوره، وإلا لا تحصل على شيء. إذا متِّ تنعكس احتمالات رؤية الأدوار. لدى المنفردين دائمًا 95%",
+        "command": "consulter",
+        "items": "أربع كتل من السبج",
+        "magic": "§kمرحبا",
+        "message_werewolf": "دور §b&player&§f هو §b&role&§f",
+        "message_no_info": "لا تحصل على أي معلومة عن §b&player&§f",
+        "not_enough_life": "ليس لديك حياة كافية للتجسس على أحد",
+        "perform": "تجسس على لاعب على بعد أقل من §b&number&§f كتلة منك عبر §b/ww consulter§f، لديك §b&timer&§f",
+        "distance": "يجب أن تكون على بعد أقل من 10 كتل من اللاعب",
+        "configurations": {
+          "distance": "مسافة الكاهنة §b&number&§f"
+        },
+        "aura": "يحتفظ §aالملاك§f دائمًا بهالة مضيئة",
+        "spied_death": "مات لاعب تجسست عليه. تستعيد قلبًا واحدًا"
+      },
+      "oracle": {
+        "display": "العرّاف",
+        "description": "يمكنك معرفة الهالة الحالية للاعب تختاره، ابتداءً من اليوم §b&number&§f.",
+        "command": "oracle",
+        "perform": "اكتشف الهالة الحالية للاعب عبر §b/ww oracle§f، لديك §b&timer&§f",
+        "message": "هالة §b&player&§f هي &aura&",
+        "light": "§aمضيئة",
+        "neutral": "§7محايدة",
+        "dark": "§4مظلمة",
+        "configurations": {
+          "oracle_every_other_day": "العرّاف يومًا بعد يوم"
+        }
+      },
+      "protector": {
+        "display": "الحامي",
+        "description": "مرة في كل حلقة، يمكنك حماية لاعب حتى نهاية الحلقة عبر §b/ww protect§f [Player]. يكسب المقاومة I وضرر سقوط أقل بنسبة 50%. لا يُبلَّغ بحمايته.",
+        "protection_message": "احمِ لاعبًا لهذا اليوم عبر §b/ww protect§f، لديك §b&timer&§f",
+        "protection_perform": "حميت §b&player&§f للتو",
+        "get_protection": "يحميك الحامي اليوم، لديك المقاومة وNoFall",
+        "no_longer_protected": "لم تعد محميًا",
+        "command": "protect",
+        "aura": "تمنحك حماية §bالحامي§f هالة §aمضيئة§f",
+        "configurations": {
+          "fall_reduction": "تقليل ضرر السقوط (§b&number&§f%)",
+          "protector_every_other_day": "الحامي يومًا بعد يوم"
+        }
+      },
+      "guard": {
+        "display": "الحارس",
+        "description": "يمكنك حماية كل لاعب مرة في كل مباراة لمدة 10 دقائق عبر §b/ww garder§f [Player]. لا يمكنك حماية نفسك. إذا قتل مستذئب المحمي فإنه يعود إلى الحياة. تفقد عندها قدرتك وتكسب المقاومة 0.5 لمدة 20 دقيقة. تصبح هالتك مظلمة إذا أنقذت لاعبًا.",
+        "command": "garder",
+        "perform": "حميت §b&player&§f للتو",
+        "protected": "حماك الحارس للتو. إذا قتلك §cمستذئب§f فستعود إلى الحياة",
+        "protect": "يحميك الحارس، لذلك تعود إلى الحياة",
+        "resurrection": "عاد من كنت تحميه إلى الحياة. لم تعد لديك قدرات، لكنك تحصل على المقاومة 0.5 لمدة 20 دقيقة وتصبح هالتك مظلمة",
+        "message": "احمِ لاعبًا عبر §b/ww garder§f، لديك §b&timer&§f",
+        "aura": "تمنحك حماية §bالحارس§f هالة §aمضيئة§f"
+      },
+      "bear_trainer": {
+        "display": "مروّض الدببة",
+        "description": "عند الفجر، تزمجر مرة لكل مستذئب على بعد أقل من §b&number&§f كتلة. تظهر الزمجرة في الدردشة العامة.",
+        "growling_message": "&growling&",
+        "no_growl": "لا يوجد مستذئبون حولك",
+        "growling": "Grrrr ",
+        "configurations": {
+          "distance": "مسافة مروّض الدببة §b&number&§f",
+          "bear_trainer_every_other_day": "الزمجرة يومًا بعد يوم"
+        },
+        "aura": "تتغير هالة §bمروّض الدببة§f حسب عدد «غررر» (§b0§f / §71§f / §c2+§f)"
+      },
+      "avenger_werewolf": {
+        "display": "المستذئب المنتقم",
+        "power": "قلب دائم لكل مستذئب ميت، ثم 0.5 ابتداءً من 12 قلبًا.",
+        "description": "تبدأ بـ 7 قلوب وتكسب قلبًا دائمًا كلما مات مستذئب",
+        "remove": "كان §b&player&§f مستذئبًا، وتكسب حياة دائمة",
+        "aura": "عندما يتجاوز §cالمستذئب المنتقم§f 10 ♥ تصبح هالته مظلمة"
+      },
+      "white_werewolf": {
+        "display": "المستذئب الأبيض",
+        "heart": "خمسة قلوب دائمة إضافية",
+        "description": "أنت متسلل بين المستذئبين.",
+        "configurations": {
+          "health_bonus": "الحياة الإضافية (§b&number&§f)"
+        }
+      },
+      "cupid": {
+        "display": "كيوبيد",
+        "lover": "§bالعاشقان§f: &lovers&\n",
+        "none": "§cلا أحد§f، لجعل شخصين يقعان في الحب: §b/ww lovers§f",
+        "items": "كتاب الدفع I، و64 سهمًا، و3 خيوط",
+        "description": "يجب أن تفوز مع ثنائيك. إذا مات تفوز مع القرية.",
+        "lover_designation_message": "يجب أن تختار عاشقين عبر §b/ww lovers§f، لديك §b&timer&§f",
+        "designation_perform": "العاشقان اللذان اخترتهما هما §b&player1&§f و§b&player2&§f",
+        "command": "lovers",
+        "wait": "إعلان العاشقين بعد §b&timer&§f",
+        "random_cupid_message": "إعداد «كيوبيد عشوائي» مفعّل",
+        "configurations": {
+          "random_cupid": "كيوبيد عشوائي",
+          "amnesiac_lovers": "العاشقان الفاقدان للذاكرة"
+        }
+      },
+      "siamese_twin": {
+        "display": "التوأم السيامي",
+        "power": "قلبان إضافيان",
+        "description": "فُصلت عن أخيك عند الولادة، لكن تجمعكما رابطة قوية. قلوبكما فوق الخامس مترابطة.",
+        "siamese_twin_list": "قائمة توائمك السياميين: §b&list&§f",
+        "siamese_twin": "التوائم السياميون: §b&list&§f",
+        "configurations": {
+          "health_bonus": "الحياة الإضافية (§b&number&§f)"
+        }
+      },
+      "alpha_werewolf": {
+        "display": "المستذئب ألفا",
+        "description": "يرى المستذئبون الآخرون اسمك في دردشة الذئاب.",
+        "effect": "2 ♥ امتصاص لمدة 5 دقائق في بداية كل ليلة.",
+        "prefix": "[§c&alpha&§r] &message&",
+        "configurations": {
+          "absorption_amplifier": "مضاعف الامتصاص (§b&number&§f)"
+        },
+        "timers": {
+          "absorption_duration": "مدة الامتصاص (§b&timer&§f)"
+        }
+      },
+      "mischievous_werewolf": {
+        "display": "المستذئب الخبيث",
+        "effect": "الاختفاء والقوة عند خلع الدرع ليلًا",
+        "description": "أثناء الاختفاء، تترك جسيمات حمراء تراها §bالفتاة الصغيرة§f. وبالمقابل يمكنك رؤيتها بجسيماتها الزرقاء."
+      },
+      "elder": {
+        "display": "الشيخ",
+        "effect": "المقاومة 0.5 ما دمت لم تعد إلى الحياة",
+        "available": "§aما زالت§f لديك حياتك الثانية.",
+        "not_available": "§cلم تعد§f لديك حياتك الثانية.",
+        "description": "إذا قتلك مستذئب تعود إلى الحياة لكنك تفقد §bالمقاومة§f. إذا قتلك قروي يفقد قدرته.",
+        "info_villager": "قتلت الشيخ. تفقد قدراتك"
+      },
+      "flute_player": {
+        "display": "عازف الناي",
+        "full": "جرد هذا اللاعب ممتلئ، ولا يمكنه تلقي ناي",
+        "wait": "يجب أن تنتظر §bيومًا§f قبل إعطاء ناي آخر",
+        "affected": "§bاللاعبون المتأثرون§f: &list&\n",
+        "craft_description": "لصنع ناي، أحط عصا بـ 8 سبائك ذهب",
+        "description": "بعد صنع نايك، تسحر تدريجيًا اللاعبين على بعد أقل من §b&number&§f كتلة (1% كل &timer& ثانية).",
+        "power": "يمكنك صنع نايات §bإضافية§f وإعطاؤها للاعبين آخرين مرة في اليوم §bبالنقر بالزر الأيمن§f. من يحمل نايًا يسحر §bدون علمه§f من حوله (أبطأ بثلاث مرات) ولا يمكنه التخلص منه. يُبلَّغ بذلك في بداية الحلقة التالية. ضرب لاعب يزيد سحره بنسبة §b10%§f (مرة لكل لاعب).",
+        "enchanted": "سحرت §b&player&§f",
+        "transmit": "أعطيت نايًا إلى §b&player&§f، النايات المتبقية: §b&number&§f",
+        "find": "تكتشف نايًا كنت تحمله، لم يعد له تأثير",
+        "find_flute": "اكتشف §b&player&§f §bنايك§f، لم يعد له تأثير",
+        "hit_progress": "تسرّع ضرباتك سحر §b&player&§f (+10%).",
+        "fluted_notify": "تلقيت §bنايًا§f دون علمك. ما دمت تحمله تسحر §bدون قصد§f من حولك. لا يمكنك التخلص منه.",
+        "effect": "المزايا حسب عدد المسحورين: §b3§f ← +2❤ دائمان؛ §b6§f ← القوة 0.5؛ §b9§f ← القوة I والسرعة 0.5؛ §b12§f ← +1❤ دائم والسرعة؛ §bالجميع§f (6 على الأقل) ← المقاومة I.",
+        "day": "يمكنك إعطاء ناي من جديد (لديك من النايات: §b&number&§f)",
+        "craft": "صنعت نايًا إضافيًا (لديك: §b&number&§f)، انقر بالزر الأيمن على لاعب لإعطائه. سيسحر من حوله ما دام لم يكتشف الناي في جرده",
+        "perform": "صنعت §bنايك§f، وتسحر الآن اللاعبين على بعد أقل من §b&number&§f كتلة",
+        "item": "الناي السحري",
+        "timers": {
+          "progress": "سحر 1% كل §b&timer&§f"
+        },
+        "configurations": {
+          "distance": "مسافة عازف الناي §b&number&§f",
+          "flute_player_every_other_day": "عازف الناي يومًا بعد يوم"
+        }
+      },
+      "librarian": {
+        "display": "أمينة المكتبة",
+        "items": "4 رفوف كتب",
+        "description": "§b&number&§f مرة في كل مباراة، يمكنك أن تطلبي من لاعب كتابة كتاب لك عبر §b/ww book§f. عندما تموتين تُنشر كل الكتب التي تلقيتها",
+        "perform": "أرسلت للتو كتابًا إلى §b&player&§f",
+        "message": "تريد §bأمينة المكتبة§r أن تكتب لها كتابًا. انقر هنا",
+        "contribute": "كتبت للتو كتابًا",
+        "contribution": "أرسل إليك §b&player&§f كتابًا يحوي §b&message&§f",
+        "prohibit": "لا يُسمح لك بكتابة كتاب",
+        "waiting": "أنت تنتظرين بالفعل كتابًا من هذا اللاعب",
+        "request_command": "write",
+        "death": "ماتت للتو §bأمينة مكتبة§r، وتُكشف الكتب التي تلقتها:",
+        "book": "الكتاب §b&page&§f: &message&",
+        "command": "book"
+      },
+      "comedian": {
+        "display": "الكوميدي",
+        "masks": "الأقنعة المستخدمة: §b&mask&§f",
+        "none": "لا شيء",
+        "description": "لديك ثلاثة أقنعة: القوة والمقاومة والسرعة. كل صباح، يمكنك ارتداء واحد لليوم. يُستخدم كل قناع مرة واحدة فقط.",
+        "wear_mask_message": "يمكنك ارتداء قناع لليوم عبر §b/ww mask§f 1 أو 2 أو 3 (المقاومة والسرعة والقوة). لديك §b&timer&§f",
+        "wear_mask_perform": "ارتديت للتو قناع §b&mask&§f",
+        "used_mask": "لقد استخدمت هذا القناع من قبل",
+        "mask_unknown": "قناع غير معروف",
+        "1": "المقاومة",
+        "2": "السرعة",
+        "3": "القوة",
+        "command": "mask"
+      },
+      "trapper": {
+        "display": "ناصب الفخاخ",
+        "description": "كل صباح، يمكنك تتبع موقع لاعب مختلف.",
+        "tracking_message": "يمكنك تعقب لاعب جديد عبر §b/ww track§f",
+        "tracking_perform": "تبدأ بتعقب §b&player&§f",
+        "get_track": "يتعقبك ناصب فخاخ اليوم",
+        "command": "track"
+      },
+      "astronomer": {
+        "display": "الفلكي",
+        "description": "مرة كل ليلة، يمكنك رسم مسار لا نهائي بينك وبين لاعب عشوائي (على بعد أكثر من 20 كتلة) ليس من القرية. \nيدوم المسار دقيقتين ولا يتحدث إذا تحرك اللاعب. ",
+        "command_description": "§b/ww telescope",
+        "tracking_perform": "تبدأ بتعقب لاعب §cليس من القرية§f لمدة دقيقتين",
+        "command": "telescope",
+        "aura": "هالة الفلكي §aمضيئة§r ليلًا و§4مظلمة§r نهارًا"
+      },
+      "succubus": {
+        "display": "الساكوبس",
+        "charm": "من تم إغواؤهم: §b&list&§f\n",
+        "charm_command": "للإغواء: §b/ww charm§f",
+        "none": "§cلا أحد§f",
+        "description": "يمكنك إغواء لاعب يجب أن يفوز معك بعد ذلك. إذا متِّ يموت بدلًا منك. المدة اللازمة: §b&timer&§f",
+        "charming_message": "يمكنك الآن اختيار لاعب لإغوائه عبر §b/ww charm§f",
+        "charming_beginning": "بدأتِ بإغواء §b&player&§f",
+        "charming_perform": "اكتمل إغواء §b&player&§f: إذا متِّ يموت هو بدلًا منك",
+        "get_charmed": "أغوتك الساكوبس §b&player&§f، ويجب الآن أن تفوز معها. إذا ماتت تموت بدلًا منها.",
+        "free_of_succubus": "تحررت من الساكوبس، لكن بأي ثمن...",
+        "not_enough_near": "لستِ قريبة بما يكفي من اللاعب الذي تحاولين إغواءه",
+        "progress_charm": "تقدم الإغواء §b&progress&§f%",
+        "command": "charm",
+        "change": "من أغويتِه الآن هو §b&player&§f",
+        "timers": {
+          "succubus_duration": "مدة إغواء الساكوبس (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "مسافة الساكوبس §b&number&§f"
+        }
+      },
+      "shaman": {
+        "display": "الشامان",
+        "description": "عندما يموت لاعب، لديك 30 ثانية للتضحية بقلب دائم واحد (§c1§f) مقابل 4 أسماء، منها §cاسم القاتل§f. \nترى دائمًا الدور الحقيقي للاعب الميت نهائيًا",
+        "cannot_use": "لم يعد بإمكانك فعل ذلك",
+        "not_enough_life": "ليست لديك حياة كافية لفعل ذلك",
+        "choice_message": "مات لاعب. §bانقر هنا§r للحصول على معلومات عن القاتل مقابل §c1§f قلب دائم. لديك §b30§r ثانية.",
+        "victim_name": "القاتل هو §b&player&§f",
+        "victim_role": "دور القاتل هو §b&role&§f",
+        "command": "command_shaman",
+        "aura": "عندما يستخدم §bالشامان§f قدرته تصبح هالته مظلمة",
+        "hidden_death": "مات لاعب لكن موته مخفي. لا يمكنك الحصول على أي معلومة.",
+        "victim_names": "يختبئ القاتل بين: §b&names&§f"
+      },
+      "charmer": {
+        "display": "الفاتنة",
+        "description": "يمكنك جعل لاعب يظن أنه يحبك، لكن يجب أن تفوزي من دونه. إذا مات المفتون قبل انتهاء العد التنازلي تفقدين 3 قلوب",
+        "choose": "استخدمي §b/ww charm§f لفتن لاعب، لديك §b&timer&§f",
+        "effects": "السرعة و10 قلوب امتصاص عند موت الثنائي الحقيقي",
+        "command": "charm",
+        "timer": "يمكنك قتل المفتون &player& دون عقوبة بعد &timer&",
+        "affected": "المفتون هو &player&، ويمكنك قتله دون عقوبة",
+        "reveal": "لم يكن حبك مع &player& حقيقيًا",
+        "before_count_down": "مات المفتون قبل انتهاء العد التنازلي، وتفقدين 3 قلوب",
+        "lover_death": "تحصلين على §bالسرعة§f و10 قلوب امتصاص لأن الثنائي مات",
+        "perform": "فتنتِ &player&",
+        "announcement": "يظن المفتون &player& الآن أنه يحبك",
+        "timers": {
+          "charmer_countdown": "العد التنازلي للفاتنة (§b&timer&§f)"
+        }
+      },
+      "fearful_werewolf": {
+        "display": "المستذئب الخائف",
+        "description": "تعتمد تأثيراتك على عدد المستذئبين على بعد أقل من §b&number&§f كتلة (بمن فيهم أنت). لا يمكنك سوى التصويت الأبيض، ولا يُعلن موتك: لا يمكن للساحرة إعادتك إلى الحياة ولا لأبي الذئاب المُعدي إصابتك. لا يمكنك العواء.",
+        "effects": "أكثر من 4 مستذئبين: الضعف؛ 2 أو أقل: المقاومة نهارًا والقوة ليلًا؛ وحدك: السرعة 0.5",
+        "configurations": {
+          "distance": "مسافة المستذئب الخائف §b&number&§f"
+        }
+      },
+      "hermit": {
+        "display": "الناسك",
+        "description": "تعتمد قدراتك على عدد اللاعبين على بعد أقل من §b&number&§f كتلة (بمن فيهم أنت). لا يمكنك سوى التصويت الأبيض، ولا يُعلن موتك: لا يمكن للساحرة إعادتك إلى الحياة ولا لأبي الذئاب المُعدي إصابتك.",
+        "effects": "5 لاعبين أو أكثر: الضعف؛ 4 أو أقل: القوة I نهارًا، والمقاومة I ليلًا",
+        "configurations": {
+          "distance": "مسافة الناسك §b&number&§f"
+        }
+      },
+      "big_bad_werewolf": {
+        "display": "الذئب الشرير الكبير",
+        "effects": "القوة نهارًا حتى يموت مستذئب",
+        "werewolf_death": "مات مستذئب للتو، وتفقد قوتك نهارًا",
+        "aura": "يحتفظ §cالذئب الشرير الكبير§f دائمًا بهالة مظلمة"
+      },
+      "will_o_the_wisp": {
+        "display": "الوهج التائه",
+        "description": "أثناء الاختفاء، ترى جسيمات الفتاة الصغيرة الزرقاء وجسيمات المستذئب الخبيث الحمراء. مرة كل ليلة، يكشف النقر بالزر الأيمن على لاعب أثناء الاختفاء دوره",
+        "effects": "الاختفاء عند خلع الدرع كله، نهارًا وليلًا، لمدة أقصاها §b&timer&§f (النصف إذا كنت آخر من يمنع نهاية المباراة). ترشدك حينها آثار أقدام إلى أقرب لاعب في الاتجاه الذي تنظر إليه",
+        "command_incendiary": "madness",
+        "feather": "القدرة: يمكنك الانتقال &number& كتلة كل §b&timer&§f بالنقر بالزر الأيمن على ريشة\n",
+        "incendiary_madness": "يمكنك إطلاق الجنون الحارق كل §b&timer&§f عبر §b/ww madness§f. يمنحك السرعة I ويشعل من تضربهم لمدة §b&timer2&§f",
+        "perform_madness": "أطلقت جنونك الحارق. يمنحك السرعة I لمدة §b&timer&§f ويشعل من تضربهم ",
+        "colldown_end": "يمكنك إطلاق جنونك الحارق من جديد عبر §b/ww madness§f",
+        "colldown_end_tp": "يمكنك الانتقال من جديد بريشتك",
+        "role_reveal": "دور §b&player&§f هو §b&role&§f",
+        "wait_cooldown_tp": "يجب أن تنتظر انتهاء المهلة",
+        "configurations": {
+          "distance": "مسافة الوهج التائه §b&number&§f",
+          "cooldown_tp": "مهلة الانتقال (§b&timer&§f)",
+          "duration_madness": "الجنون الحارق (§b&timer&§f)",
+          "cooldown_madness": "مهلة الجنون الحارق (§b&timer&§f)",
+          "duration_invisibility": "مدة الاختفاء (§b&timer&§f)"
+        }
+      },
+      "howling_werewolf": {
+        "display": "المستذئب العاوي",
+        "description": "يمكنك العواء §b3 مرات§f عبر §b/ww howl§f. كلما عوى مستذئب، تحصل على §bالتجدد II§f لمدة 7 ثوانٍ وعلى اسم هذا المستذئب",
+        "pseudo": "من عوى هو §b&player&§f"
+      },
+      "twin": {
+        "display": "التوأم",
+        "description": "في منتصف كل حلقة، ابتداءً من الحلقة 3، إذا كنت على بعد أكثر من §b&number2&§f كتلة من توأمك، تحصل على دور أحد اللاعبين على بعد أقل من §b&number&§f كتلة منه، أو على معسكر لا ينتمي إليه أحدهم. تتناوب المعلومة بين التوأمين كل حلقة.",
+        "effects": "عندما يموت توأمك، تحصل على القوة 0.5 والسرعة 0.5 لمدة خمس دقائق. إذا أكل أحدكما تفاحة ذهبية على بعد أكثر من §b&number&§f كتلة من الآخر، تتقاسمان الامتصاص.",
+        "timer": "بعد &timer& ستعرف اسم توأمك.",
+        "twin_list": "توأمك هو: &list&",
+        "too_near": "أنت قريب جدًا من توأمك للحصول على معلومات",
+        "role_near": "دور لاعب على بعد أقل من &number& كتلة من توأمك هو §b&role&§f",
+        "death": "مات توأمك &player&. من شدة الغضب تحصل على القوة 0.5 والسرعة 0.5 لمدة 5 دقائق",
+        "absorption_shared": "أكل توأمك &player& تفاحة ذهبية. تشاركه تأثير §bالامتصاص§f.",
+        "configurations": {
+          "distance": "مسافة التوأم §b&number&§f",
+          "twin_every_other_day": "التوأم يومًا بعد يوم"
+        },
+        "timers": {
+          "twin_duration": "كشف التوأم (§b&timer&§f)"
+        },
+        "not_camp_near": "لاعب على بعد أقل من &number& كتلة من توأمك لا ينتمي إلى هذا المعسكر: §b&camp&§f"
+      },
+      "analyst": {
+        "display": "المحلل",
+        "description": "يمكنك مراقبة لاعب (المتبقي: §b&number&§f) عبر \n§b/ww observe§f لمعرفة ما إذا كان لديه أحد هذه التأثيرات: \nالقوة، المقاومة، الضعف، السرعة، الاختفاء، الامتصاص. \nيمكنك بعدها تحليله (مرة في كل مباراة) لمعرفة تأثيراته بدقة. \nيُبلَّغ اللاعب المحلَّل، و§cإذا لم يكن من القرية§f §cيعرف اسم المحلل§f.",
+        "has_effects": "اللاعب §b&player&§f §aلديه واحد على الأقل من هذه التأثيرات§f: القوة، المقاومة، الضعف، السرعة، الاختفاء، الامتصاص",
+        "no_effects": "اللاعب §b&player&§f §cليس لديه أي من هذه التأثيرات§f: القوة، المقاومة، الضعف، السرعة، الاختفاء، الامتصاص",
+        "effects": "تأثيرات اللاعب §b&player&§f: &list&",
+        "call_back": "راقب §bمحلل§f تأثيراتك للتو",
+        "call_back_no_villager": "راقب المحلل &player& تأثيراتك للتو",
+        "command_see": "observe",
+        "command_analyse": "analyse",
+        "cooldown": "توجد مهلة انتظار قدرها §b&timer&§f",
+        "not_affected": "لا يمكنك استخدام هذا الأمر إلا على لاعب سبق أن راقبته عبر §b/ww observe§f",
+        "timers": {
+          "analyse_duration": "فتح قدرة المحلل (§b&timer&§f)"
+        },
+        "aura": "عندما يستخدم §bالمحلل§f تحليله تصبح هالته مظلمة"
+      },
+      "servitor": {
+        "display": "الخادم",
+        "message": "سيدك اليوم هو §b&player&§f\n",
+        "description": "ابتداءً من الحلقة 3، لديك سيد عشوائي في كل حلقة. إذا قتلك تعود إلى الحياة. لا يعرف الأسياد شيئًا عنك",
+        "effects": "القوة 0.5 عندما يكون سيدك على بعد أقل من &number& كتلة",
+        "effects_death": "الضعف I عندما يكون سيدك على بعد أقل من &number& كتلة",
+        "resurrection": "قتلك سيدك &player&. يبقى سيدك إلى الأبد ويسبب لك الضعف I على بعد أقل من &number& كتلة",
+        "configurations": {
+          "distance": "مسافة الخادم §b&number&§f",
+          "servitor_every_other_day": "الخادم يومًا بعد يوم"
+        }
+      },
+      "scammer": {
+        "display": "المحتال",
+        "message_villager": "احتال عليك §bالمحتال§f، فأصبحت §bقرويًا بسيطًا§f",
+        "message_werewolf": "احتال عليك §bالمحتال§f، فأصبحت §bمستذئبًا§f بلا قدرات",
+        "description": "تسرق تدريجيًا دور اللاعبين على بعد أقل من §b&number&§f كتلة، 1% كل §b&timer&§f. يصبح أول من تحتال عليه مستذئبًا بلا قدرات إذا كان مستذئبًا، وإلا فقرويًا بسيطًا",
+        "message": "سرقت دور &player&",
+        "timers": {
+          "scammer_delay": "وتيرة المحتال &timer&"
+        },
+        "configurations": {
+          "distance": "مسافة المحتال §b&number&§f"
+        }
+      },
+      "fruit_merchant": {
+        "display": "بائعة الفاكهة",
+        "perform": "استخدمتِ قدرتك، اللاعبون في المدى: &players&. \nستتلقين المعلومة بعد §b&timer&§f",
+        "announce_info": "تتلقين معلومات قدرتك",
+        "info": "كان لدى اللاعب &player& من التفاح الذهبي: &number& عند استخدام أمرك. لديه الآن: &number2&",
+        "command": "count",
+        "recover": "يمكنك استخدام قدرتك من جديد عبر §b/ww count§f",
+        "description": "عبر §b/ww count§f تعدّين التفاح الذهبي لدى اللاعبين على بعد أقل من §b&number&§f كتلة.",
+        "power": "احتمال 1/4 لشفاء 3 ♥ بتفاحة ذهبية، ويعطيك الطعام نقطة إضافية.",
+        "configurations": {
+          "distance": "مسافة بائعة الفاكهة §b&number&§f"
+        },
+        "timers": {
+          "fruit_merchant_cooldown": "مهلة بائعة الفاكهة (§b&timer&§f)"
+        }
+      },
+      "druid": {
+        "display": "الدرويد",
+        "perform": "استخدمت قدرتك للتو، عدد الهالات المظلمة: &number& ضمن &blocks& كتلة",
+        "description": "ابتداءً من الحلقة 3، يمكنك معرفة عدد الهالات المظلمة على بعد أقل من &number& كتلة بأكل تفاحة ذهبية وأنت منحنٍ",
+        "day": "يمكنك استخدام قدرتك من جديد",
+        "configurations": {
+          "distance": "مسافة الدرويد §b&number&§f",
+          "druid_every_other_day": "الدرويد يومًا بعد يوم"
+        }
+      },
+      "wise_elder": {
+        "display": "العجوز الحكيم",
+        "description": "ابتداءً من اليوم &day&، لديك عداد لكل نوع من الهالات\nكل ثانية على بعد أقل من &number& كتلة من لاعب تزيد عداد هالته.",
+        "end_of_cycle": "تحصل على محتوى عداداتك => \nهالة §fمحايدة§f: &neutral&§r.\n هالة §0مظلمة§f: &dark&§r.\n هالة §eمضيئة§f: &light&",
+        "configurations": {
+          "distance": "مسافة العجوز الحكيم §b&number&§f",
+          "begin_day": "يوم بدء القدرة: §b&number&§f",
+          "wise_elder_every_other_day": "العجوز الحكيم يومًا بعد يوم"
+        }
+      },
+      "tenebrous_werewolf": {
+        "display": "الذئب المعتم",
+        "description": "مرة في كل مباراة، ليلًا، يمكنك إعماء كل من ليس ذئبًا على بعد أقل من &number& كتلة لمدة &time& ثانية، أو حتى يضربهم لاعب عن قرب",
+        "description_command": "/ww darkness",
+        "command": "darkness",
+        "darkness": "أغرقك الذئب المعتم في الظلام!",
+        "darkness_wolves": "أغرق الذئب المعتم جزءًا من القرية في الظلام",
+        "not_night": "لا يمكنك فعل ذلك نهارًا",
+        "power_available": "§aما زال§f بإمكانك استخدام قدرتك",
+        "power_not_available": "§cسبق§f أن استخدمت قدرتك",
+        "timers": {
+          "darkness_duration": "مدة الظلام: §b&timer&§f ثانية"
+        },
+        "configurations": {
+          "darkness_distance": "مسافة الظلام: §b&number&§f كتلة"
+        },
+        "aura": "عندما يستخدم الذئب المعتم قدرته تصبح هالته مظلمة"
+      },
+      "gravedigger": {
+        "display": "حفار القبور",
+        "description": "ابقَ §b10§f ثوانٍ حيث مات لاعب لتعرف آخر §b6§f التقاهم. تتغير حالة الجثة كل §b7§f دقائق: §b0§f = ثلثا اللاعبين والدور الحقيقي، §b1§f = الثلثان، §b2§f = الثلث، §b3§f = لا شيء.",
+        "description_command": "مرة في كل حلقة، §b/ww dig§f: يتعقب اللاعب التالي الذي يُعلن موته. يزداد التعقب دقة مع تحلل الجثة، وتحصل على ثلث إضافي من اللاعبين في المكان.",
+        "command": "dig",
+        "tracking_pending": "ستتعقب اللاعب التالي الذي يُعلن موته.",
+        "already_tracking": "يوجد تعقب معلّق بالفعل.",
+        "tracking_started": "تتعقب جثة §b&player&§f. اتبع اللهب: يزداد دقة كلما تحللت.",
+        "state": "جثة §b&player&§f (الحالة §b&number&§f).",
+        "crossed": "آخر اللاعبين الذين التقاهم: §b&players&§f",
+        "no_information": "الجثة متحللة جدًا، لا تعرف شيئًا.",
+        "true_role": "كان دوره الحقيقي §b&role&§f.",
+        "clue_player": "مات §b&player&§f هنا، عدد اللاعبين القريبين حينها: §b&number&§f",
+        "clue_role": "كان دور §b&victim&§f هو §b&role&§f. كان قربه عند موته: §b&players&§f",
+        "clue_nearby": "§b&players&§f كانوا قرب §b&victim&§f عند موته",
+        "configurations": {
+          "distance": "يكشف التحقيق اللاعبين على بعد أقل من §b&number&§f كتلة من الميت"
+        }
+      },
+      "occultist": {
+        "display": "الباطني",
+        "description": "لا ترى سوى أدوار الموتى ذوي الهالة §8المظلمة§f أو من قتلهم لاعب هالته §8مظلمة§f (لا يؤثر الشرف). عند كل قتل، تخرج جسيمات سوداء من القاتل وتنتقل إلى من يلتقيهم، ثم إلى من يلتقيهم هؤلاء، وهكذا. تراها من §b1§f إلى §b5§f دقائق بعد الموت.",
+        "last_wishes": "إليك أمنيات آخر 4 موتى",
+        "self_death": "مات الباطني، أمنيته الأخيرة: &wish&",
+        "command": "الباطني في المباراة، يمكنك كتابة أمنيتك الأخيرة عبر §b/ww will§f."
+      },
+      "hunter": {
+        "display": "الصياد",
+        "description": "كلما قتلت ذئبًا، يزداد ضررك على المستذئبين نهائيًا",
+        "effect": "&number& قوة ضد المستذئبين",
+        "description_shoot": "عند موتك، يمكنك إطلاق النار على لاعب تختاره غير قاتلك",
+        "items": "64 سهمًا وكتاب قوة القوس IV",
+        "command": "shot",
+        "perform": "يمكنك إطلاق النار على لاعب غير قاتلك ليفقد 6 قلوب (يبقى له 1 على الأقل) عبر §b/ww shot§f. لديك 30 ثانية",
+        "invalid_target": "لا يمكنك إطلاق النار على هذا الهدف",
+        "success": "أطلق الصياد النار على &target&. يفقد الهدف 6 قلوب.",
+        "werewolf_slain": "قتلت ذئبًا؛ تسبب الآن ضررًا أكبر للمستذئبين.",
+        "configurations": {
+          "can_shoot": "يمكن للصياد إطلاق النار بعد موته",
+          "base_bonus": "الزيادة الأساسية ضد الذئاب (§b&number&§f%)",
+          "bonus_increment": "الزيادة لكل ذئب مقتول (§b&number&§f%)"
+        },
+        "timers": {
+          "shoot_window": "مهلة إطلاق النار (§b&timer&§f)"
+        }
+      },
+      "thug": {
+        "display": "البلطجي",
+        "description": "يمكنك إخفاء §bاسم§f كل لاعب مرة واحدة لمدة 10 دقائق. تحصل على نصف التفاح الذهبي للميت إذا كنت على بعد أقل من §b&number&§f كتلة من الجثة",
+        "power": "احتمال §b&number&%§f أن يظهر دورك إذا قتلت §bلاعبًا",
+        "command_message": "يمكنك إخفاء §bاسم§f لاعب عبر §b/ww mask§f",
+        "effect": "بعد أول قتل، §bالمقاومة§f حسب عدد من قتلهم ضحيتك (4 أو أكثر: 1.25؛ 3: I؛ 2: 0.75؛ 1 أو أقل: 0.5). قلب دائم لكل ضحية سبق أن قتلت أحدًا",
+        "death_message": "قتل §bالبلطجي§f &player&، وكان دوره &role&",
+        "new_heart": "تكسب قلبًا دائمًا لقتل &player& الذي سبق أن قتل أحدًا",
+        "resistance": "تحصل على المقاومة §b&number&§f بفضل أول قتل",
+        "get_apple": "تحصل على تفاح ذهبي (§b&number&§f) من جثة §b&player&§f. يزداد احتمال أن يكشف قتلك التالي دورك بنسبة §b10%§f، ليبلغ &number1&%",
+        "perform": "أخفيت اسم §b&player&§f",
+        "alert": "أخفى §bالبلطجي§f اسمك لمدة 10 دقائق",
+        "command": "mask",
+        "configurations": {
+          "distance": "مسافة البلطجي §b&number&§f"
+        }
+      },
+      "barbarian": {
+        "display": "البربري",
+        "description": "مرة في كل مباراة، يمكنك إخفاء دور ميت على بعد أقل من &number& كتلة",
+        "power": "تسبب ضررًا مضاعفًا في أول مرة تضرب فيها لاعبًا",
+        "click_message": "يمكنك إخفاء دور &player&، لديك §b14§f ثانية",
+        "command": "barbarian_hide",
+        "item": "كتاب الحدة III",
+        "perform": "أخفيت دور &player&",
+        "configurations": {
+          "distance": "مسافة البربري §b&number&§f"
+        }
+      },
+      "necromancer": {
+        "description": "تعلّم كل اللاعبين على بعد أقل من §b&number&§f كتلة لمدة 5 دقائق (باللاحقة §6☠️§f). مرة في كل مباراة، عندما يموت لاعب معلَّم، يعود كميت حي وتسرق منه حياة",
+        "power_enable": "التقدم نحو القلب التالي: §b&number&§f / §b&number1&§f",
+        "display": "مستحضر الأرواح",
+        "perform": "أعدت §b&player&§f إلى الحياة بقدرتك",
+        "new_victim": "ضحيتك الآن هي &player&",
+        "necromancer_steal": "سرق مستحضر الأرواح أحد قلوبك",
+        "steal": "سرقت قلبًا من §b&player&§f",
+        "resurrection": "أعادك §bمستحضر أرواح§f إلى الحياة",
+        "progress": "§fسرقة قلب: (§b&number&§f / §b&number1&§f)",
+        "pve": "مات الميت الحي الخاص بك بسبب §aPVE§f، وتستعيد قدرتك",
+        "mark": "§6☠️§f",
+        "configurations": {
+          "distance": "مسافة مستحضر الأرواح §b&number&§f كتلة"
+        }
+      },
+      "devoted_servant": {
+        "display": "الخادمة المخلصة",
+        "click": "§bانقري هنا§f لسرقة دور القروي الذي مات للتو",
+        "command": "steal_devoted_servant",
+        "steal": "سرقتِ دور &player&",
+        "perform": "طلبتِ سرقة دور &player&",
+        "resurrection": "لم تتمكني من سرقة دور &player& لأنه عاد إلى الحياة",
+        "description": "يمكنك سرقة قدرة قروي عندما يقتله لاعب آخر (مرة في كل مباراة). يُعلن الميت حينها كخادمة مخلصة."
+      },
+      "story_teller": {
+        "display": "الراوية",
+        "items": "§bرفّا§f كتب",
+        "players": "اللاعبون الذين تصرفوا خلال اليوم: &players&",
+        "day": "القدرة فعالة ابتداءً من اليوم §b&number&§f",
+        "description": "ابتداءً من اليوم §b&number&§f، تتلقين كل صباح قائمة اللاعبين الذين قاموا بفعل قابل للرواية في اليوم السابق.",
+        "configurations": {
+          "story_teller_every_other_day": "الراوية يومًا بعد يوم"
+        }
+      },
+      "spy": {
+        "display": "الجاسوس",
+        "command": "spy",
+        "description": "ابتداءً من اليوم §b&number&§f، يمكنك التجسس على لاعب أو لاعبين لمدة §b&timer&§f عبر §b/ww spy§f. تعرف بعدها ما إذا قام أحدهما بفعل قابل للرواية.",
+        "use_power": "يمكنك التجسس على لاعب أو لاعبين عبر §b/ww spy§f",
+        "perform": "بدأت بالتجسس على §b&player&§f",
+        "day": "القدرة فعالة ابتداءً من اليوم §b&number&§f",
+        "not_consecutive": "لا يمكنك التجسس على اللاعب نفسه مرتين متتاليتين.",
+        "result_action": "جرى فعل واحد على الأقل قابل للرواية بين: §b&players&§f",
+        "result_no_action": "لم يقم بأي فعل قابل للرواية: §b&players&§f",
+        "timers": {
+          "spy_duration": "مدة التجسس (§b&timer&§f)"
+        }
+      },
+      "benefactor": {
+        "display": "المحسن",
+        "description": "3 مرات في كل مباراة (كل &timer&)، يمكنك إعطاء 1 ♥ دائم للاعب آخر عبر §b/ww conferer§f. يتلقاه بعد §b3 دقائق§f.",
+        "effect": "تحصل على تجدد بطيء (1 ♥/د) بعد استنفاد قدرتك",
+        "items": "كتابا الحماية II",
+        "command": "conferer",
+        "command_description": "/ww conferer",
+        "cooldown": "يجب أن تنتظر قبل استخدام قدرتك من جديد",
+        "too_many_players": "سبق أن استخدمت قدرتك على §b3§f لاعبين",
+        "already_use_on_player": "سبق أن استخدمت قدرتك على هذا اللاعب",
+        "perform": "أعطيت §b1 ♥️§f إلى §b&player&§f!",
+        "target_message": "أعطاك المحسن §b1 ♥️§f!",
+        "configurations": {
+          "min_clients": "الحد الأدنى للمستفيدين (§b&number&§f)",
+          "regen_health": "الحياة المستعادة (§b&number&§f)"
+        },
+        "timers": {
+          "cooldown": "المهلة (§b&timer&§f)",
+          "regen_interval": "فاصل الاستعادة (§b&timer&§f)"
+        }
+      },
+      "rabbit": {
+        "display": "الأرنب",
+        "description": "يتلقى لاعبو القرية من حولك (أقل من &number1& كتلة) ضررًا أقل بنسبة &number2&%، إلا من لديه المقاومة بالفعل.",
+        "effects": "الضعف I ليلًا. السرعة حسب حياتك: 10% مع 3 ♥️ أو أكثر | 20% تحت 3 ♥️",
+        "configurations": {
+          "low_health": "حد الحياة المنخفضة (§b&number&§f)",
+          "ally_range": "مسافة الحلفاء (§b&number&§f كتلة)",
+          "ally_reduction": "تقليل الضرر عن الحلفاء (§b&number&§f%)",
+          "low_speed": "السرعة مع حياة منخفضة (§b&number&§f%)",
+          "normal_speed": "السرعة العادية (§b&number&§f%)"
+        }
+      },
+      "interpreter": {
+        "display": "المؤدي",
+        "description": "لديك قائمة من 4 أدوار للقرية ليست في التشكيلة: دور بمعلومات كبيرة، ودور بمعلومات صغيرة، واثنان آخران",
+        "power": "قبل كل حلقة، يمكنك اختيار تجسيد أحد هذه الأدوار طوال الحلقة: §b&roles&§f. يجب انتظار حلقتين قبل إعادة الدور نفسه، وتجده كما تركته",
+        "click": "انقر هنا لتصبح §b&role&§f، يمكنك النقر حتى الصباح",
+        "perform": "تصبح §b&role&§f في هذه الحلقة",
+        "command": "changerole",
+        "end": "عدت §bمؤديًا",
+        "configurations": {
+          "interpreter_every_other_day": "المؤدي يومًا بعد يوم"
+        }
+      },
+      "illusionist": {
+        "display": "صانع الأوهام",
+        "description": "عند أول موت بعد تفعيل قدرتك، يُضاف اسم لاعب عشوائي إلى قائمة المستذئبين",
+        "power": "بعد دقيقة، يعلم اللاعب بذلك وتتلقى قائمة من ثلاثة أسماء، منها اسمه.",
+        "activate": "لتفعيل قدرتك، §b/ww activate§f",
+        "already_activate": "قدرتك §aمفعّلة",
+        "reveal": "أضافك §bصانع أوهام§f إلى قائمة المستذئبين",
+        "reveal_pseudos": "اللاعب الذي أضفته إلى قائمة المستذئبين هو أحد هؤلاء: §b&names&§f",
+        "command": "activate",
+        "perform": "فعّلت قدرتك"
+      },
+      "poacher": {
+        "display": "الصياد غير الشرعي",
+        "actionbar_1": "§c========§r",
+        "actionbar_2": "§6========§r",
+        "actionbar_distance": "§6&text&§r",
+        "description": "تفوز مع §aالقرية§f. تشم جثث المستذئبين: على بعد أقل من §b&number1&§f كتلة تعرف المسافة (على درجات). على بعد أقل من §b&number&§f كتلة تصبح شاشتك §cحمراء§f؛ وبالبقاء §b&timer&§f تحصل على الفراء. ابتداءً من أول فراء، تبدو لأدوار المعلومات §cمستذئبًا§f وتصبح هالتك §cمظلمة§f. تُعلَّم الجثث بجسيم §6برتقالي§f لمدة §b&timer1&§f.",
+        "effects": "أول فراء: المقاومة §b0.5§f. كل فراء إضافي: §b+0.1§f مقاومة.",
+        "fur_numbers": "عدد الفراء: §b&number&§f",
+        "recover": "تأخذ فراء §b&player&§f",
+        "timers": {
+          "progress": "مدة أخذ الفراء §b&timer&§f",
+          "carcass_duration": "مدة الجثة (§b&timer&§f)"
+        },
+        "configurations": {
+          "distance": "مسافة الصياد غير الشرعي §b&number&§f كتلة",
+          "detection_distance": "مسافة الكشف (§b&number&§f كتلة)"
+        }
+      },
+      "bonesetter": {
+        "display": "المجبِّر",
+        "description": "يمكنك منح حمايتك لـ 3 لاعبين في المباراة (عدا نفسك) عبر §b/ww guerir§f. لا يُبلَّغون بذلك. عندما تقل حياة محمي عن §b4♥️§f، يُشفى تلقائيًا بمقدار §b3♥️§f. تتلقى رسالة عند حدوث شفاء (دون معرفة من). تشفى بمقدار §b3♥️§f (بدل 2) بأكل تفاحة ذهبية.",
+        "command": "guerir",
+        "command_description": "/ww guerir",
+        "too_many_players": "سبق أن استخدمت قدرتك على §b3§f لاعبين",
+        "already_use_on_player": "سبق أن استخدمت قدرتك على هذا اللاعب",
+        "perform": "سيُشفى §b&player&§f إذا فقد حياة كثيرة!",
+        "target_message": "سيشفيك المجبِّر بمقدار §b3 ♥§f إذا قلّت حياتك عن §b4 ♥§f!",
+        "activate": "شُفي لاعب بفضلك",
+        "receive_heal": "تتلقى شفاء §bالمجبِّر",
+        "configurations": {
+          "health_threshold": "حد التفعيل (§b&number&§f)",
+          "regen_duration": "مدة التجدد (§b&number&§f نبضة)",
+          "regen_amplifier": "مضاعف التجدد (§b&number&§f)",
+          "bonus_health": "الزيادة لكل تفاحة ذهبية (§b&number&§f)"
+        }
+      },
+      "witness": {
+        "display": "الشاهد",
+        "description": "عند إعلان قائمة الذئاب، تعرف اسم مذنب من معسكر الذئاب. لكن إذا مات المذنب تفقد نهائيًا من القلوب: &number&. كما تسبب له ضررًا أقل بنسبة &number1&%.",
+        "culprit_name": "المذنب هو §b&player&§f",
+        "culprit_unknown": "سيُكشف المذنب بعد &time&",
+        "culprit_dead": "المذنب ميت",
+        "item": "الدور من ابتكار havwila",
+        "reveal_culprit": "ينتمي اللاعب §b&player&§f إلى معسكر المستذئبين",
+        "culprit_death": "مات المذنب، فتفقد قلبين دائمين",
+        "change": "تغيرت هوية المذنب، إنه §b&player&§f",
+        "configurations": {
+          "health_penalty": "الحياة المفقودة (§b&number&§f)",
+          "culprit_reduction": "تقليل الضرر على المذنب (§b&number&§f%)"
+        }
+      },
+      "croupier": {
+        "display": "موزع الورق",
+        "description": "كل يوم، يمكنك اختيار لاعب يتلقى رسالة فيها اسم لاعب عشوائي و3 أدوار، منها دوره.",
+        "command": "distribute",
+        "perform": "يمكنك إعطاء معلومات للاعب عبر §b/ww distribute§f، لديك §b&timer&§f",
+        "not_enough_players": "لم يبقَ عدد كافٍ من اللاعبين لاستخدام هذا الأمر",
+        "yourself": "لا يمكنك اختيار نفسك",
+        "repeated_target": "لا يمكنك اختيار اللاعب نفسه إلا مرة واحدة",
+        "card": "بفضل §bموزع الورق§f، تعرف أن دور §b&player&§f هو أحد هذه: §b&role1&§f، §b&role2&§f، §b&role3&§f",
+        "confirm": "أُرسلت الرسالة",
+        "problem": "لا يوجد عدد كافٍ من اللاعبين لإدراج الأدوار",
+        "configurations": {
+          "croupier_every_other_day": "موزع الورق يومًا بعد يوم"
+        }
+      },
+      "romulus_remus": {
+        "display": "رومولوس أو ريموس",
+        "description_naive": "حاليًا، يمكنك الفوز مع أخيك وأمك بالتبني. \nلكن إذا مات أحدكم الثلاثة يتغير هدفك. \nلا تعرف سوى دور أمك. \nإذا مررت قربها، ستعرف بعد §b2§f من الدقائق أنها التقت أحد ابنيها.",
+        "power_naive": "المقاومة عندما تكون على بعد أكثر من &number& كتلة من أخيك",
+        "mother_role": "دور أمك هو §b&role&§f\n",
+        "brother_name": "أخوك هو §b&name&§f\n",
+        "description_romulus": "أنت رومولوس. ستحصل على قوة دائمة إذا قتلت أخاك",
+        "description_remus": "أنت ريموس. ستحصل على قوة دائمة إذا قتلت أخاك. ستراك الذئاب بينها فور قتله",
+        "strength": "قوة دائمة\n",
+        "mother_message": "تشمين رائحة أحد ابنيك بالتبني. كنتِ قربه قبل §b2§r من الدقائق",
+        "killed_brother_strength": "تمكنت من قتل أخيك. لديك الآن §4القوة§r حتى نهاية المباراة",
+        "mother_dead": "ماتت أمك. تغير هدفك. §b/ww role§f لمعرفة المزيد.",
+        "family_change": "تغير أحد أفراد عائلتك. §b/ww role§f لمعرفة المزيد.",
+        "family_init": "تعرف عائلتك الآن. §b/ww role§f لمعرفة المزيد.",
+        "configuration": {
+          "distance_brother": "المسافة بين الأخوين §b&number&§f كتلة"
+        }
+      },
+      "inquisitor": {
+        "display": "المفتش",
+        "description": "في بداية اليوم، يمكنك معاقبة لاعب. إذا كان §cمستذئبًا§f يفقد قدراته وتأثيراته. وإلا تفقد أنت قدرتك",
+        "smite_message": "عاقب لاعبًا عبر §b/ww punishment§f، لديك §b&timer&§f",
+        "command": "punishment",
+        "smite_disable": "عاقبك §bالمفتش§f. تفقد تأثيراتك وقدراتك نهائيًا",
+        "smite_success": "هدفك مستذئب، ويفقد نهائيًا كل قدراته وتأثيراته",
+        "smite_fail": "اللاعب المستهدف ليس مستذئبًا. تفقد قدرتك نهائيًا"
+      },
+      "auramancer": {
+        "display": "سيد الهالات",
+        "description": "تعتمد تأثيراتك على هالتك. عندما يؤثر فيك ما يغير الهالة، تتخذ هالتك الجديدة. عندما تقتل لاعبًا هالته &dark&§r، تتحسن هالتك درجة واحدة.",
+        "passive_light": "§bتلقائي§r: لدى اللاعبين القريبين ذوي الهالة &light&§r قوة 0.5.\n",
+        "passive_neutral": "§bتلقائي§r: عندما يُقتل لاعب قربك (50 كتلة)، تعرف هالة الميت وهالة القاتل\n",
+        "passive_dark": "§bتلقائي§r: يجب أن تفوز §cوحدك§r. لديك القوة ضد اللاعبين ذوي الهالة &light&§r. تعرف اسم لاعب هالته &light&§r. إذا لم يبقَ أي لاعب هالته &light&§r، لا تتغير هالتك بعد ذلك وتكسب السرعة الدائمة.\n",
+        "aura_sense": "قُتل لاعب قريب هالته &auraVictim&§r على يد لاعب هالته &auraKiller&",
+        "aura_kill": "قتلت لاعبًا هالته &aura_dead&§r. هالتك الآن &aura_new&",
+        "aura_change": "تغيرت هالتك. هي الآن &aura&",
+        "aura_locked": "لم يبقَ أي لاعب هالته &aura_light&§r. تحتفظ بالهالة &aura&§r حتى نهاية المباراة.",
+        "light_player": "هالة اللاعب §b&player&§f هي &light&§r.",
+        "no_light": "لم يبقَ أي لاعب هالته &light&§r.",
+        "configurations": {
+          "distance": "مسافة سيد الهالات §b&number&§f كتلة"
+        }
+      },
+      "mastermind": {
+        "display": "العقل المدبر",
+        "description": "يمكنك تخمين أدوار اللاعبين عبر §b/ww guess§f [Player]. إذا أصبت تكسب قلبًا دائمًا، وإلا تفقد واحدًا.",
+        "command": "§b/ww mindsilence§f [Player]: مقابل قلب دائم، يعطل دور لاعب خمنته",
+        "repeat_target": "سبق أن حاولت تخمين دور هذا اللاعب",
+        "guess_success": "خمنت دور &player&. تكسب قلبًا دائمًا",
+        "guess_fail": "أخطأت في الدور. تفقد قلبًا دائمًا",
+        "not_guessed": "لم تخمن دور &player&. لا يمكنك فعل ذلك",
+        "command_disable": "mindsilence",
+        "disable_perform": "عطلت قدرات &player&",
+        "disable_target": "عُطلت قدراتك. تفقد تأثيراتك وقدراتك نهائيًا",
+        "configurations": {
+          "correct_bonus": "الربح عند الإصابة (§b&number&§f❤)",
+          "wrong_penalty": "الخسارة عند الخطأ (§b&number&§f❤)"
+        }
+      },
+      "silencer_werewolf": {
+        "display": "المستذئب المُسكِت",
+        "description": "مرة في كل حلقة، يمكنك استهداف لاعب. ابقَ 5 دقائق على بعد أقل من §b&number&§f كتلة منه قبل نهاية الحلقة لإسكاته طوال الحلقة التالية. كل مستذئب آخر قرب الهدف يسرّع ذلك. إذا لم يكن الهدف قرويًا يعرف هويتك. يعرف المستذئبون الآخرون هدفك.",
+        "desc_command": "/ww muzzle [Name]",
+        "disable_target": "أسكتك §cالمستذئب المُسكِت§f: قدراتك معطلة في هذه الحلقة",
+        "power": "يمكنك استهداف لاعب لإسكاته عبر §b/ww muzzle§f",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "المستذئب المُسكِت يومًا بعد يوم",
+          "distance": "مسافة المستذئب المُسكِت (§b&number&§f كتلة)"
+        },
+        "command": "muzzle",
+        "perform": "تستهدف §b&player&§f. ابقَ 5 دقائق قربه لإسكاته",
+        "wolves_notified": "يستهدف §cالمستذئب المُسكِت§f §b&player&§f. الاقتراب من هذا اللاعب يسرّع العملية",
+        "success": "أسكتَّ §b&player&§f: ستُعطل قدراته طوال الحلقة التالية",
+        "progress": "§fإسكات §b&player&§f: §b&number&§f%",
+        "reveal_identity": "§cالمستذئب المُسكِت§f هو §b&player&§f",
+        "silence_end": "لم تعد مُسكتًا: قدراتك فعالة من جديد"
+      },
+      "bloodthirsty_werewolf": {
+        "display": "المستذئب المتعطش للدماء",
+        "description_command": "/ww track",
+        "command": "track",
+        "description": "ترى جسيمات حمراء على الأرض حيث يمر اللاعبون الجرحى حديثًا. يلتئم الجرح مع الوقت ويترك آثارًا أقل فأقل. عبر §b/ww track§f [Player]، تُبرز آثار هذا اللاعب وتدوم أطول. يمكنك تعقب آخر بعد §b&time&§f من موت هدفك.",
+        "power_enable": "يمكنك تعقب لاعب",
+        "power_disable": "لا يمكنك تعقب اللاعبين حاليًا",
+        "power_already_used": "أنت تتعقب §b&player&§f بالفعل",
+        "hunt_down_confirm": "تتعقب اللاعب §c&player&",
+        "player_cant_be_traqued": "لا يمكنك تعقب §b&player&§f",
+        "player_death": "مات هدفك، يمكنك تعقب لاعب آخر بعد §b&time&§f",
+        "have_deal_damage": "أضررت بلاعب ليس ذئبًا في الحلقة السابقة، لن تفقد حياة في هذه الحلقة",
+        "havent_deal_damage": "لم تضر بأي لاعب ليس ذئبًا، فتفقد 4 قلوب",
+        "low_life_players_list": "قائمة اللاعبين الذين تقل حياتهم عن §b&number&%§f\n§b&names&§f",
+        "recover_power": "يمكنك تعقب لاعب من جديد",
+        "timers": {
+          "cooldown": "المهلة: §b&timer&§f"
+        },
+        "configurations": {
+          "max_life": "الحد الأقصى للحياة للكشف §b&number&%§r",
+          "speed": "زيادة السرعة بنسبة §b&number&%§f",
+          "life_detect_day": "تبدأ بكشف اللاعبين ذوي الحياة المنخفضة في اليوم §b&number&§f",
+          "take_damage_day": "ستتلقى ضررًا ابتداءً من اليوم §b&number&§f"
+        }
+      },
+      "scape_goat": {
+        "display": "كبش الفداء",
+        "urn_tie": "تعادل بين §b&players&§f: تصبح هدف التصويت.",
+        "description": "يجب أن تختار من يُحدد عند التعادل؛ وإلا كنت أنت. إذا لم يكن هناك تعادل، تعرف دور لاعب حي عشوائي §4ليس§f من حدده التصويت.",
+        "select": "§l§bانقر§r هنا للتصويت ضد §b&player&§f",
+        "command_name": "scape_command",
+        "multi_vote_equality": "هناك تعادل في الأصوات، القرار لك:",
+        "vote_no_equality": "التصويت واضح، لا حاجة إلى قرارك.\nتحصل على هذه المعلومة: \n من حدده التصويت §cليس§f دوره §b&role&§f",
+        "vote_no_result": "لم يحصل أي لاعب على أكثر من صوت، لا حاجة إلى قرارك.",
+        "perform": "اخترت §b&player&§f",
+        "voters": "صوّت هؤلاء اللاعبون ضدك: §b&players&§f",
+        "no_voters": "لم يصوّت أي لاعب ضدك"
+      },
+      "bohemian": {
+        "display": "الغجرية",
+        "description": "تبدأين المباراة بشرف §b1§f. يمكنك التضحية بالشرف عبر §b/ww boheme§f [Player] [1-2-3] (كل §b&timer&§f) للحصول على معلومات عن لاعب:\n§b1§f: مستوى شرفه\n§b2§f: عدد الأوامر التي استهدفته وطبيعة آخرها\n§b3§f: معسكره (القرية أو المستذئبون أو غيرهما)\nفي بداية كل حلقة، تُبلَّغين بشرفك (الحالي: §b&number&§f).",
+        "command": "boheme",
+        "honor_level": "مستوى شرفك هو §b&number&§f",
+        "cooldown": "يجب أن تنتظر قبل استخدام قدرتك من جديد",
+        "not_enough_honor": "ليس لديك شرف كافٍ (الحالي: §b&number&§f)",
+        "info_honor": "مستوى شرف §b&player&§f هو §b&number&§f",
+        "info_commands": "عدد الأوامر التي استهدفت §b&player&§f: §b&number&§f. آخرها: &nature&",
+        "info_camp": "ينتمي §b&player&§f إلى معسكر: &camp&",
+        "no_command": "لا أحد",
+        "timers": {
+          "cooldown": "المهلة (§b&timer&§f)"
+        }
+      },
+      "disloyal_werewolf": {
+        "display": "المستذئب الغادر",
+        "description": "ليلًا، لديك القوة I (تعتمد نسبتها على شرفك). مرتين في كل مباراة، يمكنك إنقاص شرف اللاعبين على بعد أقل من §b30§f كتلة بمقدار 1 عبر §b/ww nuire§f (لا يشملك ذلك، ويُبلَّغ المستذئبون المتأثرون). مرة في كل مباراة، يمكنك العواء عبر §b/ww howl§f. تكسب السرعة I و§b2♥§f امتصاص لمدة دقيقة إذا قتلت لاعبًا.",
+        "nuire_command": "nuire",
+        "nuire_perform": "أنقصت شرف عدد من اللاعبين القريبين: §b&number&§f",
+        "nuire_warn": "أنقص §b&player&§f (المستذئب الغادر) شرفك بمقدار 1"
+      },
+      "avocat": {
+        "display": "المحامي",
+        "description": "كل §b&number&ث§f، يمكنك منع شرف لاعب من الانخفاض لمدة §b&number2&ث§f عبر §b/ww defendre§f [Player]. يمكن أن يرتفع رغم ذلك. لا يمكنك الدفاع عن اللاعب نفسه مرتين متتاليتين. بعد §b&number2&ث§f، تعرف كم كان شرفه سينخفض من دونك. إذا لم يتغير تعرف قيمته الدقيقة.",
+        "command": "defendre",
+        "cooldown": "الدقائق المتبقية قبل استخدام قدرتك من جديد: §b&number&§f",
+        "same_target": "لا يمكنك الدفاع عن اللاعب نفسه مرتين متتاليتين",
+        "perform": "تدافع عن §b&player&§f لمدة §b&number&ث§f. لا يمكن أن ينخفض شرفه.",
+        "defense_end_decrease": "انتهى الدفاع عن §b&player&§f. من دونك كان شرفه سينخفض بمقدار §b&number&§f.",
+        "defense_end_exact": "انتهى الدفاع عن §b&player&§f. لم يتغير شرفه، وهو §b&number&§f.",
+        "configurations": {
+          "cooldown": "مهلة الدفاع (§b&number&ث§f)",
+          "defense_duration": "مدة الدفاع (§b&number&ث§f)"
+        },
+        "defense_end_client": "كان §bمحامٍ§f يدافع عن شرفك. انتهى الدفاع للتو."
+      },
+      "prophetess": {
+        "display": "النبية",
+        "description": "في بداية كل حلقة، تتلقين قائمة اللاعبين الذين تختلف هالتهم الحالية عما كانت عليه في بداية الحلقة السابقة. إذا تغيرت هالة عدة مرات فلن تعلمي بذلك.",
+        "no_change": "لم تتغير أي هالة منذ بداية الحلقة السابقة.",
+        "list": "هالة هؤلاء اللاعبين مختلفة عن بداية الحلقة السابقة: §b&list&§f.",
+        "configurations": {
+          "prophetess_every_other_day": "النبية يومًا بعد يوم"
+        }
+      },
+      "renegade": {
+        "display": "المرتد",
+        "description": "يتلقى كل لاعب عشوائيًا لونًا (§9أزرق§f أو §cأحمر§f) يوافق القرية أو المستذئبين. تكتشف لون لاعب بالبقاء على بعد أقل من §b&number&§f كتلة منه لمدة §b&timer&§f. يمكنك بعدها تبديل لونك بلونه عبر §b/ww swap§f [Player] (مرة في كل حلقة). لديك شريط يبدأ بنسبة 50% لكل لون. قرب لاعب يزداد لونه وينقص الآخر. عند بلوغ لون 100% تنضم إلى معسكره. في بداية اليوم &day&، تنضم إجباريًا إلى معسكر اللون الغالب. عند انضمامك، تعرف عدد لاعبي المعسكر المقابل بين من اكتشفت أنهم من هذا اللون. تكسب المقاومة 0.5: ليلًا مع القرية، ونهارًا مع المستذئبين.",
+        "command": "swap",
+        "discover": "اكتشفت أن لون §b&player&§f هو &color&.",
+        "blue": "§9أزرق§f",
+        "red": "§cأحمر§f",
+        "swap_perform": "بدّلت لونك بلون §b&player&§f.",
+        "not_discovered": "لم تكتشف لون §b&player&§f بعد.",
+        "already_joined": "سبق أن انضممت إلى معسكر.",
+        "join": "تنضم إلى معسكر §b&camp&§f. بين اللاعبين الذين اكتشفتهم من هذا اللون، عدد المنتمين إلى المعسكر المقابل: §b&number&§f.",
+        "actionbar_joined": "المعسكر: §b&camp&§f",
+        "configurations": {
+          "distance": "مسافة الاكتشاف (§b&number&§f كتلة)",
+          "balance_rate": "وتيرة الشريط (§b&number&§f%)",
+          "resistance_levels": "مستوى المقاومة (§b&number&§f%)",
+          "forced_join_episode": "يوم الانضمام الإجباري (§b&number&§f)",
+          "renegade_every_other_day": "المرتد يومًا بعد يوم"
+        },
+        "timers": {
+          "discovery": "مدة الاكتشاف (§b&timer&§f)"
+        }
+      },
+      "ronin": {
+        "display": "الرونين",
+        "description": "يجب أن تفوز وحدك. تبدأ بشرف §b&number2&§f ولك جدول خاص من §b&number2&§f إلى §b&number3&§f. تحصل على مزايا أعلى مستوى بلغته (الحالي: §b&number&§f، الأقصى: §b&number1&§f). مكاسبك من الشرف مضاعفة، لا خسائرك. قتل دور منفرد أو زيارة الملاذات الأربعة يعطيك §b+2§f. عدم احترام حجم المجموعات يكلفك §b-1§f. ترى دائمًا إشارة شرف اللاعبين بالجسيمات (§fبيضاء§f = موجب، §cحمراء§f = سالب). يمكنك تحدي لاعب عبر §b/ww duel§f [Player] (مرة في كل حلقة). تعتمد القوة على شرفك والنوع على إشارة الهدف: بيضاء ← النزيف، حمراء ← الصمت. النزيف: كل ضربة قريبة تسبب §c-0.5♥§f بعد 5 ثوانٍ. الصمت: تُعطل قدرات الهدف.",
+        "command": "duel",
+        "honor_change": "شرفك الآن §b&number&§f",
+        "hemorrhage_start": "تتحدى §b&player&§f في مبارزة (النزيف)!",
+        "hemorrhage_target": "تحداك §b&player&§f في مبارزة (النزيف)!",
+        "silence_start": "تُسكت §b&player&§f!",
+        "silence_target": "أسكتك §b&player&§f! قدراتك معطلة.",
+        "silence_end": "لم تعد مُسكتًا. استعدت قدراتك.",
+        "actionbar": "الشرف: §b&number&§f (الأقصى: §b&number1&§f)",
+        "configurations": {
+          "ronin_every_other_day": "الرونين يومًا بعد يوم",
+          "hemorrhage_damage": "ضرر النزيف (§b&number&§f)",
+          "group_distance": "مسافة المجموعة (§b&number&§f كتلة)",
+          "honor_max": "أقصى شرف (§b&number&§f)",
+          "honor_min": "أدنى شرف (§b&number&§f)"
+        },
+        "timers": {
+          "hemorrhage_delay": "تأخير النزيف (§b&timer&§f)"
+        },
+        "silence_immune": "لا يمكن إسكات §b&player&§f"
+      },
+      "pyromane": {
+        "display": "مهووس الحرائق",
+        "description": "يجب أن تفوز وحدك. يمكنك غمر لاعبين التقيتهما بالبنزين عبر §b/ww recouvrir§f [Player1] [Player2] (كل &timer&). يُبلَّغان فورًا. يمكنك إشعال كل المغمورين عبر §b/ww enflammer§f (مرة في كل حلقة). لا يعودون مغمورين، ويفقدون §c&number&♥§f لمدة &timer1&، وتكون مقاومتهم ضدك -0.75 (دائمًا، -0.25 لكل حرق جديد، بحد أدنى -1.5). يمكنك تفخيخ المبنى الذي أنت فيه عبر §b/ww trap§f (مرة في كل حلقة) لمدة &timer2&. يشتعل فور دخول لاعب ويصبح غير صالح للاستخدام. من يقترب يُغمر بالبنزين. بعد الحريق، تقل أماكن الصندوق (إن كان مكتب تصويت) إلى النصف. يمكنك وضع الحدة IV على سيفك.",
+        "cover_command": "recouvrir",
+        "ignite_command": "enflammer",
+        "burn_command": "trap",
+        "cooldown": "الدقائق المتبقية قبل الغمر من جديد: §b&number&§f",
+        "same_target": "يجب أن تختار لاعبين مختلفين",
+        "not_met": "يجب أن تكون قد التقيت هذين اللاعبين",
+        "cover_perform": "غمرت §b&player&§f و§b&player1&§f بالبنزين",
+        "covered_notify": "غُمرت بالبنزين!",
+        "no_essence": "لا يوجد لاعب مغمور بالبنزين",
+        "ignited_perform": "عدد اللاعبين الذين أشعلتهم: §b&number&§f",
+        "ignited_target": "أشعل §b&player&§f النار فيك! تفقد §c2♥§f لمدة 10 دقائق.",
+        "burn_pending": "المبنى مفخخ لمدة §b&timer&§f: سيشتعل إذا دخله لاعب",
+        "burn_start": "المبنى يحترق!",
+        "burn_end": "انتهى الحريق.",
+        "covered_by_fire": "اقتربت من مبنى يحترق فغُمرت بالبنزين!",
+        "fire_covered": "اقترب §b&player&§f من المبنى المحترق فغُمر بالبنزين.",
+        "not_in_building": "يجب أن تكون داخل مبنى",
+        "burn_used": "يوجد مبنى مفخخ أو محترق بالفعل",
+        "powers": {
+          "ignite": "الإشعال",
+          "burn": "الفخ"
+        },
+        "configurations": {
+          "pyromane_every_other_day": "مهووس الحرائق يومًا بعد يوم",
+          "heart_loss": "الحياة المفقودة عند الإشعال (§b&number&§f)",
+          "fire_proximity": "مسافة النار (§b&number&§f كتلة)",
+          "min_burn_resistance": "أدنى مقاومة للحرق (§b&number&§f%)",
+          "burn_initial": "المقاومة الأولية للحرق (§b&number&§f%)",
+          "burn_increment": "الزيادة لكل حرق (§b&number&§f%)",
+          "burn_damage_factor": "معامل ضرر الحرق (§b&number&§f%)"
+        },
+        "timers": {
+          "cover_cooldown": "مهلة الغمر (§b&timer&§f)",
+          "heart_loss_duration": "مدة فقدان الحياة (§b&timer&§f)",
+          "fire_duration": "مدة الفخ والنار (§b&timer&§f)"
+        },
+        "trap_expired": "لم يدخل أحد المبنى، انتهى الفخ"
+      },
+      "mesquin_werewolf": {
+        "display": "المستذئب الدنيء",
+        "description": "ليلًا، لديك §bالقوة I§f (تعتمد نسبتها على شرفك). §bثلاث مرات في كل مباراة§f، يمكنك §bالتلاعب بصندوق§f بالنقر بالزر الأيمن، حتى خارج أوقات التصويت. القرويون الذين يصوّتون فيه §bلا يكسبون شرفًا§f. مرة في كل مباراة، يمكنك العواء عبر §b/ww howl§f. تكسب §bالسرعة I§f و§b2♥§f امتصاص لمدة دقيقة إذا قتلت لاعبًا.",
+        "rig_perform": "تلاعبت بهذا الصندوق. القرويون الذين يصوّتون فيه لن يكسبوا شرفًا.",
+        "rig_no_use": "لم يعد بإمكانك التلاعب بالصناديق.",
+        "rig_already": "سبق التلاعب بهذا الصندوق.",
+        "command": "hurler"
+      },
+      "alerter_werewolf": {
+        "display": "المستذئب المنذر",
+        "description": "مرة في كل حلقة، يمكنك استهداف لاعب عبر §b/ww alerte§f. إذا بقيت §b&number&§f ثانية قربه، تكشف دوره لمستذئب آخر عشوائي. لا يمكنك التنبيه بشأن فرد من معسكرك. تعرف اسم المستذئب المنبَّه ويعرف هو اسمك.",
+        "command": "alerte",
+        "distance": "مسافة التنبيه (§b&number&§f كتلة)",
+        "perform": "تبدأ بتتبع §b&player&§f. ابقَ قربه §b&number&§f ثانية لتنبيه مستذئب.",
+        "alert_received": "نبّهك المستذئب §b&player&§f: دور الهدف هو §b&role&§f.",
+        "alerter_notified": "نبّهت المستذئب §b&player&§f.",
+        "alert_no_wolf": "لا يوجد مستذئب آخر حي لتنبيهه.",
+        "configurations": {
+          "alerter_werewolf_every_other_day": "المستذئب المنذر يومًا بعد يوم",
+          "proximity_required": "مدة القرب اللازمة (§b&number&ث§f)"
+        }
+      }
+    },
+    "announcement": {
+      "restart": "تُعاد المباراة بعد §b&timer&§f",
+      "pvp": "تم تفعيل PVP",
+      "border": "تبدأ الحدود بالتقلص",
+      "mining": "عُطل التعدين",
+      "day": "إنه اليوم §b&number&§f ✸ ",
+      "death_message_with_role": "مات §b&player&§f، وكان دوره §b&role&§f",
+      "death_message_with_camp": "مات §b&player&§f، وكان معسكره §b&role&§f",
+      "death_message": "مات §b&player&§f",
+      "review_role": "لرؤية وصف دورك من جديد، §b/ww role§f",
+      "troll": "حسنًا، كفى مزاحًا! إليك دورك الحقيقي: ",
+      "lover_troll": "انتهت مزحة عيد الحب، كان حبك وهمًا",
+      "night": "إنها الليلة §b&number&§f ☼",
+      "start": {
+        "message": "لديك مناعة لمدة §b&timer&§f\n§f لمزيد من المعلومات عن المباراة: §b/ww h§f",
+        "top_title": "المباراة تبدأ",
+        "bot_title": "§bلعبًا ممتعًا"
+      },
+      "potential_revive": "في انتظار عودة محتملة إلى الحياة",
+      "invulnerability": "انتهت المناعة",
+      "join_in_game": "أعاد §b&player&§f تشغيل جهاز التوجيه",
+      "join": "[§a&number&/&sum&§r] §b&player&§f انضم إلى القرية",
+      "leave": "[§c&number&/&sum&§r] §b&player&§f غادر القرية",
+      "leave_in_game": "انقطعت الكهرباء عن §b&player&§f",
+      "leave_in_spec": "روح §b&player&§f تغادر القرية",
+      "join_in_spec": "روح §b&player&§f تنضم إلى المباراة",
+      "queue_rejoin": "يستعيد §b&player&§f مكانه في قائمة الانتظار (المركز: §b&number&§f)",
+      "spectator_leave": "يغادر §b&player&§f قائمة الانتظار",
+      "leave_spec": "يغادر المتفرج §b&player&§f المباراة",
+      "join_spec": "ينضم المتفرج §b&player&§f إلى المباراة",
+      "join_moderator": "ينضم المشرف §b&player&§f إلى المباراة",
+      "queue": "انضم §b&player&§f إلى قائمة الانتظار (المركز: §b&number&§f)",
+      "rank": "§b/ww rank§f لمعرفة مركزك في قائمة الانتظار",
+      "resurrection": "عدت إلى الحياة للتو"
+    },
+    "end": {
+      "infect": " مصاب بالعدوى",
+      "solitary": " الذئب المنفرد",
+      "reveal_death": "§e§m&player&: &role&",
+      "transform": " متحول",
+      "reveal": "§e&player&: &role&",
+      "death": "§cالموت",
+      "lover": " في حب &player&",
+      "fake_lover": " ثنائي زائف مع &player&",
+      "cursed_lover": " ثنائي ملعون مع &player&",
+      "victory": "النصر",
+      "message": "النصر: &winner&",
+      "random_events": "§6الأحداث العشوائية الفعالة:§f &events&",
+      "stats_hover_title": "§6§lإحصائيات &player&"
+    },
+    "commands": {
+      "admin": {
+        "stop": {
+          "command": "stop",
+          "description": "إيقاف المباراة",
+          "send": "أوقف §b&player&§f المباراة"
+        },
+        "start": {
+          "command": "start",
+          "description": "بدء المباراة",
+          "too_much_role": "يجب أن تزيل أدوارًا لبدء المباراة.",
+          "generation_not_finished": "انتظر نهاية إنشاء الخريطة (§b&progress&%§r)"
+        },
+        "group": {
+          "command": "group",
+          "description": "التذكير بحجم المجموعات",
+          "group_change": "أصبح حد المجموعات الآن §b&number&§f",
+          "respect_limit": "احترموا الحد، مجموعات من §b&number&§f",
+          "top_title": "احترموا الحد",
+          "bot_title": "مجموعات من §b&number&§f"
+        },
+        "set_group": {
+          "command": "setgroup",
+          "description": "تغيير حجم المجموعات"
+        },
+        "info": {
+          "command": "info",
+          "description": "إرسال معلومة في الدردشة العامة",
+          "send": "§b§l[معلومة]§r » §b&message&§f"
+        },
+        "set_game_name": {
+          "command": "name",
+          "description": "تغيير اسم المباراة",
+          "send": "تم تحديد اسم المباراة"
+        },
+        "chat": {
+          "command": "chat",
+          "description": "تفعيل/تعطيل الدردشة",
+          "on": "الدردشة §bمفعّلة",
+          "off": "الدردشة §bمعطلة",
+          "template": "&player& : &message&"
+        },
+        "stuff_start": {
+          "command": "lootStart",
+          "valid": "انقر هنا لتأكيد الجرد الابتدائي",
+          "perform": "تم تحديث الجرد الابتدائي"
+        },
+        "loot_death": {
+          "command": "lootDeath",
+          "valid": "انقر هنا لتأكيد الأغراض التي تسقط عند الموت",
+          "perform": "تم تحديث جرد الموت"
+        },
+        "loot_role": {
+          "command": "stuffRole",
+          "valid": "انقر هنا لتأكيد العتاد الابتدائي للدور §b&role&§f",
+          "perform": "تم تحديث عتاد §b&role&§f"
+        },
+        "role": {
+          "command": "role",
+          "description": "رؤية دور لاعب",
+          "in_game": "لا يمكنك رؤية دور لاعب إذا كنت في المباراة",
+          "affected": "يتعلق بـ: §b&player&§f",
+          "cursed_lover": "ثنائي ملعون مع: §b&player&§f",
+          "lover": "في حب: §b&player&§f",
+          "fake_lover": "ثنائي زائف مع: §b&player&§f",
+          "kill_by": "قتله: §b&player&§f",
+          "power": "القدرة: §b&on&§f",
+          "powers": "القدرات: §b&list&§f",
+          "role": "دور §b&player&§f هو §b&role&§f",
+          "transformed": "متحول: §b&on&§f",
+          "yes": "نعم",
+          "no": "لا",
+          "honor": "شرفه: §b&number&§f"
+        },
+        "final_heal": {
+          "command": "fh",
+          "description": "شفاء كل اللاعبين",
+          "send": "Final Heal!"
+        },
+        "change": {
+          "command": "change",
+          "description": "تغيير خريطة المباراة",
+          "in_progress": "جارٍ تغيير الخريطة...",
+          "finished": "أُنشئت خريطة جديدة"
+        },
+        "preview": {
+          "command": "preview",
+          "description": "الانتقال إلى خريطة المباراة",
+          "map": "نُقلت إلى مركز الخريطة\n §b/a preview§r للعودة إلى الردهة",
+          "lobby": "عدت إلى الردهة",
+          "create": "جارٍ إنشاء الخريطة، يرجى الانتظار..."
+        },
+        "tp_group": {
+          "command": "tpgroup",
+          "description": "نقل جزء من مجموعة كبيرة جدًا",
+          "broadcast": "نُقل §b&players&§f بواسطة §b&player&§f",
+          "perform": "نقلك §b&player&§f"
+        },
+        "disconnected": {
+          "command": "disc",
+          "description": "رؤية اللاعبين غير المتصلين",
+          "send": "§b&player&§f غير متصل منذ §b&timer&§f"
+        },
+        "revive": {
+          "command": "revive",
+          "description": "إعادة لاعب إلى الحياة",
+          "perform": "أعاد §b&admin&§f §b&player&§f إلى الحياة",
+          "not_death": "اللاعب ليس ميتًا"
+        },
+        "size": {
+          "command": "size",
+          "description": "حساب حجم المنطقة الأحيائية المركزية",
+          "begin": "بدأ حساب مساحة المنطقة الأحيائية المركزية",
+          "result": "مساحة المنطقة الأحيائية المركزية §b&number&§f كتلة.",
+          "change": "انقر هنا لتغيير الخريطة"
+        },
+        "host": {
+          "command": "host",
+          "description": "إضافة مضيف",
+          "name": "مضيف",
+          "add": "§b&player&§f مضيف الآن",
+          "remove": "لم يعد §b&player&§f مضيفًا",
+          "one": "يلزم مضيف واحد على الأقل",
+          "tag": "§cHost§r » "
+        },
+        "whitelist": {
+          "command": "whitelist",
+          "description": "إضافة لاعب إلى القائمة البيضاء",
+          "add": "أُضيف اللاعب إلى القائمة البيضاء",
+          "remove": "أُزيل اللاعب من القائمة البيضاء",
+          "player_not_whitelisted": "لست في القائمة البيضاء"
+        },
+        "moderator": {
+          "command": "moderator",
+          "description": "إضافة مشرف",
+          "name": "مشرف",
+          "add": "§b&player&§f مشرف الآن",
+          "remove": "لم يعد §b&player&§f مشرفًا",
+          "player_living": "لا يمكنك جعل لاعب ما زال حيًا مشرفًا",
+          "tag": "§bModo§r » ",
+          "message": "أنت في وضع المشرف"
+        },
+        "gamemode": {
+          "command": "gamemode",
+          "description": "تغيير نمط لعبك",
+          "send": "غيّر §b&player&§f نمط لعبه إلى §b&number&§f"
+        },
+        "teleportation": {
+          "command": "tp",
+          "description": "الانتقال الفوري",
+          "send": "نقل §b&player1&§f إلى §b&player2&§f"
+        },
+        "help": {
+          "command": "h",
+          "help": "الأوامر المتاحة:\n"
+        },
+        "inventory": {
+          "command": "inv",
+          "description": "رؤية جرد لاعب"
+        },
+        "kill": {
+          "command": "kill",
+          "description": "إزالة لاعب من المباراة",
+          "on_line": "اللاعب متصل",
+          "remove_role": "أزل دورًا من الإعدادات لتعويض اللاعب",
+          "not_living": "اللاعب ليس حيًا"
+        },
+        "late": {
+          "command": "late",
+          "description": "إضافة لاعب متأخر",
+          "in_game": "هذا اللاعب في المباراة بالفعل",
+          "launch": "أُضيف §b&player&§f إلى المباراة",
+          "teleportation": "انتظر نهاية الانتقال قبل إضافة لاعب"
+        },
+        "config": {
+          "command": "config",
+          "description": "إعداد المباراة"
+        },
+        "effects": {
+          "command": "effects",
+          "description": "تحديد نسبة تأثير يمنحه الدور بالفعل",
+          "set": "تأثير §b&player&§f: &effect&"
+        }
+      },
+      "player": {
+        "anonymous_chat": {
+          "command": "?",
+          "description": "إرسال رسائل مجهولة",
+          "send": "[§b&player&§f] &message& (انقر للرد)",
+          "anonyme": "مجهول",
+          "failure": "تعذر إرسال رسالتك. لا يوجد منظم متصل",
+          "empty": "يجب أن تكتب رسالة بعد ?"
+        },
+        "ww_chat": {
+          "command": "chatww",
+          "prefix": "[§cChat LG§r] &message&",
+          "modo": "[§c&name&§r] &message&",
+          "announce": "لديك §b&timer&§f ثانية لكتابة عدد من الرسائل (§b&number&§f) في دردشة المستذئبين عبر §b/ww chatww§f <رسالة>. انتبه، يمكن لبعض الأدوار قراءتها",
+          "timer": "انتهت مهلة الكتابة في دردشة المستذئبين",
+          "not_access": "لا يمكنك الكتابة في دردشة المستذئبين",
+          "disable": "دردشة المستذئبين معطلة",
+          "speak_number": "لا يمكنك التحدث إلا §b&number&§f مرة في كل دورة",
+          "drunken": "انتبه، المستذئب السكران في المباراة"
+        },
+        "message": {
+          "send": "[رسالة إلى §b&player&§f] » §b&message&§f",
+          "received": "[رسالة من §b&player&§f] » §b&message&§f"
+        },
+        "compo": {
+          "command": "compo",
+          "description": "رؤية التشكيلة",
+          "composition_hide": "التشكيلة مخفية",
+          "_": "§6================================"
+        },
+        "tellable_story": {
+          "command": "tellable",
+          "description": "رؤية أفعال التشكيلة القابلة للرواية",
+          "_": "§6================================",
+          "header": "الأفعال القابلة للرواية:",
+          "full_list": "§7(التشكيلة مخفية — تُعرض القائمة الكاملة)",
+          "generic": "الأفعال العامة:",
+          "none": "لا يوجد فعل قابل للرواية"
+        },
+        "aura": {
+          "command": "aura",
+          "description": "شرح الهالات",
+          "specific_use_cases": [
+            "§6حالات خاصة§f:",
+            "قتل لاعب (لا يعود إلى الحياة) يعطي هالة §4مظلمة§f",
+            "العودة إلى الحياة تعطي هالة §7محايدة§f"
+          ],
+          "prefix": "وصف الهالات:",
+          "menu_role": "الهالة: &aura&"
+        },
+        "doc": {
+          "command": "doc",
+          "description": "رؤية وثائق الأدوار",
+          "link": "انقر هنا لرؤية وثائق الأدوار"
+        },
+        "role": {
+          "command": "role",
+          "description": "رؤية وصف دورك"
+        },
+        "help": {
+          "command": "h"
+        },
+        "rank": {
+          "command": "rank",
+          "description": "رؤية مركزك في قائمة الانتظار",
+          "perform": "مركزك في قائمة الانتظار هو §b&number&§f",
+          "not_in_queue": "لست في قائمة الانتظار",
+          "tag": "§6قائمة الانتظار§r » "
+        },
+        "enchantments": {
+          "command": "enchantment",
+          "description": "رؤية حدود السحر",
+          "title": "حدود السحر:",
+          "note": "§oيمكن لبعض الأدوار تجاوز حدود معينة",
+          "iron_diamond_protection": "- حماية الدرع §6حديد§f: §b&number&§f / §3ألماس§f: §b&number2&§f",
+          "iron_diamond_sharpness": "- حدة السيف §6حديد§f: §b&number&§f / §3ألماس§f: §b&number2&§f",
+          "punch_power": "- قوة القوس: §b&number&§f / الدفع: §b&number2&§f",
+          "knock_back_depth_rider": "- الارتداد: §b&number&§f / الخطو في الأعماق: §b&number2&§f",
+          "knock_back_invisible": "§cالارتداد§f فقط للاعبين §aغير المرئيين§f"
+        },
+        "timers": {
+          "command": "timers",
+          "description": "رؤية المؤقتات",
+          "list": "§bقائمة المؤقتات:"
+        },
+        "configurations": {
+          "command": "configurations",
+          "description": "رؤية الإعدادات العامة",
+          "list": "§bقائمة الإعدادات§f:"
+        },
+        "configurations_roles": {
+          "command": "configroles",
+          "description": "رؤية إعدادات الأدوار",
+          "list": "§bقائمة إعدادات الأدوار:"
+        },
+        "random_events": {
+          "command": "events",
+          "description": "رؤية الأحداث العشوائية",
+          "list": "الأحداث العشوائية §bالفعالة§f:",
+          "disable": "عرض الأحداث العشوائية معطل",
+          "command_message": "§b&event& §f(الاحتمال §b&number&%§f)"
+        },
+        "scenarios": {
+          "command": "scenarios",
+          "description": "رؤية السيناريوهات",
+          "disable": "عرض السيناريوهات معطل",
+          "list": "قائمة السيناريوهات §bالفعالة§f:"
+        },
+        "wish": {
+          "command": "will",
+          "description": "يتيح تحديد أمنيتك الأخيرة",
+          "change_wish": "أمنيتك الأخيرة هي: &wish&"
+        },
+        "vote": {
+          "command": "vote",
+          "description": "يتيح التصويت"
+        },
+        "guess": {
+          "command": "guess",
+          "title": "خمن دور §b&player&"
+        },
+        "color": {
+          "command": "color",
+          "description": "يتيح تلوين اسم لاعب",
+          "player_choice": "§bتعليم اللاعبين",
+          "color_choice": "§bاختيار اللون",
+          "pastille_choice": "§bاختيار الشارة",
+          "pastille_mode_on": "§eوضع الشارة: §aمفعّل",
+          "pastille_mode_off": "§eوضع الشارة: §cمعطل",
+          "pastille_mode_lore": "§7يضيف شارة ملونة بجانب الاسم",
+          "pastille_remove": "§cإزالة الشارة"
+        }
+      }
+    },
+    "menus": {
+      "return": "العودة إلى القائمة الرئيسية",
+      "lore": {
+        "left": "§bالنقر الأيسر§f » +",
+        "right": "§bالنقر الأيمن§f » -",
+        "shift": "§bShift§f-نقر » الإعداد"
+      },
+      "pagination": {
+        "previous": "السابق §b&current& §r»§b &previous& ",
+        "next": "التالي §b&current& §r»§b &next&",
+        "current": "الصفحة §b&current&§f/§b&sum&§f"
+      },
+      "main": {
+        "name": "خيارات §bWW"
+      },
+      "addon": {
+        "name": "إعدادات الإضافات"
+      },
+      "advanced_tool_role": {
+        "menu": "خيارات §b&role&",
+        "config": "عتاد §b&role&§f"
+      },
+      "meet_up": {
+        "button": "وضع §bMeetUp§f &on&",
+        "enable": "§aتفعيل§f وضع MeetUp",
+        "disable": "§cتعطيل§f وضع MeetUp",
+        "name": "إدارة §bMeetUp",
+        "warning": "§cتحذير§f، هذا يمحو إعداداتك الحالية"
+      },
+      "advanced_tool": {
+        "name": "إعدادات §bمتقدمة",
+        "particles": "جسيمات التفاحة الذهبية",
+        "particles_on": "§bمفعّلة§r للجميع",
+        "particles_off": "§4معطلة§r للجميع",
+        "exception": "§6معطلة§f للاعبين غير المرئيين"
+      },
+      "effect_settings": {
+        "name": "إعدادات §bالتأثيرات",
+        "strength": "القوة §b&number&%",
+        "speed": "السرعة §b&number&%",
+        "resistance": "المقاومة §b&number&%",
+        "players": "§bالتأثيرات§f لكل لاعب"
+      },
+      "player_effects": {
+        "name": "§bالتأثيرات§f لكل لاعب",
+        "player": "§b&player&",
+        "strength": "القوة §b&number&%",
+        "resistance": "المقاومة §b&number&%",
+        "speed": "السرعة §b&number&%",
+        "role_only": "§7فقط إذا كان الدور يمنح التأثير بالفعل"
+      },
+      "troll": {
+        "name": "اختيار §bدور المزحة",
+        "current": "الدور الحالي §b&role&§f"
+      },
+      "roles": {
+        "need": "§cيحتاج هذا الدور إلى الدور §f&role&§c في التشكيلة",
+        "dependant_load": "§cتم تحميل دور مرتبط (§f&role&§c)",
+        "name": "إعدادات §bالأدوار",
+        "zero": "التصفير",
+        "incompatible": "§cتم تحميل دور غير متوافق: §b&role&§f",
+        "filters": {
+          "aura": "التصفية حسب الهالة",
+          "category": "التصفية حسب الفئة",
+          "attribute": "التصفية حسب الخصائص"
+        }
+      },
+      "whitelist": {
+        "name": "إعدادات §bالقائمة البيضاء",
+        "max": "الحد الأقصى للاعبين §b&number&§f",
+        "spectator_mode": "§fوضع المتفرج:",
+        "open": "§fالقائمة البيضاء §aمفتوحة",
+        "close": "§fالقائمة البيضاء §cمغلقة",
+        "disable": "§cمعطل§f للجميع",
+        "death_only": "§fللاعبين §6الموتى§f فقط",
+        "enable": "§aمفعّل§f للجميع"
+      },
+      "scenarios": {
+        "name": "إعدادات §bالسيناريوهات",
+        "incompatible": "§cتم تحميل سيناريو غير متوافق: §b&scenario&§f"
+      },
+      "enchantments": {
+        "name": "إعدادات §bالسحر",
+        "iron_protection": "درع §6حديد§f: الحماية §b&number&§f",
+        "diamond_protection": "درع §3ألماس§f: الحماية §b&number&§f",
+        "power": "قوة القوس: §b&number&§f",
+        "sharpness_iron": "سيف §6حديد§f: الحدة §b&number&§f",
+        "sharpness_diamond": "سيف §3ألماس§f: الحدة §b&number&§f",
+        "knock_back": "الارتداد §b&number&§f",
+        "knock_back_invisible": "§cالارتداد§f فقط للاعبين §aغير المرئيين§f",
+        "punch": "الدفع: §b&number&§f",
+        "depth_strider": "الخطو في الأعماق: §b&number&§f"
+      },
+      "timers": {
+        "name": "إعدادات §bالوقت"
+      },
+      "random_events": {
+        "name_fix": "§bالأحداث العشوائية",
+        "probability": "§fالاحتمال: §b&number&§f%"
+      },
+      "save": {
+        "name": "§bالنسخ المحفوظة",
+        "new": "إنشاء نسخة محفوظة جديدة",
+        "save_name": "نسخة",
+        "load": "تحميل §b&save&§f",
+        "delete": "حذف §b&save&§f",
+        "configuration": "الإعداد §b&save&§f",
+        "load_message": "تم تحميل الإعداد §b&save&§f",
+        "delete_message": "تم حذف الإعداد §b&save&§f",
+        "success": "§bحُفظت§r الإعدادات",
+        "failure": "لا توجد أماكن لإعدادات أخرى",
+        "save_menu": "§bقائمة النسخ المحفوظة"
+      },
+      "stuff": {
+        "name": "§bالعتاد",
+        "chill": "§bتحميل§r الجرد الابتدائي Chill",
+        "delete": "§4مسح§r الجرد الابتدائي وجرد الموت",
+        "death": "إعداد §bجرد الموت",
+        "start": "إعداد §bالجرد الابتدائي",
+        "reset": "§aتحميل§r العتاد الافتراضي للأدوار"
+      },
+      "configurations": {
+        "name": "الإعدادات §bالعامة",
+        "incompatible": "§cتم تحميل إعداد غير متوافق: §b&configuration&§f"
+      },
+      "border": {
+        "name": "إعدادات §bالحدود",
+        "radius_border_max": "الحجم الابتدائي للحدود (§b&size&§f)",
+        "radius_border_min": "الحجم النهائي للحدود (§b&size&§f)",
+        "speed": "سرعة الحدود (§b&speed&§f) كتلة في الثانية"
+      },
+      "maps": {
+        "name": "إعدادات §bالخرائط",
+        "map": "تحميل العالم §b&world&§f",
+        "new": "إنشاء §bعالم§f جديد بغابة داكنة"
+      },
+      "languages": {
+        "name": "إعدادات §bاللغة"
+      },
+      "start_stop": {
+        "stop": "إيقاف المباراة",
+        "launch": "بدء §bالمباراة"
+      }
+    },
+    "tab": {
+      "top": "§4§lWEREWOLF UHC",
+      "timer": "الوقت §b&timer&§f - اليوم §b&day&§f (§b&daystate&§f)\n",
+      "bot": "§7الإضافة من تطوير §bPh1Lou"
+    },
+    "action_bar": {
+      "generation": "الخريطة §4غير منشأة§r /a generation",
+      "progress": "الإنشاء §b&progress&%",
+      "in_game": "§7المركز من §b&min& §7إلى§b &max& §7كتلة | Y §b&height&",
+      "create_tp_point": "إنشاء نقاط الانتقال: §b&number&§f/§b&sum&§f",
+      "tp": "الانتقال: §b&number&§f/§b&sum&§f",
+      "complete": "انتهى الإنشاء"
+    },
+    "score_board": {
+      "title": "§4§lWEREWOLF UHC",
+      "death": "ميت",
+      "night": "الليل",
+      "day": "النهار",
+      "spectator": "متفرج",
+      "scoreboard_role": [
+        "§3§m------↠§8compo§3§m↞------",
+        "&roles&",
+        "§3§m-----↠§8page &current&/&sum&§3§m↞-----",
+        "§b&name&"
+      ],
+      "scoreboard_lobby": [
+        "§3§m-----↠§8infos§3§m↞------",
+        "في انتظار اللاعبين ",
+        "§3§m------------------",
+        "اللاعبون: §b&players&§f/§b&roles_total&§f",
+        "§3§m------------------",
+        "الحد الأقصى §b&max&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_game": [
+        "§3§m-----↠§8role§3§m↞-----",
+        "الدور §b&role&",
+        "§3§m----↠§8infos§3§m↞-----",
+        "الوقت §b&timer&",
+        "اليوم §b&day& §r(§b&daystate&§r)",
+        "الأحياء §b&players&",
+        "مجموعات من §b&group&",
+        "§3§m---↠§8border§3§m↞----",
+        "الحدود §b&border&",
+        "الحجم §b&border_size&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_score": [
+        "§3§m-----↠§8score§3§m↞------",
+        "&scores&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "default_game_name": "@Ph1Lou_"
+    },
+    "timers": {
+      "pvp": {
+        "name": "PVP (§b&timer&§f)"
+      },
+      "border_begin": {
+        "name": "بدء تقلص الحدود (§b&timer&§f)"
+      },
+      "werewolf_list": {
+        "name": "الانتظار حتى قائمة المستذئبين (§b&timer&§f)"
+      },
+      "lover_duration": {
+        "name": "اختيار العاشقين وكشفهما (§b&timer&§f)"
+      },
+      "day_duration": {
+        "name": "مدة النهار/الليل (§b&timer&§f)"
+      },
+      "role_duration": {
+        "name": "إعلان الأدوار (§b&timer&§f)"
+      },
+      "digging_end": {
+        "name": "نهاية التعدين (§b&timer&§f)"
+      },
+      "power_duration": {
+        "name": "مهلة استخدام القدرات صباحًا (§b&timer&§f)"
+      },
+      "auto_restart_duration": {
+        "name": "إعادة تشغيل الخادم (§b&timer&§f)"
+      },
+      "invulnerability": {
+        "name": "المناعة (§b&timer&§f)"
+      }
+    },
+    "configurations": {
+      "victory_lovers": {
+        "name": "لا يمكن للعاشقين الفوز إلا كثنائي"
+      },
+      "chat": {
+        "name": "الدردشة"
+      },
+      "werewolf_chat": {
+        "name": "دردشة المستذئبين",
+        "configurations": {
+          "vote_end": "§b&number&§f رسائل لكل دورة في دردشة المستذئبين"
+        },
+        "timers": {
+          "werewolf_chat_duration": "مدة دردشة المستذئبين (§b&timer&§f)"
+        }
+      },
+      "werewolf_howling": {
+        "name": "عواء المستذئبين",
+        "action_bar": "§cالعواء§f: ",
+        "message": "عدد الذئاب على بعد أقل من §b50 كتلة§f منك: §b&number&§f",
+        "command": "howl",
+        "not_allowed": "لا يحق لك استخدام §cالعواء",
+        "disabled": "العواء معطل",
+        "warn": "استخدم لاعب §cالعواء§f للتو",
+        "can_use": "يمكنك §cالعواء§f عبر §b/ww howl§f"
+      },
+      "show_role_to_death": {
+        "name": "إظهار الدور عند الموت"
+      },
+      "show_role_category_to_death": {
+        "name": "إظهار فئة الدور عند الموت"
+      },
+      "vote": {
+        "name": "التصويت المفتوح",
+        "description": "التصويت المفتوح التقليدي (لا يتوافق مع تصويت الصناديق)",
+        "timers": {
+          "vote_duration": {
+            "name": "مدة التصويت (§b&timer&§f)"
+          },
+          "vote_waiting": {
+            "name": "انتظار نتيجة التصويت (§b&timer&§f)"
+          },
+          "vote_begin": {
+            "name": "بدء التصويت (§b&timer&§f)"
+          }
+        },
+        "configurations": {
+          "vote_end": "نهاية التصويت عند §b&number&§f لاعبين",
+          "vote_every_other_day": "التصويت يومًا بعد يوم",
+          "distance": "مسافة اللقاء: §b&number&§f كتلة"
+        },
+        "already_voted": "سبق أن صوّت اليوم",
+        "not_vote_time": "انتهت مهلة التصويت",
+        "player_already_voted": "سبق أن حدد التصويت هذا اللاعب",
+        "perform_vote": "صوّت ضد §b&player&§f",
+        "vote_disable": "التصويت معطل",
+        "vote_deactivate": "بسبب عدد اللاعبين، التصويت معطل",
+        "vote_not_yet_activated": "لم يُفعَّل التصويت بعد",
+        "vote_result": "حصل §b&player&§f على أكثر الأصوات: §b&number&§f. يصاب بالسم لمدة 15 ثانية",
+        "no_result_more_one": "لم يحصل أي لاعب على أكثر من صوتين",
+        "vote_time": "حان وقت التصويت عبر §b/ww vote§f. لديك §b&timer&§f",
+        "not_met": "لا يمكنك التصويت ضد لاعب لم تقترب منه إلى أقل من §b&number&§f كتلة",
+        "distance_voted": "اللاعب الذي حدده التصويت على بعد §b&number&§f كتلة، +- 100"
+      },
+      "hide_composition": {
+        "name": "تشكيلة مخفية"
+      },
+      "red_name_tag": {
+        "name": "أسماء المستذئبين بالأحمر"
+      },
+      "hide_scenarios": {
+        "name": "إخفاء السيناريوهات"
+      },
+      "hide_events": {
+        "name": "إخفاء الأحداث"
+      },
+      "proximity_chat": {
+        "name": "دردشة القرب"
+      },
+      "double_troll": {
+        "name": "مزحة مزدوجة"
+      },
+      "new_pack": {
+        "name": "قطيع جديد",
+        "description": "تنخفض قوة المستذئب مع عدد الذئاب\nعلى بعد أقل من §b20§f كتلة، وتصبح ضعيفة جدًا في قطيع كامل.\nيحتفظ الذئب بلا حلفاء على بعد أقل من §b80§f كتلة بقوته\nأيًا كان شرفه.",
+        "pack_radius": "نطاق القطيع §b&number&§f",
+        "lone_radius": "نطاق العزلة §b&number&§f",
+        "full_pack_size": "حجم القطيع الكامل §b&number&§f",
+        "malus_per_ally": "القوة المفقودة لكل حليف (%) §b&number&§f",
+        "full_pack_percent": "القوة في قطيع كامل (%) §b&number&§f"
+      },
+      "lone_wolf": {
+        "name": "الذئب المنفرد",
+        "message": "أصبحت §0الذئب المنفرد§f. يجب الآن أن §cتخون معسكرك§f وتفوز §cوحدك§f. لهذا لديك §b14 قلبًا دائمًا§f."
+      },
+      "new_vote": {
+        "name": "تصويت جديد"
+      },
+      "troll_role": {
+        "name": "دور المزحة"
+      },
+      "troll_lover": {
+        "name": "مزحة عيد الحب"
+      },
+      "hidden_roles": {
+        "name": "إخفاء الأدوار",
+        "description": "يفعّل نظام الأدوار المخفية دون كاهنة في التشكيلة. \nفي بداية المباراة يُختار لاعب من القرية عشوائيًا دون علمه",
+        "magic": "§kمرحبا"
+      },
+      "thiercelieux": {
+        "name": "Thiercelieux",
+        "description": "يُعلن الموتى صباحًا"
+      },
+      "honor": {
+        "list_near_player": "اللاعبون على بعد أقل من §b80 كتلة§f: §b&list&§f",
+        "spy_info": "حصل لاعب على معلومة عن §bدورك§f",
+        "spy_info_role": "حصل الدور §b&role&§f للتو على معلومة عن دورك",
+        "villager_count": "عدد اللاعبين المتبقين في القرية: §b&number&§f",
+        "werewolf_count": "عدد اللاعبين المتبقين من المستذئبين: §b&number&§f"
+      },
+      "urn_vote": {
+        "name": "تصويت الصناديق",
+        "description": "التصويت في مكاتب التصويت (لا يتوافق مع التصويت المفتوح)"
+      },
+      "buildings": {
+        "name": "المباني",
+        "description": "ينشئ مباني حول مركز الخريطة",
+        "council_chamber": {
+          "description": "ينشئ قاعات المجلس لمعرفة الشرف"
+        },
+        "sanctuary": {
+          "description": "ينشئ ملاذات ملونة بعد التصويت الثاني"
+        },
+        "configurations": {
+          "council_chamber": "قاعات المجلس",
+          "sanctuary": "الملاذات",
+          "radius": "نطاق الإنشاء: §b&number&§f كتلة",
+          "vote_office_count": "عدد مكاتب التصويت: §b&number&§f",
+          "council_chamber_count": "عدد قاعات المجلس: §b&number&§f",
+          "decorative_count": "عدد المباني الزخرفية: §b&number&§f",
+          "sanctuary_count": "عدد الملاذات: §b&number&§f",
+          "urn_capacity": "سعة الصندوق: §b&number&§f أصوات"
+        },
+        "timers": {
+          "urn_vote_1_start": {
+            "name": "تصويت الصناديق الأول (§b&timer&§f)"
+          },
+          "urn_vote_2_start": {
+            "name": "تصويت الصناديق الثاني (§b&timer&§f)"
+          },
+          "urn_vote_3_start": {
+            "name": "تصويت الصناديق الثالث (§b&timer&§f)"
+          },
+          "urn_vote_duration": {
+            "name": "مدة تصويت الصناديق (§b&timer&§f)"
+          }
+        },
+        "urn_menu": "صندوق الاقتراع",
+        "urn_full": "هذا الصندوق §cممتلئ",
+        "urn_already_voted_against": "سبق أن صوّت ضد لاعب",
+        "urn_blank_only": "لا يمكنك سوى التصويت الأبيض",
+        "urn_nothing": "عدم وضع شيء",
+        "urn_vote_against": "§cالتصويت ضد لاعب",
+        "urn_vote_blank": "التصويت §fالأبيض",
+        "urn_vote_blank_again": "وضع §fصوت أبيض§r آخر",
+        "urn_target_menu": "التصويت ضد لاعب",
+        "urn_target": "التصويت ضد §b&player&§f",
+        "urn_voted_against": "صوّت ضد §b&player&§f",
+        "urn_ballot_discarded": "لم تُحتسب ورقتك",
+        "urn_voted_blank": "أدليت §fبصوت أبيض",
+        "urn_vote_not_active": "لا يوجد تصويت جارٍ",
+        "burned_unusable": "هذا المبنى يحترق ولا يمكن استخدامه",
+        "urn_vote_begin": "§6التصويت رقم &number&§f: الصناديق مفتوحة، اذهب إلى مكتب تصويت",
+        "urn_vote_time": "§6التصويت رقم &number&§f مفتوح! لديك §b&timer&§f",
+        "urn_vote_no_result": "لم يحدد التصويت رقم &number& أحدًا",
+        "urn_vote_result": "حصل §b&player&§f على أكثر الأصوات: §b&number&§f",
+        "urn_vote_result_role": "حصل §b&player&§f على أكثر الأصوات: §b&number&§f. دوره §c&role&",
+        "urn_vote_exposed_you": "§cكشفك التصويت",
+        "council_wait": "لا أحد على اللوح الآخر. يرجى الانتظار...",
+        "council_no_use_left": "استنفدت كل مرات استشارة المجلس",
+        "council_cooldown": "يجب أن تنتظر §b&timer&§f قبل استشارة المجلس من جديد",
+        "council_partner_unavailable": "لا يمكن لـ §b&player&§f استشارة المجلس حاليًا",
+        "council_reveal": "شرف §b&player&§f هو §b&number&§f",
+        "council_remaining": "الاستشارات المتبقية: §b&number&§f",
+        "sanctuary_spawn": "§6ظهرت ملاذات على الخريطة: &number&§f",
+        "sanctuary_progress": "الزيارة جارية... الثواني المتبقية: §b&number&§f",
+        "sanctuary_visited": "§aتمت زيارة الملاذ!§f تحصل على تفاحة ذهبية",
+        "sanctuary_reward": "§aزرت كل الملاذات!§f يتغير شرفك بمقدار §b&number&§f"
+      }
+    },
+    "scenarios": {
+      "no_nether": {
+        "name": "NoNether"
+      },
+      "no_end": {
+        "name": "NoEnd"
+      },
+      "diamond_limit": {
+        "name": "DiamondLimit",
+        "configurations": {
+          "limit": "حد الألماس: §b&number&§f"
+        }
+      },
+      "no_clean_up": {
+        "name": "NoCleanUp"
+      },
+      "cat_eyes": {
+        "name": "CatEyes"
+      },
+      "vanilla+": {
+        "name": "Vanilla+",
+        "configurations": {
+          "ender_pearl_rate": "احتمال لؤلؤة الإندر §b&number&%",
+          "flint_rate": "احتمال الصوان §b&number&%",
+          "apple_rate": "احتمال التفاح §b&number&%"
+        }
+      },
+      "fire_less": {
+        "name": "FireLess"
+      },
+      "no_egg_snowball": {
+        "name": "NoSnowBall"
+      },
+      "no_poison": {
+        "name": "NoPoison"
+      },
+      "horse_less": {
+        "name": "HorseLess"
+      },
+      "cut_clean": {
+        "name": "CutClean"
+      },
+      "no_fall": {
+        "name": "NoFall"
+      },
+      "fast_smelting": {
+        "name": "FastMelting"
+      },
+      "compass_target_last_death": {
+        "name": "DeathCompass"
+      },
+      "xp_boost": {
+        "name": "XPBoost",
+        "configurations": {
+          "xp": "XpBoost: §b&number&%"
+        }
+      },
+      "compass_middle": {
+        "name": "MiddleCompass"
+      },
+      "hastey_boys": {
+        "name": "HasteyBoys"
+      },
+      "no_name_tag": {
+        "name": "NoNameTag"
+      },
+      "rod_less": {
+        "name": "RodLess"
+      },
+      "slow_bow": {
+        "name": "SlowBow"
+      },
+      "no_fire_weapons": {
+        "name": "NoFireWeapons"
+      },
+      "timber": {
+        "name": "Timber"
+      },
+      "double_jump": {
+        "name": "Double Jump"
+      },
+      "hastey_babies": {
+        "name": "Hastey Babies"
+      },
+      "no_extra_stones": {
+        "name": "No Extra Stones"
+      },
+      "safe_miner": {
+        "name": "Safe Miner"
+      },
+      "final_heal": {
+        "name": "Final Heal"
+      },
+      "beta_zombies": {
+        "name": "Beta Zombies"
+      },
+      "auto_break": {
+        "name": "Auto-Break"
+      }
+    },
+    "random_events": {
+      "aurora_borealis": {
+        "name": "الشفق القطبي",
+        "description": "بعد التصويت الأول، تعلن الدردشة\nثلاثة أزواج من اللاعبين لهم الهالة نفسها.\nليست الهالات الثلاث ممثلة بالضرورة.",
+        "message": "[§bالشفق القطبي§r] تضيء السماء، لهؤلاء اللاعبين الهالة نفسها:",
+        "pair": "  §b&player1&§f و§b&player2&§f"
+      },
+      "tombstones": {
+        "name": "شواهد القبور",
+        "description": "كل الوفيات مخفية.\nيترك الموتى شاهد قبر باسمهم\n(إلا إذا شوّشه شرفهم).\nعند الاقتراب تعرف كم لاعبًا\nمر دون أن يعلنه.\nالنقر على الشاهد يعلن الموت.",
+        "near": "يوجد شاهد قبر هنا. عدد من مروا دون إعلانه: §b&number&§f. §7(انقر بالزر الأيمن لإعلان الموت)",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "الانكشاف العكسي",
+        "description": "مرة في كل مباراة، تعرض الدردشة\nخمسة أسماء بجانب دور\nيخص أحدهم.",
+        "message": "[§5الانكشاف العكسي§r] الدور §b&role&§f يخص أحد هؤلاء اللاعبين: §b&players&§f",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "campfire": {
+        "name": "نار المخيم",
+        "description": "يجري التصويت الأخير في صناديق\nحول نار مخيم، على بعد أقل من\n50 كتلة من المركز (0 0)، لا في المكاتب.",
+        "message": "[§6نار المخيم§r] يجري التصويت الأخير حول نار مخيم عند §bx=&x& z=&z&§f. مكاتب التصويت مغلقة.",
+        "old_urn": "هذا المكتب مغلق: يجري التصويت الأخير حول نار المخيم."
+      },
+      "not_all_villagers": {
+        "name": "ليس كل القرويين",
+        "description": "عندما يموت لاعب من القرية\n(عدا الهجناء)، يكون الدور المعروض\n«قروي»."
+      },
+      "grumpy_bear": {
+        "name": "الدب الغاضب",
+        "description": "يتطلب مروّض الدببة.\nيزمجر الدب مرة زائدة أو ناقصة\nعن المتوقع، عشوائيًا في كل حلقة."
+      },
+      "exposed": {
+        "name": "الانكشاف",
+        "message": "[§5الانكشاف§r] دور §b&player&§f هو أحد هذه: §b&roles&§f",
+        "description": "مرتين في كل مباراة \n(قد يقع الحدث خلال §b&period&§f، ابتداءً من §b&timer_start_1&§f بعد الأدوار، \nومرة ثانية بعد §b&timer_start_2&§f من الأولى) \nتعرض الدردشة لاعبًا عشوائيًا بجانب 4\nأدوار ما زالت في المباراة. \nمنها: دوره، ودور من معسكر آخر \nودوران عشوائيان، \nمع دورين من القرية على الأقل إجمالًا.\nلا يمكن كشف لاعب مرتين.",
+        "timer_start_1": "بداية الظهور الأول (§b&timer&§f)",
+        "timer_start_2": "بداية الظهور الثاني (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "loot_box": {
+        "name": "صندوق الغنائم",
+        "description": "مرة في كل مباراة، عند موت قروي، \nتظهر عدة صناديق.\nيحوي أحدها اسم عدو للقرية",
+        "on_sign": "كلب مطيع",
+        "all_chest_find": "عُثر على كل الصناديق",
+        "villager_death": "[§5صندوق الغنائم§r] قبل موته، أظهر §b&player&§f على الخريطة عددًا من الصناديق: §b&number&§f، يحوي أحدها اسم عدو للقرية"
+      },
+      "infection": {
+        "name": "العدوى",
+        "description": "مرة في كل مباراة، يصاب لاعب عشوائي بالعدوى.\nقد يحدث خلال §b&period&§f، ابتداءً من §b&timer_start&§f بعد الأدوار،\nإذا كان أقل من نصف اللاعبين \nمستذئبين.",
+        "message": "[§5العدوى§r] أصيب لاعب عشوائي بالعدوى",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "amnesic": {
+        "name": "فاقد الذاكرة",
+        "message": "[§5فاقد الذاكرة§r] تكتشف أنك في الحقيقة مستذئب. ستعرف مستذئبًا كل خمس دقائق",
+        "description": "عند كشف قائمة الذئاب،\nيُختار عشوائيًا شخص ليس ذئبًا\nفيفقد ذاكرته.\nإذا ضربه مستذئب \nينضم إلى معسكرهم \nويعرف ذئبًا \nكل §b&timer&§f. \nإذا لم يتحول \nيحتفظ بمعسكره الأصلي",
+        "new": "§b&player&§f مستذئب، الاسم التالي بعد خمس دقائق",
+        "timer": "مستذئب جديد كل §b&timer&§f"
+      },
+      "triple": {
+        "name": "مثلث الحب",
+        "description": "ينضم شخص ثالث إلى العاشقين",
+        "lover_join": "انضم §b&player&§f إلى ثنائيك",
+        "join": "انضممت إلى العاشقين: §b&player&§f"
+      },
+      "drunken_werewolf": {
+        "name": "المستذئب السكران",
+        "description": "مستذئب عشوائي \nليست لديه القائمة الصحيحة \nللمستذئبين"
+      },
+      "bearing_ritual": {
+        "name": "طقس الوسادة",
+        "message": "[§5طقس الوسادة§r] ليوم كامل، لدى الجميع NoFall",
+        "end": "[§5طقس الوسادة§r] نهاية الحدث",
+        "description": "مرة في كل مباراة، ليوم كامل، \nلدى كل اللاعبين NoFall. \nيقع الحدث بين 1 س و1 س 40",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "putrefaction": {
+        "name": "التعفن",
+        "message": "[§5التعفن§r] ليوم كامل، يسبب الماء ضررًا",
+        "end": "[§5التعفن§r] نهاية الحدث",
+        "description": "مرة في كل مباراة، ليوم كامل، \nيسبب الماء ضررًا.\nيقع الحدث بين 1 س و1 س 20",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "god_miracle": {
+        "name": "المعجزة الإلهية",
+        "message": "[§5المعجزة الإلهية§r] عاد لاعب إلى الحياة",
+        "description": "مرة في كل مباراة،\n يعود لاعب مقتول إلى الحياة"
+      },
+      "swap": {
+        "name": "التبادل",
+        "message": "[§5التبادل§r] تبادل شخصان دوريهما",
+        "concerned": "بُدّل دورك، §b/ww role§f لاكتشاف الجديد",
+        "description": "مرة في كل مباراة،\n قبل أن يتعارف المستذئبون،\n يُبدَّل دوران"
+      },
+      "discord": {
+        "name": "الشقاق",
+        "message": "[§5الشقاق§r] ينضم قروي إلى المستذئبين، ويصبح مستذئب منفردًا، وينضم منفرد إلى القرية",
+        "description": "ينضم قروي إلى المستذئبين، \nويصبح ذئب منفردًا، \nوينضم منفرد إلى القرية.\nقد يحدث خلال §b&period&§f، ابتداءً من §b&timer_start&§f بعد الأدوار",
+        "to_villager": "تنتقل إلى معسكر القرية",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "sister_misanthrope": {
+        "name": "الأخت الكارهة للبشر",
+        "message": "[§5الأخت الكارهة للبشر§r] أنتِ في معسكر المستذئبين، لكنك لا تظهرين في قائمتهم ولا يمكنك استخدام دردشتهم.",
+        "description": "عند كشف قائمة الذئاب، \nتكتشف إحدى الأخوات أنها معهم \n(ترى القائمة ولديها القوة I ليلًا، لكنها لا تظهر فيها \nولا يمكنها استخدام دردشة الذئاب)."
+      },
+      "rumors": {
+        "name": "الشائعات",
+        "description": "مرة في كل مباراة، خلال §b&period&§f، \nابتداءً من §b&timer_start&§f بعد الأدوار،\nلدى اللاعبين 20 ثانية \nلكتابة رسالة في الدردشة.\nثم تُعرض كلها دون أسماء\nوبترتيب عشوائي. وحده المواطن يرى\nكاتب كل شائعة.",
+        "message": "[§5الشائعات§r] لديك §b20§f ثانية لإرسال رسالة، §bانقر هنا",
+        "rumors_announcement": "[§5الشائعات§r] الشائعات هي: &rumors&",
+        "command": "rumor",
+        "no_rumor": "حدث «الشائعات» ليس جاريًا",
+        "perform": "أُرسلت شائعتك أو حُدّثت",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)"
+      },
+      "not_all_werewolfs": {
+        "name": "ليس كل الذئاب",
+        "description": "عندما يموت ذئب (أيًا كان)، تذكر رسالة الموت «مستذئب».\nلا تذكر التشكيلة المعروضة سوى العدد الإجمالي للمستذئبين."
+      },
+      "wolf_fleas": {
+        "name": "براغيث الذئاب",
+        "description": "يتلقى كل ذئب \n في لحظة عشوائية ابتداءً من §b&timer_start&§f وخلال §b&period&§f\n رسالة بأنه أصيب بالبراغيث.\nبعد §b&duration&§f إجمالًا قرب لاعب ليس ذئبًا، \nيعرف هذا اللاعب أن مستذئبًا قريب.\nللتخلص من البراغيث، \nيجب أن يغطس الذئب كليًا في الماء دون درع.",
+        "target_message": "شيء ما يسبب لك الحكة...",
+        "werewolf_message": "لديك براغيث! اغطس كليًا في الماء دون درع للتخلص منها",
+        "cleaned": "تخلصت من براغيثك",
+        "timer_start": "بداية التفعيل (§b&timer&§f)",
+        "period": "فترة تفعيل الحدث (§b&timer&§f)",
+        "duration": "المدة حتى تُلاحظ البراغيث (§b&timer&§f)",
+        "distance": "مسافة البراغيث §b&number&§f"
+      },
+      "vaccination": {
+        "name": "التلقيح",
+        "description": "اللاعب الذي أصابه أبو الذئاب المُعدي بالعدوى\n يُبلَّغ بأنه، استثنائيًا، \nلا ينضم إلى الذئاب.\n ومع ذلك تُبلَّغ الذئاب بأنه \nانضم إلى معسكرها.",
+        "infection_cancelled": "أصابك أبو الذئاب المُعدي بالعدوى، لكنك استثنائيًا لا تنضم إلى الذئاب. ستظن أنك من معسكرها."
+      },
+      "incomplete_list": {
+        "name": "القائمة الناقصة",
+        "description": "ليس لدى الذئاب في قائمتها سوى \nنصف رفاقها. \nمن ينضم لاحقًا إلى المعسكر\n تكون قائمته\n كاملة ويظهر في قوائم الجميع."
+      },
+      "love_at_first_sight": {
+        "name": "الحب من النظرة الأولى",
+        "description": "لا يكتشف العاشقان أحدهما الآخر إلا \nعلى بعد أقل من 40 كتلة. \nإذا مات أحدهما قبل ذلك نجا الآخر."
+      },
+      "cupid_indecisive": {
+        "name": "كيوبيد المتردد",
+        "description": "يغير هذا الحدث إعداد المباراة: \nإذا كان الثنائي سيكون عشوائيًا، يختاره كيوبيد؛\n وإذا كان سيُختار، يصبح عشوائيًا."
+      },
+      "blood_moon": {
+        "name": "القمر الدموي",
+        "description": "في هذه الليلة، لدى المستذئبين جسيمات حمراء عند \nأقدامهم، لا يراها سوى الذئاب الآخرين.\n لا تُعلن وفيات هذه الليلة\n إلا في الصباح التالي",
+        "start": "يبدأ §cالقمر الدموي",
+        "end": "§cنهاية القمر الدموي",
+        "count": "بداية القمر بعد §b&number&§f يوم"
+      },
+      "cupid_rancunier": {
+        "name": "كيوبيد المنتقم",
+        "description": "إذا مات الثنائي ابتداءً من الحلقة 5، يصبح كيوبيد منتقمًا ويجب أن يفوز وحده.",
+        "transform": "[§5كيوبيد المنتقم§r] مات ثنائيك... يلتهمك الانتقام! أنت الآن منفرد ويجب أن تفوز وحدك. أصبحت هالتك مظلمة."
+      },
+      "night_assembly": {
+        "name": "الاجتماع الليلي",
+        "description": "يتلقى المستذئبون رسالة \nفي بداية أول ليلة من حلقة عشوائية، \nابتداءً من الحلقة 3.\n لديهم دقيقة واحدة لاستهداف لاعب عبر \n/ww assemblee [Player]. \nفي النهاية يفقد المصوّتون 1 شرف \nويرون أثر جسيمات \nنحو اللاعب الأكثر استهدافًا؛ \nويكسب الآخرون 1 شرف. \nيُبلَّغ اللاعب المستهدف في نهاية الليل \nويصاب بالضعف I حتى نهاية الحلقة.",
+        "command": "assemblee",
+        "announce": "§5الاجتماع الليلي§r! لديك §bدقيقة§r لاستهداف لاعب عبر §b/ww assemblee§f [Player]. من يصوّت يفقد §c1 شرف§r لكنه يرى اتجاه الأكثر استهدافًا. من لا يصوّت يكسب §a1 شرف§r.",
+        "vote_perform": "صوّت لاستهداف §b&player&§f.",
+        "voted": "شاركت في الاجتماع. §c-1 شرف§r. يشير سهم إلى اللاعب الأكثر استهدافًا.",
+        "not_voted": "لم تشارك في الاجتماع. §a+1 شرف§r.",
+        "targeted": "§cاستهدفك الاجتماع الليلي للمستذئبين.§r تصاب بـ §cالضعف I§r حتى نهاية الحلقة.",
+        "not_active": "لا يوجد اجتماع ليلي جارٍ."
+      },
+      "gri_gri_immunity": {
+        "name": "تميمة الحصانة",
+        "description": "تظهر تميمة في صندوق أحد مكاتب التصويت. \nتُلغى الأصوات ضد حاملها عند الفرز. \nيحدد التصويت حينها صاحب أكثر الأصوات بعده. \nلا تختفي التميمة إذا لم يكن حاملها صاحب أكثر الأصوات.",
+        "item_name": "§5تميمة الحصانة",
+        "item_lore": "§7ستُلغى الأصوات ضدك عند الفرز.",
+        "appeared": "ظهرت §5تميمة حصانة§r في صندوق أحد مكاتب التصويت!",
+        "consumed": "حمت §5تميمة الحصانة§r §b&player&§f: أُلغيت الأصوات. تقع العقوبات على التالي في عدد الأصوات.",
+        "timers": {
+          "spawn": {
+            "name": "ظهور التميمة (§b&timer&§f)"
+          }
+        }
+      }
+    },
+    "check": {
+      "death": "يجب أن تكون حيًا لفعل ذلك",
+      "distance": "يجب أن تكون على بعد أقل من §b&number&§f كتلة من اللاعب",
+      "state_player": "لا يمكنك استخدام هذا الأمر في هذه الحالة",
+      "game_in_progress": "المباراة جارية",
+      "not_in_game": "لست في المباراة",
+      "power": "قدرتك غير قابلة للاستخدام بعد أو لم تعد كذلك",
+      "end_selection": "لا يمكنك استخدام قدرتك اليوم",
+      "ability_disabled": "قدراتك معطلة، لا يمكنك فعل ذلك",
+      "two_distinct_player": "يجب أن تختار لاعبين مختلفين",
+      "not_yourself": "لا يمكنك اختيار نفسك",
+      "player_not_found": "اللاعب غير موجود أو غير متصل أو ميت بالفعل",
+      "parameters": "عدد المعاملات المطلوبة: §b&number&§f",
+      "not_in_judgement": "اللاعب ليس في انتظار الموت",
+      "number_required": "يحتاج الأمر إلى رقم",
+      "already_get_power": "سبق أن استخدمت قدرتك على هذا اللاعب أمس",
+      "permission_denied": "ليست لديك صلاحية استخدام هذا الأمر",
+      "death_spectator": "وضع المتفرج متاح للاعبين الموتى فقط",
+      "offline_player": "اللاعب غير متصل",
+      "not_in_game_player": "اللاعب ليس في المباراة",
+      "already_begin": "بدأت المباراة بالفعل",
+      "disabled_command": "الأمر معطل",
+      "spectator_disabled": "المتفرجون معطلون في هذه المباراة",
+      "console": "لا يمكن استخدام هذا الأمر من وحدة التحكم",
+      "full": "المباراة ممتلئة",
+      "cancel": "أُلغيت قدرتك",
+      "transformation": "أُلغي تحولك",
+      "invalid_key": "مفتاح غير صالح",
+      "night": "لا يمكن استخدام هذا الأمر إلا ليلًا",
+      "state": "لا يمكنك استخدام هذا الأمر في هذه المرحلة من المباراة"
+    },
+    "update": {
+      "up_to_date": "إضافة WW UHC محدّثة",
+      "out_of_date": "يتوفر تحديث للإضافة",
+      "snapshot": "أنت تستخدم نسخة Snapshot من WW UHC"
+    },
+    "bug": "انقر هنا للإبلاغ عن خلل",
+    "utils": {
+      "disable": "§4معطل ",
+      "enable": "§2مفعّل ",
+      "display": "&field& (§b&value&§r)",
+      "pve": "§bPVE",
+      "on": "§bON",
+      "off": "§cOFF",
+      "debug": "وضع §4Debug",
+      "author": "§fالمؤلفون:",
+      "bar": "\n§r§b§m§l-+-----------------------------------+-§r§r§r§f\n"
+    },
+    "categories": {
+      "villager": "القرويون",
+      "werewolf": "المستذئبون",
+      "neutral": "المنفردون",
+      "addons": "أدوار الإضافات",
+      "colors": {
+        "villager": "§a",
+        "werewolf": "§c",
+        "neutral": "§7"
+      }
+    },
+    "attributes": {
+      "menu": "الخاصية: &attribute&",
+      "villager": "§aقروي",
+      "minor_information": "§eمعلومات صغيرة",
+      "information": "§6معلومات كبيرة",
+      "werewolf": "§cمستذئب",
+      "hybrid": "§1هجين",
+      "neutral": "§7محايدة"
+    },
+    "description": {
+      "_": "§b================================",
+      "doc": "https://werewolf.ph1lou.fr/rules?lang=ar",
+      "role": "§fدورك: §b&role&§f\n",
+      "description": "§bالوصف: §f&text&\n",
+      "camp": "§fالمعسكر: §b&camp&§f\n",
+      "power": "§bالقدرة: §f&on&\n",
+      "aura": "§bالهالة: §f&aura&\n",
+      "item": "§bالأغراض: §f&items&\n",
+      "effect": "§bالتأثيرات: §f&effect&\n",
+      "disable": "قدراتك معطلة\n",
+      "equipment": "§bالعتاد: §f&equipment&\n",
+      "equipments_attribut": {
+        "sharpness_iron": "حد الحدة على الحديد (§b+&number&§f)",
+        "sharpness_diamond": "حد الحدة على الألماس (§b+&number&§f)",
+        "protection_iron": "حد الحماية على الحديد (§b+&number&§f)",
+        "protection_diamond": "حد الحماية على الألماس (§b+&number&§f)",
+        "power": "حد قوة القوس (§b+&number&§f)"
+      },
+      "command": "§bالأمر: §f&command&\n",
+      "transformed": "متحول: §b&on&§f\n",
+      "no": "لا",
+      "yes": "نعم",
+      "description_message": "&description&",
+      "werewolf": "القوة (ليلًا)، وقلبان من الامتصاص ودقيقة من السرعة بعد كل قتل"
+    },
+    "statistics": {
+      "message": "اكتشف ملخص المباراة السابقة §bبالنقر هنا"
+    },
+    "prefix": {
+      "yellow": "[§eWW UHC§r] ",
+      "red": "[§cWW UHC§r] ",
+      "green": "[§aWW UHC§r] ",
+      "orange": "[§6WW UHC§r] ",
+      "blue": "[§9WW UHC§r] ",
+      "light_blue": "[§3WW UHC§r] "
+    },
+    "elections": {
+      "name": "§fالانتخابات",
+      "lore": "يتيح انتخاب عمدة",
+      "election": {
+        "command": "election",
+        "star": "§6⭐ ",
+        "name": "الانتخابات",
+        "regime": {
+          "doctor": {
+            "name": "الطبيب",
+            "description": "لديك حياة ثانية",
+            "resurrection": "تعود إلى الحياة بقدرتك كعمدة §bطبيب"
+          },
+          "farmer": {
+            "name": "المزارع",
+            "description": "لم تعد بحاجة إلى الأكل في المباراة. عند صنع تفاحة ذهبية، لديك احتمال 20% لكسب أخرى"
+          },
+          "undertaker": {
+            "name": "الحانوتي",
+            "description": "إذا مات أحد من معسكرك تكسب تفاحة ذهبية",
+            "message": "مات أحد من معسكرك للتو، وتكسب تفاحة ذهبية"
+          },
+          "black_smith": {
+            "name": "الحداد",
+            "description": "تتلقى ضررًا أقل بنسبة 10%"
+          }
+        },
+        "death": "مات العمدة",
+        "disable": "الانتخابات معطلة",
+        "not_begin": "لم تبدأ الانتخابات بعد",
+        "empty": "لم تكتب أي رسالة",
+        "register": "تم حفظ مشاركتك",
+        "change": "تم تعديل مشاركتك",
+        "finish": "انتهت الانتخابات",
+        "menu_title": "§bقائمة التصويت",
+        "timer": "بدء الانتخابات (§b&timer&§f)",
+        "timer_application": "فترة الترشح (§b&timer&§f)",
+        "timer_vote_mayor": "مدة التصويت للعمدة (§b&timer&§f)",
+        "application": "الترشح: §b&application&§f",
+        "begin": "بدأت انتخابات العمدة. للترشح: §b/ww election§f <رسالة للإقناع>. لديك §b&timer&§f",
+        "vote": "حان وقت التصويت. صوّت لعمدتك عبر §b/ww election§f، لديك §b&timer&§f",
+        "result": "انتُخب العمدة &forme& §b&name&§f بعدد أصوات: §b&votes&§f. يُحتسب صوته مرتين، إضافة إلى قدرته"
+      }
+    },
+    "statistics_action": {
+      "alerter_event": "إنذار ذئب",
+      "all_enchanted": "سُحر جميع اللاعبين",
+      "amnesiac_lover_death": "موت العاشق الفاقد للذاكرة",
+      "amnesiac_lover_revelation": "كشف العاشقين الفاقدين للذاكرة",
+      "amnesic_design": "اختيار فاقد الذاكرة",
+      "amnesic_transform": "تحول فاقد الذاكرة",
+      "analyst_analyst": "تحليل معمق",
+      "analyst_see": "تحليل",
+      "angel_choice": "اختيار الملاك",
+      "angel_regeneration": "تجديد الملاك",
+      "angel_target": "هدف الملاك",
+      "angel_target_death": "موت هدف الملاك",
+      "assassination": "اغتيال",
+      "auramancer_change_aura": "تغيّر الهالة",
+      "auramancer_event": "قراءة الهالة",
+      "avenger_list_death": "موت ذئب مسجل",
+      "avenger_list_register": "تسجيل ذئب",
+      "avocat_defend": "دفاع المحامي",
+      "avocat_defense_end": "نهاية الدفاع (المحامي)",
+      "barbarian_event": "إخفاء البربري",
+      "bearing_ritual_event": "طقس الوسادة",
+      "begin_charm": "بداية الإغواء",
+      "begin_smell": "بداية الشم",
+      "benefactor_give_heart_event": "التبرع بقلب",
+      "blood_moon_event": "القمر الدموي",
+      "bloodthirsty_werewolf_hunt_down_event": "مطاردة المستذئب المتعطش للدماء",
+      "bloodthirsty_werewolf_low_life_list_display": "قائمة اللاعبين ذوي الحياة المنخفضة",
+      "bohemian_sacrifice": "تضحية الغجرية",
+      "bonesetter_choose": "اختيار المجبِّر",
+      "bonesetter_heal": "شفاء المجبِّر",
+      "border_start": "بدء تقلص الحدود",
+      "border_stop": "توقف الحدود",
+      "charmed": "لاعب تم إغواؤه",
+      "charmed_death_event": "موت لاعب تم إغواؤه",
+      "charmer_charmed": "فتنة الفاتنة",
+      "charmer_get_effect": "تأثير مكتسب (الفاتنة)",
+      "citizen_change_vote": "تغيير التصويت (المواطن)",
+      "corruption_complete": "اكتمال الإفساد",
+      "counterfeiter_falsify_event": "تزوير المزوِّر",
+      "croupier_choose": "اختيار موزع الورق",
+      "croupier_event": "قدرة موزع الورق",
+      "cursed": "لاعب ملعون",
+      "cursed_lover_death": "موت الثنائي الملعون",
+      "cursed_lover_revelation": "كشف الثنائي الملعون",
+      "day": "النهار",
+      "designed_lover": "اختيار العاشقين",
+      "devoted_servant_event": "سرقة دور (الخادمة المخلصة)",
+      "digging_end": "نهاية التعدين",
+      "disloyal_harm": "إضرار (المستذئب الغادر)",
+      "don": "تبرع بالحياة",
+      "druid_power": "قدرة الدرويد",
+      "drunken_werewolf": "المستذئب السكران",
+      "elder_revive": "عودة الشيخ إلى الحياة",
+      "enchanted": "لاعب مسحور",
+      "enquire": "تحقيق المحقق",
+      "event_loot_box": "صندوق الغنائم",
+      "exposed": "الانكشاف",
+      "fallen_angel_kill_target": "الملاك الساقط يقتل هدفه",
+      "final_kill": "موت نهائي",
+      "find_all_loot_box": "العثور على كل صناديق الغنائم",
+      "fruit_merchant_command": "أمر بائعة الفاكهة",
+      "fruit_merchant_death": "موت لاعب متابَع (بائعة الفاكهة)",
+      "fruit_merchant_recover": "استلام المعلومات (بائعة الفاكهة)",
+      "give_back_book": "إعادة الكتاب",
+      "give_book": "إعطاء الكتاب",
+      "give_flute": "إعطاء الناي",
+      "god_miracle_event": "المعجزة الإلهية",
+      "gravedigger_event": "قدرة حفار القبور",
+      "grim": "تنكير",
+      "growl": "زمجرة",
+      "guard_event": "حماية الحارس",
+      "guard_resurrection": "إحياء الحارس",
+      "guess_event": "تخمين",
+      "hunter_shoot_event": "طلقة الصياد",
+      "idiot_village": "أحمق القرية",
+      "illusionist_activate_event": "تفعيل صانع الأوهام",
+      "illusionist_add_player_event": "لاعب مضاف (صانع الأوهام)",
+      "illusionist_get_names_event": "أسماء مكتسبة (صانع الأوهام)",
+      "incomplete_list_event": "القائمة الناقصة",
+      "infection": "العدوى",
+      "innkeeper_host": "استضافة (صاحب النُّزل)",
+      "innkeeper_kill": "قتل من نزيل (صاحب النُّزل)",
+      "inquisitor_event": "قدرة المفتش",
+      "interpret_event": "أداء دور",
+      "invisible": "الاختفاء",
+      "invulnerability": "المناعة",
+      "kill_event": "قتل",
+      "librarian_death": "موت أمينة المكتبة",
+      "lone_wolf": "الذئب المنفرد",
+      "lover_death": "موت الثنائي",
+      "lover_revelation": "كشف العاشقين",
+      "mask": "قناع الكوميدي",
+      "mastermind_event": "قدرة العقل المدبر",
+      "mire_eat_gapple": "أكل تفاحة ذهبية (المراقِبة)",
+      "mire_nearby_player": "لاعب قريب (المراقِبة)",
+      "mire_under_three_hearts": "أقل من 3 قلوب (المراقِبة)",
+      "model": "القدوة",
+      "mysanthrope_sister": "الأخت الكارهة للبشر",
+      "mystical_reveal": "كشف غامض",
+      "necromancer_event": "قدرة مستحضر الأرواح",
+      "new_display_role": "دور ظاهر جديد",
+      "new_werewolf": "ذئب جديد",
+      "night": "الليل",
+      "night_assembly_end_event": "نهاية الاجتماع الليلي",
+      "not_all_werewolf_event": "ذئاب مقنَّعة",
+      "oracle_see": "رؤية العرّاف",
+      "poacher_recover_fur": "الحصول على فراء (الصياد غير الشرعي)",
+      "priestess_spec": "استطلاع الكاهنة",
+      "protection": "حماية",
+      "putrefaction_event": "التعفن",
+      "pvp": "القتال بين اللاعبين",
+      "pyromane_cover": "غمر بالبنزين (مهووس الحرائق)",
+      "pyromane_ignite": "إشعال النار (مهووس الحرائق)",
+      "random_infection": "عدوى عشوائية",
+      "renegade_join_camp": "المرتد ينضم إلى معسكر",
+      "renegade_swap": "تبادل المرتد",
+      "repartition": "توزيع الأدوار",
+      "reveal_aura_amount": "كشف الهالة",
+      "reveal_wishes_occultist": "كشف الأمنيات (الباطني)",
+      "revive": "عودة إلى الحياة",
+      "rival_lover": "قتل عاشق (الغريم)",
+      "rival_lover_death": "موت العاشق (الغريم)",
+      "romulusremus_mother_death": "موت الأم (رومولوس/ريموس)",
+      "ronin_duel": "مبارزة الرونين",
+      "rumors_event": "شائعة",
+      "rumors_write_event": "كتابة شائعة",
+      "sanctuary_visit": "زيارة ملاذ",
+      "scam_event": "احتيال",
+      "scape_goat": "كبش الفداء",
+      "see": "تبصُّر",
+      "see_vote": "رؤية الأصوات (المواطن)",
+      "servitor_definitive_master": "سيد نهائي (الخادم)",
+      "servitor_master_chosen": "سيد مختار (الخادم)",
+      "shaman": "قدرة الشامان",
+      "sister_death": "موت أخت",
+      "sister_role_name": "دور عرفته الأخت",
+      "sister_see_name": "اسم عرفته الأخت",
+      "sk_target_death": "موت الهدف (القاتل المتسلسل)",
+      "sniff": "شم",
+      "spy_choose_event": "اختيار الجاسوس",
+      "spy_result_event": "نتيجة الجاسوس",
+      "steal": "سرقة",
+      "story_teller_event": "قدرة الراوية",
+      "stud_lover": "ثنائي زير النساء",
+      "succubus_resurrection": "عودة الساكوبس إلى الحياة",
+      "swap_event": "تبادل الأدوار",
+      "tenebrous": "قدرة الذئب المعتم",
+      "thug_command": "أمر البلطجي",
+      "thug_recover_golden_apple": "تفاحة ذهبية مكتسبة (البلطجي)",
+      "thug_reveal_event": "كشف البلطجي",
+      "track": "تعقب",
+      "troll": "مزحة",
+      "troll_lover": "مزحة العاشقين",
+      "trouble": "إثارة المتاعب",
+      "trouble_maker_death": "موت مثير المتاعب",
+      "trouple_event": "مثلث الحب",
+      "twin_list": "قائمة التوأم",
+      "twin_reveal": "كشف التوأم",
+      "twin_role": "دور التوأم",
+      "urn_vote_cast": "تصويت في الصندوق",
+      "urn_vote_result": "نتيجة تصويت الصندوق",
+      "villager_kit": "عدة القروي",
+      "voodoo_create_doll_event": "صنع دمية فودو",
+      "vote": "تصويت",
+      "vote_result": "نتيجة التصويت",
+      "werewolf_howler": "عواء",
+      "werewolf_list": "قائمة الذئاب",
+      "werewolf_message": "رسالة الذئاب",
+      "wild_child_transformation": "تحول الطفل البري",
+      "will_o_the_wisp_incendiary_madness": "الجنون الحارق (الوهج التائه)",
+      "will_o_the_wisp_recover_role": "دور مكتشف (الوهج التائه)",
+      "will_o_the_wisp_teleport": "انتقال (الوهج التائه)",
+      "win": "النصر",
+      "wish_change": "تغيير الأمنية",
+      "witch_curse": "لعنة الساحرة",
+      "witch_revive": "إحياء الساحرة",
+      "wolf_dog_choose_wolf": "الكلب الذئب يختار الذئاب",
+      "wolf_fleas_event": "براغيث الذئاب",
+      "elections.mayor_death": "موت العمدة",
+      "elections.mayor_extra_golden_apple": "تفاحة ذهبية إضافية (العمدة)",
+      "elections.mayor_golden_apple": "تفاحة العمدة الذهبية",
+      "elections.mayor_resurrection": "عودة العمدة إلى الحياة",
+      "elections.mayor_selection": "انتخاب العمدة",
+      "elections.mayor_vote": "تصويت للعمدة",
+      "innkeeper.client_death": "موت نزيل (صاحب النُّزل)",
+      "innkeeper.meet": "لقاء (صاحب النُّزل)",
+      "innkeeper.speed": "السرعة (صاحب النُّزل)",
+      "track.astronomer": "تعقب (الفلكي)",
+      "random_events.vaccination": "تلقيح عشوائي",
+      "silencer_muzzle": "إسكات لاعب"
+    }
+  }
+}

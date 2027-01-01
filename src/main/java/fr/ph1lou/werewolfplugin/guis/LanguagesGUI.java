@@ -39,47 +39,66 @@ public class LanguagesGUI implements InventoryProvider {
                         .setDisplayName(game.translate("werewolf.menus.return")).build()),
                 e -> MainGUI.INVENTORY.open(player)));
 
-        ItemBuilder fr = new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
-        fr.addPattern(new Pattern(DyeColor.BLUE, PatternType.STRIPE_LEFT));
-        fr.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER));
-        fr.addPattern(new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
-        fr.setDisplayName("Français");
-        fr.setLore(Collections.singletonList("Par Ph1Lou"));
+        addLanguage(contents, 0, 2, "en_EN", "English", "By Jormunth and Havwilla",
+                new Pattern(DyeColor.BLUE, PatternType.BASE),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNLEFT),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT),
+                new Pattern(DyeColor.RED, PatternType.CROSS),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE),
+                new Pattern(DyeColor.RED, PatternType.STRAIGHT_CROSS));
 
-        ItemBuilder en = new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
+        addLanguage(contents, 0, 4, "fr_FR", "Français", "Par Ph1Lou",
+                new Pattern(DyeColor.BLUE, PatternType.STRIPE_LEFT),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
+                new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
 
-        en.addPattern(new Pattern(DyeColor.BLUE, PatternType.BASE));
-        en.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNLEFT));
-        en.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT));
-        en.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT));
-        en.addPattern(new Pattern(DyeColor.RED, PatternType.CROSS));
-        en.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER));
-        en.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE));
-        en.addPattern(new Pattern(DyeColor.RED, PatternType.STRAIGHT_CROSS));
-        en.setDisplayName("English");
-        en.setLore(Collections.singletonList("By Jormunth and Havwilla"));
+        addLanguage(contents, 0, 6, "it_IT", "Italiano", "Di MarioMatto22",
+                new Pattern(DyeColor.GREEN, PatternType.STRIPE_LEFT),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
+                new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
 
+        addLanguage(contents, 1, 1, "es_ES", "Español", "Traducido por IA",
+                new Pattern(DyeColor.YELLOW, PatternType.BASE),
+                new Pattern(DyeColor.RED, PatternType.STRIPE_TOP),
+                new Pattern(DyeColor.RED, PatternType.STRIPE_BOTTOM));
 
-        ItemBuilder it = new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
-        it.addPattern(new Pattern(DyeColor.GREEN, PatternType.STRIPE_LEFT));
-        it.addPattern(new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER));
-        it.addPattern(new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
-        it.setDisplayName("Italiano");
-        it.setLore(Collections.singletonList("Di MarioMatto22"));
+        addLanguage(contents, 1, 2, "de_DE", "Deutsch", "Von KI übersetzt",
+                new Pattern(DyeColor.RED, PatternType.BASE),
+                new Pattern(DyeColor.BLACK, PatternType.STRIPE_TOP),
+                new Pattern(DyeColor.YELLOW, PatternType.STRIPE_BOTTOM));
 
+        addLanguage(contents, 1, 3, "pt_BR", "Português (Brasil)", "Traduzido por IA",
+                new Pattern(DyeColor.YELLOW, PatternType.BASE),
+                new Pattern(DyeColor.GREEN, PatternType.BORDER));
 
-        contents.set(0, 2, ClickableItem.of((en.build()), e -> {
-            game.setLangage("en_EN");
-            LanguagesGUI.INVENTORY.open(player);
-        }));
-        contents.set(0, 4, ClickableItem.of((fr.build()), e -> {
-            game.setLangage("fr_FR");
-            LanguagesGUI.INVENTORY.open(player);
-        }));
+        addLanguage(contents, 1, 5, "ru_RU", "Русский", "Перевод ИИ",
+                new Pattern(DyeColor.BLUE, PatternType.BASE),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP),
+                new Pattern(DyeColor.RED, PatternType.STRIPE_BOTTOM));
 
-        contents.set(0, 6, ClickableItem.of((it.build()), e -> {
-            game.setLangage("it_IT");
-            LanguagesGUI.INVENTORY.open(player);
+        addLanguage(contents, 1, 6, "ar_SA", "العربية", "ترجمة بالذكاء الاصطناعي",
+                new Pattern(DyeColor.GREEN, PatternType.BASE),
+                new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE));
+
+        addLanguage(contents, 1, 7, "zh_CN", "简体中文", "由 AI 翻译",
+                new Pattern(DyeColor.RED, PatternType.BASE),
+                new Pattern(DyeColor.YELLOW, PatternType.SQUARE_TOP_LEFT));
+    }
+
+    private void addLanguage(InventoryContents contents, int row, int column, String language, String name, String lore, Pattern... patterns) {
+        WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
+        ItemBuilder banner = new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
+        for (Pattern pattern : patterns) {
+            banner.addPattern(pattern);
+        }
+        banner.setDisplayName(name);
+        banner.setLore(Collections.singletonList(lore));
+
+        contents.set(row, column, ClickableItem.of(banner.build(), e -> {
+            game.setLangage(language);
+            LanguagesGUI.INVENTORY.open((Player) e.getWhoClicked());
         }));
     }
 

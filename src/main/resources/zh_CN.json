@@ -1,0 +1,2983 @@
+{
+  "werewolf": {
+    "name": "WereWolfPlugin",
+    "description_plugin": "基础插件",
+    "tellable_story": {
+      "analyst_observe": "观察或分析一名玩家",
+      "analyst_details": "深入分析一名玩家",
+      "regeneration": "为受保护者恢复生命",
+      "benefactor_give_heart": "给一名玩家一颗心",
+      "devoted_servant": "偷取一名死亡玩家的角色",
+      "disloyal_harm": "损害玩家",
+      "use_mask": "戴上面具",
+      "begin_sniff": "开始嗅闻一名玩家",
+      "fruit_merchant_command": "使用水果商的能力",
+      "counterfeiter_falsify": "在死亡消息中伪造一名玩家的角色",
+      "guard_resurrection": "复活一名玩家",
+      "inquisitor": "调查一名玩家",
+      "bonesetter_choose": "将治疗给予一名玩家",
+      "mastermind": "使用幕后主使的能力",
+      "illusionist_add": "将一名玩家加入狼人名单",
+      "librarian_request": "向图书管理员询问信息",
+      "necromancer_resurrection": "复活一名玩家",
+      "priestess": "窥探一名玩家",
+      "scam": "欺骗一名玩家",
+      "infection": "感染一名玩家",
+      "bloodthirsty_hunt": "猎杀一名玩家",
+      "shaman": "与一名死亡玩家对话",
+      "tenebrous_blind": "使玩家失明",
+      "sister_see_role": "得知杀害姐妹者的角色",
+      "sister_see_name": "得知杀害姐妹者的名字",
+      "begin_charm": "开始魅惑一名玩家",
+      "charm": "魅惑一名玩家",
+      "voodoo_doll": "制作一名玩家的巫毒人偶",
+      "trouble_maker": "传送一名或多名玩家",
+      "witch_resurrection": "复活一名玩家",
+      "witch_curse": "诅咒一名玩家",
+      "will_o_the_wisp_incendiary": "触发纵火狂热",
+      "will_o_the_wisp_teleport": "使用传送",
+      "spy_info": "收集一名玩家的信息",
+      "guess": "猜测一名玩家的角色",
+      "player_kill": "该玩家杀死另一名玩家",
+      "player_resurrection": "该玩家复活",
+      "silencer_muzzle": "使一名玩家沉默",
+      "avocat_defend": "为一名玩家辩护",
+      "bohemian_sacrifice": "获得一名玩家的信息",
+      "mesquin_rig_urn": "在投票箱上动手脚"
+    },
+    "lovers": {
+      "lover": {
+        "polygamy": "玩家人数不足以组成这么多情侣：已启用多角恋",
+        "display": "恋人",
+        "color": "§d",
+        "random": " 随机",
+        "description": "§6WEREWOLF §7➽§d 你疯狂地爱上了 §b&player&§d。\n§d如果对方死亡，你将在绝望中结束自己的生命。\n§d你可以把生命送给恋人：§b/ww donate §d[送出的生命 %] [可选：接收的玩家]",
+        "not_in_pairs": "你不在情侣中",
+        "lover_death": "§d&player& 因爱随恋人共赴黄泉",
+        "not_enough_players": "人数不足，无法组成情侣",
+        "not_lover": "你只能与恋人分享心",
+        "received": "你收到了 §b&number&§f % 的生命，来自 §b&player&§f",
+        "disconnected": "你的恋人不在线",
+        "complete": "你刚刚送出了 §b&number&§f % 的生命给 §b&player&§f",
+        "100": "你不能送出 100% 或更多的生命",
+        "command": "donate",
+        "too_many_heart": "§b&player&§f 的生命过多"
+      },
+      "cursed_lover": {
+        "display": "诅咒恋人",
+        "color": "§0",
+        "description": "§6WEREWOLF §7➽§c 一条毁灭性的纽带将你与 §6&player&§c 相连。即使属于同一阵营，你们也不能一同获胜。\n §c只要你们都还活着，就拥有一颗额外的心和 NoFall。",
+        "death_cursed_lover": "你的诅咒恋人已死亡，你失去所有加成",
+        "not_enough_players": "玩家不足，无法添加诅咒恋人",
+        "configurations": {
+          "health_bonus": "情侣的额外生命（§b&number&§f）",
+          "health_penalty": "恋人死亡时失去的生命（§b&number&§f）"
+        }
+      },
+      "amnesiac_lover": {
+        "display": "失忆恋人",
+        "color": "§5",
+        "not_enough_players": "玩家不足，无法添加失忆恋人",
+        "configurations": {
+          "distance": "失忆恋人距离 §b&number&§f"
+        }
+      },
+      "fake_lover": {
+        "display": "恋人",
+        "color": "§7"
+      }
+    },
+    "roles": {
+      "innkeeper": {
+        "display": "旅店老板",
+        "available": "你的能力再次可用",
+        "description": "白天，你可以右键点击一名玩家来接待他。\n第二天再次右键点击该玩家，会得知其夜间遇到的玩家数量以及其中一人的名字。\n如果住客杀了人，你会得知，但所有住客都会被赶走。\n如果住客死亡，你会得知凶手的角色，该房间随之关闭。",
+        "available_room": "你有 &number& 间空房",
+        "dead": "你的一名住客死亡，凶手的角色是 &role&",
+        "kill": "你的一名住客杀了人，所有住客都被赶走",
+        "seen_players": "这位住客（&player1&）遇到了 &number& 人，其中包括 &player&",
+        "no_seen_players": "这名玩家昨晚没有遇到任何人",
+        "already_seen": "你已经获得过这位住客的信息",
+        "add_client": "你将接待 §b&player&§f",
+        "no_more_room": "你没有空房，无法接待这名玩家",
+        "list": "§b当前住客§6：&list&\n §b以前的住客§f：&list2&\n",
+        "already": "你已经在接待这名玩家",
+        "configurations": {
+          "detection_radius": "相遇检测半径 §b&number&§f"
+        }
+      },
+      "mire": {
+        "display": "瞄准者",
+        "description": "吃下金苹果时，你会得知生命最低（按最大生命的百分比）的玩家的名字。\n附近（&number& 格以内）的玩家低于 3 ♥ 时，你会收到通知。",
+        "effect": "低于 3 ♥ 时获得 1 ♥ 伤害吸收",
+        "min_health": "生命百分比最低的玩家是 &player&",
+        "all_full": "所有玩家都满血，或附近没有玩家（§b&number&§f 格）",
+        "warning_death": "&number& 格以内有一名玩家濒临死亡！",
+        "configurations": {
+          "distance": "瞄准者距离 §b&number&§f"
+        }
+      },
+      "serial_killer": {
+        "display": "连环杀手",
+        "items": "锋利 III、保护 III 和力量（弓）III 附魔书",
+        "effect": "首次击杀前拥有力量",
+        "hearts": "额外的心：§b&heart&§f\n",
+        "power": "每杀死一名玩家，你获得一颗永久的心和一个金苹果。",
+        "configurations": {
+          "health_per_kill": "每次击杀获得的生命（§b&number&§f）",
+          "golden_apples": "每次击杀获得的金苹果（§b&number&§f）"
+        }
+      },
+      "amnesiac_werewolf": {
+        "display": "失忆狼人",
+        "description": "你与§c狼人§f一同获胜。夜间你拥有§b力量 I§f（百分比取决于你的§b荣誉§f）。\n你只会在第 §b&number&§f 至 §b&number1&§f 分钟之间的随机时刻出现在狼人名单中。你自己的名单最初只有你的名字；每当你接近一名狼人到 §b&number2&§f 格以内，其名字就会加入。\n杀死一名玩家时，你获得 1 分钟的§b速度 I§f 和§b 2❤ 伤害吸收§f。",
+        "power": "你是隐藏的狼人：在 &number&-&number1& 分钟之前不会出现在名单中，你的狼人名单通过接近（&number2& 格）来补全。",
+        "configurations": {
+          "proximity_range": "接近距离（§b&number&§f 格）"
+        },
+        "timers": {
+          "reveal_min": "最早公布（§b&timer&§f）",
+          "reveal_max": "最晚公布（§b&timer&§f）"
+        }
+      },
+      "werewolf": {
+        "display": "狼人",
+        "go_to_the_werewolf_camp": "你现在是§4狼人的一员 §b/ww ww§f",
+        "new_werewolf": "一名新玩家加入了狼群 §b/ww ww§f",
+        "see_others": "你现在知道狼人是谁了 §b/ww ww§f",
+        "not_werewolf": "你不是狼人",
+        "list_not_revealed": "狼人名单尚未公布",
+        "werewolf_list": "狼人名单：§b&list&§f",
+        "command": "ww"
+      },
+      "grimy_werewolf": {
+        "display": "伪装狼人",
+        "description": "你杀死的第一名玩家死亡时会显示为一名随机存活的狼人。你死亡时，如果伪装过玩家，则显示其角色；否则显示为伪装狼人。",
+        "perform": "玩家 §b&player&§f 的角色是 §b&role&§f。凭借你的能力，其显示为狼人",
+        "actualize": "一名伪装狼人死亡。他曾掩饰过一名玩家的死亡，其角色是 §b&role&§f",
+        "command": "grime",
+        "grime_message": "§b&player&§f 死于你手。要掩饰其角色，§6点击这里 §r（你有 §b7 秒§r）",
+        "player_cannot_be_grimed": "这名玩家无法（或已无法）被伪装"
+      },
+      "wild_child": {
+        "display": "野孩子",
+        "model_none": "§c无§f，用 §b/ww choisir§f 选择榜样",
+        "description": "对局开始时，你用 §b/ww choisir§f [Player] 选择一名榜样。只要榜样活着，你就与村民阵营一同获胜。如果榜样死亡，你会变身并与狼人一同获胜。之后你的优势取决于榜样的荣誉：若 >0，你能得知每次嚎叫的距离；若 ≤0，你能得知嚎叫者周围的狼人数量。",
+        "design_model": "你必须用 §b/ww choisir§f 选择榜样。你有 §b&timer&§f",
+        "reveal_model": "你的榜样是 §b&player&§f",
+        "model_death": "§c已死亡§f",
+        "model": "§b榜样§f：&player&\n",
+        "command": "choisir",
+        "model_end": " 榜样：&player&",
+        "howl_distance": "§b&number&§f 格外传来一声嚎叫",
+        "howl_count": "嚎叫的狼周围有 §b&number&§f 名狼人",
+        "timers": {
+          "model_duration": "选择榜样的时间（§b&timer&§f）"
+        }
+      },
+      "sister": {
+        "display": "姐妹",
+        "effect": "距离姐妹 §b&number&§f 格以内时获得抗性。",
+        "description": "如果一位姐妹死亡，你可以选择查看凶手的名字或角色。",
+        "choice": "点击以得知 ",
+        "name": "§b名字§f",
+        "role": "§b角色§f",
+        "or": " 或 ",
+        "see_role": "查看角色",
+        "see_name": "查看名字",
+        "already": "你已经获得过该信息",
+        "command_name": "commandseenamesister",
+        "command_role": "commandseerolesister",
+        "end_message": "（杀死 §b&player&§f 的凶手）",
+        "reveal_killer_name": "你的姐妹被 §b&player&§f 杀死",
+        "reveal_killer_role": "杀害你姐妹的凶手，角色是 §b&role&§f",
+        "sisters_list": "你的姐妹名单：§b&list&§f\n",
+        "sisters": "姐妹：§b&list&§f",
+        "configurations": {
+          "distance": "姐妹距离 §b&number&§f"
+        }
+      },
+      "wolf_dog": {
+        "display": "狼犬",
+        "command": "change",
+        "description": "§a村民§f形态：狼人在名单中能看到你，但你不知道他们是谁。注意，信息角色会将你视为狼人。你无法使用狼人聊天。夜间你拥有力量。",
+        "transform": "你可以用 §b/ww change§f 变为狼形态（不可逆），你有 §b&timer&§f",
+        "time_over": "你已无法选择形态。你将保持村民形态",
+        "perform": "你选择了狼人形态",
+        "aura": "狼犬。村民形态：§c黑暗§f光环，狼形态：§a光明§f光环",
+        "description_2": "§c狼人§f形态：狼人在名单中看不到你，但你知道他们是谁。信息角色会将你视为村民。夜间你没有力量。"
+      },
+      "stud": {
+        "display": "风流浪子",
+        "description": "第一次死亡时，你会复活并与杀死你的人成为情侣"
+      },
+      "witch": {
+        "display": "女巫",
+        "description": "当一名未被感染的玩家死亡时，你可以在§b 5 秒§f内使用两瓶药水之一。§6生命药水§f：复活死者。§6死亡药水§f：只要你活着，凶手每个金苹果获得的伤害吸收减少§c 1♥§f。只有死者在你§b 80 格§f以内时，你才知道是谁。",
+        "power": "生命药水：&life&。死亡药水：&death&。",
+        "potion_available": "§a可用§f",
+        "potion_used": "§c已使用§f",
+        "potion_already_used": "你§c已经§f使用过这瓶药水。",
+        "himself": "你§a可以§f复活自己",
+        "not_himself": "你§c不能§f复活自己",
+        "death_message": "§b&player&§f 死亡。你有 §b5 秒§f使用药水：",
+        "death_message_unknown": "一名玩家在远处死亡。你有 §b5 秒§f使用药水：",
+        "life_potion": " §a§l[生命药水]§r ",
+        "death_potion": " §c§l[死亡药水]§r ",
+        "resuscitation_perform": "你复活了 §b&player&§f",
+        "curse_perform": "你诅咒了 §b&player&§f。只要你活着，其每个金苹果获得的伤害吸收减少§c 1♥§f。",
+        "curse_target_notify": "§6女巫§f对你使用了§c死亡药水§f！只要她活着，你每个金苹果获得的伤害吸收减少§c 1♥§f。",
+        "no_killer": "未能确定杀死 §b&player&§f 的凶手。无法使用死亡药水。",
+        "too_late": "你§c太慢了§f，§b5 秒§f已过。",
+        "command_life": "save_witch",
+        "command_death": "curse_witch",
+        "configurations": {
+          "auto_rez_witch": "女巫可以复活自己"
+        },
+        "powers": {
+          "life": "生命药水",
+          "death": "死亡药水"
+        }
+      },
+      "little_girl": {
+        "display": "小女孩",
+        "item": "3 个 TNT",
+        "effect": "夜间脱下盔甲后，你会隐身。",
+        "description": "隐身时，你会留下阴险狼人能看到的蓝色粒子。相应地，你可以通过红色粒子找到他们。你还能看到狼人聊天，并听到他们的§c嚎叫§f",
+        "remove_armor": "夜晚到来，脱下盔甲即可隐身",
+        "visible": "你现在可见了",
+        "remove_armor_perform": "你现在已隐身。穿上盔甲即可重新现身",
+        "soon_to_be_day": "还有 §b30§f 秒天亮",
+        "ability_disabled": "你的能力已被禁用，你重新现身"
+      },
+      "troublemaker": {
+        "display": "捣蛋鬼",
+        "description": "你与村民阵营一同获胜，或独自获胜（公布角色时决定）。每局一次，在狼人名单公布之前，你可以用 §b/ww switch§f [Player1] [Player2] 交换 2 名玩家的角色。每局一次，你可以用 §b/ww tpall§f 打散其他所有人；否则会在你死亡时发生。",
+        "chat": "你可以在狼人聊天中发消息，但看不到其内容",
+        "power_solo": "§c独行模式§f：你知道被交换的 2 个角色，可以用 §b/ww tp§f [Player] 传送一名玩家（一次），并且剑的§b锋利 +1§f。",
+        "solo": "你的胜利条件已抽出：你是§c独行者§f，必须独自获胜！",
+        "village": "你的胜利条件已抽出：你与§a村民阵营§f一同获胜。",
+        "already_used": "你已经使用过这项能力。",
+        "too_late": "狼人名单已公布：你不能再交换角色。",
+        "not_solo": "这项能力仅在独行模式下可用。",
+        "switch_perform": "你交换了 §b&player1&§f 和 §b&player2&§f 的角色。",
+        "switch_concerned": "你的角色被秘密交换了……",
+        "switch_reveal": "被交换的角色是 §b&role1&§f 和 §b&role2&§f。",
+        "tpall_perform": "你把其他所有玩家打散到地图各处。",
+        "troublemaker_perform": "你传送了 §b&player&§f",
+        "troublemaker_death": "一名捣蛋鬼死亡，所有玩家被随机传送",
+        "get_switch": "你被捣蛋鬼传送了",
+        "command": "switch",
+        "command_tp": "tp",
+        "command_tpall": "tpall",
+        "powers": {
+          "switch": "交换角色",
+          "tpall": "打散",
+          "tp": "传送"
+        }
+      },
+      "citizen": {
+        "display": "公民",
+        "description": "你与村民阵营一同获胜。投票箱投票：你可以用 §b/ww annuler§f 作废一个投票所的选票（每次投票 1 次，须在投票箱附近）。结束时，如果你投过票，会得知非空白票数以及被投票者名单。公开投票：每局 §b&number&§f 次，你可以在结果公布前 30 秒查看所有人的投票。你可以用 §b/ww detourner§f [Player] 将投票结果转向一名玩家（每局 1 次，结果公布前 30 秒）。",
+        "description_extra": "如果角色组成被隐藏，你每天早晨会收到 3 个角色的名单：1 个在场，2 个不在。\n如果启用了“谣言”事件，你能看到每条谣言的作者。",
+        "see_vote_message": "你还可以查看投票 §b&number&§f 次。 ",
+        "click": "§b点击这里 ",
+        "see": "查看§b投票",
+        "time_left": "，你有 §b&timer&§f",
+        "count_votes": "清点选票 ",
+        "see_vote": "§b&voter&§f 投票给了 §b&player&§f",
+        "command_1": "depouiller_citizen",
+        "detourner_command": "detourner",
+        "annuler_command": "annuler",
+        "redirect_window": "你可以用 §b/ww detourner§f [Player] 转移投票结果",
+        "redirect_set": "公布结果时，投票将转向 §b&player&§f",
+        "redirect_perform": "投票已转向 §b&player&§f",
+        "redirect_not_now": "你只能在结果公布前的 30 秒内转移投票",
+        "urn_info": "投票所 — 非空白票：§b&number&§f。被投票的玩家：§b&list&§f",
+        "urn_no_target": "无",
+        "urn_not_active": "当前没有投票箱投票",
+        "urn_already_canceled": "你已经作废过本次投票的选票",
+        "urn_not_near": "你必须在投票所附近",
+        "urn_cancel_perform": "该投票所的选票已作废",
+        "hide_composition": "这 3 个角色中只有一个在场：&role1&、&role2&、&role3&",
+        "rumor": "玩家 §b&player&§f 写下了谣言 &message&",
+        "configurations": {
+          "vote_see_number": "查看投票的次数 §b&number&§f",
+          "office_proximity": "与投票所的距离（§b&number&§f 格）",
+          "citizen_every_other_day": "公民隔天行动"
+        },
+        "powers": {
+          "redirect": "转移投票",
+          "see_vote": "清点选票"
+        },
+        "timers": {
+          "redirect_window": "转移投票的时间（§b&timer&§f）"
+        }
+      },
+      "angel": {
+        "display": "天使",
+        "angel_choice": "你可以决定成为 ",
+        "angle_choice_click": "你选择了 §b&form&§f。你将在 §b&timer&§f 后得知目标或受保护者",
+        "or": " 或 ",
+        "target": "目标：§b&player&§f\n",
+        "time": "，你有 §b&timer&§f（点击选择）",
+        "fallen_choice": "如果选择§b堕落天使§f，\n 你拥有 12 颗心和一个随机目标。\n 杀死目标后，你将拥有 15 颗心直到对局结束。",
+        "guardian_choice": "如果选择§b守护天使§f，\n 你拥有 15 颗心，必须保护一名随机玩家并与其一同获胜。\n 如果其死亡，你降至 12 颗心，并且必须与村民阵营一同获胜。",
+        "guardian_choice_patch": "如果选择§b守护天使§f，\n 你拥有 15 颗心，必须保护一名随机玩家并与其一同获胜。\n 如果其死亡，你降至 12 颗心，并且必须独自获胜。",
+        "angel_choice_perform": "你刚刚选择了 §b&form&§f",
+        "command_1": "guardian",
+        "command_2": "fallen",
+        "choice": "选择了 &form&",
+        "choice_form": "选定的天使：§b&form&§f",
+        "timers": {
+          "angel_duration": "天使的选择时间（§b&timer&§f）"
+        },
+        "configurations": {
+          "sweet_angel": "受保护者死亡后，守护天使与村民阵营一同获胜"
+        },
+        "aura": "§a天使§f始终保持光明光环"
+      },
+      "fallen_angel": {
+        "display": "堕落天使",
+        "wait": "你将在 §b&timer&§f 后得知目标",
+        "power": "12 颗心，杀死目标后为 15 颗。",
+        "deadly_target": "你杀死了目标，获得 3 颗额外的心",
+        "deadly_target_by_other": "你的目标被其他玩家杀死，你已无法获得额外的心",
+        "reveal_target": "你的目标是 §b&player&§f",
+        "new_target": "你的目标现在是 §b&player&§f"
+      },
+      "guardian_angel": {
+        "display": "守护天使",
+        "protege": "受保护者：§b&player&§f\n",
+        "wait": "你将在 §b&player&§f 后得知受保护者",
+        "effect": "15 颗心，受保护者死亡后变为 12 颗并获得永久虚弱 I",
+        "show_command": "每局一次，受保护者低于 4 颗心时，你可以用 §b/ww regen§f 给予其 1 分钟生命恢复 I",
+        "description": "你必须保护一名随机玩家并与其一同获胜。如果其死亡，§l你与村民阵营一同获胜。",
+        "description_patch": "你必须保护一名随机玩家并与其一同获胜。如果其死亡，§l你必须独自获胜。",
+        "protege_death": "你的受保护者已死亡，你失去 3 颗心，现在必须与村民阵营一同获胜",
+        "protege_death_patch": "你的受保护者被杀。你失去 3 颗心，现在必须独自获胜",
+        "reveal_protege": "你的受保护者是 §b&player&§f",
+        "get_regeneration": "守护天使给予你 1 分钟生命恢复",
+        "no_protege": "你还没有受保护者",
+        "disconnected_protege": "你的受保护者不在线",
+        "command": "regen",
+        "perform": "你的受保护者获得生命恢复，该能力还可使用 §b&number&§f 次",
+        "new_protege": "你的受保护者现在是 §b&player&§f",
+        "protege_healthy": "你的受保护者仍有至少 4 颗心"
+      },
+      "mystical_werewolf": {
+        "display": "神秘狼人",
+        "no_message": "神秘狼人不能在狼人聊天中发言",
+        "description": "每有一名狼人死亡，你会得知一名非本阵营玩家的角色和名字。",
+        "werewolf_death": "一名狼人刚刚死亡，你得知 §b&player&§f 的角色是 §b&role&§f",
+        "ability_disabled": "你的能力已被禁用，你没有获得任何信息"
+      },
+      "rival": {
+        "display": "情敌",
+        "description": "你必须杀死两名恋人中的至少一名。成功后，用 §b/ww bonus <1-4>§f 选择一项永久加成（1：25 个金苹果，2：速度 II，3：力量 I，4：生命恢复 I）。幸存的恋人仍与其丘比特一同获胜。\n如果恋人并非死于你手，你失去§c &number&❤ 永久生命§f，但每 &timer& 恢复§b &number1&❤§f。\n你的指南针指向丘比特（如果有），猜中情侣后则指向恋人。",
+        "power": "杀死一名恋人 → 加成。否则 −5❤（每 5 分钟恢复 1❤）。命令：analyser（3 名玩家/15 分钟）、deviner（情侣/30 分钟）、isoler（3 分钟内阻断一名恋人的生命赠送）、bonus。",
+        "commands": "§b/ww analyser [P1] [P2] [P3]§f（15 分钟）— §b/ww deviner [P1] [P2]§f（30 分钟）— §b/ww isoler§f — §b/ww bonus <1-4>§f。",
+        "lover": "与你关联的恋人，角色是 §b&role1&§f 和 §b&role2&§f。",
+        "error": "没有为你的角色（情敌）找到情侣",
+        "analyser_command": "analyser",
+        "deviner_command": "deviner",
+        "isoler_command": "isoler",
+        "bonus_command": "bonus",
+        "no_couple": "没有与你关联的情侣。",
+        "cooldown": "你必须等待 §b&number&§f 分钟才能再次使用该命令。",
+        "analyse_result": "在分析的 3 名玩家中，有 §b&number&§f 名属于情侣。",
+        "already_guessed": "你已经猜中了情侣。",
+        "deviner_success": "你猜中了情侣！你受到每名恋人的§b伤害减少 30%§f，指南针现在指向他们。",
+        "deviner_fail": "回答错误。请稍后再试。",
+        "isolate_need_guess": "你必须先用 §b/ww deviner§f 猜中情侣。",
+        "isolate_no_target": "§b15 格§f以内没有恋人。",
+        "isolate_perform": "你隔离了 §b&player&§f：§b3 分钟§f内无法赠送或接收生命。",
+        "bonus_need_kill": "你必须先杀死一名恋人才能选择加成。",
+        "bonus_already": "你已经选择了加成。",
+        "bonus_invalid": "选择无效。请输入 1 到 4 之间的数字。",
+        "bonus_perform": "你选择了加成 §b&number&§f。",
+        "kill_success": "你杀死了一名恋人！用 §b/ww bonus <1-4>§f 选择加成（1：25 个金苹果，2：速度 II，3：力量 I，4：生命恢复 I）。",
+        "survivor_cupid": "情敌杀死了你的恋人。你们的情侣关系破裂，但你仍与丘比特一同获胜。",
+        "survivor_alone": "情敌杀死了你的恋人。你们的情侣关系破裂，你现在与自己的阵营一同获胜。",
+        "penalty": "情侣并非死于你手：你失去§c 5❤ 永久生命§f，但每 5 分钟恢复§b 1❤§f。",
+        "lover_arrow": "恋人",
+        "configurations": {
+          "isolate_range": "隔离距离（§b&number&§f 格）",
+          "damage_reduction": "恋人伤害减免（§b&number&§f%）",
+          "penalty_health": "失去的生命（§b&number&§f）",
+          "isolate_max_use": "隔离次数上限（§b&number&§f）",
+          "regen_health": "恢复的生命（§b&number&§f）",
+          "regen_count": "恢复次数（§b&number&§f）",
+          "kill_golden_apples": "加成金苹果（§b&number&§f）",
+          "speed_amplifier": "速度等级（§b&number&§f）"
+        },
+        "timers": {
+          "analyse_cooldown": "analyser 冷却时间（§b&timer&§f）",
+          "deviner_cooldown": "deviner 冷却时间（§b&timer&§f）",
+          "isolate_duration": "隔离持续时间（§b&timer&§f）",
+          "regen_interval": "恢复间隔（§b&timer&§f）"
+        },
+        "isolate_both": "两名恋人都在范围内！已选择最近的一名（§b&player&§f）。",
+        "isolate_no_use": "你的隔离能力次数已用完。",
+        "isolate_targeted": "一名情敌盯上了你！你暂时无法赠送生命。",
+        "isolate_deceptive": "你的恋人似乎不需要这么多生命。"
+      },
+      "fox": {
+        "display": "狐狸",
+        "effect": "夜间速度 0.5",
+        "description": "夜间你拥有速度 0.5。每局可以用 §b/ww smell§f [Player] 嗅闻 3 名玩家（仅限夜间，每晚一次）。你必须在目标 §b&number&§f 格以内停留 §b&timer&§f。嗅闻 §b&number1&§f 名玩家后，你会得知其中有多少狼人。",
+        "smell_message": "你可以用 §b/ww smell§f 嗅闻一名玩家。如果你正在嗅闻他人，新目标会将其取代，进度归零。剩余 §b&number&§f 次",
+        "smell_beginning": "你开始嗅闻 §b&player&§f",
+        "smell_perform": "你嗅闻了 §b&player&§f。",
+        "result": "在被嗅闻的玩家中，有 §b&number&§f 名狼人",
+        "not_werewolf": "&player& §2不属于狼人阵营",
+        "warn": "他将在 5 分钟后得知你嗅闻了他",
+        "werewolf": "&player&§4 是狼人。§f5 分钟后，其会得知你嗅闻过他",
+        "not_enough_near": "你离正在嗅闻的玩家不够近",
+        "progress": "嗅闻进度 §b&progress&§f%",
+        "smell": "5 分钟前，一只§b狐狸§f嗅闻了你",
+        "command": "smell",
+        "timers": {
+          "fox_smell_duration": "狐狸嗅闻时长（§b&timer&§f）"
+        },
+        "configurations": {
+          "fox_smell_number": "狐狸嗅闻次数 §b&number&§f",
+          "distance": "狐狸距离 §b&number&§f"
+        },
+        "aura": "§b狐狸§f嗅闻到狼人时，其光环变为黑暗"
+      },
+      "raven": {
+        "display": "乌鸦",
+        "description": "清点时你的一票按§b三票§f计算，但在投票箱中只占一个位置。\n你可以用 §b/ww vote§f [Player] 不进投票所就投票。\n无论是否遇到过，你都可以投票反对任何玩家。\n被你投票的玩家会获得 10 分钟§b虚弱 I§f。\n如果投票也选出了该玩家，其下一张选票不计入。",
+        "vote_usage": "用法：§b/ww vote§f [Player]",
+        "vote_perform": "你远程投票反对了 §b&player&§f。",
+        "penalty_next_vote": "投票选出了你反对的玩家（§b&player&§f）：其下一张选票将不计入。",
+        "weakness_applied": "乌鸦投票反对了你。你获得 10 分钟§b虚弱 I§f。"
+      },
+      "village_idiot": {
+        "display": "村中傻瓜",
+        "suffix": "§6傻瓜",
+        "power_on": "你§a可以§f复活",
+        "power_off": "你§c已不能§f复活",
+        "announce": "村中傻瓜 §b&player&§f 复活了。",
+        "vote": "复活后你失去了投票权",
+        "description": "当你被非狼人玩家杀死时，你会复活，角色会向所有人公布，但你失去两颗永久的心。",
+        "configurations": {
+          "health_penalty": "失去的生命（§b&number&§f）"
+        }
+      },
+      "villager": {
+        "display": "村民",
+        "description": "你没有任何能力"
+      },
+      "assassin": {
+        "display": "刺客",
+        "effect": "白天拥有力量",
+        "items": "锋利 III、保护 III 和力量（弓）III 附魔书",
+        "limit": "盔甲、弓和剑的附魔上限（+1）",
+        "description": "你白天拥有力量 I，以及 3 本附魔书（保护 III、锋利 III、力量（弓）III）。只有你能在钻石装备上附保护 III，在剑上附锋利 IV。每局两次，你可以点击消息抹去受害者：其死亡不会公布，只有你知道其角色。",
+        "command": "assassinate",
+        "assassinate_message": "§b&player&§f 死于你手。要抹去这次死亡，§6点击这里 §r（你有 §b7 秒§r）",
+        "assassinate_perform": "你抹去了 §b&player&§f 的死亡。其角色是 §b&role&§f。",
+        "player_cannot_be_assassinated": "这名玩家的死亡无法（或已无法）抹去"
+      },
+      "falsifier_werewolf": {
+        "display": "伪造狼",
+        "description": "§f每章节一次，你从 2 个仍存活的非§c狼人§f角色中选择伪装角色。未选择的角色不会再出现。若不选择，则随机取其一。",
+        "role": "§f当前伪装角色：§b&role&§f\n",
+        "display_role_message": "你今天的伪装角色是 §b&role&§f",
+        "aura": "§c伪造狼§f的光环与其伪装角色的默认光环相同",
+        "configurations": {
+          "falsifier_werewolf_every_other_day": "伪造狼隔天行动"
+        },
+        "choose": "选择你的下一个伪装角色，截止到早晨：",
+        "click": "点击这里显示为 §b&role&§f",
+        "command": "facade"
+      },
+      "counterfeiter_werewolf": {
+        "display": "造假狼人",
+        "description": "§f你与§c狼人§f一同获胜。夜间你拥有§b力量 I§f（百分比取决于你的§b荣誉§f）。杀死一名玩家时，你获得 1 分钟的§b速度 I§f 和§b 2❤ 伤害吸收§f。\n每章节一次，你可以用 §b/ww fausser§f [Player] 给另一名玩家一个§b伪装角色§f。它取决于目标的阵营，并改变其光环：\n§b•§f 狼人：村民或独行者角色，§a光明§f光环。\n§b•§f 村民或独行者：狼人或独行者角色，§8黑暗§f光环。\n持续到章节结束。如果该玩家在此期间死亡，死亡消息会显示§b伪装角色§f，但你失去§c 2❤ 永久生命§f。",
+        "commands": "§b/ww fausser§f [Player] 伪造一个角色",
+        "aura": "§c造假狼人§f初始为§7中立§f光环。",
+        "falsify_command": "fausser",
+        "perform": "你将伪装角色 §b&role&§f 给了 §b&player&§f。",
+        "already_use_on_player": "你已经在伪造这名玩家的角色。",
+        "no_role_available": "存活玩家中没有可用的伪装角色。",
+        "lose_health": "一名被伪造角色的玩家死亡：你失去§c &number&❤ 永久生命§f。",
+        "configurations": {
+          "heart_loss": "目标死亡时失去的生命（§b&number&§f❤）",
+          "counterfeiter_werewolf_every_other_day": "造假狼人隔天行动"
+        }
+      },
+      "vaudouiste": {
+        "display": "巫毒祭司",
+        "description": "§f你与§a村民阵营§f一同获胜。你可以用 §b/ww vaudou§f [Player] 制作一名玩家的§b巫毒人偶§f，条件是曾在其§b &range& 格§f以内累计停留§b &proximity& 秒§f。同时最多§b &max_dolls& 个人偶§f。\n人偶持续§b &duration&§f。在此期间，该玩家每次受到伤害（PvP 或 PvE）你都会收到消息。\n当你持有人偶的玩家死亡时，你可以用 §b/ww sacrifier§f §c牺牲 &sacrifice&❤ 永久生命§f，得知凶手的角色。",
+        "power": "巫毒人偶：§b/ww vaudou§f [Player]（最多 &max_dolls& 个，&duration&）。牺牲：§b/ww sacrifier§f（-&sacrifice&❤ → 凶手的角色）。",
+        "commands": "§b/ww vaudou§f [Player] 制作人偶 — §b/ww sacrifier§f 揭示凶手。",
+        "vaudou_command": "vaudou",
+        "sacrifice_command": "sacrifier",
+        "perform": "你制作了 §b&player&§f 的巫毒人偶。",
+        "already_doll": "你已经有这名玩家的有效人偶。",
+        "not_enough_proximity": "你在 §b&player&§f 附近停留的时间不够（需要在§b &range& 格§f以内停留§b &proximity& 秒§f）。",
+        "too_many_dolls": "你的人偶已达上限：§b&number&§f 个。",
+        "doll_expired": "你的 §b&player&§f 人偶已失效。",
+        "doll_damaged": "你的人偶 §b&player&§f 受到了§c &number&❤§f 伤害。",
+        "doll_dead": "你的人偶 §b&player&§f 死亡。使用 §b/ww sacrifier§f 失去 &sacrifice&❤ 并得知凶手的角色。",
+        "doll_dead_no_killer": "你的人偶 §b&player&§f 死亡，但未能确定凶手。",
+        "sacrifice_reveal": "你牺牲了§c &number&❤§f：§b&player&§f 被 §b&killer&§f（§c&role&§f）杀死。",
+        "no_pending_sacrifice": "没有等待牺牲的死亡人偶。",
+        "proximity_reached": "你在 §b&player&§f 附近停留得够久了：现在可以制作巫毒人偶。",
+        "configurations": {
+          "proximity_range": "接近距离（§b&number&§f 格）",
+          "proximity_required": "所需接近时间（§b&number& 秒§f）",
+          "max_dolls": "人偶数量上限（§b&number&§f）",
+          "sacrifice_health": "牺牲的生命（§b&number&§f❤）"
+        },
+        "timers": {
+          "doll_duration": "人偶持续时间（§b&timer&§f）"
+        }
+      },
+      "thief": {
+        "display": "盗贼",
+        "thief": " §f你偷取了角色 §b&role&§f",
+        "details": "查看你的角色详情：§b/ww role§f",
+        "description": "你获得你杀死的第一个人的角色，并必须与其阵营一同获胜。",
+        "effect": "首次击杀前拥有抗性",
+        "realized_theft": "你现在的角色是 §b&role&§f",
+        "aura": "§6盗贼§f的光环与被偷玩家相同"
+      },
+      "imitator": {
+        "display": "模仿者",
+        "effect": "拥有力量，直到第 6 章节中段或首次模仿",
+        "description": "每杀死一名玩家，你有 10 秒选择模仿其角色。你获得其能力，但仍须独自获胜。同一时间只能模仿一个角色。",
+        "aura": "§6模仿者§f的光环与被模仿玩家相同",
+        "command": "imitate",
+        "offer": "§b[模仿 &player& 的角色]§f 请在 &number& 秒内点击这里",
+        "cannot_imitate": "你无法模仿这名玩家"
+      },
+      "detective": {
+        "display": "侦探",
+        "description": "每章节一次（从第 &number& 天起），你可以用 §b/ww inspect§f 调查两名你遇到过的玩家。你会得到一个§b蓝色§r或§e黄色§r代码：一种表示他们同属一个阵营，另一种表示不是。含义在整局中固定，但你不知道。从第 &number2& 天起，每次调查后你可以用 §b/ww guess§f 尝试猜测含义。猜对则保留能力，猜错则失去能力。你也可以一直不猜。",
+        "inspection_message": "用 §b/ww inspect§f 调查两名你遇到过的玩家，你有 §b&timer&§f",
+        "code": "你得到代码：&code&",
+        "color_bleu": "§b蓝色§r",
+        "color_jaune": "§e黄色§r",
+        "same_camp": "&player1& 和 &player2& §2属于同一阵营",
+        "opposing_camp": "&player1& 和 &player2& §2不属于同一阵营",
+        "already_inspect": "其中至少一名玩家已被调查过",
+        "not_met": "其中至少一名玩家你还没有遇到过",
+        "command": "inspect",
+        "command_guess": "guess",
+        "guess_available": "你可以用 §b/ww &command&§r 尝试猜测代码的含义",
+        "guess_correct": "你猜对了！代码 &code& 表示两名玩家属于同一阵营。你保留能力。",
+        "guess_wrong": "你猜错了。代码 &code& 并不表示两名玩家属于同一阵营。你失去能力。",
+        "guess_unavailable": "你现在不能猜测",
+        "configurations": {
+          "detective_every_other_day": "侦探隔天行动"
+        },
+        "guess_expired": "猜测时间已结束。"
+      },
+      "naughty_little_wolf": {
+        "display": "淘气小狼",
+        "effect": "力量 0.5 和速度 0.5（夜间）。每次击杀后获得 2 颗心的伤害吸收"
+      },
+      "chatty_seer": {
+        "extra_description": " 该消息将显示在公共聊天中。",
+        "see_perform": "一名多嘴预言家看到了 §b&role1&§f 或 §b&role2&§f"
+      },
+      "infect_father_of_the_wolves": {
+        "display": "感染狼父",
+        "power_available": "你§a仍可§f使用能力",
+        "power_not_available": "你§c已经§f使用过能力",
+        "description": "你会腐化§b &distance& 格§f以内的玩家（独自一人时§b &number& 秒§f达到 100%，附近有狼人则更快）。每局一次，你可以点击消息感染一名被狼人杀死的已腐化玩家（5 秒）。其复活、保留能力并加入狼人。每局可以用 §b/ww howl§f 嚎叫一次。",
+        "infection_message": "§b&player&§f 死亡。要感染，§6点击这里 §r（你有 §b5 秒§r）",
+        "infection_perform": "你感染了 §b&player&§f",
+        "player_cannot_be_infected": "这名玩家无法（或已无法）被感染",
+        "player_not_corrupted": "这名玩家未被腐化",
+        "corruption_complete": "§b&player&§f 已完全腐化。你可以在其死亡时将其感染（前提是被狼人杀死）。",
+        "command": "infecter_infect",
+        "configurations": {
+          "auto_rez": "感染狼父可以复活自己",
+          "corruption_time": "腐化时间（§b&number& 秒§f）",
+          "corruption_distance": "腐化距离（§b&number&§f 格）"
+        }
+      },
+      "seer": {
+        "display": "预言家",
+        "items": "4 块黑曜石和 4 个书架",
+        "disable": "你昨天窥探了一名村民。你的能力明天再次可用",
+        "description": "每章节一次，你可以用 §b/ww see§f [Player] 得知两个角色：该玩家的角色和组成中的另一个角色。每次至少有 1 个村民阵营角色。",
+        "see_camp_message": "用 §b/ww see§f 查看一名玩家的角色，你有 §b&timer&§f",
+        "see_perform": "你得到两个角色：§b&role1&§f 或 §b&role2&§f",
+        "not_enough_life": "你的生命不足以窥探他人",
+        "see_villager": "你刚刚窥探了一名村民：失去 3 颗心，且下次无法使用能力",
+        "command": "see",
+        "configurations": {
+          "seer_every_other_day": "预言家隔天行动",
+          "chatty_seer": "多嘴预言家"
+        }
+      },
+      "priestess": {
+        "display": "女祭司",
+        "description_with_honor": "白天，你可以用两颗永久的心窥探一名玩家。如果是狼人，你会得知其角色，否则一无所获。如果你死亡，看清角色的概率会反转。独行者始终为 95%",
+        "command": "consulter",
+        "items": "四块黑曜石",
+        "magic": "§k你好",
+        "message_werewolf": "§b&player&§f 的角色是 §b&role&§f",
+        "message_no_info": "你没有获得关于 §b&player&§f 的任何信息",
+        "not_enough_life": "你的生命不足，无法窥探他人",
+        "perform": "用 §b/ww consulter§f 窥探 §b&number&§f 格以内的一名玩家，你有 §b&timer&§f",
+        "distance": "你必须在该玩家 10 格以内",
+        "configurations": {
+          "distance": "女祭司距离 §b&number&§f"
+        },
+        "aura": "§a天使§f始终保持光明光环",
+        "spied_death": "你窥探过的一名玩家死亡。你恢复 1 颗心"
+      },
+      "oracle": {
+        "display": "神谕者",
+        "description": "从第 §b&number&§f 天起，你可以得知所选玩家当前的光环。",
+        "command": "oracle",
+        "perform": "用 §b/ww oracle§f 查看一名玩家当前的光环，你有 §b&timer&§f",
+        "message": "§b&player&§f 的光环为 &aura&",
+        "light": "§a光明",
+        "neutral": "§7中立",
+        "dark": "§4黑暗",
+        "configurations": {
+          "oracle_every_other_day": "神谕者隔天行动"
+        }
+      },
+      "protector": {
+        "display": "保护者",
+        "description": "每章节一次，你可以用 §b/ww protect§f [Player] 保护一名玩家直到章节结束。其获得抗性 I，摔落伤害减少 50%。其不会得知自己受到保护。",
+        "protection_message": "用 §b/ww protect§f 保护一名玩家一天，你有 §b&timer&§f",
+        "protection_perform": "你刚刚保护了 §b&player&§f",
+        "get_protection": "保护者今天保护着你，你拥有抗性和 NoFall",
+        "no_longer_protected": "你不再受到保护",
+        "command": "protect",
+        "aura": "受§b保护者§f保护时，光环为§a光明§f",
+        "configurations": {
+          "fall_reduction": "摔落伤害减免（§b&number&§f%）",
+          "protector_every_other_day": "保护者隔天行动"
+        }
+      },
+      "guard": {
+        "display": "守卫",
+        "description": "你可以用 §b/ww garder§f [Player] 保护每名玩家一次，持续 10 分钟。你不能保护自己。如果受保护者被狼人杀死，则会复活。此时你失去能力，并获得 20 分钟抗性 0.5。如果你救下一名玩家，你的光环变为黑暗。",
+        "command": "garder",
+        "perform": "你刚刚保护了 §b&player&§f",
+        "protected": "守卫刚刚保护了你。如果被§c狼人§f杀死，你会复活",
+        "protect": "守卫保护着你，因此你复活了",
+        "resurrection": "你保护的人复活了。你不再拥有能力，但获得 20 分钟抗性 0.5，光环变为黑暗",
+        "message": "用 §b/ww garder§f 保护一名玩家，你有 §b&timer&§f",
+        "aura": "受§b守卫§f保护时，光环为§a光明§f"
+      },
+      "bear_trainer": {
+        "display": "驯熊师",
+        "description": "黎明时，§b&number&§f 格以内每有一名狼人，你就咆哮一次。咆哮会显示在公共聊天中。",
+        "growling_message": "&growling&",
+        "no_growl": "你周围没有狼人",
+        "growling": "Grrrr ",
+        "configurations": {
+          "distance": "驯熊师距离 §b&number&§f",
+          "bear_trainer_every_other_day": "咆哮隔天进行"
+        },
+        "aura": "§b驯熊师§f的光环随“吼”的次数变化（§b0§f / §71§f / §c2+§f）"
+      },
+      "avenger_werewolf": {
+        "display": "复仇狼人",
+        "power": "每有一名狼人死亡获得 1 颗永久的心，从 12 颗心起改为 0.5 颗。",
+        "description": "你开始时有 7 颗心，每有一名狼人死亡获得一颗永久的心",
+        "remove": "§b&player&§f 是狼人，你获得永久生命",
+        "aura": "§c复仇狼人§f超过 10 ♥ 时，光环变为黑暗"
+      },
+      "white_werewolf": {
+        "display": "白狼人",
+        "heart": "五颗额外的永久的心",
+        "description": "你已潜入狼人之中。",
+        "configurations": {
+          "health_bonus": "额外生命（§b&number&§f）"
+        }
+      },
+      "cupid": {
+        "display": "丘比特",
+        "lover": "§b恋人§f：&lovers&\n",
+        "none": "§c无§f，让两个人相爱：§b/ww lovers§f",
+        "items": "一本冲击 I 附魔书、64 支箭、3 根线",
+        "description": "你必须与你的情侣一同获胜。如果他们死亡，你与村民阵营一同获胜。",
+        "lover_designation_message": "你必须用 §b/ww lovers§f 指定两名恋人，你有 §b&timer&§f",
+        "designation_perform": "选定的恋人是 §b&player1&§f 和 §b&player2&§f",
+        "command": "lovers",
+        "wait": "§b&timer&§f 后公布恋人",
+        "random_cupid_message": "已启用“随机丘比特”设置",
+        "configurations": {
+          "random_cupid": "随机丘比特",
+          "amnesiac_lovers": "失忆恋人"
+        }
+      },
+      "siamese_twin": {
+        "display": "连体双胞胎",
+        "power": "两颗额外的心",
+        "description": "你出生时便与兄弟分离，但彼此有着深厚的联系。你们第五颗以上的心相连。",
+        "siamese_twin_list": "你的连体双胞胎名单：§b&list&§f",
+        "siamese_twin": "连体双胞胎：§b&list&§f",
+        "configurations": {
+          "health_bonus": "额外生命（§b&number&§f）"
+        }
+      },
+      "alpha_werewolf": {
+        "display": "阿尔法狼人",
+        "description": "其他狼人能在狼人聊天中看到你的名字。",
+        "effect": "每晚开始时获得 2 ♥ 伤害吸收，持续 5 分钟。",
+        "prefix": "[§c&alpha&§r] &message&",
+        "configurations": {
+          "absorption_amplifier": "伤害吸收等级（§b&number&§f）"
+        },
+        "timers": {
+          "absorption_duration": "伤害吸收持续时间（§b&timer&§f）"
+        }
+      },
+      "mischievous_werewolf": {
+        "display": "阴险狼人",
+        "effect": "夜间脱下盔甲后隐身并获得力量",
+        "description": "隐身时，你会留下§b小女孩§f能看到的红色粒子。相应地，你可以通过蓝色粒子看到她。"
+      },
+      "elder": {
+        "display": "长老",
+        "effect": "未复活过时拥有抗性 0.5",
+        "available": "你§a仍有§f第二条命。",
+        "not_available": "你§c已没有§f第二条命。",
+        "description": "如果狼人杀死你，你会复活，但失去§b抗性§f。如果村民杀死你，该村民失去能力。",
+        "info_villager": "你杀死了长老。你失去能力"
+      },
+      "flute_player": {
+        "display": "吹笛人",
+        "full": "这名玩家的物品栏已满，无法接收笛子",
+        "wait": "你必须等待§b一天§f才能给出另一支笛子",
+        "affected": "§b受影响的玩家§f：&list&\n",
+        "craft_description": "制作笛子：用 8 个金锭围住一根木棍",
+        "description": "制作笛子后，你会逐渐迷惑 §b&number&§f 格以内的玩家（每 &timer& 秒 1%）。",
+        "power": "你可以制作§b更多§f笛子，并每天一次§b右键点击§f给其他玩家。持有笛子的玩家会§b不知不觉§f迷惑周围的人（慢 3 倍），且无法丢弃。其会在下一章节开始时得知。击中一名玩家会使其迷惑度增加§b 10%§f（每名玩家一次）。",
+        "enchanted": "你迷惑了 §b&player&§f",
+        "transmit": "你给了 §b&player&§f 一支笛子，你还剩 §b&number&§f 支",
+        "find": "你发现了身上的一支笛子，它已失效",
+        "find_flute": "§b&player&§f 发现了你的§b笛子§f，它已失效",
+        "hit_progress": "你的攻击加快了对 §b&player&§f 的迷惑（+10%）。",
+        "fluted_notify": "你在不知情时收到了一支§b笛子§f。只要带着它，你就会§b无意中§f迷惑周围的玩家。你无法丢弃它。",
+        "effect": "按被迷惑人数获得的加成：§b3§f → 永久 +2❤；§b6§f → 力量 0.5；§b9§f → 力量 I 和速度 0.5；§b12§f → 永久 +1❤ 和速度；§b所有人§f（至少 6 人）→ 抗性 I。",
+        "day": "你又可以给出一支笛子了（你有 §b&number&§f 支）",
+        "craft": "你又制作了一支笛子（你有 §b&number&§f 支），右键点击一名玩家即可给出。只要其没有在物品栏中发现笛子，就会迷惑附近的玩家",
+        "perform": "你制作了§b笛子§f，现在会迷惑 §b&number&§f 格以内的玩家",
+        "item": "魔笛",
+        "timers": {
+          "progress": "每 §b&timer&§f 迷惑 1%"
+        },
+        "configurations": {
+          "distance": "吹笛人距离 §b&number&§f",
+          "flute_player_every_other_day": "吹笛人隔天行动"
+        }
+      },
+      "librarian": {
+        "display": "图书管理员",
+        "items": "4 个书架",
+        "description": "每局 §b&number&§f 次，你可以用 §b/ww book§f 请一名玩家为你写一本书。你死亡时，收到的所有书都会公开",
+        "perform": "你刚刚寄给了 §b&player&§f 一本书",
+        "message": "§b图书管理员§r希望你为她写一本书。点击这里",
+        "contribute": "你刚刚写了一本书",
+        "contribution": "§b&player&§f 寄给你一本书，内容为 §b&message&§f",
+        "prohibit": "你不能写书",
+        "waiting": "你已经在等待这名玩家的书",
+        "request_command": "write",
+        "death": "一名§b图书管理员§r刚刚死亡，她收到的书公开如下：",
+        "book": "第 §b&page&§f 本书：&message&",
+        "command": "book"
+      },
+      "comedian": {
+        "display": "喜剧演员",
+        "masks": "已使用的面具：§b&mask&§f",
+        "none": "无",
+        "description": "你有三个面具：力量、抗性和速度。每天早晨可以戴上一个，持续一天。每个面具只能使用一次。",
+        "wear_mask_message": "你可以用 §b/ww mask§f 1、2 或 3（抗性、速度、力量）戴上面具一天。你有 §b&timer&§f",
+        "wear_mask_perform": "你刚刚戴上了面具：§b&mask&§f",
+        "used_mask": "你已经用过这个面具",
+        "mask_unknown": "未知面具",
+        "1": "抗性",
+        "2": "速度",
+        "3": "力量",
+        "command": "mask"
+      },
+      "trapper": {
+        "display": "陷阱师",
+        "description": "每天早晨，你可以追踪一名不同玩家的位置。",
+        "tracking_message": "你可以用 §b/ww track§f 追踪一名新玩家",
+        "tracking_perform": "你开始追踪 §b&player&§f",
+        "get_track": "今天有一名陷阱师在追踪你",
+        "command": "track"
+      },
+      "astronomer": {
+        "display": "天文学家",
+        "description": "每晚一次，你可以在自己与一名随机的非村民阵营玩家（20 格以外）之间画出一条无限延伸的轨迹。\n轨迹持续 2 分钟，玩家移动时不会更新。 ",
+        "command_description": "§b/ww telescope",
+        "tracking_perform": "你开始追踪一名§c非村民阵营§f的玩家，持续 2 分钟",
+        "command": "telescope",
+        "aura": "天文学家夜间为§a光明§r光环，白天为§4黑暗§r光环"
+      },
+      "succubus": {
+        "display": "魅魔",
+        "charm": "被魅惑者：§b&list&§f\n",
+        "charm_command": "魅惑：§b/ww charm§f",
+        "none": "§c无§f",
+        "description": "你可以魅惑一名玩家，其必须与你一同获胜。如果你死亡，被魅惑者会替你死亡。所需时间为 §b&timer&§f",
+        "charming_message": "你现在可以用 §b/ww charm§f 选择一名玩家进行魅惑",
+        "charming_beginning": "你开始魅惑 §b&player&§f",
+        "charming_perform": "§b&player&§f 已被完全魅惑：如果你死亡，其会替你死亡",
+        "get_charmed": "你被魅魔 §b&player&§f 魅惑，现在必须与她一同获胜。如果她死亡，你会替她死亡。",
+        "free_of_succubus": "你摆脱了魅魔，但代价是什么……",
+        "not_enough_near": "你离想要魅惑的玩家不够近",
+        "progress_charm": "魅惑进度 §b&progress&§f%",
+        "command": "charm",
+        "change": "你的被魅惑者现在是 §b&player&§f",
+        "timers": {
+          "succubus_duration": "魅魔魅惑时长（§b&timer&§f）"
+        },
+        "configurations": {
+          "distance": "魅魔距离 §b&number&§f"
+        }
+      },
+      "shaman": {
+        "display": "萨满",
+        "description": "当一名玩家死亡时，你有 30 秒可以牺牲§c 1§f 颗永久的心，得到 4 个名字，其中包括§c凶手的名字§f。\n你始终能看到最终死亡玩家的真实角色",
+        "cannot_use": "你已不能再这样做",
+        "not_enough_life": "你的生命不足，无法这样做",
+        "choice_message": "一名玩家死亡。§b点击这里§r，用§c 1§f 颗永久的心换取凶手的信息。你有 §b30§r 秒。",
+        "victim_name": "凶手是 §b&player&§f",
+        "victim_role": "凶手的角色是 §b&role&§f",
+        "command": "command_shaman",
+        "aura": "§b萨满§f使用能力时，其光环变为黑暗",
+        "hidden_death": "一名玩家死亡，但其死亡被隐藏。你无法获得任何信息。",
+        "victim_names": "凶手隐藏在以下玩家中：§b&names&§f"
+      },
+      "charmer": {
+        "display": "迷人者",
+        "description": "你可以使一名玩家以为爱上了你，但你必须在没有该玩家的情况下获胜。如果被迷惑者在倒计时结束前死亡，你失去 3 颗心",
+        "choose": "用 §b/ww charm§f 迷惑一名玩家，你有 §b&timer&§f",
+        "effects": "真正的情侣死亡时，获得速度和 10 颗心的伤害吸收",
+        "command": "charm",
+        "timer": "你可以在 &timer& 后杀死被迷惑者 &player& 而不受惩罚",
+        "affected": "你的被迷惑者是 &player&，你可以杀死他而不受惩罚",
+        "reveal": "你与 &player& 的爱情并不真实",
+        "before_count_down": "被迷惑者在倒计时结束前死亡，你失去 3 颗心",
+        "lover_death": "情侣已死亡，你获得§b速度§f和 10 颗心的伤害吸收",
+        "perform": "你迷惑了 &player&",
+        "announcement": "被迷惑者 &player& 现在以为爱上了你",
+        "timers": {
+          "charmer_countdown": "迷人者倒计时（§b&timer&§f）"
+        }
+      },
+      "fearful_werewolf": {
+        "display": "胆小狼人",
+        "description": "你的效果取决于 §b&number&§f 格以内的狼人数量（包括你自己）。你只能投空白票，死亡时不会发布消息：女巫无法复活你，感染狼父也无法感染你。你不能嚎叫。",
+        "effects": "超过 4 名狼人：虚弱；2 名或以下：白天抗性，夜间力量；独自一人：速度 0.5",
+        "configurations": {
+          "distance": "胆小狼人距离 §b&number&§f"
+        }
+      },
+      "hermit": {
+        "display": "隐士",
+        "description": "你的能力取决于 §b&number&§f 格以内的玩家数量（包括你自己）。你只能投空白票，死亡时不会发布消息：女巫无法复活你，感染狼父也无法感染你。",
+        "effects": "5 名玩家或以上：虚弱；4 名或以下：白天力量 I，夜间抗性 I",
+        "configurations": {
+          "distance": "隐士距离 §b&number&§f"
+        }
+      },
+      "big_bad_werewolf": {
+        "display": "大灰狼",
+        "effects": "在一名狼人死亡之前，白天拥有力量",
+        "werewolf_death": "一名狼人刚刚死亡，你失去白天的力量",
+        "aura": "§c大灰狼§f始终保持黑暗光环"
+      },
+      "will_o_the_wisp": {
+        "display": "鬼火",
+        "description": "隐身时，你能看到小女孩的蓝色粒子和阴险狼人的红色粒子。每晚一次，隐身时右键点击一名玩家会揭示其角色",
+        "effects": "脱下全部盔甲后隐身，昼夜均可，最长 §b&timer&§f（如果你是最后一个阻止对局结束的人则减半）。此时足迹会指引你走向视线方向上最近的玩家",
+        "command_incendiary": "madness",
+        "feather": "能力：每 §b&timer&§f 可以右键点击羽毛，传送 &number& 格\n",
+        "incendiary_madness": "你可以每 §b&timer&§f 用 §b/ww madness§f 触发纵火狂热。它给予速度 I，并点燃被你击中的玩家 §b&timer2&§f",
+        "perform_madness": "你触发了纵火狂热。它给予你 §b&timer&§f 速度 I，并点燃被你击中的玩家 ",
+        "colldown_end": "你又可以用 §b/ww madness§f 触发纵火狂热",
+        "colldown_end_tp": "你又可以用羽毛传送了",
+        "role_reveal": "§b&player&§f 的角色是 §b&role&§f",
+        "wait_cooldown_tp": "你必须等待冷却结束",
+        "configurations": {
+          "distance": "鬼火距离 §b&number&§f",
+          "cooldown_tp": "传送冷却时间（§b&timer&§f）",
+          "duration_madness": "纵火狂热（§b&timer&§f）",
+          "cooldown_madness": "纵火狂热冷却时间（§b&timer&§f）",
+          "duration_invisibility": "隐身持续时间（§b&timer&§f）"
+        }
+      },
+      "howling_werewolf": {
+        "display": "嚎叫狼人",
+        "description": "你可以用 §b/ww howl§f 嚎叫§b 3 次§f。每当有狼人嚎叫，你获得 7 秒§b生命恢复 II§f 以及该狼人的名字",
+        "pseudo": "嚎叫者是 §b&player&§f"
+      },
+      "twin": {
+        "display": "双胞胎",
+        "description": "从第 3 章节起，在每章节中段，如果你距离双胞胎超过 §b&number2&§f 格，你会得知其 §b&number&§f 格以内一名玩家的角色，或其中某人不属于的阵营。该信息每章节在两名双胞胎之间轮换。",
+        "effects": "当你的双胞胎死亡时，你获得五分钟的力量 0.5 和速度 0.5。如果你们其中一人在距离对方超过 §b&number&§f 格处吃下金苹果，伤害吸收由两人共享。",
+        "timer": "你将在 &timer& 后得知双胞胎的名字。",
+        "twin_list": "你的双胞胎是：&list&",
+        "too_near": "你离双胞胎太近，无法获得信息",
+        "role_near": "你的双胞胎 &number& 格以内有一名玩家，角色是 §b&role&§f",
+        "death": "你的双胞胎 &player& 死亡。你在愤怒中获得 5 分钟力量 0.5 和速度 0.5",
+        "absorption_shared": "你的双胞胎 &player& 吃下了金苹果。你共享其§b伤害吸收§f效果。",
+        "configurations": {
+          "distance": "双胞胎距离 §b&number&§f",
+          "twin_every_other_day": "双胞胎隔天行动"
+        },
+        "timers": {
+          "twin_duration": "双胞胎公布（§b&timer&§f）"
+        },
+        "not_camp_near": "你的双胞胎 &number& 格以内有一名玩家不属于该阵营：§b&camp&§f"
+      },
+      "analyst": {
+        "display": "分析师",
+        "description": "你可以用 \n§b/ww observe§f 观察一名玩家（剩余 §b&number&§f 次），得知其是否拥有以下任一效果：\n力量、抗性、虚弱、速度、隐身、伤害吸收。\n之后你可以分析该玩家（每局 1 次），得知其确切效果。\n被分析的玩家会收到通知，且§c若不属于村民阵营§f，§c会得知分析师的名字§f。",
+        "has_effects": "玩家 §b&player&§f §a至少拥有以下一种效果§f：力量、抗性、虚弱、速度、隐身、伤害吸收",
+        "no_effects": "玩家 §b&player&§f §c没有以下任何效果§f：力量、抗性、虚弱、速度、隐身、伤害吸收",
+        "effects": "玩家 §b&player&§f 拥有以下效果：&list&",
+        "call_back": "一名§b分析师§f刚刚观察了你的效果",
+        "call_back_no_villager": "分析师 &player& 刚刚观察了你的效果",
+        "command_see": "observe",
+        "command_analyse": "analyse",
+        "cooldown": "冷却时间为 §b&timer&§f",
+        "not_affected": "你只能对已用 §b/ww observe§f 观察过的玩家使用该命令",
+        "timers": {
+          "analyse_duration": "分析师能力解锁（§b&timer&§f）"
+        },
+        "aura": "§b分析师§f使用分析能力时，其光环变为黑暗"
+      },
+      "servitor": {
+        "display": "仆从",
+        "message": "你今天的主人是 §b&player&§f\n",
+        "description": "从第 3 章节起，每章节你有一名随机主人。如果主人杀死你，你会复活。主人对你一无所知",
+        "effects": "主人在 &number& 格以内时，获得力量 0.5",
+        "effects_death": "主人在 &number& 格以内时，获得虚弱 I",
+        "resurrection": "主人 &player& 杀死了你。其永远是你的主人，并在 &number& 格以内使你获得虚弱 I",
+        "configurations": {
+          "distance": "仆从距离 §b&number&§f",
+          "servitor_every_other_day": "仆从隔天行动"
+        }
+      },
+      "scammer": {
+        "display": "骗子",
+        "message_villager": "§b骗子§f欺骗了你，你成为§b普通村民§f",
+        "message_werewolf": "§b骗子§f欺骗了你，你成为没有能力的§b狼人§f",
+        "description": "你逐渐偷取 §b&number&§f 格以内玩家的角色，每 §b&timer&§f 1%。第一个被欺骗者若是狼人，则成为没有能力的狼人，否则成为普通村民",
+        "message": "你偷取了 &player& 的角色",
+        "timers": {
+          "scammer_delay": "骗子的速率 &timer&"
+        },
+        "configurations": {
+          "distance": "骗子距离 §b&number&§f"
+        }
+      },
+      "fruit_merchant": {
+        "display": "水果商",
+        "perform": "你使用了能力，范围内的玩家是 &players&。\n你将在 §b&timer&§f 后收到信息",
+        "announce_info": "你收到了能力带来的信息",
+        "info": "你使用命令时，玩家 &player& 有 &number& 个金苹果。现在有 &number2& 个",
+        "command": "count",
+        "recover": "你又可以用 §b/ww count§f 使用能力",
+        "description": "使用 §b/ww count§f 可以清点 §b&number&§f 格以内玩家的金苹果。",
+        "power": "吃金苹果有 1/4 的概率恢复 3 ♥，食物多提供 1 点饥饿值。",
+        "configurations": {
+          "distance": "水果商距离 §b&number&§f"
+        },
+        "timers": {
+          "fruit_merchant_cooldown": "水果商冷却时间（§b&timer&§f）"
+        }
+      },
+      "druid": {
+        "display": "德鲁伊",
+        "perform": "你刚刚使用了能力，有 &number& 个黑暗光环位于 &blocks& 格以内",
+        "description": "从第 3 章节起，蹲下吃金苹果可以得知 &number& 格以内有多少黑暗光环",
+        "day": "你又可以使用能力了",
+        "configurations": {
+          "distance": "德鲁伊距离 §b&number&§f",
+          "druid_every_other_day": "德鲁伊隔天行动"
+        }
+      },
+      "wise_elder": {
+        "display": "老智者",
+        "description": "从第 &day& 天起，你对每种光环都有一个计数器\n在一名玩家 &number& 格以内每停留一秒，其光环的计数器就会增加。",
+        "end_of_cycle": "你得到计数器的内容 => \n§f中立§f光环：&neutral&§r。\n §0黑暗§f光环：&dark&§r。\n §e光明§f光环：&light&",
+        "configurations": {
+          "distance": "老智者距离 §b&number&§f",
+          "begin_day": "能力开始的天数：§b&number&§f",
+          "wise_elder_every_other_day": "老智者隔天行动"
+        }
+      },
+      "tenebrous_werewolf": {
+        "display": "阴暗狼",
+        "description": "每局一次，夜间你可以使 &number& 格以内所有非狼人失明 &time& 秒，或直到有玩家近战击中他们",
+        "description_command": "/ww darkness",
+        "command": "darkness",
+        "darkness": "阴暗狼使你陷入黑暗！",
+        "darkness_wolves": "阴暗狼使部分村庄陷入黑暗",
+        "not_night": "你不能在白天这样做",
+        "power_available": "你§a仍可§f使用能力",
+        "power_not_available": "你§c已经§f使用过能力",
+        "timers": {
+          "darkness_duration": "黑暗持续时间：§b&timer&§f 秒"
+        },
+        "configurations": {
+          "darkness_distance": "黑暗距离：§b&number&§f 格"
+        },
+        "aura": "阴暗狼使用能力时，其光环变为黑暗"
+      },
+      "gravedigger": {
+        "display": "掘墓人",
+        "description": "在玩家死亡处停留§b 10§f 秒，得知其最后遇到的§b 6§f 名玩家。尸体每§b 7§f 分钟改变状态：§b0§f = 2/3 的玩家和真实角色，§b1§f = 2/3，§b2§f = 1/3，§b3§f = 无。",
+        "description_command": "每章节一次，§b/ww dig§f：追踪下一名被公布死亡的玩家。尸体越腐烂，追踪越精确，并且你在现场多得知 1/3 的玩家。",
+        "command": "dig",
+        "tracking_pending": "你将追踪下一名被公布死亡的玩家。",
+        "already_tracking": "已有一次追踪在等待中。",
+        "tracking_started": "你在追踪 §b&player&§f 的尸体。跟随火焰：尸体越腐烂，火焰越精确。",
+        "state": "§b&player&§f 的尸体（状态 §b&number&§f）。",
+        "crossed": "最后遇到的玩家：§b&players&§f",
+        "no_information": "尸体腐烂过度，你一无所获。",
+        "true_role": "其真实角色是 §b&role&§f。",
+        "clue_player": "§b&player&§f 在此死亡，当时附近有 §b&number&§f 名其他玩家",
+        "clue_role": "§b&victim&§f 的角色是 §b&role&§f。其死亡时附近有：§b&players&§f",
+        "clue_nearby": "§b&players&§f 当时在附近，死者为 §b&victim&§f",
+        "configurations": {
+          "distance": "调查会揭示死者 §b&number&§f 格以内的玩家"
+        }
+      },
+      "occultist": {
+        "display": "神秘学家",
+        "description": "你只能看到光环为§8黑暗§f，或被§8黑暗§f光环玩家杀死的死者的角色（与荣誉无关）。每次击杀时，黑色粒子从凶手身上散出，传给其遇到的玩家，再传给这些人遇到的玩家，依此类推。你能在死亡后§b 1§f 至§b 5§f 分钟内看到它们。",
+        "last_wishes": "以下是最近 4 名死者的遗愿",
+        "self_death": "神秘学家死亡，其遗愿为：&wish&",
+        "command": "神秘学家在场，你可以用 §b/ww will§f 写下遗愿。"
+      },
+      "hunter": {
+        "display": "猎人",
+        "description": "每杀死一只狼，你对狼人的伤害永久提高",
+        "effect": "对狼人的力量为 &number&",
+        "description_shoot": "死亡时，你可以向凶手以外的任意玩家开枪",
+        "items": "64 支箭和一本力量（弓）IV 附魔书",
+        "command": "shot",
+        "perform": "你可以用 §b/ww shot§f 向凶手以外的一名玩家开枪，使其失去 6 颗心（至少剩 1 颗）。你有 30 秒",
+        "invalid_target": "你不能向该目标开枪",
+        "success": "猎人向 &target& 开枪。目标失去 6 颗心。",
+        "werewolf_slain": "你杀死了一只狼；你现在对狼人造成更多伤害。",
+        "configurations": {
+          "can_shoot": "猎人死后可以开枪",
+          "base_bonus": "对狼的基础加成（§b&number&§f%）",
+          "bonus_increment": "每杀一只狼的提升（§b&number&§f%）"
+        },
+        "timers": {
+          "shoot_window": "开枪时间（§b&timer&§f）"
+        }
+      },
+      "thug": {
+        "display": "恶棍",
+        "description": "你可以隐藏每名玩家的§b名牌§f一次，持续 10 分钟。如果你在尸体 §b&number&§f 格以内，可获得死者一半的金苹果",
+        "power": "杀死§b玩家§f时，你的角色有 §b&number&%§f 的概率显示",
+        "command_message": "你可以用 §b/ww mask§f 隐藏一名玩家的§b名牌",
+        "effect": "首次击杀后，根据受害者杀过的玩家数获得§b抗性§f（4 名或以上：1.25；3 名：I；2 名：0.75；1 名或以下：0.5）。每个杀过人的受害者给你一颗永久的心",
+        "death_message": "§b恶棍§f杀死了 &player&，其角色是 &role&",
+        "new_heart": "你杀死了杀过人的 &player&，获得一颗永久的心",
+        "resistance": "凭借首次击杀，你获得抗性 §b&number&§f",
+        "get_apple": "你从尸体上获得 §b&number&§f 个金苹果，死者为 §b&player&§f。你下次击杀时暴露角色的概率增加§b 10%§f，达到 &number1&%",
+        "perform": "你隐藏了 §b&player&§f 的名牌",
+        "alert": "§b恶棍§f隐藏了你的名牌 10 分钟",
+        "command": "mask",
+        "configurations": {
+          "distance": "恶棍距离 §b&number&§f"
+        }
+      },
+      "barbarian": {
+        "display": "野蛮人",
+        "description": "每局一次，你可以隐藏 &number& 格以内一名死者的角色",
+        "power": "你第一次击中每名玩家时造成双倍伤害",
+        "click_message": "你可以隐藏 &player& 的角色，你有§b 14§f 秒",
+        "command": "barbarian_hide",
+        "item": "锋利 III 附魔书",
+        "perform": "你隐藏了 &player& 的角色",
+        "configurations": {
+          "distance": "野蛮人距离 §b&number&§f"
+        }
+      },
+      "necromancer": {
+        "description": "你标记 §b&number&§f 格以内的所有玩家 5 分钟（后缀 §6☠️§f）。每局一次，被标记的玩家死亡时会以亡灵身份复活，你偷取其生命",
+        "power_enable": "下一颗心的进度：§b&number&§f / §b&number1&§f",
+        "display": "死灵法师",
+        "perform": "你用能力复活了 §b&player&§f",
+        "new_victim": "你的受害者现在是 &player&",
+        "necromancer_steal": "死灵法师偷走了你的一颗心",
+        "steal": "你偷走了一颗心，来自 §b&player&§f",
+        "resurrection": "你被§b死灵法师§f复活",
+        "progress": "§f偷取生命：（§b&number&§f / §b&number1&§f）",
+        "pve": "你的亡灵死于 §aPVE§f，你恢复了能力",
+        "mark": "§6☠️§f",
+        "configurations": {
+          "distance": "死灵法师距离 §b&number&§f 格"
+        }
+      },
+      "devoted_servant": {
+        "display": "忠诚女仆",
+        "click": "§b点击这里§f，偷取刚刚死亡的村民的角色",
+        "command": "steal_devoted_servant",
+        "steal": "你偷取了 &player& 的角色",
+        "perform": "你请求偷取 &player& 的角色",
+        "resurrection": "你未能偷取 &player& 的角色，因为其复活了",
+        "description": "当一名村民被其他玩家杀死时，你可以偷取其能力（每局一次）。死者会被公布为忠诚女仆。"
+      },
+      "story_teller": {
+        "display": "说书人",
+        "items": "§b两个§f书架",
+        "players": "白天有所行动的玩家：&players&",
+        "day": "能力从第 §b&number&§f 天起生效",
+        "description": "从第 §b&number&§f 天起，你每天早晨会收到前一天做出可讲述行动的玩家名单。",
+        "configurations": {
+          "story_teller_every_other_day": "说书人隔天行动"
+        }
+      },
+      "spy": {
+        "display": "间谍",
+        "command": "spy",
+        "description": "从第 §b&number&§f 天起，你可以用 §b/ww spy§f 监视一名或两名玩家，持续 §b&timer&§f。之后你会得知其中是否有人做出了可讲述行动。",
+        "use_power": "你可以用 §b/ww spy§f 监视一名或两名玩家",
+        "perform": "你开始监视 §b&player&§f",
+        "day": "能力从第 §b&number&§f 天起生效",
+        "not_consecutive": "你不能连续两次监视同一名玩家。",
+        "result_action": "以下玩家中至少有一次可讲述行动：§b&players&§f",
+        "result_no_action": "以下玩家没有任何可讲述行动：§b&players&§f",
+        "timers": {
+          "spy_duration": "监视时长（§b&timer&§f）"
+        }
+      },
+      "benefactor": {
+        "display": "恩人",
+        "description": "每局 3 次（每 &timer&），你可以用 §b/ww conferer§f 给另一名玩家 1 颗永久 ♥。其在§b 3 分钟§f后收到。",
+        "effect": "能力用尽后，你获得缓慢的生命恢复（每分钟 1 ♥）",
+        "items": "2 本保护 II 附魔书",
+        "command": "conferer",
+        "command_description": "/ww conferer",
+        "cooldown": "你必须等待才能再次使用能力",
+        "too_many_players": "你已经对§b 3§f 名玩家使用过能力",
+        "already_use_on_player": "你已经对这名玩家使用过能力",
+        "perform": "你给了 §b1 ♥️§f，接收者为 §b&player&§f！",
+        "target_message": "恩人给了你 §b1 ♥️§f！",
+        "configurations": {
+          "min_clients": "最少受益人数（§b&number&§f）",
+          "regen_health": "恢复的生命（§b&number&§f）"
+        },
+        "timers": {
+          "cooldown": "冷却时间（§b&timer&§f）",
+          "regen_interval": "恢复间隔（§b&timer&§f）"
+        }
+      },
+      "rabbit": {
+        "display": "兔子",
+        "description": "你周围（&number1& 格以内）的村民阵营玩家受到的伤害减少 &number2&%，已拥有抗性者除外。",
+        "effects": "夜间虚弱 I。速度取决于生命：3 ♥️ 或以上为 10% | 低于 3 ♥️ 为 20%",
+        "configurations": {
+          "low_health": "低生命阈值（§b&number&§f）",
+          "ally_range": "盟友距离（§b&number&§f 格）",
+          "ally_reduction": "盟友伤害减免（§b&number&§f%）",
+          "low_speed": "低生命时的速度（§b&number&§f%）",
+          "normal_speed": "正常速度（§b&number&§f%）"
+        }
+      },
+      "interpreter": {
+        "display": "扮演者",
+        "description": "你有一份 4 个村民阵营角色的名单，它们不在本局组成中：一个重要信息角色、一个次要信息角色和另外两个",
+        "power": "每章节之前，你可以选择在整个章节中扮演其中一个角色：§b&roles&§f。同一角色须间隔 2 个章节才能再次选择，且会保持你离开时的状态",
+        "click": "点击这里成为 §b&role&§f，早晨之前都可以点击",
+        "perform": "本章节你的角色为 §b&role&§f",
+        "command": "changerole",
+        "end": "你重新成为§b扮演者",
+        "configurations": {
+          "interpreter_every_other_day": "扮演者隔天行动"
+        }
+      },
+      "illusionist": {
+        "display": "幻术师",
+        "description": "激活能力后的第一次死亡时，一名随机玩家的名字会加入狼人名单",
+        "power": "一分钟后，该玩家会得知此事，你会收到包括其在内的三个名字。",
+        "activate": "激活能力：§b/ww activate§f",
+        "already_activate": "你的能力§a已激活",
+        "reveal": "一名§b幻术师§f将你加入了狼人名单",
+        "reveal_pseudos": "你加入狼人名单的玩家是以下之一：§b&names&§f",
+        "command": "activate",
+        "perform": "你激活了能力"
+      },
+      "poacher": {
+        "display": "偷猎者",
+        "actionbar_1": "§c========§r",
+        "actionbar_2": "§6========§r",
+        "actionbar_distance": "§6&text&§r",
+        "description": "你与§a村民阵营§f一同获胜。你能感知狼人的尸体：§b&number1&§f 格以内，你会得知距离（分级）。§b&number&§f 格以内，你的屏幕变§c红§f；停留 §b&timer&§f 即可获得毛皮。从第一张毛皮起，信息角色会将你视为§c狼人§f，你的光环变为§c黑暗§f。尸体会以§6橙色§f粒子标记 §b&timer1&§f。",
+        "effects": "第一张毛皮：抗性§b 0.5§f。每多一张：抗性§b +0.1§f。",
+        "fur_numbers": "毛皮数量：§b&number&§f",
+        "recover": "你取走了毛皮，来自 §b&player&§f",
+        "timers": {
+          "progress": "取毛皮时长 §b&timer&§f",
+          "carcass_duration": "尸体持续时间（§b&timer&§f）"
+        },
+        "configurations": {
+          "distance": "偷猎者距离 §b&number&§f 格",
+          "detection_distance": "探测距离（§b&number&§f 格）"
+        }
+      },
+      "bonesetter": {
+        "display": "接骨师",
+        "description": "每局你可以用 §b/ww guerir§f 保护 3 名玩家（不包括自己）。他们不会得知。受保护者低于§b 4♥️§f 时，自动恢复§b 3♥️§f。发生治疗时你会收到消息（但不知道是谁）。你吃金苹果时恢复§b 3♥️§f（而非 2）。",
+        "command": "guerir",
+        "command_description": "/ww guerir",
+        "too_many_players": "你已经对§b 3§f 名玩家使用过能力",
+        "already_use_on_player": "你已经对这名玩家使用过能力",
+        "perform": "§b&player&§f 失去过多生命时会得到治疗！",
+        "target_message": "如果你低于§b 4 ♥§f，接骨师会为你恢复§b 3 ♥§f！",
+        "activate": "一名玩家因你而得到治疗",
+        "receive_heal": "你得到了§b接骨师§f的治疗",
+        "configurations": {
+          "health_threshold": "触发阈值（§b&number&§f）",
+          "regen_duration": "生命恢复持续时间（§b&number&§f 刻）",
+          "regen_amplifier": "生命恢复等级（§b&number&§f）",
+          "bonus_health": "每个金苹果的加成（§b&number&§f）"
+        }
+      },
+      "witness": {
+        "display": "目击者",
+        "description": "公布狼人名单时，你会得知一名罪人的名字，其属于狼人阵营。但如果罪人死亡，你失去 &number& 颗永久的心。此外，你对其造成的伤害减少 &number1&%。",
+        "culprit_name": "罪人是 §b&player&§f",
+        "culprit_unknown": "罪人将在 &time& 后公布",
+        "culprit_dead": "罪人已死亡",
+        "item": "角色设计：havwila",
+        "reveal_culprit": "玩家 §b&player&§f 属于狼人阵营",
+        "culprit_death": "罪人已死亡，你失去 2 颗永久的心",
+        "change": "罪人已更换，现在是 §b&player&§f",
+        "configurations": {
+          "health_penalty": "失去的生命（§b&number&§f）",
+          "culprit_reduction": "对罪人的伤害减免（§b&number&§f%）"
+        }
+      },
+      "croupier": {
+        "display": "荷官",
+        "description": "每天你可以选择一名玩家，其会收到一条消息，包含一名随机玩家的名字和 3 个角色，其中包括该玩家的角色。",
+        "command": "distribute",
+        "perform": "你可以用 §b/ww distribute§f 向一名玩家提供信息，你有 §b&timer&§f",
+        "not_enough_players": "剩余玩家不足，无法使用该命令",
+        "yourself": "你不能选择自己",
+        "repeated_target": "同一名玩家只能选择一次",
+        "card": "多亏§b荷官§f，你知道 §b&player&§f 的角色是以下之一：§b&role1&§f、§b&role2&§f、§b&role3&§f",
+        "confirm": "消息已发送",
+        "problem": "玩家不足，无法列出角色",
+        "configurations": {
+          "croupier_every_other_day": "荷官隔天行动"
+        }
+      },
+      "romulus_remus": {
+        "display": "罗慕路斯或雷穆斯",
+        "description_naive": "目前，你可以与兄弟和养母一同获胜。\n但如果你们三人中有人死亡，你的目标就会改变。\n你只知道养母的角色。\n如果你经过她身边，她会在§b 2§f 分钟后得知自己遇到了一个儿子。",
+        "power_naive": "距离兄弟超过 &number& 格时获得抗性",
+        "mother_role": "你养母的角色是 §b&role&§f\n",
+        "brother_name": "你的兄弟是 §b&name&§f\n",
+        "description_romulus": "你是罗慕路斯。杀死兄弟后，你将获得永久力量",
+        "description_remus": "你是雷穆斯。杀死兄弟后，你将获得永久力量。狼人会在那之后把你视为同伴",
+        "strength": "永久力量\n",
+        "mother_message": "你闻到了一个养子的气味。§b2§r 分钟前你在其附近",
+        "killed_brother_strength": "你成功杀死了兄弟。你拥有§4力量§r，直到对局结束",
+        "mother_dead": "你的养母已死亡。你的目标改变了。§b/ww role§f 了解更多。",
+        "family_change": "你的一名家人已更换。§b/ww role§f 了解更多。",
+        "family_init": "你现在知道自己的家人了。§b/ww role§f 了解更多。",
+        "configuration": {
+          "distance_brother": "兄弟之间的距离 §b&number&§f 格"
+        }
+      },
+      "inquisitor": {
+        "display": "审判官",
+        "description": "一天开始时，你可以惩罚一名玩家。如果是§c狼人§f，其失去能力和效果。如果不是，你失去能力",
+        "smite_message": "用 §b/ww punishment§f 惩罚一名玩家，你有 §b&timer&§f",
+        "command": "punishment",
+        "smite_disable": "§b审判官§f惩罚了你。你永久失去效果和能力",
+        "smite_success": "你的目标是狼人，其永久失去所有能力和效果",
+        "smite_fail": "被选中的玩家不是狼人。你永久失去能力"
+      },
+      "auramancer": {
+        "display": "光环师",
+        "description": "你的效果取决于光环。当光环受到影响时，你会变为新的光环。杀死光环为 &dark&§r 的玩家时，你的光环提升一级。",
+        "passive_light": "§b被动§r：附近光环为 &light&§r 的玩家获得 0.5 力量。\n",
+        "passive_neutral": "§b被动§r：当你附近（50 格）有玩家被杀时，你会得知死者和凶手的光环\n",
+        "passive_dark": "§b被动§r：你必须§c独自§r获胜。你对光环为 &light&§r 的玩家拥有力量。你知道一名光环为 &light&§r 的玩家的名字。如果不再有光环为 &light&§r 的玩家，你的光环不再改变，并获得永久速度。\n",
+        "aura_sense": "附近一名光环为 &auraVictim&§r 的玩家被杀，凶手的光环为 &auraKiller&",
+        "aura_kill": "你杀死了光环为 &aura_dead&§r 的玩家。你的光环现在为 &aura_new&",
+        "aura_change": "你的光环改变了，现在为 &aura&",
+        "aura_locked": "不再有光环为 &aura_light&§r 的玩家。你将保持 &aura&§r 光环直到对局结束。",
+        "light_player": "玩家 §b&player&§f 的光环为 &light&§r。",
+        "no_light": "不再有光环为 &light&§r 的玩家。",
+        "configurations": {
+          "distance": "光环师距离 §b&number&§f 格"
+        }
+      },
+      "mastermind": {
+        "display": "幕后主使",
+        "description": "你可以用 §b/ww guess§f [Player] 猜测玩家的角色。猜对获得一颗永久的心，猜错则失去一颗。",
+        "command": "§b/ww mindsilence§f [Player]：用一颗永久的心禁用你猜中的玩家的角色",
+        "repeat_target": "你已经尝试猜测过这名玩家的角色",
+        "guess_success": "你猜中了 &player& 的角色。你获得一颗永久的心",
+        "guess_fail": "你猜错了角色。你失去一颗永久的心",
+        "not_guessed": "你没有猜中 &player& 的角色。你不能这样做",
+        "command_disable": "mindsilence",
+        "disable_perform": "你禁用了 &player& 的能力",
+        "disable_target": "你的能力已被禁用。你永久失去效果和能力",
+        "configurations": {
+          "correct_bonus": "猜对的收益（§b&number&§f❤）",
+          "wrong_penalty": "猜错的损失（§b&number&§f❤）"
+        }
+      },
+      "silencer_werewolf": {
+        "display": "噤声狼人",
+        "description": "每章节一次，你可以选定一名玩家。在章节结束前于其 §b&number&§f 格以内停留 5 分钟，即可使其在整个下一章节中沉默。目标附近每有一名其他狼人都会加快速度。如果目标不是村民，会得知你的身份。其他狼人知道你的目标。",
+        "desc_command": "/ww muzzle [Name]",
+        "disable_target": "§c噤声狼人§f使你沉默：你的能力在本章节被禁用",
+        "power": "你可以用 §b/ww muzzle§f 选定一名玩家使其沉默",
+        "configurations": {
+          "silencer_werewolf_every_other_day": "噤声狼人隔天行动",
+          "distance": "噤声狼人距离（§b&number&§f 格）"
+        },
+        "command": "muzzle",
+        "perform": "你选定了 §b&player&§f。在附近停留 5 分钟即可使其沉默",
+        "wolves_notified": "§c噤声狼人§f选定了 §b&player&§f。靠近这名玩家可以加快速度",
+        "success": "你使 §b&player&§f 沉默：其能力在整个下一章节被禁用",
+        "progress": "§f沉默进度 §b&player&§f：§b&number&§f%",
+        "reveal_identity": "§c噤声狼人§f是 §b&player&§f",
+        "silence_end": "你不再沉默：能力重新生效"
+      },
+      "bloodthirsty_werewolf": {
+        "display": "嗜血狼人",
+        "description_command": "/ww track",
+        "command": "track",
+        "description": "你能看到近期受伤玩家经过处地上的红色粒子。伤口随时间愈合，痕迹越来越少。使用 §b/ww track§f [Player]，该玩家的痕迹会突出显示并持续更久。目标死亡 §b&time&§f 后，你可以追踪另一人。",
+        "power_enable": "你可以追踪一名玩家",
+        "power_disable": "你目前无法追踪玩家",
+        "power_already_used": "你已经在追踪 §b&player&§f",
+        "hunt_down_confirm": "你在追踪玩家 §c&player&",
+        "player_cant_be_traqued": "你无法追踪 §b&player&§f",
+        "player_death": "你的目标已死亡，§b&time&§f 后可以追踪另一名玩家",
+        "have_deal_damage": "你在上一章节伤害过非狼人玩家，本章节不会失去生命",
+        "havent_deal_damage": "你没有伤害任何非狼人玩家，因此失去 4 颗心",
+        "low_life_players_list": "以下是生命低于 §b&number&%§f 的玩家\n§b&names&§f",
+        "recover_power": "你又可以追踪一名玩家",
+        "timers": {
+          "cooldown": "冷却时间：§b&timer&§f"
+        },
+        "configurations": {
+          "max_life": "探测的生命上限 §b&number&%§r",
+          "speed": "速度提高 §b&number&%§f",
+          "life_detect_day": "你从第 §b&number&§f 天起探测低生命玩家",
+          "take_damage_day": "你从第 §b&number&§f 天起会受到伤害"
+        }
+      },
+      "scape_goat": {
+        "display": "替罪羊",
+        "urn_tie": "§b&players&§f 平票：你成为投票的目标。",
+        "description": "平票时你必须决定谁被选出，否则就是你。如果没有平票，你会得知一名随机存活玩家的角色，且其§4不是§f被选出者。",
+        "select": "§l§b点击§r这里投票给 §b&player&§f",
+        "command_name": "scape_command",
+        "multi_vote_equality": "出现平票，由你决定：",
+        "vote_no_equality": "投票结果明确，无需你决定。\n你得到以下信息：\n 被选出的玩家，角色§c不是§f §b&role&§f",
+        "vote_no_result": "没有玩家得到超过一票，无需你决定。",
+        "perform": "你选择了 §b&player&§f",
+        "voters": "以下玩家投票反对你：§b&players&§f",
+        "no_voters": "没有玩家投票反对你"
+      },
+      "bohemian": {
+        "display": "波希米亚女郎",
+        "description": "你开局有§b 1§f 点荣誉。你可以用 §b/ww boheme§f [Player] [1-2-3] 牺牲荣誉（每 §b&timer&§f），获得一名玩家的信息：\n§b1§f：其荣誉等级\n§b2§f：以其为目标的命令数量以及最后一条的性质\n§b3§f：其阵营（村民、狼人或其他）\n每章节开始时，你会得知自己的荣誉（当前：§b&number&§f）。",
+        "command": "boheme",
+        "honor_level": "你的荣誉等级为 §b&number&§f",
+        "cooldown": "你必须等待才能再次使用能力",
+        "not_enough_honor": "你的荣誉不足（当前：§b&number&§f）",
+        "info_honor": "§b&player&§f 的荣誉等级为 §b&number&§f",
+        "info_commands": "§b&player&§f 被 §b&number&§f 条命令选为目标。最后一条为：&nature&",
+        "info_camp": "§b&player&§f 属于阵营：&camp&",
+        "no_command": "无",
+        "timers": {
+          "cooldown": "冷却时间（§b&timer&§f）"
+        }
+      },
+      "disloyal_werewolf": {
+        "display": "背信狼人",
+        "description": "夜间你拥有力量 I（百分比取决于你的荣誉）。每局两次，你可以用 §b/ww nuire§f 使§b 30§f 格以内玩家的荣誉减少 1（你自己除外，受影响的狼人会收到通知）。每局一次，你可以用 §b/ww howl§f 嚎叫。杀死一名玩家时，你获得 1 分钟速度 I 和§b 2♥§f 伤害吸收。",
+        "nuire_command": "nuire",
+        "nuire_perform": "你降低了 §b&number&§f 名附近玩家的荣誉",
+        "nuire_warn": "§b&player&§f（背信狼人）使你的荣誉减少 1"
+      },
+      "avocat": {
+        "display": "律师",
+        "description": "每§b &number& 秒§f，你可以用 §b/ww defendre§f [Player] 使一名玩家的荣誉在§b &number2& 秒§f内不会降低。荣誉仍可提升。你不能连续两次为同一名玩家辩护。§b&number2& 秒§f后，你会得知若没有你其荣誉会降低多少。如果没有变化，你会得知其确切数值。",
+        "command": "defendre",
+        "cooldown": "你必须等待 §b&number&§f 分钟才能再次使用能力",
+        "same_target": "你不能连续两次为同一名玩家辩护",
+        "perform": "你为 §b&player&§f 辩护，持续§b &number& 秒§f。其荣誉不会降低。",
+        "defense_end_decrease": "对 §b&player&§f 的辩护结束。没有你，其荣誉会降低 §b&number&§f。",
+        "defense_end_exact": "对 §b&player&§f 的辩护结束。其荣誉没有变化，为 §b&number&§f。",
+        "configurations": {
+          "cooldown": "辩护冷却时间（§b&number& 秒§f）",
+          "defense_duration": "辩护持续时间（§b&number& 秒§f）"
+        },
+        "defense_end_client": "一名§b律师§f曾为你的荣誉辩护。辩护刚刚结束。"
+      },
+      "prophetess": {
+        "display": "女先知",
+        "description": "每章节开始时，你会收到当前光环与上一章节开始时不同的玩家名单。如果光环多次变化，你不会得知。",
+        "no_change": "自上一章节开始以来，没有光环发生变化。",
+        "list": "以下玩家的光环与上一章节开始时不同：§b&list&§f。",
+        "configurations": {
+          "prophetess_every_other_day": "女先知隔天行动"
+        }
+      },
+      "renegade": {
+        "display": "叛徒",
+        "description": "每名玩家随机获得一种颜色（§9蓝色§f或§c红色§f），分别对应村民阵营或狼人。在一名玩家 §b&number&§f 格以内停留 §b&timer&§f，即可发现其颜色。之后你可以用 §b/ww swap§f [Player] 与其交换颜色（每章节 1 次）。你有一个进度条，初始为每种颜色 50%。靠近一名玩家时，其颜色增加，另一种减少。某种颜色达到 100% 时，你加入对应阵营。第 &day& 天开始时，你必须加入占多数颜色的阵营。加入时，你会得知在已发现的该颜色玩家中有多少人属于对立阵营。你获得抗性 0.5：村民阵营为夜间，狼人阵营为白天。",
+        "command": "swap",
+        "discover": "你发现 §b&player&§f 的颜色是 &color&。",
+        "blue": "§9蓝色§f",
+        "red": "§c红色§f",
+        "swap_perform": "你交换了颜色，对象为 §b&player&§f。",
+        "not_discovered": "你尚未发现 §b&player&§f 的颜色。",
+        "already_joined": "你已经加入了一个阵营。",
+        "join": "你加入了阵营 §b&camp&§f。在你发现的该颜色玩家中，有 §b&number&§f 名属于对立阵营。",
+        "actionbar_joined": "阵营：§b&camp&§f",
+        "configurations": {
+          "distance": "发现距离（§b&number&§f 格）",
+          "balance_rate": "进度条速率（§b&number&§f%）",
+          "resistance_levels": "抗性程度（§b&number&§f%）",
+          "forced_join_episode": "强制加入的天数（§b&number&§f）",
+          "renegade_every_other_day": "叛徒隔天行动"
+        },
+        "timers": {
+          "discovery": "发现时长（§b&timer&§f）"
+        }
+      },
+      "ronin": {
+        "display": "浪人",
+        "description": "你必须独自获胜。你开局有 §b&number2&§f 点荣誉，并有自己的表格，范围为 §b&number2&§f 至 §b&number3&§f。你获得所达到最高等级的加成（当前：§b&number&§f，最高：§b&number1&§f）。你获得的荣誉翻倍，失去的不翻倍。杀死独行角色或造访 4 座圣所给予§b +2§f。不遵守队伍人数则§b -1§f。你始终能通过粒子看到玩家荣誉的正负（§f白色§f = 正，§c红色§f = 负）。你可以用 §b/ww duel§f [Player] 向一名玩家发起决斗（每章节 1 次）。强度取决于你的荣誉，类型取决于目标的正负：白色 → 流血，红色 → 沉默。流血：每次近战攻击在 5 秒后造成§c -0.5♥§f。沉默：目标的能力被禁用。",
+        "command": "duel",
+        "honor_change": "你的荣誉现在为 §b&number&§f",
+        "hemorrhage_start": "你向 §b&player&§f 发起决斗（流血）！",
+        "hemorrhage_target": "§b&player&§f 向你发起决斗（流血）！",
+        "silence_start": "你使 §b&player&§f 沉默！",
+        "silence_target": "§b&player&§f 使你沉默！你的能力被禁用。",
+        "silence_end": "你不再沉默。你恢复了能力。",
+        "actionbar": "荣誉：§b&number&§f（最高：§b&number1&§f）",
+        "configurations": {
+          "ronin_every_other_day": "浪人隔天行动",
+          "hemorrhage_damage": "流血伤害（§b&number&§f）",
+          "group_distance": "队伍距离（§b&number&§f 格）",
+          "honor_max": "最高荣誉（§b&number&§f）",
+          "honor_min": "最低荣誉（§b&number&§f）"
+        },
+        "timers": {
+          "hemorrhage_delay": "流血延迟（§b&timer&§f）"
+        },
+        "silence_immune": "§b&player&§f 无法被沉默"
+      },
+      "pyromane": {
+        "display": "纵火狂",
+        "description": "你必须独自获胜。你可以用 §b/ww recouvrir§f [Player1] [Player2] 向 2 名遇到过的玩家泼汽油（每 &timer&）。他们会立即得知。你可以用 §b/ww enflammer§f 点燃所有被泼汽油者（每章节 1 次）。他们不再沾有汽油，失去§c &number&♥§f，持续 &timer1&，并对你的抗性为 -0.75（永久，每次新烧伤 -0.25，最低 -1.5）。你可以用 §b/ww trap§f 在所处建筑设下陷阱（每章节 1 次），持续 &timer2&。一旦有玩家进入，建筑就会着火并无法使用。靠近者会沾上汽油。火灾后，投票箱（若为投票所）的名额减半。你可以在剑上附锋利 IV。",
+        "cover_command": "recouvrir",
+        "ignite_command": "enflammer",
+        "burn_command": "trap",
+        "cooldown": "你必须等待 §b&number&§f 分钟才能再次泼汽油",
+        "same_target": "你必须选择两名不同的玩家",
+        "not_met": "你必须遇到过这些玩家",
+        "cover_perform": "你泼了汽油，对象为 §b&player&§f 和 §b&player1&§f",
+        "covered_notify": "你被泼了汽油！",
+        "no_essence": "没有玩家沾有汽油",
+        "ignited_perform": "你点燃了 §b&number&§f 名玩家",
+        "ignited_target": "§b&player&§f 点燃了你！你失去§c 2♥§f，持续 10 分钟。",
+        "burn_pending": "建筑已设下陷阱，持续 §b&timer&§f：玩家进入时会着火",
+        "burn_start": "建筑着火了！",
+        "burn_end": "火灾结束了。",
+        "covered_by_fire": "你靠近了着火的建筑，沾上了汽油！",
+        "fire_covered": "§b&player&§f 靠近了着火的建筑，沾上了汽油。",
+        "not_in_building": "你必须在建筑内",
+        "burn_used": "已有建筑设下陷阱或着火",
+        "powers": {
+          "ignite": "点燃",
+          "burn": "陷阱"
+        },
+        "configurations": {
+          "pyromane_every_other_day": "纵火狂隔天行动",
+          "heart_loss": "点燃时失去的生命（§b&number&§f）",
+          "fire_proximity": "火焰距离（§b&number&§f 格）",
+          "min_burn_resistance": "最低烧伤抗性（§b&number&§f%）",
+          "burn_initial": "初始烧伤抗性（§b&number&§f%）",
+          "burn_increment": "每次烧伤的增量（§b&number&§f%）",
+          "burn_damage_factor": "烧伤伤害系数（§b&number&§f%）"
+        },
+        "timers": {
+          "cover_cooldown": "泼汽油冷却时间（§b&timer&§f）",
+          "heart_loss_duration": "失去生命的持续时间（§b&timer&§f）",
+          "fire_duration": "陷阱和火焰的持续时间（§b&timer&§f）"
+        },
+        "trap_expired": "没有人进入建筑，陷阱失效了"
+      },
+      "mesquin_werewolf": {
+        "display": "卑鄙狼人",
+        "description": "夜间你拥有§b力量 I§f（百分比取决于你的荣誉）。§b每局三次§f，你可以右键点击§b在投票箱上动手脚§f，即使不在投票期间。在该投票箱投票的村民§b不会获得荣誉§f。每局一次，你可以用 §b/ww howl§f 嚎叫。杀死一名玩家时，你获得 1 分钟§b速度 I§f 和§b 2♥§f 伤害吸收。",
+        "rig_perform": "你在这个投票箱上动了手脚。在此投票的村民不会获得荣誉。",
+        "rig_no_use": "你不能再对投票箱动手脚。",
+        "rig_already": "这个投票箱已被动过手脚。",
+        "command": "hurler"
+      },
+      "alerter_werewolf": {
+        "display": "警报狼人",
+        "description": "每章节一次，你可以用 §b/ww alerte§f 选定一名玩家。如果在其附近停留 §b&number&§f 秒，你会将其角色透露给另一名随机狼人。不能选择本阵营成员。你会得知被警报的狼人的名字，对方也会得知你的名字。",
+        "command": "alerte",
+        "distance": "警报距离（§b&number&§f 格）",
+        "perform": "你开始跟踪 §b&player&§f。在附近停留 §b&number&§f 秒即可警报一名狼人。",
+        "alert_received": "狼人 §b&player&§f 向你发出警报：目标的角色是 §b&role&§f。",
+        "alerter_notified": "你向狼人 §b&player&§f 发出了警报。",
+        "alert_no_wolf": "没有其他存活的狼人可以警报。",
+        "configurations": {
+          "alerter_werewolf_every_other_day": "警报狼人隔天行动",
+          "proximity_required": "所需接近时间（§b&number& 秒§f）"
+        }
+      }
+    },
+    "announcement": {
+      "restart": "对局将在 §b&timer&§f 后重新开始",
+      "pvp": "PVP 已启用",
+      "border": "边界开始缩小",
+      "mining": "挖矿已禁用",
+      "day": "第 §b&number&§f 天 ✸ ",
+      "death_message_with_role": "§b&player&§f 死亡，角色是 §b&role&§f",
+      "death_message_with_camp": "§b&player&§f 死亡，阵营是 §b&role&§f",
+      "death_message": "§b&player&§f 死亡",
+      "review_role": "再次查看你的角色描述：§b/ww role§f",
+      "troll": "好了，玩笑到此为止！这是你真正的角色： ",
+      "lover_troll": "情人节玩笑结束了，你的爱情只是幻觉",
+      "night": "第 §b&number&§f 夜 ☼",
+      "start": {
+        "message": "你有 §b&timer&§f 的无敌时间\n§f 更多对局信息：§b/ww h§f",
+        "top_title": "对局即将开始",
+        "bot_title": "§b祝你游戏愉快"
+      },
+      "potential_revive": "等待可能的复活",
+      "invulnerability": "无敌时间结束",
+      "join_in_game": "§b&player&§f 重启了路由器",
+      "join": "[§a&number&/&sum&§r] §b&player&§f 来到了村庄",
+      "leave": "[§c&number&/&sum&§r] §b&player&§f 离开了村庄",
+      "leave_in_game": "§b&player&§f 那里停电了",
+      "leave_in_spec": "§b&player&§f 的灵魂离开了村庄",
+      "join_in_spec": "§b&player&§f 的灵魂加入了对局",
+      "queue_rejoin": "§b&player&§f 恢复了排队位置（位置：§b&number&§f）",
+      "spectator_leave": "§b&player&§f 离开了等候队列",
+      "leave_spec": "观战者 §b&player&§f 离开了对局",
+      "join_spec": "观战者 §b&player&§f 加入了对局",
+      "join_moderator": "管理员 §b&player&§f 加入了对局",
+      "queue": "§b&player&§f 加入了等候队列（位置：§b&number&§f）",
+      "rank": "§b/ww rank§f 查看你在队列中的位置",
+      "resurrection": "你刚刚复活了"
+    },
+    "end": {
+      "infect": " 已感染",
+      "solitary": " 孤狼",
+      "reveal_death": "§e§m&player& 是 &role&",
+      "transform": " 已变身",
+      "reveal": "§e&player& 是 &role&",
+      "death": "§c死亡",
+      "lover": " 爱上了 &player&",
+      "fake_lover": " 与 &player& 是虚假情侣",
+      "cursed_lover": " 与 &player& 是诅咒恋人",
+      "victory": "胜利",
+      "message": "胜利：&winner&",
+      "random_events": "§6已启用的随机事件：§f &events&",
+      "stats_hover_title": "§6§l&player& 的统计"
+    },
+    "commands": {
+      "admin": {
+        "stop": {
+          "command": "stop",
+          "description": "停止对局",
+          "send": "§b&player&§f 停止了对局"
+        },
+        "start": {
+          "command": "start",
+          "description": "开始对局",
+          "too_much_role": "你必须移除一些角色才能开始对局。",
+          "generation_not_finished": "请等待地图生成完毕（§b&progress&%§r）"
+        },
+        "group": {
+          "command": "group",
+          "description": "提醒队伍人数",
+          "group_change": "队伍人数上限现在为 §b&number&§f",
+          "respect_limit": "请遵守上限，每队 §b&number&§f 人",
+          "top_title": "请遵守上限",
+          "bot_title": "每队 §b&number&§f 人"
+        },
+        "set_group": {
+          "command": "setgroup",
+          "description": "更改队伍人数"
+        },
+        "info": {
+          "command": "info",
+          "description": "在公共聊天中发布信息",
+          "send": "§b§l[信息]§r » §b&message&§f"
+        },
+        "set_game_name": {
+          "command": "name",
+          "description": "更改对局名称",
+          "send": "对局名称已设置"
+        },
+        "chat": {
+          "command": "chat",
+          "description": "启用/禁用聊天",
+          "on": "聊天已§b启用",
+          "off": "聊天已§b禁用",
+          "template": "&player& : &message&"
+        },
+        "stuff_start": {
+          "command": "lootStart",
+          "valid": "点击这里确认初始物品栏",
+          "perform": "初始物品栏已更新"
+        },
+        "loot_death": {
+          "command": "lootDeath",
+          "valid": "点击这里确认死亡掉落物品",
+          "perform": "死亡物品栏已更新"
+        },
+        "loot_role": {
+          "command": "stuffRole",
+          "valid": "点击这里确认初始装备，角色为 §b&role&§f",
+          "perform": "§b&role&§f 的装备已更新"
+        },
+        "role": {
+          "command": "role",
+          "description": "查看一名玩家的角色",
+          "in_game": "你参加对局时无法查看玩家的角色",
+          "affected": "影响：§b&player&§f",
+          "cursed_lover": "诅咒恋人：§b&player&§f",
+          "lover": "爱上了：§b&player&§f",
+          "fake_lover": "虚假情侣：§b&player&§f",
+          "kill_by": "凶手：§b&player&§f",
+          "power": "能力：§b&on&§f",
+          "powers": "能力：§b&list&§f",
+          "role": "§b&player&§f 的角色是 §b&role&§f",
+          "transformed": "已变身：§b&on&§f",
+          "yes": "是",
+          "no": "否",
+          "honor": "其荣誉为：§b&number&§f"
+        },
+        "final_heal": {
+          "command": "fh",
+          "description": "治疗所有玩家",
+          "send": "Final Heal!"
+        },
+        "change": {
+          "command": "change",
+          "description": "更换对局地图",
+          "in_progress": "正在更换地图……",
+          "finished": "新地图已创建"
+        },
+        "preview": {
+          "command": "preview",
+          "description": "传送到对局地图",
+          "map": "你已传送到地图中心\n §b/a preview§r 返回大厅",
+          "lobby": "你回到了大厅",
+          "create": "正在创建地图，请稍候……"
+        },
+        "tp_group": {
+          "command": "tpgroup",
+          "description": "传送过大队伍中的一部分人",
+          "broadcast": "§b&players&§f 被传送，执行者为 §b&player&§f",
+          "perform": "你被 §b&player&§f 传送"
+        },
+        "disconnected": {
+          "command": "disc",
+          "description": "查看断线玩家",
+          "send": "§b&player&§f 已断线 §b&timer&§f"
+        },
+        "revive": {
+          "command": "revive",
+          "description": "复活一名玩家",
+          "perform": "§b&player&§f 被 §b&admin&§f 复活",
+          "not_death": "该玩家没有死亡"
+        },
+        "size": {
+          "command": "size",
+          "description": "计算中心生物群系的大小",
+          "begin": "开始计算中心生物群系的面积",
+          "result": "中心生物群系的面积为 §b&number&§f 格。",
+          "change": "点击这里更换地图"
+        },
+        "host": {
+          "command": "host",
+          "description": "添加主持人",
+          "name": "主持人",
+          "add": "§b&player&§f 现在是主持人",
+          "remove": "§b&player&§f 不再是主持人",
+          "one": "至少需要一名主持人",
+          "tag": "§cHost§r » "
+        },
+        "whitelist": {
+          "command": "whitelist",
+          "description": "将玩家加入白名单",
+          "add": "该玩家已加入白名单",
+          "remove": "该玩家已移出白名单",
+          "player_not_whitelisted": "你不在白名单中"
+        },
+        "moderator": {
+          "command": "moderator",
+          "description": "添加管理员",
+          "name": "管理员",
+          "add": "§b&player&§f 现在是管理员",
+          "remove": "§b&player&§f 不再是管理员",
+          "player_living": "你不能将仍存活的玩家设为管理员",
+          "tag": "§bModo§r » ",
+          "message": "你处于管理员模式"
+        },
+        "gamemode": {
+          "command": "gamemode",
+          "description": "更改你的游戏模式",
+          "send": "§b&player&§f 将游戏模式改为 §b&number&§f"
+        },
+        "teleportation": {
+          "command": "tp",
+          "description": "传送",
+          "send": "正在将 §b&player1&§f 传送到 §b&player2&§f"
+        },
+        "help": {
+          "command": "h",
+          "help": "可用命令：\n"
+        },
+        "inventory": {
+          "command": "inv",
+          "description": "查看一名玩家的物品栏"
+        },
+        "kill": {
+          "command": "kill",
+          "description": "将一名玩家移出对局",
+          "on_line": "该玩家在线",
+          "remove_role": "请从设置中移除一个角色以作抵消",
+          "not_living": "该玩家未存活"
+        },
+        "late": {
+          "command": "late",
+          "description": "添加迟到的玩家",
+          "in_game": "这名玩家已在对局中",
+          "launch": "§b&player&§f 已加入对局",
+          "teleportation": "请等待传送结束后再添加玩家"
+        },
+        "config": {
+          "command": "config",
+          "description": "设置对局"
+        },
+        "effects": {
+          "command": "effects",
+          "description": "设置角色已有效果的百分比",
+          "set": "§b&player&§f 的效果：&effect&"
+        }
+      },
+      "player": {
+        "anonymous_chat": {
+          "command": "?",
+          "description": "发送匿名消息",
+          "send": "[§b&player&§f] &message&（点击回复）",
+          "anonyme": "匿名",
+          "failure": "消息未能发送。没有在线的组织者",
+          "empty": "? 之后必须写上消息"
+        },
+        "ww_chat": {
+          "command": "chatww",
+          "prefix": "[§cChat LG§r] &message&",
+          "modo": "[§c&name&§r] &message&",
+          "announce": "你有 §b&timer&§f 秒可以用 §b/ww chatww§f <消息> 在狼人聊天中发送 §b&number&§f 条消息。注意，某些角色可以看到",
+          "timer": "狼人聊天的发言时间结束",
+          "not_access": "你不能在狼人聊天中发言",
+          "disable": "狼人聊天已禁用",
+          "speak_number": "每个周期你只能发言 §b&number&§f 次",
+          "drunken": "注意，醉酒狼人在场"
+        },
+        "message": {
+          "send": "[发给 §b&player&§f 的消息] » §b&message&§f",
+          "received": "[来自 §b&player&§f 的消息] » §b&message&§f"
+        },
+        "compo": {
+          "command": "compo",
+          "description": "查看角色组成",
+          "composition_hide": "角色组成已隐藏",
+          "_": "§6================================"
+        },
+        "tellable_story": {
+          "command": "tellable",
+          "description": "查看组成中的可讲述行动",
+          "_": "§6================================",
+          "header": "可讲述行动：",
+          "full_list": "§7（组成已隐藏 — 显示完整列表）",
+          "generic": "通用行动：",
+          "none": "没有可讲述行动"
+        },
+        "aura": {
+          "command": "aura",
+          "description": "光环说明",
+          "specific_use_cases": [
+            "§6特殊情况§f：",
+            "杀死一名（未复活的）玩家，光环变为§4黑暗§f",
+            "复活后光环变为§7中立§f"
+          ],
+          "prefix": "光环描述：",
+          "menu_role": "光环：&aura&"
+        },
+        "doc": {
+          "command": "doc",
+          "description": "查看角色文档",
+          "link": "点击这里查看角色文档"
+        },
+        "role": {
+          "command": "role",
+          "description": "查看你的角色描述"
+        },
+        "help": {
+          "command": "h"
+        },
+        "rank": {
+          "command": "rank",
+          "description": "查看你在队列中的位置",
+          "perform": "你在队列中的位置为 §b&number&§f",
+          "not_in_queue": "你不在等候队列中",
+          "tag": "§6等候队列§r » "
+        },
+        "enchantments": {
+          "command": "enchantment",
+          "description": "查看附魔上限",
+          "title": "附魔上限：",
+          "note": "§o某些角色可以超过部分上限",
+          "iron_diamond_protection": "- 盔甲保护 §6铁§f：§b&number&§f / §3钻石§f：§b&number2&§f",
+          "iron_diamond_sharpness": "- 剑锋利 §6铁§f：§b&number&§f / §3钻石§f：§b&number2&§f",
+          "punch_power": "- 弓力量：§b&number&§f / 冲击：§b&number2&§f",
+          "knock_back_depth_rider": "- 击退：§b&number&§f / 深海探索者：§b&number2&§f",
+          "knock_back_invisible": "§c击退§f仅限§a隐身§f玩家"
+        },
+        "timers": {
+          "command": "timers",
+          "description": "查看计时器",
+          "list": "§b计时器列表："
+        },
+        "configurations": {
+          "command": "configurations",
+          "description": "查看全局设置",
+          "list": "§b设置列表§f："
+        },
+        "configurations_roles": {
+          "command": "configroles",
+          "description": "查看角色设置",
+          "list": "§b角色设置列表："
+        },
+        "random_events": {
+          "command": "events",
+          "description": "查看随机事件",
+          "list": "§b已启用§f的随机事件：",
+          "disable": "随机事件的显示已禁用",
+          "command_message": "§b&event& §f（概率 §b&number&%§f）"
+        },
+        "scenarios": {
+          "command": "scenarios",
+          "description": "查看场景",
+          "disable": "场景的显示已禁用",
+          "list": "§b已启用§f的场景列表："
+        },
+        "wish": {
+          "command": "will",
+          "description": "设置你的遗愿",
+          "change_wish": "你的遗愿是：&wish&"
+        },
+        "vote": {
+          "command": "vote",
+          "description": "投票"
+        },
+        "guess": {
+          "command": "guess",
+          "title": "猜测 §b&player&§f 的角色"
+        },
+        "color": {
+          "command": "color",
+          "description": "为玩家名字上色",
+          "player_choice": "§b标记玩家",
+          "color_choice": "§b选择颜色",
+          "pastille_choice": "§b选择徽章",
+          "pastille_mode_on": "§e徽章模式：§a已启用",
+          "pastille_mode_off": "§e徽章模式：§c已禁用",
+          "pastille_mode_lore": "§7在名字旁添加彩色徽章",
+          "pastille_remove": "§c移除徽章"
+        }
+      }
+    },
+    "menus": {
+      "return": "返回主菜单",
+      "lore": {
+        "left": "§b左键§f » +",
+        "right": "§b右键§f » -",
+        "shift": "§bShift§f-点击 » 设置"
+      },
+      "pagination": {
+        "previous": "上一页 §b&current& §r»§b &previous& ",
+        "next": "下一页 §b&current& §r»§b &next&",
+        "current": "第 §b&current&§f/§b&sum&§f 页"
+      },
+      "main": {
+        "name": "§bWW§r 选项"
+      },
+      "addon": {
+        "name": "扩展设置"
+      },
+      "advanced_tool_role": {
+        "menu": "选项 §b&role&",
+        "config": "装备 §b&role&§f"
+      },
+      "meet_up": {
+        "button": "§bMeetUp§f 模式 &on&",
+        "enable": "§a启用§f MeetUp 模式",
+        "disable": "§c禁用§f MeetUp 模式",
+        "name": "管理 §bMeetUp",
+        "warning": "§c注意§f，这会清除当前设置"
+      },
+      "advanced_tool": {
+        "name": "§b高级§r设置",
+        "particles": "金苹果粒子",
+        "particles_on": "对所有人§b启用",
+        "particles_off": "对所有人§4禁用",
+        "exception": "对隐身玩家§6禁用"
+      },
+      "effect_settings": {
+        "name": "§b效果§r设置",
+        "strength": "力量 §b&number&%",
+        "speed": "速度 §b&number&%",
+        "resistance": "抗性 §b&number&%",
+        "players": "玩家§b效果"
+      },
+      "player_effects": {
+        "name": "玩家§b效果",
+        "player": "§b&player&",
+        "strength": "力量 §b&number&%",
+        "resistance": "抗性 §b&number&%",
+        "speed": "速度 §b&number&%",
+        "role_only": "§7仅当角色已给予该效果时"
+      },
+      "troll": {
+        "name": "选择§b恶作剧角色",
+        "current": "当前角色 §b&role&§f"
+      },
+      "roles": {
+        "need": "§c该角色需要组成中有角色 §f&role&",
+        "dependant_load": "§c已加载依赖角色（§f&role&§c）",
+        "name": "§b角色§r设置",
+        "zero": "归零",
+        "incompatible": "§c已加载不兼容的角色：§b&role&§f",
+        "filters": {
+          "aura": "按光环筛选",
+          "category": "按类别筛选",
+          "attribute": "按属性筛选"
+        }
+      },
+      "whitelist": {
+        "name": "§b白名单§r设置",
+        "max": "最大玩家数 §b&number&§f",
+        "spectator_mode": "§f观战模式：",
+        "open": "§f白名单§a开放",
+        "close": "§f白名单§c关闭",
+        "disable": "对所有人§c禁用",
+        "death_only": "§f仅限§6死亡§f玩家",
+        "enable": "对所有人§a启用"
+      },
+      "scenarios": {
+        "name": "§b场景§r设置",
+        "incompatible": "§c已加载不兼容的场景：§b&scenario&§f"
+      },
+      "enchantments": {
+        "name": "§b附魔§r设置",
+        "iron_protection": "§6铁§f盔甲：保护 §b&number&§f",
+        "diamond_protection": "§3钻石§f盔甲：保护 §b&number&§f",
+        "power": "力量（弓）：§b&number&§f",
+        "sharpness_iron": "§6铁§f剑：锋利 §b&number&§f",
+        "sharpness_diamond": "§3钻石§f剑：锋利 §b&number&§f",
+        "knock_back": "击退 §b&number&§f",
+        "knock_back_invisible": "§c击退§f仅限§a隐身§f玩家",
+        "punch": "冲击：§b&number&§f",
+        "depth_strider": "深海探索者：§b&number&§f"
+      },
+      "timers": {
+        "name": "§b时间§r设置"
+      },
+      "random_events": {
+        "name_fix": "§b随机事件",
+        "probability": "§f概率：§b&number&§f%"
+      },
+      "save": {
+        "name": "§b存档§r设置",
+        "new": "创建新存档",
+        "save_name": "存档",
+        "load": "加载 §b&save&§f",
+        "delete": "删除 §b&save&§f",
+        "configuration": "配置 §b&save&§f",
+        "load_message": "配置 §b&save&§f 已加载",
+        "delete_message": "配置 §b&save&§f 已删除",
+        "success": "设置§b已保存",
+        "failure": "没有更多配置存档位",
+        "save_menu": "§b存档菜单"
+      },
+      "stuff": {
+        "name": "§b装备",
+        "chill": "§b加载§r Chill 初始物品栏",
+        "delete": "§4清空§r初始和死亡物品栏",
+        "death": "设置§b死亡物品栏",
+        "start": "设置§b初始物品栏",
+        "reset": "§a加载§r角色的默认装备"
+      },
+      "configurations": {
+        "name": "§b全局§r设置",
+        "incompatible": "§c已加载不兼容的配置：§b&configuration&§f"
+      },
+      "border": {
+        "name": "§b边界§r设置",
+        "radius_border_max": "边界初始大小（§b&size&§f）",
+        "radius_border_min": "边界最终大小（§b&size&§f）",
+        "speed": "边界速度（§b&speed&§f）格每秒"
+      },
+      "maps": {
+        "name": "§b地图§r设置",
+        "map": "加载世界 §b&world&§f",
+        "new": "创建带有黑森林的新§b世界"
+      },
+      "languages": {
+        "name": "§b语言§r设置"
+      },
+      "start_stop": {
+        "stop": "停止对局",
+        "launch": "开始§b对局"
+      }
+    },
+    "tab": {
+      "top": "§4§lWEREWOLF UHC",
+      "timer": "时间 §b&timer&§f - 第 §b&day&§f 天（§b&daystate&§f）\n",
+      "bot": "§7插件作者：§bPh1Lou"
+    },
+    "action_bar": {
+      "generation": "地图§4未生成§r /a generation",
+      "progress": "生成进度 §b&progress&%",
+      "in_game": "§7中心 §b&min& §7至§b &max& §7格 | Y §b&height&",
+      "create_tp_point": "创建传送点：§b&number&§f/§b&sum&§f",
+      "tp": "传送：§b&number&§f/§b&sum&§f",
+      "complete": "生成完毕"
+    },
+    "score_board": {
+      "title": "§4§lWEREWOLF UHC",
+      "death": "死亡",
+      "night": "夜晚",
+      "day": "白天",
+      "spectator": "观战者",
+      "scoreboard_role": [
+        "§3§m------↠§8compo§3§m↞------",
+        "&roles&",
+        "§3§m-----↠§8page &current&/&sum&§3§m↞-----",
+        "§b&name&"
+      ],
+      "scoreboard_lobby": [
+        "§3§m-----↠§8infos§3§m↞------",
+        "等待玩家 ",
+        "§3§m------------------",
+        "玩家：§b&players&§f/§b&roles_total&§f",
+        "§3§m------------------",
+        "上限 §b&max&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_game": [
+        "§3§m-----↠§8role§3§m↞-----",
+        "角色 §b&role&",
+        "§3§m----↠§8infos§3§m↞-----",
+        "时间 §b&timer&",
+        "天数 §b&day& §r(§b&daystate&§r)",
+        "存活 §b&players&",
+        "每队 §b&group&",
+        "§3§m---↠§8border§3§m↞----",
+        "边界 §b&border&",
+        "大小 §b&border_size&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "scoreboard_score": [
+        "§3§m-----↠§8score§3§m↞------",
+        "&scores&",
+        "§3§m-----↠§8game§3§m↞------",
+        "§b&name&"
+      ],
+      "default_game_name": "@Ph1Lou_"
+    },
+    "timers": {
+      "pvp": {
+        "name": "PVP（§b&timer&§f）"
+      },
+      "border_begin": {
+        "name": "边界开始缩小（§b&timer&§f）"
+      },
+      "werewolf_list": {
+        "name": "狼人名单的等待时间（§b&timer&§f）"
+      },
+      "lover_duration": {
+        "name": "恋人的选择和公布（§b&timer&§f）"
+      },
+      "day_duration": {
+        "name": "白天/夜晚时长（§b&timer&§f）"
+      },
+      "role_duration": {
+        "name": "公布角色（§b&timer&§f）"
+      },
+      "digging_end": {
+        "name": "挖矿结束（§b&timer&§f）"
+      },
+      "power_duration": {
+        "name": "早晨使用能力的时间（§b&timer&§f）"
+      },
+      "auto_restart_duration": {
+        "name": "服务器重启（§b&timer&§f）"
+      },
+      "invulnerability": {
+        "name": "无敌时间（§b&timer&§f）"
+      }
+    },
+    "configurations": {
+      "victory_lovers": {
+        "name": "恋人只能以情侣身份获胜"
+      },
+      "chat": {
+        "name": "聊天"
+      },
+      "werewolf_chat": {
+        "name": "狼人聊天",
+        "configurations": {
+          "vote_end": "狼人聊天每周期 §b&number&§f 条消息"
+        },
+        "timers": {
+          "werewolf_chat_duration": "狼人聊天时长（§b&timer&§f）"
+        }
+      },
+      "werewolf_howling": {
+        "name": "狼人嚎叫",
+        "action_bar": "§c嚎叫§f： ",
+        "message": "你§b 50 格§f以内有 §b&number&§f 只狼",
+        "command": "howl",
+        "not_allowed": "你没有权利使用§c嚎叫",
+        "disabled": "嚎叫已禁用",
+        "warn": "一名玩家刚刚使用了§c嚎叫",
+        "can_use": "你可以用 §b/ww howl§f 进行§c嚎叫"
+      },
+      "show_role_to_death": {
+        "name": "死亡时显示角色"
+      },
+      "show_role_category_to_death": {
+        "name": "死亡时显示角色类别"
+      },
+      "vote": {
+        "name": "公开投票",
+        "description": "经典公开投票（与投票箱投票不兼容）",
+        "timers": {
+          "vote_duration": {
+            "name": "投票时长（§b&timer&§f）"
+          },
+          "vote_waiting": {
+            "name": "等待投票结果（§b&timer&§f）"
+          },
+          "vote_begin": {
+            "name": "投票开始（§b&timer&§f）"
+          }
+        },
+        "configurations": {
+          "vote_end": "剩余 §b&number&§f 名玩家时停止投票",
+          "vote_every_other_day": "隔天投票",
+          "distance": "相遇距离：§b&number&§f 格"
+        },
+        "already_voted": "你今天已经投过票",
+        "not_vote_time": "投票时间已过",
+        "player_already_voted": "这名玩家已经被选出过",
+        "perform_vote": "你投票给了 §b&player&§f",
+        "vote_disable": "投票已禁用",
+        "vote_deactivate": "由于玩家人数，投票已禁用",
+        "vote_not_yet_activated": "投票尚未启用",
+        "vote_result": "§b&player&§f 得票最多：§b&number&§f。其中毒 15 秒",
+        "no_result_more_one": "没有玩家得到超过两票",
+        "vote_time": "该用 §b/ww vote§f 投票了。你有 §b&timer&§f",
+        "not_met": "你不能投票给未曾接近到 §b&number&§f 格以内的玩家",
+        "distance_voted": "被选出的玩家距离 §b&number&§f 格，+- 100"
+      },
+      "hide_composition": {
+        "name": "隐藏角色组成"
+      },
+      "red_name_tag": {
+        "name": "狼人名字显示为红色"
+      },
+      "hide_scenarios": {
+        "name": "隐藏场景"
+      },
+      "hide_events": {
+        "name": "隐藏事件"
+      },
+      "proximity_chat": {
+        "name": "邻近聊天"
+      },
+      "double_troll": {
+        "name": "双重恶作剧"
+      },
+      "new_pack": {
+        "name": "新狼群",
+        "description": "狼人的力量随§b 20§f 格以内的狼数量减少，\n狼群满员时非常低。\n§b80§f 格以内没有盟友的狼保留力量，\n无论荣誉如何。",
+        "pack_radius": "狼群半径 §b&number&§f",
+        "lone_radius": "孤立半径 §b&number&§f",
+        "full_pack_size": "满员狼群规模 §b&number&§f",
+        "malus_per_ally": "每名盟友减少的力量（%）§b&number&§f",
+        "full_pack_percent": "满员狼群的力量（%）§b&number&§f"
+      },
+      "lone_wolf": {
+        "name": "孤狼",
+        "message": "你成为§0孤狼§f。现在你必须§c背叛阵营§f并§c独自§f获胜。为此你拥有§b 14 颗永久的心§f。"
+      },
+      "new_vote": {
+        "name": "新投票"
+      },
+      "troll_role": {
+        "name": "恶作剧角色"
+      },
+      "troll_lover": {
+        "name": "情人节恶作剧"
+      },
+      "hidden_roles": {
+        "name": "隐藏角色",
+        "description": "在组成中没有女祭司时启用隐藏角色系统。\n对局开始时，随机选中一名村民阵营玩家，其不会得知",
+        "magic": "§k你好"
+      },
+      "thiercelieux": {
+        "name": "Thiercelieux",
+        "description": "死亡在早晨公布"
+      },
+      "honor": {
+        "list_near_player": "§b80 格§f以内的玩家：§b&list&§f",
+        "spy_info": "一名玩家获得了关于你§b角色§f的信息",
+        "spy_info_role": "角色 §b&role&§f 刚刚获得了关于你角色的信息",
+        "villager_count": "村民阵营剩余 §b&number&§f 名玩家",
+        "werewolf_count": "狼人阵营剩余 §b&number&§f 名玩家"
+      },
+      "urn_vote": {
+        "name": "投票箱投票",
+        "description": "在投票所投票（与公开投票不兼容）"
+      },
+      "buildings": {
+        "name": "建筑",
+        "description": "在地图中心周围生成建筑",
+        "council_chamber": {
+          "description": "生成可查看荣誉的议事厅"
+        },
+        "sanctuary": {
+          "description": "在第 2 次投票后生成彩色圣所"
+        },
+        "configurations": {
+          "council_chamber": "议事厅",
+          "sanctuary": "圣所",
+          "radius": "生成半径：§b&number&§f 格",
+          "vote_office_count": "投票所数量：§b&number&§f",
+          "council_chamber_count": "议事厅数量：§b&number&§f",
+          "decorative_count": "装饰建筑数量：§b&number&§f",
+          "sanctuary_count": "圣所数量：§b&number&§f",
+          "urn_capacity": "投票箱容量：§b&number&§f 票"
+        },
+        "timers": {
+          "urn_vote_1_start": {
+            "name": "第 1 次投票箱投票（§b&timer&§f）"
+          },
+          "urn_vote_2_start": {
+            "name": "第 2 次投票箱投票（§b&timer&§f）"
+          },
+          "urn_vote_3_start": {
+            "name": "第 3 次投票箱投票（§b&timer&§f）"
+          },
+          "urn_vote_duration": {
+            "name": "投票箱投票时长（§b&timer&§f）"
+          }
+        },
+        "urn_menu": "投票箱",
+        "urn_full": "这个投票箱§c已满",
+        "urn_already_voted_against": "你已经投票反对过一名玩家",
+        "urn_blank_only": "你只能投空白票",
+        "urn_nothing": "什么都不投",
+        "urn_vote_against": "§c投票反对一名玩家",
+        "urn_vote_blank": "投§f空白票",
+        "urn_vote_blank_again": "再投一张§f空白票",
+        "urn_target_menu": "投票反对一名玩家",
+        "urn_target": "投票反对 §b&player&§f",
+        "urn_voted_against": "你投票反对了 §b&player&§f",
+        "urn_ballot_discarded": "你的选票未被计入",
+        "urn_voted_blank": "你投了§f空白票",
+        "urn_vote_not_active": "当前没有投票",
+        "burned_unusable": "该建筑着火，无法使用",
+        "urn_vote_begin": "§6第 &number& 次投票§f：投票箱已开放，请前往投票所",
+        "urn_vote_time": "§6第 &number& 次投票§f开始！你有 §b&timer&§f",
+        "urn_vote_no_result": "第 &number& 次投票没有选出任何人",
+        "urn_vote_result": "§b&player&§f 得票最多：§b&number&§f",
+        "urn_vote_result_role": "§b&player&§f 得票最多：§b&number&§f。角色是 §c&role&",
+        "urn_vote_exposed_you": "§c投票揭露了你",
+        "council_wait": "另一块压力板上没有人。请等待……",
+        "council_no_use_left": "你的议事厅使用次数已用完",
+        "council_cooldown": "你必须等待 §b&timer&§f 才能再次使用议事厅",
+        "council_partner_unavailable": "§b&player&§f 目前无法使用议事厅",
+        "council_reveal": "§b&player&§f 的荣誉为 §b&number&§f",
+        "council_remaining": "剩余使用次数：§b&number&§f",
+        "sanctuary_spawn": "地图上出现了§6 &number&§f 座圣所",
+        "sanctuary_progress": "正在造访……还剩 §b&number&§f 秒",
+        "sanctuary_visited": "§a已造访圣所！§f你获得一个金苹果",
+        "sanctuary_reward": "§a你造访了所有圣所！§f你的荣誉变化 §b&number&§f"
+      }
+    },
+    "scenarios": {
+      "no_nether": {
+        "name": "NoNether"
+      },
+      "no_end": {
+        "name": "NoEnd"
+      },
+      "diamond_limit": {
+        "name": "DiamondLimit",
+        "configurations": {
+          "limit": "钻石上限：§b&number&§f"
+        }
+      },
+      "no_clean_up": {
+        "name": "NoCleanUp"
+      },
+      "cat_eyes": {
+        "name": "CatEyes"
+      },
+      "vanilla+": {
+        "name": "Vanilla+",
+        "configurations": {
+          "ender_pearl_rate": "末影珍珠概率 §b&number&%",
+          "flint_rate": "燧石概率 §b&number&%",
+          "apple_rate": "苹果概率 §b&number&%"
+        }
+      },
+      "fire_less": {
+        "name": "FireLess"
+      },
+      "no_egg_snowball": {
+        "name": "NoSnowBall"
+      },
+      "no_poison": {
+        "name": "NoPoison"
+      },
+      "horse_less": {
+        "name": "HorseLess"
+      },
+      "cut_clean": {
+        "name": "CutClean"
+      },
+      "no_fall": {
+        "name": "NoFall"
+      },
+      "fast_smelting": {
+        "name": "FastMelting"
+      },
+      "compass_target_last_death": {
+        "name": "DeathCompass"
+      },
+      "xp_boost": {
+        "name": "XPBoost",
+        "configurations": {
+          "xp": "XpBoost: §b&number&%"
+        }
+      },
+      "compass_middle": {
+        "name": "MiddleCompass"
+      },
+      "hastey_boys": {
+        "name": "HasteyBoys"
+      },
+      "no_name_tag": {
+        "name": "NoNameTag"
+      },
+      "rod_less": {
+        "name": "RodLess"
+      },
+      "slow_bow": {
+        "name": "SlowBow"
+      },
+      "no_fire_weapons": {
+        "name": "NoFireWeapons"
+      },
+      "timber": {
+        "name": "Timber"
+      },
+      "double_jump": {
+        "name": "Double Jump"
+      },
+      "hastey_babies": {
+        "name": "Hastey Babies"
+      },
+      "no_extra_stones": {
+        "name": "No Extra Stones"
+      },
+      "safe_miner": {
+        "name": "Safe Miner"
+      },
+      "final_heal": {
+        "name": "Final Heal"
+      },
+      "beta_zombies": {
+        "name": "Beta Zombies"
+      },
+      "auto_break": {
+        "name": "Auto-Break"
+      }
+    },
+    "random_events": {
+      "aurora_borealis": {
+        "name": "极光",
+        "description": "第一次投票后，聊天公布\n三对光环相同的玩家。\n三种光环不一定都会出现。",
+        "message": "[§b极光§r] 天空亮起，以下玩家的光环相同：",
+        "pair": "  §b&player1&§f 和 §b&player2&§f"
+      },
+      "tombstones": {
+        "name": "墓碑",
+        "description": "所有死亡都被隐藏。\n死者留下写有名字的墓碑\n（除非被荣誉打乱）。\n靠近时，你会得知有多少玩家\n路过却没有公布。\n点击墓碑会公布死亡。",
+        "near": "这里有一块墓碑。已有 §b&number&§f 名玩家路过却没有公布。§7（右键点击公布死亡）",
+        "label": "§7✝ §f&player&",
+        "unknown": "???"
+      },
+      "reverse_exposed": {
+        "name": "反向揭露",
+        "description": "每局一次，聊天显示\n五个名字和一个角色，\n该角色属于其中一人。",
+        "message": "[§5反向揭露§r] 角色 §b&role&§f 属于以下玩家之一：§b&players&§f",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "campfire": {
+        "name": "篝火",
+        "description": "最后一次投票在篝火周围的投票箱进行，\n位于中心（0 0）\n50 格以内，而不在投票所。",
+        "message": "[§6篝火§r] 最后一次投票在篝火周围进行，位置 §bx=&x& z=&z&§f。投票所已关闭。",
+        "old_urn": "该投票所已关闭：最后一次投票在篝火周围进行。"
+      },
+      "not_all_villagers": {
+        "name": "并非全是村民",
+        "description": "村民阵营玩家死亡时\n（混合角色除外），显示的角色为\n“村民”。"
+      },
+      "grumpy_bear": {
+        "name": "暴躁的熊",
+        "description": "需要驯熊师。\n每章节随机，\n熊比预期多叫或少叫一声。"
+      },
+      "exposed": {
+        "name": "揭露",
+        "message": "[§5揭露§r] §b&player&§f 的角色是以下之一：§b&roles&§f",
+        "description": "每局两次\n（事件可在 §b&period&§f 内发生，从公布角色 §b&timer_start_1&§f 后开始，\n并在首次之后 §b&timer_start_2&§f 再次发生）\n聊天显示一名随机玩家和 4 个\n仍在场的角色。\n其中包括：其本人的角色、另一阵营的一个角色\n以及两个随机角色，\n总共至少 2 个村民阵营角色。\n同一名玩家不会被揭露两次。",
+        "timer_start_1": "首次出现的开始时间（§b&timer&§f）",
+        "timer_start_2": "第二次出现的开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "loot_box": {
+        "name": "战利品箱",
+        "description": "每局一次，村民死亡时\n会出现数个箱子。\n其中一个写有村民阵营敌人的名字",
+        "on_sign": "乖狗狗",
+        "all_chest_find": "所有箱子都已被找到",
+        "villager_death": "[§5战利品箱§r] §b&player&§f 死前在地图上留下了 §b&number&§f 个箱子，其中一个写有村民阵营敌人的名字"
+      },
+      "infection": {
+        "name": "感染",
+        "description": "每局一次，一名随机玩家被感染。\n可在 §b&period&§f 内发生，从公布角色 §b&timer_start&§f 后开始，\n前提是狼人不足\n玩家的一半。",
+        "message": "[§5感染§r] 一名随机玩家被感染",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "amnesic": {
+        "name": "失忆者",
+        "message": "[§5失忆者§r] 你发现自己其实是狼人。每五分钟你会得知一名狼人",
+        "description": "狼人名单公布时，\n随机选中一名非狼人\n使其失忆。\n如果被狼人击中，\n就会加入狼人阵营，\n并每 §b&timer&§f\n得知一名狼人。\n如果没有变身，\n则保留原阵营",
+        "new": "§b&player&§f 是狼人，五分钟后公布下一个名字",
+        "timer": "每 §b&timer&§f 得知一名新狼人"
+      },
+      "triple": {
+        "name": "三角恋",
+        "description": "第三人加入恋人",
+        "lover_join": "§b&player&§f 加入了你们的情侣",
+        "join": "你加入了恋人：§b&player&§f"
+      },
+      "drunken_werewolf": {
+        "name": "醉酒狼人",
+        "description": "一名随机狼人\n得到的狼人名单\n是错误的"
+      },
+      "bearing_ritual": {
+        "name": "肉垫仪式",
+        "message": "[§5肉垫仪式§r] 一天之内，所有人拥有 NoFall",
+        "end": "[§5肉垫仪式§r] 事件结束",
+        "description": "每局一次，一天之内\n所有玩家拥有 NoFall。\n事件在 1 小时至 1 小时 40 分之间发生",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "putrefaction": {
+        "name": "腐化",
+        "message": "[§5腐化§r] 一天之内，水会造成伤害",
+        "end": "[§5腐化§r] 事件结束",
+        "description": "每局一次，一天之内\n水会造成伤害。\n事件在 1 小时至 1 小时 20 分之间发生",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "god_miracle": {
+        "name": "神迹",
+        "message": "[§5神迹§r] 一名玩家复活了",
+        "description": "每局一次，\n 一名被杀的玩家复活"
+      },
+      "swap": {
+        "name": "交换",
+        "message": "[§5交换§r] 两个人交换了角色",
+        "concerned": "你的角色已被交换，§b/ww role§f 查看新角色",
+        "description": "每局一次，\n 在狼人得知彼此之前，\n 2 个角色被交换"
+      },
+      "discord": {
+        "name": "不和",
+        "message": "[§5不和§r] 一名村民加入狼人，一名狼人成为独行者，一名独行者加入村民阵营",
+        "description": "一名村民加入狼人，\n一只狼成为独行者，\n一名独行者加入村民阵营。\n可在 §b&period&§f 内发生，从公布角色 §b&timer_start&§f 后开始",
+        "to_villager": "你加入了村民阵营",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "sister_misanthrope": {
+        "name": "厌世姐妹",
+        "message": "[§5厌世姐妹§r] 你属于狼人阵营，但不会出现在他们的名单中，也不能使用他们的聊天。",
+        "description": "狼人名单公布时，\n一位姐妹得知自己与狼人同阵营\n（她能看到名单，夜间拥有力量 I，但不在名单中，\n也不能使用狼人聊天）。"
+      },
+      "rumors": {
+        "name": "谣言",
+        "description": "每局一次，在 §b&period&§f 内，\n从公布角色 §b&timer_start&§f 后开始，\n玩家有 20 秒\n在聊天中写一条消息。\n随后所有消息匿名\n并以随机顺序显示。只有公民能看到\n每条谣言的作者。",
+        "message": "[§5谣言§r] 你有§b 20§f 秒发送消息，§b点击这里",
+        "rumors_announcement": "[§5谣言§r] 谣言如下：&rumors&",
+        "command": "rumor",
+        "no_rumor": "谣言事件未在进行",
+        "perform": "你的谣言已发送或更新",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）"
+      },
+      "not_all_werewolfs": {
+        "name": "并非全是狼",
+        "description": "任何狼死亡时，死亡消息都显示“狼人”。\n显示的角色组成只注明狼人总数。"
+      },
+      "wolf_fleas": {
+        "name": "狼蚤",
+        "description": "每只狼会在\n §b&period&§f 内、从 §b&timer_start&§f 起的随机时刻\n 收到染上跳蚤的消息。\n在非狼人玩家附近累计停留 §b&duration&§f 后，\n该玩家会得知附近有狼人。\n要摆脱跳蚤，\n狼必须不穿盔甲完全浸入水中。",
+        "target_message": "有什么东西让你发痒……",
+        "werewolf_message": "你染上了跳蚤！不穿盔甲完全浸入水中即可摆脱",
+        "cleaned": "你摆脱了跳蚤",
+        "timer_start": "触发开始时间（§b&timer&§f）",
+        "period": "事件触发时段（§b&timer&§f）",
+        "duration": "跳蚤被察觉所需时间（§b&timer&§f）",
+        "distance": "跳蚤距离 §b&number&§f"
+      },
+      "vaccination": {
+        "name": "疫苗接种",
+        "description": "被感染狼父感染的玩家\n 会得知自己破例\n不加入狼人。\n 但狼人仍会收到消息，\n以为其已加入阵营。",
+        "infection_cancelled": "感染狼父感染了你，但你破例不加入狼人。他们会以为你是同伴。"
+      },
+      "incomplete_list": {
+        "name": "残缺名单",
+        "description": "狼人的名单中只有\n一半同伴。\n之后加入阵营的人\n 拥有完整\n 名单，并出现在其他人的名单中。"
+      },
+      "love_at_first_sight": {
+        "name": "一见钟情",
+        "description": "恋人只有在 40 格以内\n才会得知彼此。\n如果一方在此之前死亡，另一方会存活。"
+      },
+      "cupid_indecisive": {
+        "name": "犹豫的丘比特",
+        "description": "该事件改变对局设置：\n若情侣应为随机，则由丘比特选择；\n 若应由其选择，则变为随机。"
+      },
+      "blood_moon": {
+        "name": "血月",
+        "description": "当晚，狼人脚下会出现\n只有其他狼人能看到的红色粒子。\n 当晚的死亡\n 到次日早晨才公布",
+        "start": "§c血月§r开始",
+        "end": "§c血月结束",
+        "count": "血月在 §b&number&§f 天后开始"
+      },
+      "cupid_rancunier": {
+        "name": "复仇的丘比特",
+        "description": "如果情侣从第 5 章节起死亡，丘比特将变为复仇者，必须独自获胜。",
+        "transform": "[§5复仇的丘比特§r] 你的情侣已死亡……复仇吞噬了你！你现在是独行者，必须独自获胜。你的光环变为黑暗。"
+      },
+      "night_assembly": {
+        "name": "夜间集会",
+        "description": "从第 3 章节起，\n在一个随机章节的第一个夜晚开始时，\n狼人会收到消息。\n 他们有 1 分钟选定一名玩家：\n/ww assemblee [Player]。\n结束时，投票者失去 1 点荣誉，\n并看到通往\n得票最多玩家的粒子轨迹；\n其他人获得 1 点荣誉。\n被选定的玩家在夜晚结束时得知，\n并获得虚弱 I 直到章节结束。",
+        "command": "assemblee",
+        "announce": "§5夜间集会§r！你有§b 1 分钟§r用 §b/ww assemblee§f [Player] 选定一名玩家。投票者失去§c 1 点荣誉§r，但能看到得票最多者的方向。不投票者获得§a 1 点荣誉§r。",
+        "vote_perform": "你投票选定了 §b&player&§f。",
+        "voted": "你参加了集会。§c-1 荣誉§r。箭头指示得票最多的玩家。",
+        "not_voted": "你没有参加集会。§a+1 荣誉§r。",
+        "targeted": "§c狼人的夜间集会选定了你。§r你获得§c虚弱 I§r，直到章节结束。",
+        "not_active": "当前没有夜间集会。"
+      },
+      "gri_gri_immunity": {
+        "name": "免疫护符",
+        "description": "一个投票所的箱子中出现护符。\n清点时，反对持有者的选票作废。\n改为得票次多的玩家被选出。\n如果持有者不是得票最多者，护符不会消失。",
+        "item_name": "§5免疫护符",
+        "item_lore": "§7清点时，反对你的选票将作废。",
+        "appeared": "一个投票所的箱子中出现了§5免疫护符§r！",
+        "consumed": "§5免疫护符§r保护了 §b&player&§f：选票作废。得票次多者受到惩罚。",
+        "timers": {
+          "spawn": {
+            "name": "护符出现时间（§b&timer&§f）"
+          }
+        }
+      }
+    },
+    "check": {
+      "death": "你必须存活才能这样做",
+      "distance": "你必须在该玩家 §b&number&§f 格以内",
+      "state_player": "你在当前状态下无法使用该命令",
+      "game_in_progress": "对局正在进行",
+      "not_in_game": "你不在对局中",
+      "power": "你的能力尚不可用或已不可用",
+      "end_selection": "你今天不能使用能力",
+      "ability_disabled": "你的能力已被禁用，无法这样做",
+      "two_distinct_player": "你必须选择两名不同的玩家",
+      "not_yourself": "你不能选择自己",
+      "player_not_found": "该玩家不存在、已断线或已死亡",
+      "parameters": "所需参数数量：§b&number&§f",
+      "not_in_judgement": "该玩家并未在等待死亡",
+      "number_required": "该命令需要一个数字",
+      "already_get_power": "你昨天已经对这名玩家使用过能力",
+      "permission_denied": "你没有权限使用该命令",
+      "death_spectator": "观战模式仅对死亡玩家开放",
+      "offline_player": "该玩家已断线",
+      "not_in_game_player": "该玩家不在对局中",
+      "already_begin": "对局已经开始",
+      "disabled_command": "命令已禁用",
+      "spectator_disabled": "本局禁止观战",
+      "console": "该命令无法在控制台使用",
+      "full": "对局已满员",
+      "cancel": "你的能力已被取消",
+      "transformation": "你的变身已被取消",
+      "invalid_key": "无效的键",
+      "night": "该命令只能在夜间使用",
+      "state": "你无法在对局的当前阶段使用该命令"
+    },
+    "update": {
+      "up_to_date": "WW UHC 插件已是最新版本",
+      "out_of_date": "插件有可用更新",
+      "snapshot": "你正在使用 WW UHC 的 Snapshot 版本"
+    },
+    "bug": "点击这里报告错误",
+    "utils": {
+      "disable": "§4已禁用 ",
+      "enable": "§2已启用 ",
+      "display": "&field& (§b&value&§r)",
+      "pve": "§bPVE",
+      "on": "§bON",
+      "off": "§cOFF",
+      "debug": "§4Debug§f 模式",
+      "author": "§f作者：",
+      "bar": "\n§r§b§m§l-+-----------------------------------+-§r§r§r§f\n"
+    },
+    "categories": {
+      "villager": "村民阵营",
+      "werewolf": "狼人阵营",
+      "neutral": "独行者",
+      "addons": "扩展角色",
+      "colors": {
+        "villager": "§a",
+        "werewolf": "§c",
+        "neutral": "§7"
+      }
+    },
+    "attributes": {
+      "menu": "属性：&attribute&",
+      "villager": "§a村民",
+      "minor_information": "§e次要信息",
+      "information": "§6重要信息",
+      "werewolf": "§c狼人",
+      "hybrid": "§1混合",
+      "neutral": "§7中立"
+    },
+    "description": {
+      "_": "§b================================",
+      "doc": "https://werewolf.ph1lou.fr/rules?lang=zh",
+      "role": "§f你的角色是 §b&role&§f\n",
+      "description": "§b描述：§f&text&\n",
+      "camp": "§f阵营：§b&camp&§f\n",
+      "power": "§b能力：§f&on&\n",
+      "aura": "§b光环：§f&aura&\n",
+      "item": "§b物品：§f&items&\n",
+      "effect": "§b效果：§f&effect&\n",
+      "disable": "你的能力已被禁用\n",
+      "equipment": "§b装备：§f&equipment&\n",
+      "equipments_attribut": {
+        "sharpness_iron": "铁装备的锋利上限（§b+&number&§f）",
+        "sharpness_diamond": "钻石装备的锋利上限（§b+&number&§f）",
+        "protection_iron": "铁装备的保护上限（§b+&number&§f）",
+        "protection_diamond": "钻石装备的保护上限（§b+&number&§f）",
+        "power": "弓的力量上限（§b+&number&§f）"
+      },
+      "command": "§b命令：§f&command&\n",
+      "transformed": "已变身：§b&on&§f\n",
+      "no": "否",
+      "yes": "是",
+      "description_message": "&description&",
+      "werewolf": "力量（夜间），每次击杀后获得 2 颗心的伤害吸收和一分钟速度"
+    },
+    "statistics": {
+      "message": "§b点击这里§f查看上一局的总结"
+    },
+    "prefix": {
+      "yellow": "[§eWW UHC§r] ",
+      "red": "[§cWW UHC§r] ",
+      "green": "[§aWW UHC§r] ",
+      "orange": "[§6WW UHC§r] ",
+      "blue": "[§9WW UHC§r] ",
+      "light_blue": "[§3WW UHC§r] "
+    },
+    "elections": {
+      "name": "§f选举",
+      "lore": "允许选举镇长",
+      "election": {
+        "command": "election",
+        "star": "§6⭐ ",
+        "name": "选举",
+        "regime": {
+          "doctor": {
+            "name": "医生",
+            "description": "你有第二条命",
+            "resurrection": "你凭借§b医生§f镇长的能力复活"
+          },
+          "farmer": {
+            "name": "农夫",
+            "description": "对局中你不再需要进食。制作金苹果时，有 20% 的概率额外获得一个"
+          },
+          "undertaker": {
+            "name": "殡葬师",
+            "description": "如果你阵营中有人死亡，你获得一个金苹果",
+            "message": "你阵营中有人刚刚死亡，你获得一个金苹果"
+          },
+          "black_smith": {
+            "name": "铁匠",
+            "description": "你受到的伤害减少 10%"
+          }
+        },
+        "death": "镇长已死亡",
+        "disable": "选举已禁用",
+        "not_begin": "选举尚未开始",
+        "empty": "你没有写任何信息",
+        "register": "你的参选信息已保存",
+        "change": "你的参选信息已修改",
+        "finish": "选举已结束",
+        "menu_title": "§b投票菜单",
+        "timer": "选举开始（§b&timer&§f）",
+        "timer_application": "参选时间（§b&timer&§f）",
+        "timer_vote_mayor": "镇长投票时长（§b&timer&§f）",
+        "application": "参选：§b&application&§f",
+        "begin": "镇长选举开始。参选：§b/ww election§f <用于说服的消息>。你有 §b&timer&§f",
+        "vote": "该投票了。用 §b/ww election§f 为你的镇长投票，你有 §b&timer&§f",
+        "result": "镇长 &forme& §b&name&§f 以 §b&votes&§f 票当选。除能力外，其投票计两次"
+      }
+    },
+    "statistics_action": {
+      "alerter_event": "狼人警报",
+      "all_enchanted": "所有玩家被迷惑",
+      "amnesiac_lover_death": "失忆恋人死亡",
+      "amnesiac_lover_revelation": "失忆恋人公布",
+      "amnesic_design": "选定失忆者",
+      "amnesic_transform": "失忆者变身",
+      "analyst_analyst": "深入分析",
+      "analyst_see": "分析",
+      "angel_choice": "天使的选择",
+      "angel_regeneration": "天使的生命恢复",
+      "angel_target": "天使的目标",
+      "angel_target_death": "天使目标死亡",
+      "assassination": "暗杀",
+      "auramancer_change_aura": "光环变化",
+      "auramancer_event": "读取光环",
+      "avenger_list_death": "已登记狼人死亡",
+      "avenger_list_register": "登记狼人",
+      "avocat_defend": "律师辩护",
+      "avocat_defense_end": "辩护结束（律师）",
+      "barbarian_event": "野蛮人隐藏角色",
+      "bearing_ritual_event": "肉垫仪式",
+      "begin_charm": "开始魅惑",
+      "begin_smell": "开始嗅闻",
+      "benefactor_give_heart_event": "赠送生命",
+      "blood_moon_event": "血月",
+      "bloodthirsty_werewolf_hunt_down_event": "嗜血狼人狩猎",
+      "bloodthirsty_werewolf_low_life_list_display": "低生命玩家名单",
+      "bohemian_sacrifice": "波希米亚女郎的牺牲",
+      "bonesetter_choose": "接骨师的选择",
+      "bonesetter_heal": "接骨师的治疗",
+      "border_start": "边界开始缩小",
+      "border_stop": "边界停止",
+      "charmed": "玩家被魅惑",
+      "charmed_death_event": "被魅惑者死亡",
+      "charmer_charmed": "迷人者的迷惑",
+      "charmer_get_effect": "获得效果（迷人者）",
+      "citizen_change_vote": "更改投票（公民）",
+      "corruption_complete": "腐化完成",
+      "counterfeiter_falsify_event": "造假狼人的伪造",
+      "croupier_choose": "荷官的选择",
+      "croupier_event": "荷官的能力",
+      "cursed": "玩家被诅咒",
+      "cursed_lover_death": "诅咒恋人死亡",
+      "cursed_lover_revelation": "诅咒恋人公布",
+      "day": "白天",
+      "designed_lover": "选定恋人",
+      "devoted_servant_event": "偷取角色（忠诚女仆）",
+      "digging_end": "挖矿结束",
+      "disloyal_harm": "损害（背信狼人）",
+      "don": "赠送生命",
+      "druid_power": "德鲁伊的能力",
+      "drunken_werewolf": "醉酒狼人",
+      "elder_revive": "长老复活",
+      "enchanted": "玩家被迷惑",
+      "enquire": "侦探调查",
+      "event_loot_box": "战利品箱",
+      "exposed": "揭露",
+      "fallen_angel_kill_target": "堕落天使杀死目标",
+      "final_kill": "最终死亡",
+      "find_all_loot_box": "找到所有战利品箱",
+      "fruit_merchant_command": "水果商的命令",
+      "fruit_merchant_death": "被关注玩家死亡（水果商）",
+      "fruit_merchant_recover": "获得信息（水果商）",
+      "give_back_book": "归还书籍",
+      "give_book": "给出书籍",
+      "give_flute": "给出笛子",
+      "god_miracle_event": "神迹",
+      "gravedigger_event": "掘墓人的能力",
+      "grim": "伪装",
+      "growl": "咆哮",
+      "guard_event": "守卫的保护",
+      "guard_resurrection": "守卫的复活",
+      "guess_event": "猜测",
+      "hunter_shoot_event": "猎人开枪",
+      "idiot_village": "村中傻瓜",
+      "illusionist_activate_event": "幻术师激活能力",
+      "illusionist_add_player_event": "添加玩家（幻术师）",
+      "illusionist_get_names_event": "获得名字（幻术师）",
+      "incomplete_list_event": "残缺名单",
+      "infection": "感染",
+      "innkeeper_host": "接待（旅店老板）",
+      "innkeeper_kill": "住客杀人（旅店老板）",
+      "inquisitor_event": "审判官的能力",
+      "interpret_event": "扮演",
+      "invisible": "隐身",
+      "invulnerability": "无敌",
+      "kill_event": "击杀",
+      "librarian_death": "图书管理员死亡",
+      "lone_wolf": "孤狼",
+      "lover_death": "情侣死亡",
+      "lover_revelation": "恋人公布",
+      "mask": "喜剧演员的面具",
+      "mastermind_event": "幕后主使的能力",
+      "mire_eat_gapple": "吃下金苹果（瞄准者）",
+      "mire_nearby_player": "附近的玩家（瞄准者）",
+      "mire_under_three_hearts": "低于 3 颗心（瞄准者）",
+      "model": "榜样",
+      "mysanthrope_sister": "厌世姐妹",
+      "mystical_reveal": "神秘揭示",
+      "necromancer_event": "死灵法师的能力",
+      "new_display_role": "新的伪装角色",
+      "new_werewolf": "新狼人",
+      "night": "夜晚",
+      "night_assembly_end_event": "夜间集会结束",
+      "not_all_werewolf_event": "隐藏的狼",
+      "oracle_see": "神谕者的洞察",
+      "poacher_recover_fur": "获得毛皮（偷猎者）",
+      "priestess_spec": "女祭司的窥探",
+      "protection": "保护",
+      "putrefaction_event": "腐化",
+      "pvp": "PvP",
+      "pyromane_cover": "泼上汽油（纵火狂）",
+      "pyromane_ignite": "被点燃（纵火狂）",
+      "random_infection": "随机感染",
+      "renegade_join_camp": "叛徒加入阵营",
+      "renegade_swap": "叛徒的交换",
+      "repartition": "角色分配",
+      "reveal_aura_amount": "光环公布",
+      "reveal_wishes_occultist": "公布遗愿（神秘学家）",
+      "revive": "复活",
+      "rival_lover": "杀死恋人（情敌）",
+      "rival_lover_death": "恋人死亡（情敌）",
+      "romulusremus_mother_death": "母亲死亡（罗慕路斯/雷穆斯）",
+      "ronin_duel": "浪人的决斗",
+      "rumors_event": "谣言",
+      "rumors_write_event": "写下谣言",
+      "sanctuary_visit": "造访圣所",
+      "scam_event": "欺骗",
+      "scape_goat": "替罪羊",
+      "see": "预言",
+      "see_vote": "查看投票（公民）",
+      "servitor_definitive_master": "永久主人（仆从）",
+      "servitor_master_chosen": "选定主人（仆从）",
+      "shaman": "萨满的能力",
+      "sister_death": "姐妹死亡",
+      "sister_role_name": "姐妹得知角色",
+      "sister_see_name": "姐妹得知名字",
+      "sk_target_death": "目标死亡（连环杀手）",
+      "sniff": "嗅闻",
+      "spy_choose_event": "间谍的选择",
+      "spy_result_event": "间谍的结果",
+      "steal": "偷取",
+      "story_teller_event": "说书人的能力",
+      "stud_lover": "风流浪子的恋人",
+      "succubus_resurrection": "魅魔复活",
+      "swap_event": "交换角色",
+      "tenebrous": "阴暗狼的能力",
+      "thug_command": "恶棍的命令",
+      "thug_recover_golden_apple": "获得金苹果（恶棍）",
+      "thug_reveal_event": "恶棍身份公开",
+      "track": "追踪",
+      "troll": "恶作剧",
+      "troll_lover": "恋人恶作剧",
+      "trouble": "捣蛋",
+      "trouble_maker_death": "捣蛋鬼死亡",
+      "trouple_event": "三角恋",
+      "twin_list": "双胞胎名单",
+      "twin_reveal": "双胞胎公布",
+      "twin_role": "双胞胎得知角色",
+      "urn_vote_cast": "投票箱投票",
+      "urn_vote_result": "投票箱投票结果",
+      "villager_kit": "村民装备",
+      "voodoo_create_doll_event": "制作巫毒人偶",
+      "vote": "投票",
+      "vote_result": "投票结果",
+      "werewolf_howler": "嚎叫",
+      "werewolf_list": "狼人名单",
+      "werewolf_message": "狼人消息",
+      "wild_child_transformation": "野孩子变身",
+      "will_o_the_wisp_incendiary_madness": "纵火狂热（鬼火）",
+      "will_o_the_wisp_recover_role": "得知角色（鬼火）",
+      "will_o_the_wisp_teleport": "传送（鬼火）",
+      "win": "胜利",
+      "wish_change": "更改遗愿",
+      "witch_curse": "女巫的诅咒",
+      "witch_revive": "女巫的复活",
+      "wolf_dog_choose_wolf": "狼犬选择狼人",
+      "wolf_fleas_event": "狼蚤",
+      "elections.mayor_death": "镇长死亡",
+      "elections.mayor_extra_golden_apple": "额外金苹果（镇长）",
+      "elections.mayor_golden_apple": "镇长的金苹果",
+      "elections.mayor_resurrection": "镇长复活",
+      "elections.mayor_selection": "选出镇长",
+      "elections.mayor_vote": "镇长投票",
+      "innkeeper.client_death": "住客死亡（旅店老板）",
+      "innkeeper.meet": "相遇（旅店老板）",
+      "innkeeper.speed": "速度（旅店老板）",
+      "track.astronomer": "追踪（天文学家）",
+      "random_events.vaccination": "随机疫苗接种",
+      "silencer_muzzle": "使玩家沉默"
+    }
+  }
+}

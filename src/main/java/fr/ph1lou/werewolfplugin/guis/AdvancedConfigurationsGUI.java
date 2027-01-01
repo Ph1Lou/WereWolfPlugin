@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
 import org.bukkit.entity.Player;
@@ -39,8 +40,8 @@ public class AdvancedConfigurationsGUI implements InventoryProvider {
                 .size(InventoryUtils.getRowNumbers((configuration.timers().length +
                                 configuration.configValues().length + configuration.configurations().length) * 2, true),
                         9)
-                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(configuration.config().key()))))
+                .title(VersionUtils.getVersionUtils().limitInventoryTitle(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(configuration.config().key())))))
                 .closeable(true)
                 .build();
     }
