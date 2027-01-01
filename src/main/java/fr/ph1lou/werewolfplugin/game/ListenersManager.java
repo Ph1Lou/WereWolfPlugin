@@ -32,6 +32,7 @@ public class ListenersManager implements IListenersManager {
         this.listeners.add(new EnchantmentListener(this.game));
         this.listeners.add(new ChatListener(this.game));
         this.listeners.add(new PatchPotions(this.game));
+        this.listeners.add(new PlayerEffectListener(this.game));
         this.listeners.add(new CycleListener(this.game));
         this.listeners.add(new ActionBarListener(this.game));
         this.listeners.add(new TabManager(this.game));
