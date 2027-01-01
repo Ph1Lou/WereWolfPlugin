@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.roles.villagers.Villager;
 import fr.ph1lou.werewolfplugin.utils.MessageAction;
 import io.papermc.lib.PaperLib;
@@ -52,6 +53,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class PlayerWW implements IPlayerWW {
 
+    private static final float DEFAULT_WALK_SPEED = 0.2f;
+
     private final List<ILover> lovers = new ArrayList<>();
     private final Map<PotionModifier, Integer> potionModifiers = new HashMap<>();
 
@@ -85,6 +88,9 @@ public class PlayerWW implements IPlayerWW {
     private Location deathLocation;
     private final Set<IPlayerWW> metPlayers = new HashSet<>();
     private int honor = 0;
+    // Vitesse de marche voulue par le rôle, et celle donnée au joueur une fois son taux de Vitesse appliqué.
+    private float walkSpeed = DEFAULT_WALK_SPEED;
+    private float appliedWalkSpeed = DEFAULT_WALK_SPEED;
 
     public PlayerWW(GameManager api, Player player) {
         this.spawn = player.getWorld().getSpawnLocation();
@@ -136,8 +142,7 @@ public class PlayerWW implements IPlayerWW {
             return;
         }
 
-        float defaultWalkSpeed = 0.2f;
-        player.setWalkSpeed(defaultWalkSpeed);
+        this.setWalkSpeed(DEFAULT_WALK_SPEED);
 
         PlayerInventory inventory = player.getInventory();
         VersionUtils.getVersionUtils().setPlayerMaxHealth(player, 20);
@@ -157,9 +162,32 @@ public class PlayerWW implements IPlayerWW {
 
     @Override
     public void setWalkSpeed(float walkSpeed) {
+        this.walkSpeed = walkSpeed;
+        this.applyWalkSpeed(PlayerEffects.walkSpeed(this.game, this, walkSpeed));
+    }
+
+    /**
+     * La vitesse voulue par le rôle, sans le taux de Vitesse du joueur.
+     */
+    public float getWalkSpeed() {
+        return this.walkSpeed;
+    }
+
+    /**
+     * À appeler quand le taux de Vitesse ou les potions changent. Hors ligne, la vitesse sera donnée au retour du joueur.
+     */
+    public void updateWalkSpeed() {
+        float speed = PlayerEffects.walkSpeed(this.game, this, this.walkSpeed);
+        if (speed != this.appliedWalkSpeed) {
+            this.applyWalkSpeed(speed);
+        }
+    }
+
+    private void applyWalkSpeed(float speed) {
         Player player = Bukkit.getPlayer(this.uuid);
         if (player != null) {
-            player.setWalkSpeed(walkSpeed);
+            player.setWalkSpeed(speed);
+            this.appliedWalkSpeed = speed;
         }
     }
 
@@ -275,6 +303,13 @@ public class PlayerWW implements IPlayerWW {
 
     @Override
     public void addPotionModifier(PotionModifier potionModifier) {
+        this.updatePotionModifiers(potionModifier);
+        if (potionModifier.getPotionEffectType() == UniversalPotionEffectType.SPEED) {
+            this.updateWalkSpeed();
+        }
+    }
+
+    private void updatePotionModifiers(PotionModifier potionModifier) {
 
         Player player = Bukkit.getPlayer(this.uuid);
 
@@ -378,6 +413,7 @@ public class PlayerWW implements IPlayerWW {
                 .filter(id -> id != -1)
                 .forEach(Bukkit.getScheduler()::cancelTask);
         this.potionModifiers.clear();
+        this.updateWalkSpeed();
 
         Player player = Bukkit.getPlayer(this.uuid);
 

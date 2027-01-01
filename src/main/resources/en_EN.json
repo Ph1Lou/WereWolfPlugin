@@ -1939,9 +1939,6 @@
       },
       "advanced_tool": {
         "name": "Advanced §bSettings",
-        "resistance": "Resistance §b&number&%",
-        "strength": "Strength + §b&number&%",
-        "player_effects": "Per-player effect percentages",
         "particles": "Golden Apple Particles",
         "particles_on": "§bEnabled§r for all players",
         "particles_off": "§4Disabled§r for all players",

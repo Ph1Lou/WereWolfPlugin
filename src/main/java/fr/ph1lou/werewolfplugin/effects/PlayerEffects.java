@@ -1,19 +1,17 @@
 package fr.ph1lou.werewolfplugin.effects;
 
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
+import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.game.Configuration;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.potion.PotionEffectType;
+import fr.ph1lou.werewolfplugin.game.PlayerWW;
 
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 /**
  * Taux hôte sur un effet déjà donné par le rôle.
@@ -29,7 +27,6 @@ public final class PlayerEffects {
 
     private final WereWolfAPI game;
     private final Map<UUID, Map<PlayerEffectType, Integer>> rates = new HashMap<>();
-    private final Map<UUID, SpeedState> speedStates = new HashMap<>();
 
     public PlayerEffects(WereWolfAPI game) {
         this.game = game;
@@ -37,199 +34,135 @@ public final class PlayerEffects {
         BY_GAME.put(game, this);
     }
 
+    /**
+     * @return les taux de cette partie, ou null si elle est terminée
+     */
     public static PlayerEffects of(WereWolfAPI game) {
         return BY_GAME.get(game);
     }
 
-    public void clear() {
-        for (IPlayerWW playerWW : this.game.getPlayersWW()) {
-            this.restoreSpeed(playerWW);
-        }
-        this.rates.clear();
-        this.speedStates.clear();
-        BY_GAME.remove(this.game);
+    /**
+     * Taux d'un bonus que le rôle calcule lui-même, sans potion.
+     */
+    public static int rate(WereWolfAPI game, IPlayerWW playerWW, PlayerEffectType type) {
+        PlayerEffects effects = of(game);
+        return effects == null ? globalRate(game, type) : effects.getRate(playerWW.getUUID(), type);
     }
 
-    public int getRate(UUID uuid, PlayerEffectType type) {
-        Map<PlayerEffectType, Integer> values = this.rates.get(uuid);
-        if (values == null) {
-            return this.globalRate(type);
-        }
-        Integer value = values.get(type);
-        return value == null ? this.globalRate(type) : value;
+    /**
+     * Taux d'une potion : celui du joueur si elle vient de son rôle, sinon le taux global.
+     */
+    public static int potionRate(WereWolfAPI game, IPlayerWW playerWW, PlayerEffectType type) {
+        return amplifier(playerWW, type.getPotionEffectType(), PlayerEffects::isFromRole) == null
+                ? globalRate(game, type)
+                : rate(game, playerWW, type);
     }
 
-    public void setRate(IPlayerWW playerWW, PlayerEffectType type, int rate) {
-        int clamped = Math.max(0, rate);
-        Map<PlayerEffectType, Integer> values = this.rates.get(playerWW.getUUID());
-        if (values == null) {
-            values = new HashMap<>();
-            this.rates.put(playerWW.getUUID(), values);
+    /**
+     * Vitesse de marche à donner au joueur pour que les bonus de son rôle suivent son taux.
+     * La potion de Vitesse reste en place : la vitesse de marche compense l'écart avec les 20 % par niveau du jeu.
+     *
+     * @param roleSpeed vitesse de marche voulue par le rôle, sans tenir compte du taux
+     */
+    public static float walkSpeed(WereWolfAPI game, IPlayerWW playerWW, float roleSpeed) {
+        if (of(game) == null) {
+            return roleSpeed;
         }
-        if (clamped == this.globalRate(type)) {
-            values.remove(type);
-            if (values.isEmpty()) {
-                this.rates.remove(playerWW.getUUID());
-            }
-        } else {
-            values.put(type, clamped);
+        int rate = rate(game, playerWW, PlayerEffectType.SPEED);
+        if (rate == Configuration.DEFAULT_SPEED_RATE) {
+            return roleSpeed;
         }
-        if (type == PlayerEffectType.SPEED) {
-            this.applySpeed(playerWW);
-        }
-    }
-
-    public void applyAll() {
-        for (IPlayerWW playerWW : this.game.getPlayersWW()) {
-            this.applySpeed(playerWW);
-        }
-    }
-
-    public int strengthRate(IPlayerWW playerWW, int currentRate) {
-        return this.scaledRate(playerWW, PlayerEffectType.STRENGTH, currentRate);
-    }
-
-    public int resistanceRate(IPlayerWW playerWW, int currentRate) {
-        return this.scaledRate(playerWW, PlayerEffectType.RESISTANCE, currentRate);
-    }
-
-    public void applySpeed(IPlayerWW playerWW) {
-        Player player = Bukkit.getPlayer(playerWW.getUUID());
-        if (player == null) {
-            return;
-        }
-
-        SpeedState state = this.speedStates.get(playerWW.getUUID());
-        if (state == null) {
-            state = new SpeedState();
-            this.speedStates.put(playerWW.getUUID(), state);
-        }
-
-        if (!state.overriding || Math.abs(player.getWalkSpeed() - state.appliedWalk) > 0.0001f) {
-            state.roleWalk = player.getWalkSpeed();
-        }
-
-        int rate = this.getRate(playerWW.getUUID(), PlayerEffectType.SPEED);
-        int amplifier = this.roleSpeedAmplifier(playerWW);
-        boolean rolePotion = amplifier >= 0;
-        boolean roleWalk = state.roleWalk > DEFAULT_WALK_SPEED + 0.0001f;
-
-        if (rate == Configuration.DEFAULT_SPEED_RATE || (!rolePotion && !roleWalk)) {
-            this.restoreSpeed(playerWW);
-            return;
-        }
-
-        float potionBonus = rolePotion ? SPEED_LEVEL_BONUS * (amplifier + 1) : 0f;
-        float walkBonus = roleWalk ? state.roleWalk / DEFAULT_WALK_SPEED - 1f : 0f;
-        float bonus = Math.max(potionBonus, walkBonus);
         float scale = rate / (float) Configuration.DEFAULT_SPEED_RATE;
-        float scaled = DEFAULT_WALK_SPEED * (1f + bonus * scale);
-        scaled = Math.max(0f, Math.min(1f, scaled));
 
-        if (rolePotion) {
-            player.removePotionEffect(UniversalPotionEffectType.SPEED.getPotionEffectType());
-            state.strippedPotion = true;
+        float walk = roleSpeed;
+        if (roleSpeed > DEFAULT_WALK_SPEED) { // un ralentissement n'est pas un bonus : il garde sa valeur
+            walk = DEFAULT_WALK_SPEED + (roleSpeed - DEFAULT_WALK_SPEED) * scale;
         }
-        playerWW.setWalkSpeed(scaled);
-        state.overriding = true;
-        state.appliedWalk = scaled;
+
+        Integer roleAmplifier = amplifier(playerWW, UniversalPotionEffectType.SPEED, PlayerEffects::isFromRole);
+        if (roleAmplifier != null) {
+            Integer otherAmplifier = amplifier(playerWW, UniversalPotionEffectType.SPEED, modifier -> !isFromRole(modifier));
+            float role = potionBonus(roleAmplifier);
+            float other = otherAmplifier == null ? 0 : potionBonus(otherAmplifier);
+            // Une potion bue plus forte que l'effet réglé garde toute sa force.
+            walk *= (1 + Math.max(role * scale, other)) / (1 + Math.max(role, other));
+        }
+        return Math.max(0f, Math.min(1f, walk));
     }
 
-    private int globalRate(PlayerEffectType type) {
-        if (type == PlayerEffectType.STRENGTH) {
-            return this.game.getConfig().getStrengthRate();
-        }
-        if (type == PlayerEffectType.RESISTANCE) {
-            return this.game.getConfig().getResistanceRate();
-        }
-        if (this.game.getConfig() instanceof Configuration) {
-            return ((Configuration) this.game.getConfig()).getSpeedRate();
-        }
-        return Configuration.DEFAULT_SPEED_RATE;
+    private static float potionBonus(int amplifier) {
+        return SPEED_LEVEL_BONUS * (amplifier + 1);
     }
 
-    private int scaledRate(IPlayerWW playerWW, PlayerEffectType type, int currentRate) {
-        int playerRate = this.getRate(playerWW.getUUID(), type);
-        int globalRate = this.globalRate(type);
-        if (playerRate == globalRate || !this.hasRoleEffect(playerWW, type.getPotionEffectType())) {
-            return currentRate;
+    private static int globalRate(WereWolfAPI game, PlayerEffectType type) {
+        IConfiguration config = game.getConfig();
+        switch (type) {
+            case STRENGTH:
+                return config.getStrengthRate();
+            case RESISTANCE:
+                return config.getResistanceRate();
+            default:
+                return config instanceof Configuration
+                        ? ((Configuration) config).getSpeedRate()
+                        : Configuration.DEFAULT_SPEED_RATE;
         }
-        if (globalRate <= 0) {
-            return playerRate;
-        }
-        return currentRate * playerRate / globalRate;
     }
 
-    private boolean hasRoleEffect(IPlayerWW playerWW, UniversalPotionEffectType type) {
+    /**
+     * @return le plus haut niveau parmi ces potions, ou null s'il n'y en a pas
+     */
+    private static Integer amplifier(IPlayerWW playerWW, UniversalPotionEffectType type, Predicate<PotionModifier> filter) {
         return playerWW.getPotionModifiers().stream()
                 .filter(PotionModifier::isAdd)
                 .filter(modifier -> modifier.getPotionEffectType() == type)
-                .anyMatch(modifier -> this.isRoleIdentifier(modifier.getIdentifier()));
-    }
-
-    private int roleSpeedAmplifier(IPlayerWW playerWW) {
-        return playerWW.getPotionModifiers().stream()
-                .filter(PotionModifier::isAdd)
-                .filter(modifier -> modifier.getPotionEffectType() == UniversalPotionEffectType.SPEED)
-                .filter(modifier -> this.isRoleIdentifier(modifier.getIdentifier()))
+                .filter(filter)
                 .map(PotionModifier::getAmplifier)
-                .max(Comparator.naturalOrder())
-                .orElse(-1);
+                .max(Integer::compare)
+                .orElse(null);
     }
 
-    private boolean isRoleIdentifier(String identifier) {
+    private static boolean isFromRole(PotionModifier modifier) {
+        String identifier = modifier.getIdentifier();
         return identifier != null
                 && !DRINK_IDENTIFIER.equals(identifier)
                 && !SPLASH_IDENTIFIER.equals(identifier);
     }
 
-    private void restoreSpeed(IPlayerWW playerWW) {
-        SpeedState state = this.speedStates.get(playerWW.getUUID());
-        if (state == null || (!state.overriding && !state.strippedPotion)) {
-            return;
-        }
-
-        Player player = Bukkit.getPlayer(playerWW.getUUID());
-        if (player != null) {
-            if (state.strippedPotion) {
-                this.restoreSpeedPotion(playerWW, player);
-            }
-            if (state.overriding) {
-                playerWW.setWalkSpeed(state.roleWalk);
-            }
-        }
-        state.overriding = false;
-        state.strippedPotion = false;
-        state.appliedWalk = DEFAULT_WALK_SPEED;
+    public void clear() {
+        this.rates.clear();
+        BY_GAME.remove(this.game);
+        this.updateSpeeds(); // sans taux, chacun retrouve la vitesse de son rôle
     }
 
-    private void restoreSpeedPotion(IPlayerWW playerWW, Player player) {
-        PotionModifier modifier = playerWW.getPotionModifiers().stream()
-                .filter(PotionModifier::isAdd)
-                .filter(candidate -> candidate.getPotionEffectType() == UniversalPotionEffectType.SPEED)
-                .max(Comparator.comparingInt(PotionModifier::getAmplifier))
-                .orElse(null);
-        if (modifier == null) {
-            return;
-        }
-
-        int duration = modifier.getDuration();
-        if (duration < 1000000000) {
-            duration -= (this.game.getTimer() - modifier.getTimer()) * 20;
-        }
-        if (duration <= 0) {
-            return;
-        }
-
-        PotionEffectType type = UniversalPotionEffectType.SPEED.getPotionEffectType();
-        VersionUtils.getVersionUtils().addPotionEffect(player, type, duration, modifier.getAmplifier(),
-                false, false, false);
+    public int getRate(UUID uuid, PlayerEffectType type) {
+        Map<PlayerEffectType, Integer> values = this.rates.get(uuid);
+        Integer value = values == null ? null : values.get(type);
+        return value == null ? globalRate(this.game, type) : value;
     }
 
-    private static final class SpeedState {
-        private float roleWalk = DEFAULT_WALK_SPEED;
-        private float appliedWalk = DEFAULT_WALK_SPEED;
-        private boolean overriding;
-        private boolean strippedPotion;
+    public void setRate(IPlayerWW playerWW, PlayerEffectType type, int rate) {
+        int clamped = type.clamp(rate);
+        Map<PlayerEffectType, Integer> values = this.rates.computeIfAbsent(playerWW.getUUID(), uuid -> new HashMap<>());
+        if (clamped == globalRate(this.game, type)) {
+            values.remove(type);
+        } else {
+            values.put(type, clamped);
+        }
+        if (type == PlayerEffectType.SPEED) {
+            updateSpeed(playerWW);
+        }
+    }
+
+    /**
+     * À appeler quand le taux global de Vitesse change.
+     */
+    public void updateSpeeds() {
+        this.game.getPlayersWW().forEach(PlayerEffects::updateSpeed);
+    }
+
+    public static void updateSpeed(IPlayerWW playerWW) {
+        if (playerWW instanceof PlayerWW) {
+            ((PlayerWW) playerWW).updateWalkSpeed();
+        }
     }
 }

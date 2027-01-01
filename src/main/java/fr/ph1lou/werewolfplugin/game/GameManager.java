@@ -20,6 +20,7 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.save.ConfigurationLoader;
 import fr.ph1lou.werewolfplugin.save.LanguageLoader;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
@@ -266,6 +267,10 @@ public class GameManager implements WereWolfAPI {
 
     public void setConfig(Configuration configuration) {
         this.configuration = configuration;
+        PlayerEffects effects = PlayerEffects.of(this);
+        if (effects != null) {
+            effects.updateSpeeds();
+        }
     }
 
     @Override

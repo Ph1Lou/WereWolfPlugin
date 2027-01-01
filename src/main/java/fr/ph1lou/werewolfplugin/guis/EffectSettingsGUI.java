@@ -75,7 +75,7 @@ public class EffectSettingsGUI implements InventoryProvider {
             }
             PlayerEffects effects = PlayerEffects.of(game);
             if (effects != null) {
-                effects.applyAll();
+                effects.updateSpeeds();
             }
             e.setCurrentItem(new ItemBuilder(e.getCurrentItem())
                     .setLore(lore)

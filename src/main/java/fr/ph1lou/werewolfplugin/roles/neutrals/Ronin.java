@@ -32,6 +32,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.game.PlayerWW;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -390,11 +391,8 @@ public class Ronin extends RoleNeutral implements IPower {
 
         float speedDebuff = getHemorrhageSpeedDebuff(this.highestHonor);
         if (speedDebuff != 0) {
-            Player tp = Bukkit.getPlayer(target.getUUID());
-            if (tp != null) {
-                this.originalWalkSpeed = tp.getWalkSpeed();
-                tp.setWalkSpeed(DEFAULT_WALK_SPEED * (1 + speedDebuff));
-            }
+            this.originalWalkSpeed = ((PlayerWW) target).getWalkSpeed();
+            target.setWalkSpeed(DEFAULT_WALK_SPEED * (1 + speedDebuff));
         }
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.ronin.hemorrhage_start",
                 Formatter.player(target.getName()));
@@ -416,8 +414,7 @@ public class Ronin extends RoleNeutral implements IPower {
     private void endHemorrhage() {
         if (this.hemorrhageTarget == null) return;
         if (this.originalWalkSpeed != null) {
-            Player tp = Bukkit.getPlayer(this.hemorrhageTarget.getUUID());
-            if (tp != null) tp.setWalkSpeed(this.originalWalkSpeed);
+            this.hemorrhageTarget.setWalkSpeed(this.originalWalkSpeed);
             this.originalWalkSpeed = null;
         }
         this.hemorrhageTarget = null;

@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collection;
@@ -82,7 +83,7 @@ public class Configuration implements IConfiguration {
 
     @Override
     public void setStrengthRate(int strengthRate) {
-        this.strengthRate = strengthRate;
+        this.strengthRate = PlayerEffectType.STRENGTH.clamp(strengthRate);
     }
 
     @Override
@@ -173,7 +174,7 @@ public class Configuration implements IConfiguration {
 
     @Override
     public void setResistanceRate(int resistanceRate) {
-        this.resistanceRate = resistanceRate;
+        this.resistanceRate = PlayerEffectType.RESISTANCE.clamp(resistanceRate);
     }
 
     public int getSpeedRate() {
@@ -181,7 +182,7 @@ public class Configuration implements IConfiguration {
     }
 
     public void setSpeedRate(int speedRate) {
-        this.speedRate = Math.max(0, speedRate);
+        this.speedRate = PlayerEffectType.SPEED.clamp(speedRate);
     }
 
     @Override

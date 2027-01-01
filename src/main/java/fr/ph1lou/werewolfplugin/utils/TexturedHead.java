@@ -27,7 +27,19 @@ public final class TexturedHead {
     private TexturedHead() {
     }
 
+    private static ItemStack effects;
+
+    /**
+     * Les menus redessinent leurs objets à chaque tick : la tête n'est fabriquée qu'une fois.
+     */
     public static ItemStack effects() {
+        if (effects == null) {
+            effects = create();
+        }
+        return effects.clone();
+    }
+
+    private static ItemStack create() {
         ItemStack stack = UniversalMaterial.PLAYER_HEAD.getStack();
         ItemMeta meta = stack.getItemMeta();
         if (meta instanceof SkullMeta) {
@@ -55,9 +67,10 @@ public final class TexturedHead {
             Object textures = profileType.getMethod("getTextures").invoke(profile);
             setSkin(texturesType, textures);
             profileType.getMethod("setTextures", texturesType).invoke(profile, textures);
-            meta.getClass().getMethod("setOwnerProfile", profileType).invoke(meta, profile);
+            // Par l'interface : la classe de CraftBukkit n'est pas publique.
+            SkullMeta.class.getMethod("setOwnerProfile", profileType).invoke(meta, profile);
             return true;
-        } catch (ReflectiveOperationException | LinkageError ignored) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
             return false;
         }
     }
@@ -112,7 +125,7 @@ public final class TexturedHead {
             }
             field.setAccessible(true);
             field.set(meta, profile);
-        } catch (ReflectiveOperationException | LinkageError ignored) {
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
             // La tête reste une tête de joueur sans texture custom.
         }
     }

@@ -1990,9 +1990,6 @@
       },
       "advanced_tool": {
         "name": "Configurazioni §bAvanzate",
-        "resistance": "Resistenza §b&number&%",
-        "strength": "Forza + §b&number&%",
-        "player_effects": "Effetti in percentuale per giocatore",
         "particles": "Particelle delle Mele d'Oro",
         "particles_on": "§bAttivato§r per tutti i giocatori",
         "particles_off": "§4Disattivato§r per tutti i giocatori",

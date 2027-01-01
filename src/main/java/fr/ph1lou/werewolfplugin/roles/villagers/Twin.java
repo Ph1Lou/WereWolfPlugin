@@ -32,6 +32,8 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -167,7 +169,7 @@ public class Twin extends RoleImpl {
 
         if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) return;
 
-        event.setDamage(event.getDamage() * (1 + game.getConfig().getStrengthRate() / 200f));
+        event.setDamage(event.getDamage() * (1 + PlayerEffects.rate(game, this.getPlayerWW(), PlayerEffectType.STRENGTH) / 200f));
     }
 
     @EventHandler
