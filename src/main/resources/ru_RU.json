@@ -1956,12 +1956,7 @@
         "name": "Настройки §bэффектов",
         "strength": "Сила §b&number&%",
         "speed": "Скорость §b&number&%",
-        "resistance": "Сопротивление §b&number&%",
-        "players": "§bЭффекты§f игроков"
-      },
-      "player_effects": {
-        "name": "§bЭффекты§f игроков",
-        "player": "§b&player&"
+        "resistance": "Сопротивление §b&number&%"
       },
       "troll": {
         "name": "Выбрать §bроль-розыгрыш",

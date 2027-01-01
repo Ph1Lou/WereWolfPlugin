@@ -1956,12 +1956,7 @@
         "name": "Ajustes dos §befeitos",
         "strength": "Força §b&number&%",
         "speed": "Velocidade §b&number&%",
-        "resistance": "Resistência §b&number&%",
-        "players": "§bEfeitos§f por jogador"
-      },
-      "player_effects": {
-        "name": "§bEfeitos§f por jogador",
-        "player": "§b&player&"
+        "resistance": "Resistência §b&number&%"
       },
       "troll": {
         "name": "Escolher o §bpapel troll",

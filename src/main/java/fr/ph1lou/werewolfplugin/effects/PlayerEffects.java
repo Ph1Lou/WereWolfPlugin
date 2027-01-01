@@ -1,22 +1,19 @@
 package fr.ph1lou.werewolfplugin.effects;
 
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
-import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
-import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfplugin.game.Configuration;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
-import org.bukkit.Bukkit;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Predicate;
 
 /**
- * Applique le taux de chaque effet, réglé par l'hôte pour toute la partie.
+ * Applique à la vitesse de chaque joueur le taux de Vitesse réglé par l'hôte pour toute la partie.
  */
 public final class PlayerEffects {
 
@@ -39,36 +36,6 @@ public final class PlayerEffects {
      */
     public static PlayerEffects of(WereWolfAPI game) {
         return BY_GAME.get(game);
-    }
-
-    /**
-     * Pourcentage dont le joueur profite en ce moment, avec ce que son rôle, son Honneur ou sa meute y changent.
-     *
-     * @return 0 si le joueur n'a pas cet effet
-     */
-    public static int activeRate(WereWolfAPI game, IPlayerWW playerWW, PlayerEffectType type) {
-        Integer amplifier = amplifier(playerWW, type.getPotionEffectType(), modifier -> true);
-
-        if (type == PlayerEffectType.SPEED) {
-            if (!(playerWW instanceof PlayerWW)) {
-                return 0;
-            }
-            float walk = walkSpeed(game, playerWW, ((PlayerWW) playerWW).getWalkSpeed()) / DEFAULT_WALK_SPEED;
-            float potion = amplifier == null ? 0 : potionBonus(amplifier);
-            return Math.max(0, Math.round((walk * (1 + potion) - 1) * 100));
-        }
-
-        if (amplifier == null) {
-            return 0;
-        }
-        if (type == PlayerEffectType.STRENGTH) {
-            RequestStrengthRateEvent event = new RequestStrengthRateEvent(playerWW, game.getConfig().getStrengthRate());
-            Bukkit.getPluginManager().callEvent(event);
-            return event.getStrengthRate();
-        }
-        RequestResistanceRateEvent event = new RequestResistanceRateEvent(playerWW, game.getConfig().getResistanceRate());
-        Bukkit.getPluginManager().callEvent(event);
-        return event.getResistanceRate();
     }
 
     /**

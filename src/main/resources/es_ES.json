@@ -1956,12 +1956,7 @@
         "name": "Ajustes de §befectos",
         "strength": "Fuerza §b&number&%",
         "speed": "Velocidad §b&number&%",
-        "resistance": "Resistencia §b&number&%",
-        "players": "§bEfectos§f por jugador"
-      },
-      "player_effects": {
-        "name": "§bEfectos§f por jugador",
-        "player": "§b&player&"
+        "resistance": "Resistencia §b&number&%"
       },
       "troll": {
         "name": "Elegir el §brol troleo",

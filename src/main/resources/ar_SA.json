@@ -1956,12 +1956,7 @@
         "name": "إعدادات §bالتأثيرات",
         "strength": "القوة §b&number&%",
         "speed": "السرعة §b&number&%",
-        "resistance": "المقاومة §b&number&%",
-        "players": "§bالتأثيرات§f لكل لاعب"
-      },
-      "player_effects": {
-        "name": "§bالتأثيرات§f لكل لاعب",
-        "player": "§b&player&"
+        "resistance": "المقاومة §b&number&%"
       },
       "troll": {
         "name": "اختيار §bدور المزحة",

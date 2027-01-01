@@ -1956,12 +1956,7 @@
         "name": "§b效果§r设置",
         "strength": "力量 §b&number&%",
         "speed": "速度 §b&number&%",
-        "resistance": "抗性 §b&number&%",
-        "players": "玩家§b效果"
-      },
-      "player_effects": {
-        "name": "玩家§b效果",
-        "player": "§b&player&"
+        "resistance": "抗性 §b&number&%"
       },
       "troll": {
         "name": "选择§b恶作剧角色",

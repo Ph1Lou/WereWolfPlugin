@@ -1956,12 +1956,7 @@
         "name": "Effect §bsettings",
         "strength": "Strength §b&number&%",
         "speed": "Speed §b&number&%",
-        "resistance": "Resistance §b&number&%",
-        "players": "Per-player §beffects"
-      },
-      "player_effects": {
-        "name": "Per-player §beffects",
-        "player": "§b&player&"
+        "resistance": "Resistance §b&number&%"
       },
       "troll": {
         "name": "Setting §bTroll Role",

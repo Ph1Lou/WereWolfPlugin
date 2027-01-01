@@ -2147,12 +2147,7 @@
         "name": "Réglages §beffets",
         "strength": "Force §b&number&%",
         "speed": "Vitesse §b&number&%",
-        "resistance": "Résistance §b&number&%",
-        "players": "Effets §bpar joueur"
-      },
-      "player_effects": {
-        "name": "Effets §bpar joueur",
-        "player": "§b&player&"
+        "resistance": "Résistance §b&number&%"
       },
       "troll": {
         "name": "Configuration §bTroll Rôle",

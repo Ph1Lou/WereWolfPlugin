@@ -2007,12 +2007,7 @@
         "name": "Impostazioni §beffetti",
         "strength": "Forza §b&number&%",
         "speed": "Velocità §b&number&%",
-        "resistance": "Resistenza §b&number&%",
-        "players": "Effetti §bper giocatore"
-      },
-      "player_effects": {
-        "name": "Effetti §bper giocatore",
-        "player": "§b&player&"
+        "resistance": "Resistenza §b&number&%"
       },
       "troll": {
         "name": "Configurazione §bTroll Ruolo",
