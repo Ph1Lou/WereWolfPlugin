@@ -5,11 +5,15 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
+import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -17,10 +21,13 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,6 +41,7 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private boolean power = true;
+    private boolean brokenByRival = false;
 
     public Cupid(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
@@ -91,6 +99,34 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
     @Override
     public void recoverPower() {
 
+    }
+
+    @EventHandler
+    @RequireAlive
+    public void onLoverKilledByRival(RivalLoverEvent event) {
+        if (this.affectedPlayer.remove(event.getTargetWW())) {
+            this.brokenByRival = true;
+        }
+    }
+
+    /**
+     * Spec : l'amoureux qui survit au Rival gagne toujours avec son Cupidon.
+     */
+    @EventHandler
+    @RequireAlive
+    public void onDetectVictoryWithSurvivor(WinConditionsCheckEvent event) {
+
+        if (event.isWin() || !this.brokenByRival) return;
+
+        if (this.affectedPlayer.stream().noneMatch(playerWW -> playerWW.isState(StatePlayer.ALIVE))) return;
+
+        AroundLoverEvent winners = new AroundLoverEvent(new HashSet<>(Collections.singleton(this.getPlayerWW())));
+        Bukkit.getPluginManager().callEvent(winners);
+
+        if (winners.getPlayerWWS().containsAll(game.getAlivePlayersWW())) {
+            event.setWin();
+            event.setVictoryTeam(LoverBase.LOVER);
+        }
     }
 
     @EventHandler

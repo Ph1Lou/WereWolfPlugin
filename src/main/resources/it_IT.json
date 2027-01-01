@@ -356,7 +356,7 @@
       "rival": {
         "display": "Rivale",
         "extra": "Avete diritto a un arco Potenza §b&number&",
-        "description": "Dovete uccidere almeno uno dei due Innamorati. Se ci riuscite, scegliete un bonus permanente con §b/ww bonus <1-4>§f (1: 25 mele d'oro, 2: Velocità II, 3: Forza I, 4: Rigenerazione I). L'Innamorato sopravvissuto dovrà allora vincere da solo.\nSe gli Innamorati muoiono senza che ne abbiate ucciso uno, perdete §c&number&❤ permanenti§f ma riguadagnate §b&number1&❤ ogni &timer&§f.\nAvete una bussola verso Cupido (se presente), poi verso gli Innamorati dopo aver indovinato la coppia.",
+        "description": "Dovete uccidere almeno uno dei due Innamorati. Se ci riuscite, scegliete un bonus permanente con §b/ww bonus <1-4>§f (1: 25 mele d'oro, 2: Velocità II, 3: Forza I, 4: Rigenerazione I). L'Innamorato sopravvissuto vincerà sempre con il suo Cupido.\nSe gli Innamorati muoiono senza che ne abbiate ucciso uno, perdete §c&number&❤ permanenti§f ma riguadagnate §b&number1&❤ ogni &timer&§f.\nAvete una bussola verso Cupido (se presente), poi verso gli Innamorati dopo aver indovinato la coppia.",
         "lover": "La coppia a voi associata è composta da un §b&role1&§f e un §b&role2&§f.",
         "error": "Nessuna coppia è stata trovata per il vostro ruolo (Rivale)",
         "find_lovers": "Gli innamorati si trovano nella lista dei giocatori seguente : &player1&, &player2&, &player3&, &player4&, &player5&",
@@ -392,7 +392,8 @@
         "bonus_invalid": "Scelta non valida. Usate un numero tra 1 e 4.",
         "bonus_perform": "Avete scelto il bonus §b&number&§f.",
         "kill_success": "Avete ucciso un Innamorato! Scegliete il vostro bonus con §b/ww bonus <1-4>§f (1: 25 mele d'oro, 2: Velocità II, 3: Forza I, 4: Rigenerazione I).",
-        "survivor_alone": "Il vostro Innamorato è stato ucciso dal Rivale. La vostra coppia è spezzata, ora dovete vincere da soli.",
+        "survivor_cupid": "Il vostro Innamorato è stato ucciso dal Rivale. La vostra coppia è spezzata, ma vincete sempre con il vostro Cupido.",
+        "survivor_alone": "Il vostro Innamorato è stato ucciso dal Rivale. La vostra coppia è spezzata, ora vincete con il vostro campo.",
         "penalty": "La coppia è morta senza di voi: perdete §c5❤ permanenti§f ma riguadagnate §b1❤ ogni 5 minuti§f.",
         "lover_arrow": "Innamorato",
         "configurations": {

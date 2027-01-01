@@ -371,7 +371,7 @@
       },
       "rival": {
         "display": "Rival",
-        "description": "You must kill at least one of the two Lovers. If you succeed, choose a permanent bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I). The surviving Lover must then win alone.\nIf the Lovers die without you killing one, you lose §c&number&❤ permanent§f but regain §b&number1&❤ every &timer&§f.\nYou have a compass to the Cupid (if any), then to the Lovers after guessing the couple.",
+        "description": "You must kill at least one of the two Lovers. If you succeed, choose a permanent bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I). The surviving Lover will still win with their Cupid.\nIf the Lovers die without you killing one, you lose §c&number&❤ permanent§f but regain §b&number1&❤ every &timer&§f.\nYou have a compass to the Cupid (if any), then to the Lovers after guessing the couple.",
         "power": "Kill a Lover → bonus. Otherwise −5❤ (regen 1❤/5min). Commands: analyser (3 players/15min), deviner (the couple/30min), isoler (cuts a Lover's life-gifts 3min), bonus.",
         "commands": "§b/ww analyser [P1] [P2] [P3]§f (15min) — §b/ww deviner [P1] [P2]§f (30min) — §b/ww isoler§f — §b/ww bonus <1-4>§f.",
         "lover": "The lovers you are associated with are a §b&role1&§f and a §b&role2&§f.",
@@ -394,7 +394,8 @@
         "bonus_invalid": "Invalid choice. Use a number between 1 and 4.",
         "bonus_perform": "You chose bonus §b&number&§f.",
         "kill_success": "You killed a Lover! Choose your bonus with §b/ww bonus <1-4>§f (1: 25 golden apples, 2: Speed II, 3: Strength I, 4: Regeneration I).",
-        "survivor_alone": "Your Lover was killed by the Rival. Your couple is broken, you must now win alone.",
+        "survivor_cupid": "Your Lover was killed by the Rival. Your couple is broken, but you still win with your Cupid.",
+        "survivor_alone": "Your Lover was killed by the Rival. Your couple is broken, you now win with your camp.",
         "penalty": "The couple died without you: you lose §c5❤ permanent§f but regain §b1❤ every 5 minutes§f.",
         "lover_arrow": "Lover",
         "configurations": {

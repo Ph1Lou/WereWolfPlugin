@@ -114,7 +114,7 @@ They must kill one of the two lovers. A compass shows them Cupid, then the lover
 - `/ww deviner [Player1] [Player2]`: guess the couple (every 30 minutes). Once found, they take 30% less damage from them.
 - `/ww isoler`: for 3 minutes, stops the closest lover (15 blocks) from giving or receiving health. Twice, once the couple has been guessed.
 
-If they kill a lover, the other survives and must win alone. The Rival then chooses a permanent bonus with `/ww bonus <1-4>`: 25 golden apples, Speed II, Strength I or Regeneration I.
+If they kill a lover, the other survives and still wins with their Cupid. The Rival then chooses a permanent bonus with `/ww bonus <1-4>`: 25 golden apples, Speed II, Strength I or Regeneration I.
 
 If the couple dies without them, they lose 5 permanent ♥, then get 1 back every 5 minutes until they have them all.
 

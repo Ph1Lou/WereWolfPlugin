@@ -160,7 +160,7 @@ Deve uccidere uno dei due innamorati. Una bussola gli mostra Cupido, poi gli inn
 - `/ww deviner [Giocatore1] [Giocatore2]`: indovinare la coppia (ogni 30 minuti). Una volta trovata, subisce il 30% di danni in meno da loro.
 - `/ww isoler`: impedisce per 3 minuti all'innamorato più vicino (15 blocchi) di dare o ricevere vita. Due volte, una volta indovinata la coppia.
 
-Se uccide un innamorato, l'altro sopravvive e deve vincere da solo. Il Rivale sceglie allora un bonus permanente con `/ww bonus <1-4>`: 25 mele d'oro, Velocità II, Forza I o Rigenerazione I.
+Se uccide un innamorato, l'altro sopravvive e vince sempre con il suo Cupido. Il Rivale sceglie allora un bonus permanente con `/ww bonus <1-4>`: 25 mele d'oro, Velocità II, Forza I o Rigenerazione I.
 
 Se la coppia muore senza di lui, perde 5 ♥ permanenti, poi ne recupera 1 ogni 5 minuti fino ad averli tutti.
 

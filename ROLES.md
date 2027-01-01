@@ -356,6 +356,8 @@ Commande `/ww command <p1> <p2>` ( ICommandRole legacy, `requiredPower`, 2 args)
 
 `@EventHandler onAroundLoverEvent` (Cupid.java:98-116) : si le cupidon fait partie des joueurs "around", ajoute ses amoureux à l'event ; si l'un des amoureux est déjà dans la liste, ajoute le cupidon. Ainsi le cupidon est considéré comme entourant ses amoureux.
 
+Si le Rival tue l'un des amoureux, `onDetectVictoryWithSurvivor` (WinConditionsCheckEvent) fait gagner le Cupidon et le survivant quand il ne reste qu'eux, `victoryTeam=LOVER`.
+
 Aucun effet de potion, aucun event dédié propre. `recoverPower()` vide.
 
 ### Détective
@@ -1637,7 +1639,7 @@ Rôle neutre `require_roles={CUPID}`, `sharpnessIron/DiamondModifier=1`, `powerM
 
 `onLoverReveal` (Rival.java:114) : à la révélation des couples, choisit aléatoirement un couple (exclut CURSED_LOVER et ceux le contenant). Stocke `lover`. Si c'est un `LoverImpl`, retrouve le Cupidon (`cupidWW`) qui l'a créé. Annonce les rôles des deux amoureux.
 
-Pouvoir principal — tuer un membre du couple : `onLoverKilled` (FinalDeathEvent LOWEST, Rival.java:148) : si le Rival tue l'un des amoureux, `lover.dissolve()` (dissout le couple : pas de suicide du survivant, pas d'annonce → anonymat du Rival), `RivalLoverEvent`, `killed=true`, `power=false`. Le survivant reçoit un message « seul ».
+Pouvoir principal — tuer un membre du couple : `onLoverKilled` (FinalDeathEvent LOWEST, Rival.java:148) : si le Rival tue l'un des amoureux, `lover.dissolve()` (dissout le couple : pas de suicide du survivant, pas d'annonce → anonymat du Rival), `RivalLoverEvent`, `killed=true`, `power=false`. Le survivant gagne toujours avec son Cupidon (voir Cupidon).
 
 `onLoverDeath`/`onAmnesiacLoverDeath` (Rival.java:180,189) : si le couple meurt naturellement (pas par le Rival), `applyPenalty()` (Rival.java:194) : `power=false`, `-10 PV max` (`PENALTY_HEALTH`), puis régénération de `+2 PV max` toutes les `REGEN_INTERVAL_TICKS=5min` pendant 5 intervalles. `RivalLoverDeathEvent`.
 
