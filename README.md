@@ -40,6 +40,12 @@ Le site montre les pseudos des joueurs, leurs rôles et le déroulé de la parti
 Pour garder ses parties chez soi, mettre `publication.enabled` à `false` dans `plugins/WereWolfPlugin/config.yml`, puis
 redémarrer le serveur.
 
+# Tests
+
+Le dossier [`tests`](tests/src/main/java/fr/ph1lou/werewolftests) contient les tests des rôles et des événements
+aléatoires. Ils se jouent dans de vraies parties, sur Spigot 1.8.8 et 1.21.4, à chaque PR. Pour en écrire un, voir la
+documentation du [kit de test](https://github.com/Ph1Lou/WereWolfAPI/tree/master/testkit) de WereWolfAPI.
+
 # Découvrez l'API du plugin ici
 
 <https://github.com/Ph1Lou/WereWolfAPI>
