@@ -111,7 +111,10 @@ public class Elections extends ListenerWerewolf {
         if (playerWW.equals(target)) {
             return;
         }
-        this.votes.put(playerWW, target);
+        // Recliquer sur le candidat déjà choisi n'est pas un nouveau vote.
+        if (target.equals(this.votes.put(playerWW, target))) {
+            return;
+        }
 
         Bukkit.getPluginManager().callEvent(new MayorVoteEvent(playerWW, target));
     }
