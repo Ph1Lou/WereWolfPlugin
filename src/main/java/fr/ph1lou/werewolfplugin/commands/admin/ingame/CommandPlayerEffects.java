@@ -26,7 +26,7 @@ import org.bukkit.entity.Player;
                 choices = @ChoiceArg(index = 1, required = false, choices = {
                         "force", "strength", "resistance", "vitesse", "speed"
                 }),
-                integers = @IntArg(index = 2, required = false, min = 0, max = PlayerEffects.MAX_PERCENT)))
+                integers = @IntArg(index = 2, required = false, min = 0)))
 public class CommandPlayerEffects implements IParameterizedCommand {
 
     @Override
@@ -58,10 +58,10 @@ public class CommandPlayerEffects implements IParameterizedCommand {
             return;
         }
 
-        effects.setPercent(targetWW, type, ctx.intValue(2));
+        effects.setRate(targetWW, type, ctx.intValue(2));
         player.sendMessage(game.translate(Prefix.GREEN, "werewolf.commands.admin.effects.set",
                 Formatter.player(targetWW.getName()),
                 Formatter.format("&effect&", game.translate(type.getKey(),
-                        Formatter.number(effects.getPercent(targetWW.getUUID(), type))))));
+                        Formatter.number(effects.getRate(targetWW.getUUID(), type))))));
     }
 }

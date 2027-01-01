@@ -70,21 +70,21 @@ public class PlayerEffectEditGUI implements InventoryProvider {
 
     private ClickableItem effectItem(WereWolfAPI game, PlayerEffects effects, IPlayerWW targetWW,
                                      PlayerEffectType type, List<String> lore) {
-        int percent = effects.getPercent(targetWW.getUUID(), type);
+        int rate = effects.getRate(targetWW.getUUID(), type);
         return ClickableItem.of(new ItemBuilder(Material.POTION)
-                .setDisplayName(game.translate(type.getKey(), Formatter.number(percent)))
+                .setDisplayName(game.translate(type.getKey(), Formatter.number(rate)))
                 .setLore(lore)
                 .build(), e -> {
-            int current = effects.getPercent(targetWW.getUUID(), type);
+            int current = effects.getRate(targetWW.getUUID(), type);
             if (e.isLeftClick()) {
-                effects.setPercent(targetWW, type, current + PlayerEffects.STEP);
+                effects.setRate(targetWW, type, current + type.getStep());
             } else if (e.isRightClick()) {
-                effects.setPercent(targetWW, type, current - PlayerEffects.STEP);
+                effects.setRate(targetWW, type, current - type.getStep());
             }
             e.setCurrentItem(new ItemBuilder(e.getCurrentItem())
                     .setLore(lore)
                     .setDisplayName(game.translate(type.getKey(),
-                            Formatter.number(effects.getPercent(targetWW.getUUID(), type))))
+                            Formatter.number(effects.getRate(targetWW.getUUID(), type))))
                     .build());
         });
     }

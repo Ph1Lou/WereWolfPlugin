@@ -59,11 +59,11 @@ public class PlayerEffectsGUI implements InventoryProvider {
                             Formatter.player(targetWW.getName())))
                     .setLore(Arrays.asList(
                             game.translate(PlayerEffectType.STRENGTH.getKey(),
-                                    Formatter.number(effects.getPercent(targetWW.getUUID(), PlayerEffectType.STRENGTH))),
+                                    Formatter.number(effects.getRate(targetWW.getUUID(), PlayerEffectType.STRENGTH))),
                             game.translate(PlayerEffectType.SPEED.getKey(),
-                                    Formatter.number(effects.getPercent(targetWW.getUUID(), PlayerEffectType.SPEED))),
+                                    Formatter.number(effects.getRate(targetWW.getUUID(), PlayerEffectType.SPEED))),
                             game.translate(PlayerEffectType.RESISTANCE.getKey(),
-                                    Formatter.number(effects.getPercent(targetWW.getUUID(), PlayerEffectType.RESISTANCE)))))
+                                    Formatter.number(effects.getRate(targetWW.getUUID(), PlayerEffectType.RESISTANCE)))))
                     .build(), e -> PlayerEffectEditGUI.getInventory(targetWW.getUUID()).open(player)));
         }
 

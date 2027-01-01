@@ -16,14 +16,10 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Pourcentage hôte sur un effet déjà donné par le rôle.
- * 100 % laisse l'effet du rôle inchangé. Sans cet effet, rien n'est appliqué.
+ * Taux hôte sur un effet déjà donné par le rôle.
+ * Sans réglage joueur, le taux global s'applique. Sans cet effet, rien n'est appliqué.
  */
 public final class PlayerEffects {
-
-    public static final int DEFAULT_PERCENT = 100;
-    public static final int MAX_PERCENT = 200;
-    public static final int STEP = 10;
 
     private static final float DEFAULT_WALK_SPEED = 0.2f;
     private static final float SPEED_LEVEL_BONUS = 0.2f;
@@ -32,7 +28,7 @@ public final class PlayerEffects {
     private static final Map<WereWolfAPI, PlayerEffects> BY_GAME = new HashMap<>();
 
     private final WereWolfAPI game;
-    private final Map<UUID, Map<PlayerEffectType, Integer>> percents = new HashMap<>();
+    private final Map<UUID, Map<PlayerEffectType, Integer>> rates = new HashMap<>();
     private final Map<UUID, SpeedState> speedStates = new HashMap<>();
 
     public PlayerEffects(WereWolfAPI game) {
@@ -49,31 +45,31 @@ public final class PlayerEffects {
         for (IPlayerWW playerWW : this.game.getPlayersWW()) {
             this.restoreSpeed(playerWW);
         }
-        this.percents.clear();
+        this.rates.clear();
         this.speedStates.clear();
         BY_GAME.remove(this.game);
     }
 
-    public int getPercent(UUID uuid, PlayerEffectType type) {
-        Map<PlayerEffectType, Integer> values = this.percents.get(uuid);
+    public int getRate(UUID uuid, PlayerEffectType type) {
+        Map<PlayerEffectType, Integer> values = this.rates.get(uuid);
         if (values == null) {
-            return DEFAULT_PERCENT;
+            return this.globalRate(type);
         }
         Integer value = values.get(type);
-        return value == null ? DEFAULT_PERCENT : value;
+        return value == null ? this.globalRate(type) : value;
     }
 
-    public void setPercent(IPlayerWW playerWW, PlayerEffectType type, int percent) {
-        int clamped = Math.max(0, Math.min(MAX_PERCENT, percent));
-        Map<PlayerEffectType, Integer> values = this.percents.get(playerWW.getUUID());
+    public void setRate(IPlayerWW playerWW, PlayerEffectType type, int rate) {
+        int clamped = Math.max(0, rate);
+        Map<PlayerEffectType, Integer> values = this.rates.get(playerWW.getUUID());
         if (values == null) {
             values = new HashMap<>();
-            this.percents.put(playerWW.getUUID(), values);
+            this.rates.put(playerWW.getUUID(), values);
         }
-        if (clamped == DEFAULT_PERCENT) {
+        if (clamped == this.globalRate(type)) {
             values.remove(type);
             if (values.isEmpty()) {
-                this.percents.remove(playerWW.getUUID());
+                this.rates.remove(playerWW.getUUID());
             }
         } else {
             values.put(type, clamped);
@@ -113,14 +109,12 @@ public final class PlayerEffects {
             state.roleWalk = player.getWalkSpeed();
         }
 
-        int percent = this.getPercent(playerWW.getUUID(), PlayerEffectType.SPEED);
-        int globalRate = this.globalSpeedRate();
+        int rate = this.getRate(playerWW.getUUID(), PlayerEffectType.SPEED);
         int amplifier = this.roleSpeedAmplifier(playerWW);
         boolean rolePotion = amplifier >= 0;
         boolean roleWalk = state.roleWalk > DEFAULT_WALK_SPEED + 0.0001f;
 
-        if ((percent == DEFAULT_PERCENT && globalRate == Configuration.DEFAULT_SPEED_RATE)
-                || (!rolePotion && !roleWalk)) {
+        if (rate == Configuration.DEFAULT_SPEED_RATE || (!rolePotion && !roleWalk)) {
             this.restoreSpeed(playerWW);
             return;
         }
@@ -128,7 +122,7 @@ public final class PlayerEffects {
         float potionBonus = rolePotion ? SPEED_LEVEL_BONUS * (amplifier + 1) : 0f;
         float walkBonus = roleWalk ? state.roleWalk / DEFAULT_WALK_SPEED - 1f : 0f;
         float bonus = Math.max(potionBonus, walkBonus);
-        float scale = (percent / 100f) * (globalRate / (float) Configuration.DEFAULT_SPEED_RATE);
+        float scale = rate / (float) Configuration.DEFAULT_SPEED_RATE;
         float scaled = DEFAULT_WALK_SPEED * (1f + bonus * scale);
         scaled = Math.max(0f, Math.min(1f, scaled));
 
@@ -141,7 +135,13 @@ public final class PlayerEffects {
         state.appliedWalk = scaled;
     }
 
-    private int globalSpeedRate() {
+    private int globalRate(PlayerEffectType type) {
+        if (type == PlayerEffectType.STRENGTH) {
+            return this.game.getConfig().getStrengthRate();
+        }
+        if (type == PlayerEffectType.RESISTANCE) {
+            return this.game.getConfig().getResistanceRate();
+        }
         if (this.game.getConfig() instanceof Configuration) {
             return ((Configuration) this.game.getConfig()).getSpeedRate();
         }
@@ -149,11 +149,15 @@ public final class PlayerEffects {
     }
 
     private int scaledRate(IPlayerWW playerWW, PlayerEffectType type, int currentRate) {
-        int percent = this.getPercent(playerWW.getUUID(), type);
-        if (percent == DEFAULT_PERCENT || !this.hasRoleEffect(playerWW, type.getPotionEffectType())) {
+        int playerRate = this.getRate(playerWW.getUUID(), type);
+        int globalRate = this.globalRate(type);
+        if (playerRate == globalRate || !this.hasRoleEffect(playerWW, type.getPotionEffectType())) {
             return currentRate;
         }
-        return currentRate * percent / 100;
+        if (globalRate <= 0) {
+            return playerRate;
+        }
+        return currentRate * playerRate / globalRate;
     }
 
     private boolean hasRoleEffect(IPlayerWW playerWW, UniversalPotionEffectType type) {
