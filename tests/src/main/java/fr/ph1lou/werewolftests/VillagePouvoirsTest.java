@@ -217,8 +217,10 @@ public class VillagePouvoirsTest {
     @WereWolfTest
     public void rebouteux(PartieTest partie, @Joue(BONESETTER) JoueurTest rebouteux, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         rebouteux.commande("command", cible);
+        verifier(rebouteux.aPourCible(cible), "La cible n'est pas soignée");
         cible.fixerVie(9);
         loup.blesser(cible, 2);
+        verifier(cible.vie() < 9, "Le coup n'a pas porté : " + cible.vie() + " de vie");
         partie.attendre(BonesetterHealEvent.class);
         cible.recoit(REGENERATION);
     }
