@@ -11,9 +11,12 @@ import java.util.Map;
 
 public class Configuration implements IConfiguration {
 
+    public static final int DEFAULT_SPEED_RATE = 20;
+
     private transient Map<String, StorageConfiguration> storageConfigurations;
     private int strengthRate;
     private int resistanceRate;
+    private Integer speedRate;
     private int limitProtectionIron;
     private int limitProtectionDiamond;
     private int limitSharpnessDiamond;
@@ -36,6 +39,7 @@ public class Configuration implements IConfiguration {
     public Configuration() {
         this.strengthRate = 30;
         this.resistanceRate = 20;
+        this.speedRate = DEFAULT_SPEED_RATE;
         this.limitProtectionIron = 3;
         this.limitProtectionDiamond = 2;
         this.limitSharpnessDiamond = 3;
@@ -170,6 +174,14 @@ public class Configuration implements IConfiguration {
     @Override
     public void setResistanceRate(int resistanceRate) {
         this.resistanceRate = resistanceRate;
+    }
+
+    public int getSpeedRate() {
+        return this.speedRate == null ? DEFAULT_SPEED_RATE : this.speedRate;
+    }
+
+    public void setSpeedRate(int speedRate) {
+        this.speedRate = Math.max(0, speedRate);
     }
 
     @Override

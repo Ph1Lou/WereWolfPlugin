@@ -1789,6 +1789,11 @@
         "config": {
           "command": "config",
           "description": "Per configurare la partita"
+        },
+        "effects": {
+          "command": "effetti",
+          "description": "Per impostare la percentuale di un effetto già dato dal ruolo",
+          "set": "Effetto di §b&player&§r: &effect&"
         }
       },
       "player": {
@@ -1987,10 +1992,26 @@
         "name": "Configurazioni §bAvanzate",
         "resistance": "Resistenza §b&number&%",
         "strength": "Forza + §b&number&%",
+        "player_effects": "Effetti in percentuale per giocatore",
         "particles": "Particelle delle Mele d'Oro",
         "particles_on": "§bAttivato§r per tutti i giocatori",
         "particles_off": "§4Disattivato§r per tutti i giocatori",
         "exception": "§6Disattivato§f per tutti i giocatori invisibili"
+      },
+      "effect_settings": {
+        "name": "Impostazioni §beffetti",
+        "strength": "Forza §b&number&%",
+        "speed": "Velocità §b&number&%",
+        "resistance": "Resistenza §b&number&%",
+        "players": "Effetti §bper giocatore"
+      },
+      "player_effects": {
+        "name": "Effetti §bper giocatore",
+        "player": "§b&player&",
+        "strength": "Forza §b&number&%",
+        "resistance": "Resistenza §b&number&%",
+        "speed": "Velocità §b&number&%",
+        "role_only": "§7Solo se il ruolo ha già dato l'effetto"
       },
       "troll": {
         "name": "Configurazione §bTroll Ruolo",

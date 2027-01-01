@@ -1958,6 +1958,11 @@
         "config": {
           "command": "config",
           "description": "Pour configurer la Partie"
+        },
+        "effects": {
+          "command": "effets",
+          "description": "Pour régler le pourcentage d'un effet déjà donné par le rôle",
+          "set": "Effet de §b&player&§r : &effect&"
         }
       },
       "player": {
@@ -2127,10 +2132,26 @@
         "name": "Configuration §bAvancée",
         "resistance": "Resistance §b&number&%",
         "strength": "Force + §b&number&%",
+        "player_effects": "Effets en pourcentage par joueur",
         "particles": "Particules des Pommes d'Or",
         "particles_on": "§bActivé§r pour tous les joueurs",
         "particles_off": "§4Désactivé§r pour tous les joueurs",
         "exception": "§6Désactivé§f pour les joueurs invisibles"
+      },
+      "effect_settings": {
+        "name": "Réglages §beffets",
+        "strength": "Force §b&number&%",
+        "speed": "Vitesse §b&number&%",
+        "resistance": "Résistance §b&number&%",
+        "players": "Effets §bpar joueur"
+      },
+      "player_effects": {
+        "name": "Effets §bpar joueur",
+        "player": "§b&player&",
+        "strength": "Force §b&number&%",
+        "resistance": "Résistance §b&number&%",
+        "speed": "Vitesse §b&number&%",
+        "role_only": "§7Seulement si le rôle a déjà donné l'effet"
       },
       "troll": {
         "name": "Configuration §bTroll Rôle",

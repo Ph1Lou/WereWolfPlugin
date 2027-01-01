@@ -18,7 +18,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.List;
 
 public class AdvancedSettingsGUI implements InventoryProvider {
 
@@ -52,46 +51,10 @@ public class AdvancedSettingsGUI implements InventoryProvider {
         WereWolfAPI game = main.getWereWolfAPI();
         IConfiguration config = game.getConfig();
 
-        List<String> lore = Arrays.asList(game.translate("werewolf.menus.lore.left"),
-                game.translate("werewolf.menus.lore.right"));
-
-        contents.set(0, 2, ClickableItem.of((
+        contents.set(0, 4, ClickableItem.of((
                 new ItemBuilder(Material.POTION)
-                        .setDisplayName(game.translate("werewolf.menus.advanced_tool.strength",
-                                Formatter.number(config.getStrengthRate())))
-                        .setLore(lore).build()), e -> {
-            if (e.isLeftClick()) {
-                config.setStrengthRate(config.getStrengthRate() + 10);
-            } else if (config.getStrengthRate() - 10 >= 0) {
-                config.setStrengthRate(config.getStrengthRate() - 10);
-            }
-
-
-            e.setCurrentItem(new ItemBuilder(e.getCurrentItem())
-                    .setLore(lore)
-                    .setDisplayName(game.translate("werewolf.menus.advanced_tool.strength",
-                            Formatter.number(config.getStrengthRate())))
-                    .build());
-
-        }));
-        contents.set(0, 4, ClickableItem.of((new ItemBuilder(Material.POTION)
-                .setDisplayName(game.translate("werewolf.menus.advanced_tool.resistance",
-                        Formatter.number(config.getResistanceRate())))
-                .setLore(lore).build()), e -> {
-            if (e.isLeftClick()) {
-                config.setResistanceRate(config.getResistanceRate() + 2);
-            } else if (config.getResistanceRate() - 2 >= 0) {
-                config.setResistanceRate(config.getResistanceRate() - 2);
-            }
-
-            e.setCurrentItem(new ItemBuilder(e.getCurrentItem())
-                    .setLore(lore)
-                    .setDisplayName(game.translate("werewolf.menus.advanced_tool.resistance",
-                            Formatter.number(config.getResistanceRate())))
-                    .build());
-
-        }));
-
+                        .setDisplayName(game.translate("werewolf.menus.effect_settings.name"))
+                        .build()), e -> EffectSettingsGUI.INVENTORY.open(player)));
 
         contents.set(0, 6, ClickableItem.of((
                 new ItemBuilder(Material.BREAD)
@@ -130,4 +93,3 @@ public class AdvancedSettingsGUI implements InventoryProvider {
     }
 
 }
-

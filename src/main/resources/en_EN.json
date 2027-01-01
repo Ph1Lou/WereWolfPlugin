@@ -1767,6 +1767,11 @@
         "config": {
           "command": "config",
           "description": "Configure the game"
+        },
+        "effects": {
+          "command": "effects",
+          "description": "Set the percentage of an effect already granted by the role",
+          "set": "Effect of §b&player&§r: &effect&"
         }
       },
       "player": {
@@ -1936,10 +1941,26 @@
         "name": "Advanced §bSettings",
         "resistance": "Resistance §b&number&%",
         "strength": "Strength + §b&number&%",
+        "player_effects": "Per-player effect percentages",
         "particles": "Golden Apple Particles",
         "particles_on": "§bEnabled§r for all players",
         "particles_off": "§4Disabled§r for all players",
         "exception": "§6Disabled§f for Invisible players"
+      },
+      "effect_settings": {
+        "name": "Effect §bsettings",
+        "strength": "Strength §b&number&%",
+        "speed": "Speed §b&number&%",
+        "resistance": "Resistance §b&number&%",
+        "players": "Per-player §beffects"
+      },
+      "player_effects": {
+        "name": "Per-player §beffects",
+        "player": "§b&player&",
+        "strength": "Strength §b&number&%",
+        "resistance": "Resistance §b&number&%",
+        "speed": "Speed §b&number&%",
+        "role_only": "§7Only if the role already granted the effect"
       },
       "troll": {
         "name": "Setting §bTroll Role",
