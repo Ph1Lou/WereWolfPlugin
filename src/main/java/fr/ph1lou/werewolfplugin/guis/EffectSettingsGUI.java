@@ -101,8 +101,11 @@ public class EffectSettingsGUI implements InventoryProvider {
                     .build());
         }));
 
-        contents.set(0, 8, ClickableItem.of(new ItemBuilder(TexturedHead.effects())
+        // Les effets trahissent les rôles : un hôte qui joue encore ne doit pas les voir.
+        contents.set(0, 8, PlayerEffectsGUI.canSee(game, player)
+                ? ClickableItem.of(new ItemBuilder(TexturedHead.effects())
                 .setDisplayName(game.translate("werewolf.menus.effect_settings.players"))
-                .build(), e -> PlayerEffectsGUI.INVENTORY.open(player)));
+                .build(), e -> PlayerEffectsGUI.INVENTORY.open(player))
+                : null);
     }
 }

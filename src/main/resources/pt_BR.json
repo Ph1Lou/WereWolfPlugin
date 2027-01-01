@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "Configurar a partida"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "Definir a porcentagem de um efeito que o papel já dá",
-          "set": "Efeito de §b&player&§f: &effect&"
         }
       },
       "player": {
@@ -1966,11 +1961,7 @@
       },
       "player_effects": {
         "name": "§bEfeitos§f por jogador",
-        "player": "§b&player&",
-        "strength": "Força §b&number&%",
-        "resistance": "Resistência §b&number&%",
-        "speed": "Velocidade §b&number&%",
-        "role_only": "§7Só se o papel já der o efeito"
+        "player": "§b&player&"
       },
       "troll": {
         "name": "Escolher o §bpapel troll",

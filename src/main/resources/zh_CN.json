@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "设置对局"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "设置角色已有效果的百分比",
-          "set": "§b&player&§f 的效果：&effect&"
         }
       },
       "player": {
@@ -1966,11 +1961,7 @@
       },
       "player_effects": {
         "name": "玩家§b效果",
-        "player": "§b&player&",
-        "strength": "力量 §b&number&%",
-        "resistance": "抗性 §b&number&%",
-        "speed": "速度 §b&number&%",
-        "role_only": "§7仅当角色已给予该效果时"
+        "player": "§b&player&"
       },
       "troll": {
         "name": "选择§b恶作剧角色",

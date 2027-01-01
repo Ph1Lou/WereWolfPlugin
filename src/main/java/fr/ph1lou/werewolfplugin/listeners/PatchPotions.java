@@ -10,8 +10,6 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -52,7 +50,7 @@ public class PatchPotions implements Listener {
         if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) {
 
             RequestStrengthRateEvent requestStrengthRateEvent = new RequestStrengthRateEvent(damagerWW,
-                    PlayerEffects.potionRate(game, damagerWW, PlayerEffectType.STRENGTH));
+                    game.getConfig().getStrengthRate());
             Bukkit.getPluginManager().callEvent(requestStrengthRateEvent);
 
             if (damager.getActivePotionEffects().stream()
@@ -68,7 +66,7 @@ public class PatchPotions implements Listener {
 
             if (playerWW != null) {
                 RequestResistanceRateEvent requestResistanceRateEvent = new RequestResistanceRateEvent(playerWW,
-                        PlayerEffects.potionRate(game, playerWW, PlayerEffectType.RESISTANCE));
+                        game.getConfig().getResistanceRate());
                 Bukkit.getPluginManager().callEvent(requestResistanceRateEvent);
                 resistanceRate = requestResistanceRateEvent.getResistanceRate();
             }

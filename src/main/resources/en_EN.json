@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "Configure the game"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "Set the percentage of an effect already granted by the role",
-          "set": "Effect of §b&player&§r: &effect&"
         }
       },
       "player": {
@@ -1966,11 +1961,7 @@
       },
       "player_effects": {
         "name": "Per-player §beffects",
-        "player": "§b&player&",
-        "strength": "Strength §b&number&%",
-        "resistance": "Resistance §b&number&%",
-        "speed": "Speed §b&number&%",
-        "role_only": "§7Only if the role already granted the effect"
+        "player": "§b&player&"
       },
       "troll": {
         "name": "Setting §bTroll Role",

@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "إعداد المباراة"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "تحديد نسبة تأثير يمنحه الدور بالفعل",
-          "set": "تأثير §b&player&§f: &effect&"
         }
       },
       "player": {
@@ -1966,11 +1961,7 @@
       },
       "player_effects": {
         "name": "§bالتأثيرات§f لكل لاعب",
-        "player": "§b&player&",
-        "strength": "القوة §b&number&%",
-        "resistance": "المقاومة §b&number&%",
-        "speed": "السرعة §b&number&%",
-        "role_only": "§7فقط إذا كان الدور يمنح التأثير بالفعل"
+        "player": "§b&player&"
       },
       "troll": {
         "name": "اختيار §bدور المزحة",
