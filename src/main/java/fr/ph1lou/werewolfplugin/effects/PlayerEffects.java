@@ -10,12 +10,10 @@ import fr.ph1lou.werewolfplugin.game.PlayerWW;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 import java.util.function.Predicate;
 
 /**
- * Taux hôte sur un effet déjà donné par le rôle.
- * Sans réglage joueur, le taux global s'applique. Sans cet effet, rien n'est appliqué.
+ * Applique à la vitesse de chaque joueur le taux de Vitesse réglé par l'hôte pour toute la partie.
  */
 public final class PlayerEffects {
 
@@ -26,7 +24,6 @@ public final class PlayerEffects {
     private static final Map<WereWolfAPI, PlayerEffects> BY_GAME = new HashMap<>();
 
     private final WereWolfAPI game;
-    private final Map<UUID, Map<PlayerEffectType, Integer>> rates = new HashMap<>();
 
     public PlayerEffects(WereWolfAPI game) {
         this.game = game;
@@ -42,24 +39,7 @@ public final class PlayerEffects {
     }
 
     /**
-     * Taux d'un bonus que le rôle calcule lui-même, sans potion.
-     */
-    public static int rate(WereWolfAPI game, IPlayerWW playerWW, PlayerEffectType type) {
-        PlayerEffects effects = of(game);
-        return effects == null ? globalRate(game, type) : effects.getRate(playerWW.getUUID(), type);
-    }
-
-    /**
-     * Taux d'une potion : celui du joueur si elle vient de son rôle, sinon le taux global.
-     */
-    public static int potionRate(WereWolfAPI game, IPlayerWW playerWW, PlayerEffectType type) {
-        return amplifier(playerWW, type.getPotionEffectType(), PlayerEffects::isFromRole) == null
-                ? globalRate(game, type)
-                : rate(game, playerWW, type);
-    }
-
-    /**
-     * Vitesse de marche à donner au joueur pour que les bonus de son rôle suivent son taux.
+     * Vitesse de marche à donner au joueur pour que les bonus de son rôle suivent le taux de Vitesse.
      * La potion de Vitesse reste en place : la vitesse de marche compense l'écart avec les 20 % par niveau du jeu.
      *
      * @param roleSpeed vitesse de marche voulue par le rôle, sans tenir compte du taux
@@ -68,7 +48,10 @@ public final class PlayerEffects {
         if (of(game) == null) {
             return roleSpeed;
         }
-        int rate = rate(game, playerWW, PlayerEffectType.SPEED);
+        IConfiguration config = game.getConfig();
+        int rate = config instanceof Configuration
+                ? ((Configuration) config).getSpeedRate()
+                : Configuration.DEFAULT_SPEED_RATE;
         if (rate == Configuration.DEFAULT_SPEED_RATE) {
             return roleSpeed;
         }
@@ -94,20 +77,6 @@ public final class PlayerEffects {
         return SPEED_LEVEL_BONUS * (amplifier + 1);
     }
 
-    private static int globalRate(WereWolfAPI game, PlayerEffectType type) {
-        IConfiguration config = game.getConfig();
-        switch (type) {
-            case STRENGTH:
-                return config.getStrengthRate();
-            case RESISTANCE:
-                return config.getResistanceRate();
-            default:
-                return config instanceof Configuration
-                        ? ((Configuration) config).getSpeedRate()
-                        : Configuration.DEFAULT_SPEED_RATE;
-        }
-    }
-
     /**
      * @return le plus haut niveau parmi ces potions, ou null s'il n'y en a pas
      */
@@ -129,28 +98,8 @@ public final class PlayerEffects {
     }
 
     public void clear() {
-        this.rates.clear();
         BY_GAME.remove(this.game);
         this.updateSpeeds(); // sans taux, chacun retrouve la vitesse de son rôle
-    }
-
-    public int getRate(UUID uuid, PlayerEffectType type) {
-        Map<PlayerEffectType, Integer> values = this.rates.get(uuid);
-        Integer value = values == null ? null : values.get(type);
-        return value == null ? globalRate(this.game, type) : value;
-    }
-
-    public void setRate(IPlayerWW playerWW, PlayerEffectType type, int rate) {
-        int clamped = type.clamp(rate);
-        Map<PlayerEffectType, Integer> values = this.rates.computeIfAbsent(playerWW.getUUID(), uuid -> new HashMap<>());
-        if (clamped == globalRate(this.game, type)) {
-            values.remove(type);
-        } else {
-            values.put(type, clamped);
-        }
-        if (type == PlayerEffectType.SPEED) {
-            updateSpeed(playerWW);
-        }
     }
 
     /**

@@ -25,8 +25,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -125,7 +123,7 @@ public class Hunter extends RoleImpl implements IPower {
         IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
         if (targetWW == null || !targetWW.getRole().isWereWolf()) return;
 
-        event.setDamage(event.getDamage() * (1 + (PlayerEffects.rate(game, damagerWW, PlayerEffectType.STRENGTH) / 100f) * getStrengthLevel()));
+        event.setDamage(event.getDamage() * (1 + (game.getConfig().getStrengthRate() / 100f) * getStrengthLevel()));
     }
 
     @EventHandler

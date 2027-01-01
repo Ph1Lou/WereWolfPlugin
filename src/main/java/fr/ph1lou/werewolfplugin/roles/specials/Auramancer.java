@@ -27,8 +27,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.listeners.DeathListener;
 import org.bukkit.Bukkit;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -235,7 +233,7 @@ public class Auramancer extends RoleImpl {
             if (targetWW == null) return;
 
             if (targetWW.getRole().getAura() == Aura.LIGHT) {
-                event.setDamage(event.getDamage() * (1 + PlayerEffects.rate(game, damagerWW, PlayerEffectType.STRENGTH) / 100f));
+                event.setDamage(event.getDamage() * (1 + game.getConfig().getStrengthRate() / 100f));
             }
         } else if (this.getAura() == Aura.LIGHT) {
 
@@ -249,7 +247,7 @@ public class Auramancer extends RoleImpl {
                     .collect(Collectors.toSet());
 
             if (nearbyPlayers.contains(damagerWW)) {
-                event.setDamage(event.getDamage() * (1 + PlayerEffects.rate(game, damagerWW, PlayerEffectType.STRENGTH) / 200f));
+                event.setDamage(event.getDamage() * (1 + game.getConfig().getStrengthRate() / 200f));
             }
         }
 

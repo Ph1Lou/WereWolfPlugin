@@ -4,7 +4,6 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
-import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collection;
@@ -13,6 +12,9 @@ import java.util.Map;
 public class Configuration implements IConfiguration {
 
     public static final int DEFAULT_SPEED_RATE = 20;
+    private static final int MAX_RATE = 500;
+    // À 100 %, le joueur serait invincible.
+    private static final int MAX_RESISTANCE_RATE = 80;
 
     private transient Map<String, StorageConfiguration> storageConfigurations;
     private int strengthRate;
@@ -83,7 +85,7 @@ public class Configuration implements IConfiguration {
 
     @Override
     public void setStrengthRate(int strengthRate) {
-        this.strengthRate = PlayerEffectType.STRENGTH.clamp(strengthRate);
+        this.strengthRate = clamp(strengthRate, MAX_RATE);
     }
 
     @Override
@@ -174,7 +176,7 @@ public class Configuration implements IConfiguration {
 
     @Override
     public void setResistanceRate(int resistanceRate) {
-        this.resistanceRate = PlayerEffectType.RESISTANCE.clamp(resistanceRate);
+        this.resistanceRate = clamp(resistanceRate, MAX_RESISTANCE_RATE);
     }
 
     public int getSpeedRate() {
@@ -182,7 +184,7 @@ public class Configuration implements IConfiguration {
     }
 
     public void setSpeedRate(int speedRate) {
-        this.speedRate = PlayerEffectType.SPEED.clamp(speedRate);
+        this.speedRate = clamp(speedRate, MAX_RATE);
     }
 
     @Override
@@ -507,5 +509,9 @@ public class Configuration implements IConfiguration {
 
     public Collection<? extends StorageConfiguration> getStorageConfigurations() {
         return storageConfigurations.values();
+    }
+
+    private static int clamp(int rate, int max) {
+        return Math.max(0, Math.min(max, rate));
     }
 }

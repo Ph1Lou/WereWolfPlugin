@@ -11,7 +11,6 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.game.Configuration;
-import fr.ph1lou.werewolfplugin.utils.TexturedHead;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -100,9 +99,5 @@ public class EffectSettingsGUI implements InventoryProvider {
                             Formatter.number(config.getResistanceRate())))
                     .build());
         }));
-
-        contents.set(0, 8, ClickableItem.of(new ItemBuilder(TexturedHead.effects())
-                .setDisplayName(game.translate("werewolf.menus.effect_settings.players"))
-                .build(), e -> PlayerEffectsGUI.INVENTORY.open(player)));
     }
 }
