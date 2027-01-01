@@ -1,0 +1,54 @@
+[project]
+site_name = "Regole del LG UHC"
+site_description = "Le regole del Lupo Mannaro UHC: svolgimento, meccaniche, ruoli ed eventi casuali"
+site_url = "https://regles-lg.ph1lou.fr/it/"
+repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
+repo_name = "Ph1Lou/WereWolfPlugin"
+edit_uri = "edit/master/docs/it/"
+docs_dir = "docs/it"
+site_dir = "site/it"
+nav = [
+  { "La partita" = "index.md" },
+  { "Meccaniche" = "meccaniche.md" },
+  { "Ruoli abitanti" = "ruoli-abitanti.md" },
+  { "Ruoli lupi mannari" = "ruoli-lupi-mannari.md" },
+  { "Ruoli solitari" = "ruoli-solitari.md" },
+  { "Eventi casuali" = "eventi-casuali.md" },
+  { "Comandi e scenari" = "comandi.md" },
+]
+
+[project.theme]
+language = "it"
+font = false
+features = [
+  "navigation.footer",
+  "navigation.top",
+  "content.action.edit",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "Passa alla modalità scura"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "Passa alla modalità chiara"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"

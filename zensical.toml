@@ -4,7 +4,9 @@ site_description = "Les règles du Loup-Garou UHC : déroulé, mécaniques, rôl
 site_url = "https://regles-lg.ph1lou.fr/"
 repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
 repo_name = "Ph1Lou/WereWolfPlugin"
-edit_uri = "edit/master/docs/"
+edit_uri = "edit/master/docs/fr/"
+docs_dir = "docs/fr"
+site_dir = "site"
 nav = [
   { "La partie" = "index.md" },
   { "Mécaniques" = "mecaniques.md" },
@@ -35,3 +37,18 @@ media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/sun"
 toggle.name = "Passer en mode clair"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"

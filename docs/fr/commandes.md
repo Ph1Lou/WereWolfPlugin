@@ -45,7 +45,7 @@ Ces scénarios sont actifs par défaut :
 | HorseLess | Pas de chevaux |
 | MiddleCompass | La boussole pointe vers le centre |
 | NoEnd, NoNether | Pas d'End ni de Nether |
-| No Extra Stones | La diorite, le granite et l'andésite donnent des pierres |
+| No Extra Stones | La diorite, le granite et l'andésite donnent de la pierre (cobblestone) |
 | NoFireWeapons | Pas d'Aura de feu ni de Flamme |
 | NoPoison | Pas de poison |
 | NoSnowBall | Pas de boules de neige ni d'œufs |
