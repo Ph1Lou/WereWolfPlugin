@@ -60,16 +60,20 @@ Il escroque peu à peu les joueurs à moins de 20 blocs, 1 % toutes les 9 second
 
 *Aura Lumineuse*
 
-En enlevant son armure, il devient invisible et gagne 4 ♥ d'Absorption. Il voit alors les particules des autres invisibles. Une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
+De jour comme de nuit, il devient invisible en enlevant son armure. Il redevient visible en en remettant une pièce, ou au bout de 10 minutes : 5 s'il est le dernier à empêcher la fin de la partie. Tant qu'il est invisible, il voit les particules des autres invisibles, et des traces de pas le mènent au joueur le plus proche dans la direction de son regard.
 
-- **Plume** : un clic le propulse à 50 blocs dans la direction de son regard, avec Wither pendant 20 secondes. Attente de 10 minutes.
-- **Folie incendiaire** (`/ww folie`) : pendant 1 minute, il a Speed I et ses coups enflamment les joueurs pendant 8 secondes. Attente de 10 minutes.
+Une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
+
+- **Plume** : un clic droit le téléporte à 50 blocs dans la direction de son regard. Attente de 10 minutes.
+- **Folie incendiaire** (`/ww folie`) : pendant 1 minute, il a Speed I et ses coups et ses flèches enflamment les joueurs pendant 8 secondes. Attente de 10 minutes.
 
 ## Imitateur
 
 *Aura Neutre*
 
-Il a Force I jusqu'à son premier meurtre. Il prend alors le rôle et l'aura de sa victime, mais doit toujours gagner seul.
+Il a Force I jusqu'au milieu de l'épisode 6, ou jusqu'à sa première imitation.
+
+Après chaque meurtre, il a 10 secondes pour choisir d'imiter sa victime, par un message cliquable. Il prend alors son rôle et son aura, mais doit toujours gagner seul. Il n'imite qu'un rôle à la fois.
 
 ## Joueur de Flûte
 
@@ -170,6 +174,8 @@ Il voit au-dessus des joueurs des particules blanches (Honneur positif) ou rouge
 
 - **Hémorragie** (Honneur positif) : la cible est ralentie, subit plus de dégâts, et chaque coup du Ronin lui retire un demi-cœur de plus 5 secondes après ;
 - **Silence** (Honneur négatif) : les pouvoirs de la cible sont désactivés, de 4 à 20 minutes.
+
+Une fois le niveau 0 atteint, il ne peut plus être réduit au silence lui-même.
 
 ## Succube
 

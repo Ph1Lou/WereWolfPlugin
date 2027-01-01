@@ -14,7 +14,6 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.analyst.AnalystExtraDetailsEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
-import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.villagers.Analyst;
@@ -43,11 +42,7 @@ public class CommandAnalystAnalyse implements IParameterizedCommandRole {
 
         analyst.setPower(false);
 
-        AnalystExtraDetailsEvent analystEvent = new AnalystExtraDetailsEvent(playerWW, playerWW1, playerWW1.getPotionModifiers()
-                .stream()
-                .filter(PotionModifier::isAdd)
-                .map(PotionModifier::getPotionEffectType)
-                .collect(Collectors.toSet()));
+        AnalystExtraDetailsEvent analystEvent = new AnalystExtraDetailsEvent(playerWW, playerWW1, analyst.getObservedEffects(playerWW1));
 
         Bukkit.getPluginManager().callEvent(analystEvent);
 

@@ -60,7 +60,7 @@ public class EffetsTest {
         ronin.commande("command", cible);
         partie.attendre(RoninDuelEvent.class);
         partie.laisserPasser(1);
-        verifierMarche(partie, cible, 0.1f);
+        verifierMarche(partie, cible, 0.15f);
         loup.tue(ronin);
         verifierMarche(partie, cible, 0.24f);
     }

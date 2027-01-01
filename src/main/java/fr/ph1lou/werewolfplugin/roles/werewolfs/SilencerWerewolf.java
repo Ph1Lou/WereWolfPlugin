@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -126,6 +127,8 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
         if (player == null || !player.isState(StatePlayer.ALIVE)) return;
 
         IRole role = player.getRole();
+
+        if (Ronin.isImmuneToSilence(role)) return;
 
         // Déjà réduit au silence par autre chose : ce n'est pas au Museleur de lui rendre la parole
         if (role.isAbilityEnabled()) {

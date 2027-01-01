@@ -65,6 +65,7 @@ public class GameManager implements WereWolfAPI {
     private Configuration configuration;
     private String gameName;
     private int groupSize = 5;
+    private int dayNumber = 1;
     private int playerSize = 0;
     private int timer = 0;
     private int totalRoles = 0;
@@ -179,6 +180,15 @@ public class GameManager implements WereWolfAPI {
     @Override
     public void setGameName(String gameName) {
         this.gameName = gameName;
+    }
+
+    /** Numéro du jour en cours. Un épisode dure deux jours et commence un jour impair. */
+    public int getDayNumber() {
+        return this.dayNumber;
+    }
+
+    public void setDayNumber(int dayNumber) {
+        this.dayNumber = dayNumber;
     }
 
     public void setDay(Day day) {

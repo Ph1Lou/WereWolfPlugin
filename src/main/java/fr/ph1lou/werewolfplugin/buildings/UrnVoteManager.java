@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.buildings;
 
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
@@ -338,8 +339,10 @@ public class UrnVoteManager implements IUrnVoteManager {
         }
 
         if (session >= 3) {
-            silencedRoles.add(target.getRole());
-            target.getRole().disableAbilities();
+            if (!Ronin.isImmuneToSilence(target.getRole())) {
+                silencedRoles.add(target.getRole());
+                target.getRole().disableAbilities();
+            }
             Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result_role",
                     Formatter.player(target.getName()),
                     Formatter.number(votes),

@@ -6,9 +6,11 @@ import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
+import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
@@ -33,12 +35,17 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Effect;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
@@ -49,11 +56,14 @@ import org.bukkit.util.Vector;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
-
+import java.util.stream.Collectors;
 
 @Role(key = RoleBase.WILL_O_THE_WISP,
         category = Category.NEUTRAL, attribute = RoleAttribute.NEUTRAL,
@@ -61,13 +71,21 @@ import java.util.UUID;
         sharpnessIronModifier = 1,
         configValues = { @IntValue(key = IntValueBase.WILL_O_THE_WISP_DISTANCE,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.YELLOW_WOOL) },
-        timers = { @Timer(key = TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS, defaultValue = 60, meetUpValue = 60),
+        timers = { @Timer(key = TimerBase.WILL_O_THE_WISP_INVISIBILITY_DURATION, defaultValue = 10 * 60, meetUpValue = 10 * 60),
+                @Timer(key = TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS, defaultValue = 60, meetUpValue = 60),
                 @Timer(key = TimerBase.WILL_O_THE_WISP_COOLDOWN_INCENDIARY_MADNESS, defaultValue = 10 * 60, meetUpValue = 5 * 60),
                 @Timer(key = TimerBase.WILL_O_THE_WISP_COOLDOWN_TP, defaultValue = 10 * 60, meetUpValue = 5 * 60) })
 public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse, IPower {
 
     public final static String INCENDIARY_MADNESS = "incendiary_madness";
+    /** Demi-angle du champ dans lequel il suit les traces de pas. */
+    private static final double TRACK_ANGLE = Math.toRadians(45);
+    private static final int FOOTPRINTS = 6;
+
     private boolean invisible = false;
+    private int invisibilityStart = 0;
+    /** Faux une fois sa durée écoulée, jusqu'à ce qu'il remette une pièce d'armure. */
+    private boolean canVanish = true;
     private int use = 0;
     private boolean power = true;
 
@@ -83,7 +101,8 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.will_o_the_wisp.description"))
-                .setEffects(game.translate("werewolf.roles.will_o_the_wisp.effects"))
+                .setEffects(game.translate("werewolf.roles.will_o_the_wisp.effects",
+                        Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_INVISIBILITY_DURATION)))))
                 .addExtraLines(game.translate("werewolf.roles.will_o_the_wisp.feather",
                         Formatter.number(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE)),
                         Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_COOLDOWN_TP)))))
@@ -115,6 +134,14 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             return;
         }
 
+        if (game.getTimer() - this.invisibilityStart >= this.getInvisibilityDuration()) {
+            this.canVanish = false;
+            this.appear();
+            return;
+        }
+
+        this.getTrackedPlayer().ifPresent(target -> this.showFootprints(player, target.getLocation()));
+
         game.getAlivePlayersWW()
                 .stream()
                 .map(IPlayerWW::getRole)
@@ -139,6 +166,93 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
 
     }
 
+
+    /**
+     * Spec : 10 minutes, ou moitié moins s'il est le dernier à empêcher la partie de finir.
+     */
+    private int getInvisibilityDuration() {
+        int duration = game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_INVISIBILITY_DURATION);
+        return this.isLastObstacle() ? duration / 2 : duration;
+    }
+
+    private boolean isLastObstacle() {
+
+        // Un joueur en sursis peut encore ressusciter.
+        if (game.getPlayersWW().stream().anyMatch(playerWW -> playerWW.isState(StatePlayer.JUDGEMENT))) return false;
+
+        List<IPlayerWW> others = game.getAlivePlayersWW()
+                .stream()
+                .filter(playerWW -> !playerWW.equals(this.getPlayerWW()))
+                .collect(Collectors.toList());
+
+        if (others.size() == 1) return true;
+
+        return others.stream().allMatch(playerWW -> playerWW.getRole().isCamp(Camp.VILLAGER))
+                || others.stream().allMatch(playerWW -> playerWW.getRole().isCamp(Camp.WEREWOLF))
+                || game.getLoversManager().getLovers()
+                .stream()
+                .filter(lover -> lover.isKey(LoverBase.LOVER) || lover.isKey(LoverBase.AMNESIAC_LOVER))
+                .anyMatch(lover -> lover.getLovers().containsAll(others));
+    }
+
+    /**
+     * @return le joueur le plus proche dans la direction de son regard
+     */
+    public Optional<IPlayerWW> getTrackedPlayer() {
+
+        Location location = this.getPlayerWW().getLocation();
+
+        return game.getAlivePlayersWW()
+                .stream()
+                .filter(playerWW -> !playerWW.equals(this.getPlayerWW()))
+                .filter(playerWW -> Objects.equals(playerWW.getLocation().getWorld(), location.getWorld()))
+                .filter(playerWW -> isAimedAt(location, playerWW.getLocation()))
+                .map(playerWW -> (IPlayerWW) playerWW)
+                .min(Comparator.comparingDouble(playerWW -> playerWW.getLocation().distanceSquared(location)));
+    }
+
+    private static boolean isAimedAt(Location from, Location to) {
+        Vector toTarget = to.toVector().subtract(from.toVector()).setY(0);
+        if (toTarget.lengthSquared() < 0.01) return true;
+        return horizontalDirection(from).angle(toTarget) <= TRACK_ANGLE;
+    }
+
+    /** Direction du regard à plat, définie même s'il regarde droit vers le haut ou le bas. */
+    private static Vector horizontalDirection(Location location) {
+        double yaw = Math.toRadians(location.getYaw());
+        return new Vector(-Math.sin(yaw), 0, Math.cos(yaw));
+    }
+
+    private void showFootprints(Player player, Location target) {
+
+        Location start = player.getLocation();
+        Vector toTarget = target.toVector().subtract(start.toVector()).setY(0);
+        double distance = toTarget.length();
+
+        if (distance < 1) return;
+
+        Vector direction = toTarget.normalize();
+        Vector side = new Vector(-direction.getZ(), 0, direction.getX()).multiply(0.2);
+
+        for (int i = 1; i <= FOOTPRINTS && i * 1.2 < distance; i++) {
+            Location step = start.clone()
+                    .add(direction.clone().multiply(i * 1.2))
+                    .add(side.clone().multiply(i % 2 == 0 ? 1 : -1));
+            VersionUtils.getVersionUtils().spawnColoredParticle(player, onGround(step), Color.WHITE, 2, 0.05, 1f);
+        }
+    }
+
+    /** Pose la trace sur le sol, s'il est à quelques blocs au-dessus ou en dessous. */
+    private static Location onGround(Location location) {
+        for (int dy = 3; dy >= -6; dy--) {
+            Location ground = location.clone().add(0, dy, 0);
+            if (ground.getBlock().getType().isSolid() && !ground.clone().add(0, 1, 0).getBlock().getType().isSolid()) {
+                ground.setY(ground.getBlockY() + 1.1);
+                return ground;
+            }
+        }
+        return location;
+    }
 
     @EventHandler
     public void onNight(NightEvent event) {
@@ -183,7 +297,12 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     @RequireAlive
     public void onInteraction(EntityDamageByEntityEvent event) {
 
-        if (!event.getDamager().getUniqueId().equals(this.getPlayerUUID())) {
+        // Spec : au corps-à-corps, ou à distance avec une flèche.
+        Object attacker = event.getDamager() instanceof Arrow
+                ? ((Arrow) event.getDamager()).getShooter()
+                : event.getDamager();
+
+        if (!(attacker instanceof Player) || !((Player) attacker).getUniqueId().equals(this.getPlayerUUID())) {
             return;
         }
 
@@ -232,6 +351,11 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             return;
         }
 
+        if (playerInteractEvent.getAction() != Action.RIGHT_CLICK_AIR
+                && playerInteractEvent.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+
         if (!playerInteractEvent.getPlayer().getUniqueId().equals(this.getPlayerUUID())) {
             return;
         }
@@ -258,17 +382,12 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             return;
         }
 
-        Vector vector = this.getPlayerWW().getEyeLocation().getDirection();
-        vector
-                .normalize()
-                .multiply(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE))
-                .setY(Objects.requireNonNull(this.getPlayerWW().getLocation().getWorld()).getHighestBlockYAt(this.getPlayerWW().getLocation()) - this.getPlayerWW().getLocation().getBlockY() + 10);
+        Location destination = this.getPlayerWW().getLocation();
+        destination.add(horizontalDirection(destination)
+                .multiply(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE)));
+        destination.setY(Objects.requireNonNull(destination.getWorld()).getHighestBlockYAt(destination) + 1);
 
-        this.getPlayerWW().teleport(this.getPlayerWW().getLocation().add(vector));
-        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.WITHER,
-                400,
-                0,
-                this.getPlayerWW().getRole().getKey()));
+        this.getPlayerWW().teleport(destination);
     }
 
     @EventHandler
@@ -289,77 +408,65 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             inventory.getItem(37) == null &&
             inventory.getItem(38) == null &&
             inventory.getItem(39) == null) {
-            if (!this.isInvisible()) {
-                if (!isAbilityEnabled()) {
-                    getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.ability_disabled");
-                    return;
-                }
-
-                player.sendMessage(game.translate(Prefix.GREEN,
-                        "werewolf.roles.little_girl.remove_armor_perform"));
-
-                this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.INVISIBILITY,
-                        this.getKey()));
-                this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.ABSORPTION,
-                        Integer.MAX_VALUE, 1,
-                        this.getKey()));
-
-
-                if (isInfected() && game.isDay(Day.NIGHT)) {
-                    this.getPlayerWW().addPotionModifier(PotionModifier
-                            .remove(UniversalPotionEffectType.STRENGTH,
-                                    RoleBase.WEREWOLF,
-                                    0));
-
-                }
-                this.setInvisible(true);
-                Bukkit.getPluginManager().callEvent(new InvisibleEvent(this.getPlayerWW(), true));
-                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
-            }
-        } else if (this.isInvisible()) {
-            player.sendMessage(game.translate(
-                    Prefix.YELLOW, "werewolf.roles.little_girl.visible"));
-            if (this.isInfected() && game.isDay(Day.NIGHT)) {
-                this.getPlayerWW().addPotionModifier(PotionModifier
-                        .add(UniversalPotionEffectType.STRENGTH,
-                                RoleBase.WEREWOLF));
-            }
-            this.getPlayerWW().addPotionModifier(PotionModifier
-                    .remove(UniversalPotionEffectType.INVISIBILITY,
-                            this.getKey(),
-                            0));
-            this.getPlayerWW().addPotionModifier(PotionModifier
-                    .remove(UniversalPotionEffectType.ABSORPTION,
-                            this.getKey(),
-                            1));
-
-            this.setInvisible(false);
-            Bukkit.getPluginManager().callEvent(
-                    new InvisibleEvent(this.getPlayerWW(), false));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+            this.vanish();
+            return;
         }
+
+        this.canVanish = true;
+
+        if (this.isInvisible()) {
+            this.appear();
+        }
+    }
+
+    private void vanish() {
+
+        if (this.isInvisible() || !this.canVanish) return;
+
+        if (!this.isAbilityEnabled()) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.ability_disabled");
+            return;
+        }
+
+        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.little_girl.remove_armor_perform");
+        this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.INVISIBILITY, this.getKey()));
+
+        if (this.isInfected() && game.isDay(Day.NIGHT)) {
+            this.getPlayerWW().addPotionModifier(PotionModifier
+                    .remove(UniversalPotionEffectType.STRENGTH, RoleBase.WEREWOLF, 0));
+        }
+
+        this.invisibilityStart = game.getTimer();
+        this.updateInvisibility(true);
+    }
+
+    private void appear() {
+
+        this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.little_girl.visible");
+
+        if (this.isInfected() && game.isDay(Day.NIGHT)) {
+            this.getPlayerWW().addPotionModifier(PotionModifier
+                    .add(UniversalPotionEffectType.STRENGTH, RoleBase.WEREWOLF));
+        }
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.INVISIBILITY, this.getKey(), 0));
+        this.updateInvisibility(false);
+    }
+
+    private void updateInvisibility(boolean invisible) {
+        this.setInvisible(invisible);
+        Bukkit.getPluginManager().callEvent(new InvisibleEvent(this.getPlayerWW(), invisible));
+        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
     }
 
     @Override
     public void disableAbilitiesRole() {
 
-        if (isInvisible()) {
-            getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.little_girl.ability_disabled");
-            this.getPlayerWW().addPotionModifier(PotionModifier
-                    .remove(UniversalPotionEffectType.STRENGTH,
-                            RoleBase.WEREWOLF, 0));
-            this.getPlayerWW().addPotionModifier(PotionModifier
-                    .remove(UniversalPotionEffectType.ABSORPTION,
-                            this.getKey(), 1));
-            this.getPlayerWW().addPotionModifier(PotionModifier
-                    .remove(UniversalPotionEffectType.INVISIBILITY,
-                            this.getKey(), 0));
+        if (!this.isInvisible()) return;
 
-            setInvisible(false);
-            Bukkit.getPluginManager().callEvent(
-                    new InvisibleEvent(this.getPlayerWW(), false));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
-        }
+        this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.little_girl.ability_disabled");
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH, RoleBase.WEREWOLF, 0));
+        this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.INVISIBILITY, this.getKey(), 0));
+        this.updateInvisibility(false);
     }
 
     @Override

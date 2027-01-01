@@ -61,10 +61,12 @@ Truffa a poco a poco i giocatori a meno di 20 blocchi, 1% ogni 9 secondi. Prende
 
 *Aura Luminosa*
 
-Togliendosi l'armatura, diventa invisibile e ottiene 4 ♥ di Assorbimento. Vede allora le particelle degli altri invisibili. Una volta a notte, un clic destro su un giocatore mentre è invisibile dà il suo ruolo.
+Di giorno e di notte, togliendosi l'armatura, diventa invisibile. Torna visibile quando ne rimette un pezzo, o dopo 10 minuti: 5 se è l'ultimo a impedire la fine della partita. Mentre è invisibile, vede le particelle degli altri invisibili, e delle impronte lo portano al giocatore più vicino nella direzione del suo sguardo.
 
-- **Piuma**: un clic lo lancia a 50 blocchi nella direzione del suo sguardo, con Wither per 20 secondi. Attesa di 10 minuti.
-- **Follia incendiaria** (`/ww folie`): per 1 minuto, ha Velocità I e i suoi colpi danno fuoco ai giocatori per 8 secondi. Attesa di 10 minuti.
+Una volta a notte, un clic destro su un giocatore mentre è invisibile dà il suo ruolo.
+
+- **Piuma**: un clic destro lo teletrasporta a 50 blocchi nella direzione del suo sguardo. Attesa di 10 minuti.
+- **Follia incendiaria** (`/ww folie`): per 1 minuto, ha Velocità I e i suoi colpi e le sue frecce danno fuoco ai giocatori per 8 secondi. Attesa di 10 minuti.
 
 ## Giocatore di Flauto
 
@@ -86,7 +88,9 @@ Può fabbricare altri flauti e infilarne uno a un giocatore con un clic destro, 
 
 *Aura Neutra*
 
-Ha Forza I fino alla sua prima uccisione. Prende allora il ruolo e l'aura della sua vittima, ma deve sempre vincere da solo.
+Ha Forza I fino a metà dell'episodio 6, o fino alla sua prima imitazione.
+
+Dopo ogni uccisione, ha 10 secondi per scegliere di imitare la sua vittima, con un messaggio cliccabile. Prende allora il suo ruolo e la sua aura, ma deve sempre vincere da solo. Imita un solo ruolo alla volta.
 
 ## Incantatrice
 
@@ -195,6 +199,8 @@ Vede sopra i giocatori delle particelle bianche (Onore positivo) o rosse (negati
 
 - **Emorragia** (Onore positivo): il bersaglio è rallentato, subisce più danni, e ogni colpo del Ronin gli toglie un altro mezzo cuore 5 secondi dopo;
 - **Silenzio** (Onore negativo): i poteri del bersaglio sono disattivati, da 4 a 20 minuti.
+
+Una volta raggiunto il livello 0, non può più essere ridotto al silenzio.
 
 ## Succubo
 

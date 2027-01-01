@@ -8,9 +8,9 @@ Durations and distances are those of the default settings. "Once per episode" ma
 
 *Light aura · Minor information*
 
-From 50 minutes into the game, `/ww observe [Player]` tells you whether a player has at least one of these effects: Strength, Resistance, Weakness, Speed or Invisibility. Five times per game, with 5 minutes between two observations.
+From 50 minutes into the game, `/ww observe [Player]` tells you whether a player has at least one of these effects: Strength, Resistance, Weakness, Speed, Invisibility or Absorption. Five times per game, with 5 minutes between two observations.
 
-Once per game, `/ww analyse [Player]` gives the exact list of effects of a player you have already observed. That player is told about it and, if they are not in the Village, they learn the Analyst's name. The Analyst's aura then becomes Dark.
+Once per game, `/ww analyse [Player]` gives the exact list of effects a player had when you observed them. That player is told about it and, if they are not in the Village, they learn the Analyst's name. The Analyst's aura then becomes Dark.
 
 ## Astronomer
 
@@ -101,7 +101,7 @@ Once per game, when a member of the Village is killed, they can take their role.
 
 *Dark aura · Minor information*
 
-Once per episode, by eating a golden apple at night while crouching, they learn how many players within 50 blocks have a Dark aura.
+From day 5, once per episode, by eating a golden apple while crouching, they learn how many players within 50 blocks have a Dark aura.
 
 ## Elder
 
@@ -215,7 +215,7 @@ They must wait 2 episodes before taking the same role again. It comes back in th
 
 `/ww defendre [Player]` stops a player's Honor from going down for 10 minutes. It can still go up. There is a 10-minute wait between two defences, and never the same player twice in a row.
 
-At the end, the Lawyer learns how much Honor their client would have lost or, if nothing changed, their exact level.
+At the end, the Lawyer learns how much Honor their client would have lost or, if nothing changed, their exact level. The client is told that their defence has ended.
 
 ## Librarian
 
@@ -271,7 +271,7 @@ The first fur gives Resistance 0.5, and each one after that 0.1 more. From the f
 
 *Light aura · Major information*
 
-During the day, `/ww consulter [Player]` spies on a player within 10 blocks for 2 permanent ♥. They learn the role if it is a Werewolf, and nothing otherwise. They get 1 ♥ back when a Werewolf found this way dies.
+During the day, `/ww consulter [Player]` spies on a player within 10 blocks for 2 permanent ♥. They learn the role if it is a Werewolf, and nothing otherwise. They get 1 ♥ back when a player they spied on dies.
 
 They always see the true role of the dead. When they die, the chances of seeing the role of the dead [are reversed](mechanics.md#role-of-the-dead) for everyone. Their aura always stays Light.
 
@@ -323,7 +323,7 @@ Items: 4 bookshelves and 4 obsidian.
 
 *Light aura*
 
-A master is given to them at random each episode, without the master knowing. Within 25 blocks of them, they have Strength 0.5.
+From day 5, a master is given to them at random each episode, without the master knowing. Within 25 blocks of them, they have Strength 0.5.
 
 If their master kills them, they resurrect, once only. They then keep this master and have Weakness I near them.
 
@@ -351,7 +351,7 @@ Within 20 blocks of another Sister, they have Resistance I. The Sisters discover
 
 *Neutral aura · Minor information*
 
-From day 5, `/ww spy [Player]` spies on a player. The next day, they learn how many [tellable actions](mechanics.md#tellable) that player did. They cannot spy on the same player twice in a row.
+From day 5, `/ww spy [Player1] [Player2]` spies on one or two players for 10 minutes. They then learn whether at least one of them did a [tellable action](mechanics.md#tellable). They cannot spy on the same player twice in a row.
 
 ## Storyteller
 
@@ -381,7 +381,7 @@ When the roles are announced, they learn whether they win with the Village or al
 
 *Light aura*
 
-There are two of them, and they discover each other 45 minutes into the game. Once per episode, at the start of the night, if they are more than 100 blocks apart, one receives the list of players within 50 blocks of their twin, and the other the role of one of the players near theirs. The two pieces of information swap each episode.
+There are two of them, and they discover each other 45 minutes into the game. From day 6, in the middle of each episode, if they are more than 100 blocks apart, one receives the role of one of the players within 50 blocks of their twin, and the other a camp (Werewolves or solitaries) that a player near theirs does not belong to. The two pieces of information swap each episode.
 
 - When they are more than 50 blocks apart, a golden apple eaten by one also gives Absorption to the other.
 - If one dies, the other has Strength 0.5 and Speed 0.5 for 5 minutes.

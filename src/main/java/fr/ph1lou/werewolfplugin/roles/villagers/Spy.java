@@ -1,5 +1,15 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.Timer;
+import java.util.stream.Collectors;
+import java.util.Set;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.Collection;
+import java.util.ArrayList;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -23,7 +33,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
@@ -32,50 +41,59 @@ import java.util.List;
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION,
         defaultAura = Aura.NEUTRAL,
+        timers = @Timer(key = TimerBase.SPY_DURATION, defaultValue = 10 * 60, meetUpValue = 5 * 60),
         configValues = @IntValue(key = IntValueBase.SPY_DAY, defaultValue = 5, meetUpValue = 2, step = 1, item = UniversalMaterial.ANVIL))
 public class Spy extends RoleImpl implements IAffectedPlayers, IPower {
 
-    @Nullable
-    private IPlayerWW playerWW;
-    @Nullable
-    private IPlayerWW lastSpied;
-    private int count = 0;
+    /** Joueurs espionnés en ce moment, et le nombre d'actions racontables de chacun. */
+    private final Map<IPlayerWW, Integer> spied = new LinkedHashMap<>();
+    private Set<IPlayerWW> lastSpied = Collections.emptySet();
+    private int endTimer = 0;
     private boolean power = false;
 
     public Spy(WereWolfAPI game, IPlayerWW playerWW) {
         super(game, playerWW);
     }
 
+    /**
+     * Spec : un ou deux joueurs, espionnés pendant 10 minutes.
+     */
+    public void startSpying(Collection<IPlayerWW> targets) {
+        this.spied.clear();
+        targets.forEach(this::addAffectedPlayer);
+        this.endTimer = game.getTimer() + game.getConfig().getTimerValue(TimerBase.SPY_DURATION);
+    }
+
+    public boolean isLastSpied(IPlayerWW playerWW) {
+        return this.lastSpied.contains(playerWW);
+    }
+
     @Override
     public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.playerWW = iPlayerWW;
+        this.spied.put(iPlayerWW, 0);
     }
 
     @Override
     public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        if (iPlayerWW.equals(this.playerWW)) {
-            this.playerWW = null;
-        }
+        this.spied.remove(iPlayerWW);
     }
 
     @Override
     public void clearAffectedPlayer() {
-        this.playerWW = null;
+        this.spied.clear();
     }
 
     @Override
     public List<? extends IPlayerWW> getAffectedPlayers() {
-        if (this.playerWW == null) {
-            return Collections.emptyList();
-        }
-        return Collections.singletonList(this.playerWW);
+        return new ArrayList<>(this.spied.keySet());
     }
 
     @Override
     public @NotNull String getDescription() {
         return new DescriptionBuilder(game, this)
                 .setDescription(game.translate("werewolf.roles.spy.description",
-                        Formatter.number(game.getConfig().getValue(IntValueBase.SPY_DAY))))
+                        Formatter.number(game.getConfig().getValue(IntValueBase.SPY_DAY)),
+                        Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.SPY_DURATION)))))
                 .build();
     }
 
@@ -86,51 +104,67 @@ public class Spy extends RoleImpl implements IAffectedPlayers, IPower {
 
     @EventHandler
     public void onActionableStory(ActionableStoryEvent event) {
-        if (event.getPlayer().equals(this.playerWW)) {
-            this.count++;
-        }
+        this.spied.computeIfPresent(event.getPlayer(), (playerWW, count) -> count + 1);
     }
 
     @EventHandler
+    @RequireAlive
     public void onDay(DayEvent event) {
 
-        if (event.getNumber() >= game.getConfig().getValue(IntValueBase.SPY_DAY)) {
-            this.power = true;
-        }
+        if (event.getNumber() < game.getConfig().getValue(IntValueBase.SPY_DAY)) return;
 
-        if (this.getPlayerWW().isState(StatePlayer.ALIVE)) {
+        if (this.power || !this.spied.isEmpty()) return;
 
-            if (this.isAbilityEnabled()) {
-                if (this.playerWW != null) {
-
-                    SpyResultEvent spyResultEvent = new SpyResultEvent(this.getPlayerWW(),
-                            this.playerWW,
-                            this.count);
-
-                    Bukkit.getPluginManager().callEvent(spyResultEvent);
-
-                    if (spyResultEvent.isCancelled()) {
-                        this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                    } else {
-                        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
-                                "werewolf.roles.spy.result",
-                                Formatter.player(this.playerWW.getName()),
-                                Formatter.number(this.count));
-                    }
-                }
-            }
-
-            this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.spy.use_power");
-        }
-
-        this.count = 0;
-        this.lastSpied = this.playerWW;
-        this.playerWW = null;
+        this.allowSpying();
     }
 
-    @Nullable
-    public IPlayerWW getLastSpied() {
-        return this.lastSpied;
+    private void allowSpying() {
+        this.power = true;
+        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.spy.use_power");
+    }
+
+    @Override
+    public void second() {
+
+        if (this.spied.isEmpty() || game.getTimer() < this.endTimer) return;
+
+        Map<IPlayerWW, Integer> results = new LinkedHashMap<>(this.spied);
+        this.lastSpied = results.keySet();
+        this.spied.clear();
+
+        if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
+
+        if (this.isAbilityEnabled()) {
+            this.sendResult(results);
+        }
+
+        this.allowSpying();
+    }
+
+    private void sendResult(Map<IPlayerWW, Integer> results) {
+
+        boolean action = false;
+        boolean cancelled = false;
+
+        for (Map.Entry<IPlayerWW, Integer> result : results.entrySet()) {
+
+            SpyResultEvent spyResultEvent = new SpyResultEvent(this.getPlayerWW(), result.getKey(), result.getValue());
+            Bukkit.getPluginManager().callEvent(spyResultEvent);
+
+            cancelled |= spyResultEvent.isCancelled();
+            action |= spyResultEvent.getActionsNumber() > 0;
+        }
+
+        if (cancelled) {
+            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+            return;
+        }
+
+        this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
+                action ? "werewolf.roles.spy.result_action" : "werewolf.roles.spy.result_no_action",
+                Formatter.format("&players&", results.keySet().stream()
+                        .map(IPlayerWW::getName)
+                        .collect(Collectors.joining(", "))));
     }
 
     @Override

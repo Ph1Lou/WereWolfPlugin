@@ -40,7 +40,10 @@
       "guess": "devine le rôle d'un joueur",
       "player_kill": "le joueur tue un autre joueur",
       "player_resurrection": "le joueur ressuscite",
-      "silencer_muzzle": "réussit à museler un joueur"
+      "silencer_muzzle": "réussit à museler un joueur",
+      "avocat_defend": "défend un joueur",
+      "bohemian_sacrifice": "obtient une information sur un joueur",
+      "mesquin_rig_urn": "trafique une urne"
     },
     "lovers": {
       "lover": {
@@ -545,9 +548,12 @@
       },
       "imitator": {
         "display": "Imitateur",
-        "effect": "Force jusqu’à son premier meurtre",
-        "description": "Vous récupérez le rôle de la première personne que vous tuez.",
-        "aura": "L'§6Imitateur§f obtient l'aura du joueur qu'il vole"
+        "effect": "Force jusqu'au milieu de l'épisode 6, ou jusqu'à sa première imitation",
+        "description": "À chaque joueur que vous tuez, vous avez 10 secondes pour choisir d'imiter son rôle. Vous obtenez ses pouvoirs, mais devez toujours gagner seul. Vous n'imitez qu'un rôle à la fois.",
+        "aura": "L'§6Imitateur§f obtient l'aura du joueur qu'il vole",
+        "command": "imiter",
+        "offer": "§b[Imiter le rôle de &player&]§f Cliquez ici dans les &number& secondes",
+        "cannot_imitate": "Vous ne pouvez pas imiter ce joueur"
       },
       "detective": {
         "display": "Détective",
@@ -620,13 +626,13 @@
         "message_werewolf": "§b&player&§r est un §b&role&§r",
         "message_no_info": "Vous n'obtenez aucune information sur §b&player&§r",
         "not_enough_life": "Vous n'avez plus assez de vie pour espionner un joueur",
-        "werewolf_death": "Un Loup-Garou que vous avez espionné est mort, vous regagnez 1 coeur",
         "perform": "Espionnez un joueur à moins de §b&number&§r blocs de vous avec §b/ww consulter§r vous avez §b&timer&",
         "distance": "Vous devez être à moins de &number& blocs du joueur",
         "configurations": {
           "distance": "Champ d'action de la Prêtresse §b&number&"
         },
-        "aura": "La §bPrêtresse§f garde TOUJOURS une aura Lumineuse"
+        "aura": "La §bPrêtresse§f garde TOUJOURS une aura Lumineuse",
+        "spied_death": "Un joueur que vous avez espionné est mort, vous regagnez 1 coeur"
       },
       "oracle": {
         "display": "Oracle",
@@ -893,7 +899,7 @@
       "will_o_the_wisp": {
         "display": "Feu Follet",
         "description": "Invisible : vous pouvez voir les particules bleues de la petite fille et rouges du loup perfide. Une fois par nuit, faites un clic droit sur un joueur en étant invisible pour connaître son rôle",
-        "effects": "Invisibilité et 4 coeurs d'absorption en retirant son armure",
+        "effects": "Invisibilité en retirant toute votre armure, de jour comme de nuit, pendant §b&timer&§f au maximum (moitié moins si vous êtes le dernier à empêcher la fin de la partie). Des traces de pas vous mènent alors au joueur le plus proche dans la direction de votre regard",
         "command_incendiary": "folie",
         "feather": "Pouvoir : Vous pouvez vous téléporter de &number& blocs toutes les §b&timer&§f en faisant clique droit sur une plume\n",
         "incendiary_madness": "Vous pouvez déclencher ure folie incendiaire toutes les §b&timer&§f avec §b/ww folie§f. Elle vous procure Vitesse I et mets le feu au joueur que vous tapez pendant §b&timer2&§f",
@@ -906,7 +912,8 @@
           "distance": "Champ d'action du Feu Follet §b&number&",
           "cooldown_tp": "Cooldown téléportation (§b&timer&§r)",
           "duration_madness": "Durée folie incendiaire (§b&timer&§r)",
-          "cooldown_madness": "Cooldown folie incendiaire (§b&timer&§r)"
+          "cooldown_madness": "Cooldown folie incendiaire (§b&timer&§r)",
+          "duration_invisibility": "Durée d'invisibilité (§b&timer&§r)"
         }
       },
       "howling_werewolf": {
@@ -916,12 +923,11 @@
       },
       "twin": {
         "display": "Jumeau",
-        "description": "Au début de la nuit, si vous êtes à plus de §b&number2&§f blocs de votre Jumeau, vous recevez la liste des joueurs à moins de §b&number&§f blocs de votre Jumeau ou le rôle d’un des joueurs de cette liste. Les informations reçues s'alternent entre les deux Jumeaux à chaque épisode.",
+        "description": "Au milieu de chaque épisode, à partir de l'épisode 3, si vous êtes à plus de §b&number2&§f blocs de votre Jumeau, vous recevez le rôle d'un des joueurs à moins de §b&number&§f blocs de votre Jumeau, ou un camp auquel l'un d'eux n'appartient pas. Les informations reçues s'alternent entre les deux Jumeaux à chaque épisode.",
         "effects": "Lorsque votre Jumeau meurt, vous obtenez 5 minutes de Force 0.5 et Vitesse 0.5. Si l'un de vous mange une pomme en or à plus de §b&number&§f blocs de l'autre, l'effet d'§bAbsorption§f est partagé.",
         "timer": "Dans &timer&, vous obtenez le pseudo de vos Jumeaux.",
         "twin_list": "Vous êtes Jumeau avec : &list&",
         "too_near": "Vous êtes trop proche de votre Jumeau pour voir des informations",
-        "list_near": "Voici la liste des joueurs à moins de &number& blocs de votre Jumeau, &list&",
         "role_near": "Un joueur situé à moins de &number& blocs de votre Jumeau est §b&role&§f",
         "death": "Votre Jumeau &player& est mort. De rage, vous obtenez 5 minutes de Force 0.5 et Vitesse 0.5",
         "absorption_shared": "Votre Jumeau &player& a mangé une pomme en or. Vous partagez son effet d'§bAbsorption§f.",
@@ -931,13 +937,14 @@
         },
         "timers": {
           "twin_duration": "Durée pour la révélation des Jumeaux (§b&timer&§r)"
-        }
+        },
+        "not_camp_near": "Un joueur situé à moins de &number& blocs de votre Jumeau n'appartient pas au camp suivant : §b&camp&§f"
       },
       "analyst": {
         "display": "Analyste",
-        "description": "Vous pouvez observer (encore §b&number&§f fois) un joueur avec : \n§b/ww observer§f pour savoir s’il possède ou non un des effets suivants : \nForce, Resistance, Faiblesse, Vitesse, Invisibilité. \nVous pouvez ensuite analyser le joueur (1x par partie) pour connaître précisément les effets qu’il possède. \nLe joueur analysé en sera informé et §cs’il n’est pas membre du Village§f, §cil obtiendra le pseudo de l’Analyste§f.",
-        "has_effects": "Le joueur §b&player&§f §aa un des effets suivants§f : Force, Resistance, Faiblesse, Vitesse, Invisibilité",
-        "no_effects": "Le joueur §b&player&§f n'a §cpas un des effets suivants§f : Force, Resistance, Faiblesse, Vitesse, Invisibilité",
+        "description": "Vous pouvez observer (encore §b&number&§f fois) un joueur avec : \n§b/ww observer§f pour savoir s’il possède ou non un des effets suivants : \nForce, Resistance, Faiblesse, Vitesse, Invisibilité, Absorption. \nVous pouvez ensuite analyser le joueur (1x par partie) pour connaître précisément les effets qu’il possède. \nLe joueur analysé en sera informé et §cs’il n’est pas membre du Village§f, §cil obtiendra le pseudo de l’Analyste§f.",
+        "has_effects": "Le joueur §b&player&§f §aa un des effets suivants§f : Force, Resistance, Faiblesse, Vitesse, Invisibilité, Absorption",
+        "no_effects": "Le joueur §b&player&§f n'a §cpas un des effets suivants§f : Force, Resistance, Faiblesse, Vitesse, Invisibilité, Absorption",
         "effects": "Le joueur §b&player&§f a les effets suivants : &list&",
         "call_back": "Un §bAnalyste§f vient d'observer vos effets",
         "call_back_no_villager": "L'§bAnalyste§f &player& vient d'observer vos effets",
@@ -953,7 +960,7 @@
       "servitor": {
         "display": "Serviteur",
         "message": "Votre maître aujourd'hui est §b&player&§f\n",
-        "description": "Vous avez un Maître choisi aléatoirement chaque matin. Si il vous tue, vous ressuscitez.\nLes Maîtres n'ont aucune information",
+        "description": "À partir de l'épisode 3, vous avez un Maître choisi aléatoirement à chaque épisode. Si il vous tue, vous ressuscitez.\nLes Maîtres n'ont aucune information",
         "effects": "Force 0.5, si votre maître est à moins de &number& blocs de vous",
         "effects_death": "Faiblesse I, si votre maître est à moins de &number& blocs de vous",
         "resurrection": "Votre maître &player& vous a tué, il devient définitif et vous donne Faiblesse I à &number& blocs de vous",
@@ -994,7 +1001,7 @@
       "druid": {
         "display": "Druide",
         "perform": "Vous venez d'utiliser votre pouvoir, il y a &number& aura(s) sombre(s) à &blocks& blocs de vous",
-        "description": "Vous pouvez connaître le nombre d’auras obscures dans un rayon de &number& blocs en mangeant une pomme d’or la nuit tout en étant accroupi",
+        "description": "À partir de l'épisode 3, vous pouvez connaître le nombre d’auras obscures dans un rayon de &number& blocs en mangeant une pomme d’or tout en étant accroupi",
         "day": "Vous pouvez de nouveau utiliser votre pouvoir",
         "configurations": {
           "distance": "Champ d'action du Druide §b&number&",
@@ -1013,7 +1020,7 @@
       },
       "tenebrous_werewolf": {
         "display": "Loup Ténébreux",
-        "description": "Une fois par partie, durant la nuit, vous pouvez donner un effet de Blindness à tous les non-loups dans un rayon de &number& pendant &time& secondes ou jusqu'à ce qu'ils soient attaqués par un loup",
+        "description": "Une fois par partie, durant la nuit, vous pouvez donner un effet de Blindness à tous les non-loups dans un rayon de &number& pendant &time& secondes ou jusqu'à ce qu'un joueur les frappe au corps-à-corps",
         "description_command": "/ww tenebres",
         "command": "tenebres",
         "darkness": "Le Loup Ténébreux vous a plongé dans les ténèbres !",
@@ -1142,12 +1149,16 @@
       "spy": {
         "display": "Espion",
         "command": "spy",
-        "description": "Au bout du §b&number&§fe jour, vous pouvez espionner un joueur. Vous recevez le nombre d’Actions racontables effectuées par le joueur le jour d'après",
-        "use_power": "Vous pouvez espionner un nouveau joueur avec §b/ww spy",
-        "result": "Le joueur &player& a effectué &number& action(s) racontable(s)",
+        "description": "À partir du §b&number&§fe jour, vous pouvez espionner un ou deux joueurs pendant §b&timer&§f avec §b/ww spy§f. Vous apprenez ensuite si l'un d'eux a effectué une Action racontable.",
+        "use_power": "Vous pouvez espionner un ou deux joueurs avec §b/ww spy",
         "perform": "Vous commencez à espionner §b&player&",
         "not_consecutive": "Vous ne pouvez pas espionner le même joueur deux fois d'affilée.",
-        "day": "Pouvoir activé Jour §b&number&"
+        "day": "Pouvoir activé Jour §b&number&",
+        "result_action": "Au moins une Action racontable a été effectuée parmi : §b&players&",
+        "result_no_action": "Aucune Action racontable n'a été effectuée par : §b&players&",
+        "timers": {
+          "spy_duration": "Durée de l'espionnage (§b&timer&§r)"
+        }
       },
       "benefactor": {
         "display": "Bienfaiteur",
@@ -1427,7 +1438,8 @@
         "configurations": {
           "cooldown": "Cooldown défense (§b&number&s§f)",
           "defense_duration": "Durée de défense (§b&number&s§f)"
-        }
+        },
+        "defense_end_client": "Un §bAvocat§f défendait votre Honneur. Sa défense vient de prendre fin."
       },
       "prophetess": {
         "display": "Prophétesse",
@@ -1481,7 +1493,8 @@
         },
         "timers": {
           "hemorrhage_delay": "Délai d'hémorragie (§b&timer&§f)"
-        }
+        },
+        "silence_immune": "§b&player&§f ne peut pas être réduit au silence"
       },
       "pyromane": {
         "display": "Pyromane",

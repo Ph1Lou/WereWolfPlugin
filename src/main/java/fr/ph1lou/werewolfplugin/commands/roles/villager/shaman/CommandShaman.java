@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.shaman;
 
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.RoleCommand;
@@ -38,7 +39,7 @@ public class CommandShaman implements IParameterizedCommandRole {
             return;
         }
 
-        if (game.getTimer() - 14 - playerWW1.getDeathTime() > 30) {
+        if (game.getTimer() - DeathTimings.FINAL - playerWW1.getDeathTime() > 30) {
             playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.shaman.cannot_use");
             return;
         }

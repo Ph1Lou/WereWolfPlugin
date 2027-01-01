@@ -14,9 +14,9 @@ Non ha nessun potere.
 
 *Aura Luminosa · Informazioni minori*
 
-Dopo 50 minuti di gioco, `/ww osservare [Giocatore]` dice se un giocatore ha almeno uno di questi effetti: Forza, Resistenza, Debolezza, Velocità o Invisibilità. Cinque volte a partita, con 5 minuti di attesa tra due osservazioni.
+Dopo 50 minuti di gioco, `/ww osservare [Giocatore]` dice se un giocatore ha almeno uno di questi effetti: Forza, Resistenza, Debolezza, Velocità, Invisibilità o Assorbimento. Cinque volte a partita, con 5 minuti di attesa tra due osservazioni.
 
-Una volta a partita, `/ww analizzare [Giocatore]` dà la lista esatta degli effetti di un giocatore già osservato. Il giocatore viene avvisato e, se non è del Villaggio, scopre il nome dell'Analista. L'aura dell'Analista diventa allora Oscura.
+Una volta a partita, `/ww analizzare [Giocatore]` dà la lista esatta degli effetti che un giocatore aveva quando è stato osservato. Il giocatore viene avvisato e, se non è del Villaggio, scopre il nome dell'Analista. L'aura dell'Analista diventa allora Oscura.
 
 ## Anziano
 
@@ -49,7 +49,7 @@ In entrambi i casi, la sua aura diventa Oscura.
 
 `/ww defendre [Giocatore]` impedisce all'Onore di un giocatore di scendere per 10 minuti. Può sempre salire. Attesa di 10 minuti tra due difese, e mai due volte di fila lo stesso giocatore.
 
-Alla fine, l'Avvocato scopre quanto Onore avrebbe perso il suo cliente o, se non è cambiato nulla, il suo livello esatto.
+Alla fine, l'Avvocato scopre quanto Onore avrebbe perso il suo cliente o, se non è cambiato nulla, il suo livello esatto. Il cliente viene avvisato che la difesa è finita.
 
 ## Bambino Selvaggio
 
@@ -205,7 +205,7 @@ Dal giorno 9, può provare a indovinarlo dopo un'indagine con `/ww deviner`. Se 
 
 *Aura Oscura · Informazioni minori*
 
-Una volta per episodio, mangiando una mela d'oro di notte mentre è accovacciato, scopre quanti giocatori a meno di 50 blocchi hanno un'aura Oscura.
+Dal giorno 5, una volta per episodio, mangiando una mela d'oro mentre è accovacciato, scopre quanti giocatori a meno di 50 blocchi hanno un'aura Oscura.
 
 ## Eremita
 
@@ -231,7 +231,7 @@ Sono in due, con 2 ♥ permanenti in più ciascuno, e si scoprono con la lista d
 
 *Aura Luminosa*
 
-Sono in due e si scoprono dopo 45 minuti di gioco. Una volta per episodio, all'inizio della notte, se sono a più di 100 blocchi l'uno dall'altro, uno riceve la lista dei giocatori a meno di 50 blocchi dal suo gemello, e l'altro il ruolo di uno dei giocatori vicini al suo. Le due informazioni si scambiano a ogni episodio.
+Sono in due e si scoprono dopo 45 minuti di gioco. Dal giorno 6, a metà di ogni episodio, se sono a più di 100 blocchi l'uno dall'altro, uno riceve il ruolo di uno dei giocatori a meno di 50 blocchi dal suo gemello, e l'altro un campo (Lupi Mannari o solitari) a cui un giocatore vicino al suo non appartiene. Le due informazioni si scambiano a ogni episodio.
 
 - A più di 50 blocchi l'uno dall'altro, una mela d'oro mangiata da uno dà l'Assorbimento anche all'altro.
 - Se uno muore, l'altro ha Forza 0.5 e Velocità 0.5 per 5 minuti.
@@ -334,7 +334,7 @@ Le mele d'oro gli rendono 3 ♥ invece di 2.
 
 *Aura Luminosa · Informazioni maggiori*
 
-Di giorno, `/ww consulter [Giocatore]` spia un giocatore a meno di 10 blocchi in cambio di 2 ♥ permanenti. Scopre il suo ruolo se è un Lupo Mannaro, e niente altrimenti. Recupera 1 ♥ quando un Lupo scoperto così muore.
+Di giorno, `/ww consulter [Giocatore]` spia un giocatore a meno di 10 blocchi in cambio di 2 ♥ permanenti. Scopre il suo ruolo se è un Lupo Mannaro, e niente altrimenti. Recupera 1 ♥ quando un giocatore spiato muore.
 
 Vede sempre il vero ruolo dei morti. Quando muore, le probabilità di vedere il ruolo dei morti [si invertono](meccaniche.md#ruolo-dei-morti) per tutti. La sua aura resta sempre Luminosa.
 
@@ -379,7 +379,7 @@ Una volta a partita, quando un membro del Villaggio viene ucciso, può prendere 
 
 *Aura Luminosa*
 
-A ogni episodio gli viene assegnato un padrone a caso, senza che questo lo sappia. A meno di 25 blocchi da lui, ha Forza 0.5.
+Dal giorno 5, a ogni episodio gli viene assegnato un padrone a caso, senza che questo lo sappia. A meno di 25 blocchi da lui, ha Forza 0.5.
 
 Se il suo padrone lo uccide, resuscita, una sola volta. Poi mantiene questo padrone e ha Debolezza I vicino a lui.
 
@@ -393,7 +393,7 @@ A meno di 20 blocchi da un'altra Sorella, ha Resistenza I. Le Sorelle si scopron
 
 *Aura Neutra · Informazioni minori*
 
-Dal giorno 5, `/ww spy [Giocatore]` spia un giocatore. Il giorno dopo, scopre quante [azioni raccontabili](meccaniche.md#raccontabili) ha fatto questo giocatore. Non può spiare lo stesso giocatore due volte di fila.
+Dal giorno 5, `/ww spy [Giocatore1] [Giocatore2]` spia uno o due giocatori per 10 minuti. Scopre poi se almeno uno di loro ha fatto un'[azione raccontabile](meccaniche.md#raccontabili). Non può spiare lo stesso giocatore due volte di fila.
 
 ## Stregha
 

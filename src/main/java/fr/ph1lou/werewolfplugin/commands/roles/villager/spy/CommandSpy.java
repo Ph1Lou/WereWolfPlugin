@@ -1,5 +1,9 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.spy;
 
+import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.RoleCommand;
@@ -12,48 +16,57 @@ import fr.ph1lou.werewolfapi.events.roles.spy.SpyChoseEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import fr.ph1lou.werewolfapi.role.interfaces.IPower;
-import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Spy;
 import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.spy.command",
         roleKeys = RoleBase.SPY,
-        argNumbers = 1,
+        argNumbers = { 1, 2 },
         requiredPower = true,
-        args = @Params(players = @PlayerArg(index = 0, states = { StatePlayer.ALIVE },
-                rejectIfAlreadyAffected = true)))
+        args = @Params(players = {
+                @PlayerArg(index = 0, states = { StatePlayer.ALIVE }),
+                @PlayerArg(index = 1, states = { StatePlayer.ALIVE }, required = false)
+        }))
 public class CommandSpy implements IParameterizedCommandRole {
 
     @Override
     public void execute(WereWolfAPI game, IPlayerWW playerWW, CommandContext ctx) {
 
-        IRole spy = playerWW.getRole();
+        Spy spy = (Spy) playerWW.getRole();
 
-        IPlayerWW playerWW1 = ctx.player(0);
+        Set<IPlayerWW> targets = new LinkedHashSet<>();
+        targets.add(ctx.player(0));
 
-        Spy spyRole = (Spy) spy;
-        if (playerWW1.equals(spyRole.getLastSpied())) {
+        if (ctx.has(1) && !targets.add(ctx.player(1))) {
+            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.two_distinct_player");
+            return;
+        }
+
+        if (targets.stream().anyMatch(spy::isLastSpied)) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.spy.not_consecutive");
             return;
         }
 
-        ((IPower) spy).setPower(false);
+        spy.setPower(false);
 
-        SpyChoseEvent spyChoseEvent = new SpyChoseEvent(playerWW, playerWW1);
+        for (IPlayerWW target : new ArrayList<>(targets)) {
 
-        Bukkit.getPluginManager().callEvent(spyChoseEvent);
+            SpyChoseEvent spyChoseEvent = new SpyChoseEvent(playerWW, target);
+            Bukkit.getPluginManager().callEvent(spyChoseEvent);
 
-        if (spyChoseEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+            if (spyChoseEvent.isCancelled()) {
+                playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
+                targets.remove(target);
+            }
+        }
+
+        if (targets.isEmpty()) {
             return;
         }
 
-        ((IAffectedPlayers) spy).clearAffectedPlayer();
-        ((IAffectedPlayers) spy).addAffectedPlayer(playerWW1);
+        spy.startSpying(targets);
 
         playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.spy.perform",
-                Formatter.player(playerWW1.getName()));
+                Formatter.player(targets.stream().map(IPlayerWW::getName).collect(Collectors.joining(", "))));
     }
 }

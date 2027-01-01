@@ -23,9 +23,9 @@ Total : **99 rôles** répartis en 3 camps.
 
 Rôle à deux commandes distinctes. Timer imbriqué `ANALYSE_DURATION` (défaut 1800s, meetUp 360s, `decrementAfterRole=true`) — bloque le premier pouvoir tant qu'il n'a pas atteint 0 (CommandAnalystSee.java:43).
 
-Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY} et déclenche `AnalystEvent(hasEffect)` (TellableStoryEvent). Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
+Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY, ABSORPTION} et déclenche `AnalystEvent(hasEffect)` (TellableStoryEvent). Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
 
-Pouvoir "analyser" (`/ww command_analyse <joueur>`, `requiredPower=true`) : la cible doit déjà avoir été "vue" (présente dans affectedPlayers, CommandAnalystAnalyse.java:39). Consomme le power (`setPower(false)`). Déclenche `AnalystExtraDetailsEvent` contenant l'ensemble complet des types d'effets de potion actifs de la cible, envoyés nom par nom à l'analyste (CommandAnalystAnalyse.java:46-64). La cible est notifiée (message `call_back` / `call_back_no_villager` selon son camp). L'analyste reçoit une aura DARK temporaire (`addAuraModifier`, CommandAnalystAnalyse.java:73).
+Pouvoir "analyser" (`/ww command_analyse <joueur>`, `requiredPower=true`) : la cible doit déjà avoir été "vue" (présente dans affectedPlayers, CommandAnalystAnalyse.java:39). Consomme le power (`setPower(false)`). Déclenche `AnalystExtraDetailsEvent` contenant les types d'effets qu'avait la cible au moment de l'observation, envoyés nom par nom à l'analyste (CommandAnalystAnalyse.java:46-64). La cible est notifiée (message `call_back` / `call_back_no_villager` selon son camp). L'analyste reçoit une aura DARK temporaire (`addAuraModifier`, CommandAnalystAnalyse.java:73).
 
 Aucun effet passif, aucun `@EventHandler` dans la classe de rôle (toute la logique est dans les commandes). `recoverPower()` vide. La description affiche les usages restants (5-use) et un timer = `ROLE_DURATION + ANALYSE_DURATION` (Analyst.java:45-51).
 
@@ -115,7 +115,7 @@ Pas de `isWin` custom (le camp dérive de l'aura via `isNeutral()`).
 
 `defaultAura=LIGHT`. Constantes `COOLDOWN=600s` (10 min) et `DEFENSE_DURATION=600s` (10 min).
 
-Commande `/ww command <joueur>` (cible ALIVE ou JUDGEMENT) : refusée si cooldown non écoulé (`canDefend()`) ou si la cible est la même que la dernière défendue (`isLastDefended`). Déclenche `AvocatDefendEvent` puis `defend(target)` (CommandAvocat.java:30-49). `defend()` (Avocat.java:58-96) : clear affected, mémorise `defendedPlayer` + `lastDefendedPlayer`, enregistre `lastUseTimer`, remet à zéro `preventedDecrease`/`anyHonorChange`, incrémente `defenseGeneration`, ajoute la cible. Programme la fin de défense après `DEFENSE_DURATION*20` ticks : si aucune perte d'honneur n'a eu lieu (`!anyHonorChange`), transfère à l'avocat le delta d'honneur `defended.getHonor() - avocat.getHonor()` (modifyHonor) et annonce l'honneur final de la cible ; sinon annonce le total `preventedDecrease`.
+Commande `/ww command <joueur>` (cible ALIVE ou JUDGEMENT) : refusée si cooldown non écoulé (`canDefend()`) ou si la cible est la même que la dernière défendue (`isLastDefended`). Déclenche `AvocatDefendEvent` puis `defend(target)` (CommandAvocat.java:30-49). `defend()` (Avocat.java:58-96) : clear affected, mémorise `defendedPlayer` + `lastDefendedPlayer`, enregistre `lastUseTimer`, remet à zéro `preventedDecrease`/`anyHonorChange`, incrémente `defenseGeneration`, ajoute la cible. Programme la fin de défense après `DEFENSE_DURATION*20` ticks : prévient le client, puis, si son honneur n'a pas varié (`!anyHonorChange`), annonce sa valeur à l'avocat ; sinon annonce le total `preventedDecrease`.
 
 `@EventHandler onHonorChange` (priorité LOWEST) : si la cible défendue subit une baisse d'honneur (`newHonor < oldHonor`), annule l'event et accumule la différence dans `preventedDecrease` (Avocat.java:98-115). Actif seulement si abilityEnabled, avocat vivant, `defendedPlayer` défini.
 
@@ -455,13 +455,11 @@ IntValue `HERMIT_DISTANCE` (default 20, meetUp 20, step 4). `defaultAura=NEUTRAL
 
 Rôle d'information mineur (attribute=MINOR_INFORMATION). Config `IntValueBase.SPY_DAY` (défaut 5, meetUp 2, step 1). Le pouvoir (`power`) démarre à `false`.
 
-Activation du pouvoir : sur `DayEvent` (Spy.java:95), lorsque `event.getNumber() >= SPY_DAY`, `power` passe à `true`. Un message indique au Spy qu'il peut utiliser son pouvoir (Spy.java:121).
+Activation du pouvoir : sur `DayEvent`, à partir de `SPY_DAY`, si personne n'est espionné.
 
-Commande dédiée `CommandSpy` (`/ww`, `requiredPower=true`, 1 arg joueur vivant, `rejectIfAlreadyAffected=true`) : sélectionne une cible à espionner. Refuse si la cible est identique à `lastSpied` (pas deux jours de suite sur le même joueur, CommandSpy.java:37). Déclenche `SpyChoseEvent`, consomme le pouvoir (`setPower(false)`), efface l'affected player précédent et ajoute le nouveau.
+Commande dédiée `CommandSpy` (`/ww spy <joueur> [joueur]`) : un ou deux joueurs vivants, différents de ceux espionnés juste avant. Déclenche un `SpyChoseEvent` par cible et consomme le pouvoir.
 
-Comptage via `onActionableStory(ActionableStoryEvent)` (Spy.java:86) : à chaque événement « actionable story » (déclenché par le système de statistiques ou par des rôles comme le Rival) concernant le joueur espionné (`playerWW`), un compteur `count` est incrémenté.
-
-Sur `DayEvent` (Spy.java:93) : si le Spy est vivant et `isAbilityEnabled()` et qu'une cible est mémorisée, déclenche `SpyResultEvent(playerWW, cible, count)` puis envoie un message au Spy avec le nom de la cible et le nombre d'actions « actionable story » qu'elle a réalisées pendant le cycle écoulé. Ensuite `count` est remis à 0, `lastSpied` prend la valeur de la cible courante, et `playerWW` (cible) est remis à null — le Spy devra re-sélectionner une cible le jour suivant.
+Les `ActionableStoryEvent` des cibles sont comptés pendant `TimerBase.SPY_DURATION` (10 minutes par défaut). `second()` déclenche ensuite un `SpyResultEvent` par cible, annonce si au moins l'une d'elles a agi, puis rend le pouvoir.
 
 Aucun effet de potion. Aucune condition de victoire perso (camp VILLAGER par défaut).
 
@@ -589,9 +587,9 @@ Révélation — `onTwinReveal(AutoTwinEvent)` (Twin.java:77) : déclenché quan
 
 Mort d'un jumeau — `onTwinDeath(FinalDeathEvent)` (Twin.java:106) : si un autre joueur TWIN meurt et que ce Twin est vivant, envoie un message de deuil et applique `STRENGTH` (amplificateur 0, durée 6000) et `SPEED` (amplificateur 0, durée 6000) via `addPotionModifier`.
 
-Pouvoir nocturne — `onNight(NightEvent)` (Twin.java:129) : si vivant, `twinList` non null, aucun `WEAKNESS`/`SLOWNESS` actif sur le joueur, trouve le premier jumeau vivant. Si la distance avec ce jumeau est `< TWIN_DISTANCE*2` (100 blocs par défaut), envoie un message « trop proche » et s'arrête. Sinon, calcule la liste des joueurs vivants (hors jumeau et soi-même) situés à moins de `TWIN_DISTANCE` (50 blocs) du jumeau. Tirage aléatoire 50/50 :
-- Soit déclenche `TwinListEvent` et envoie la liste des noms des joueurs proches du jumeau.
-- Soit tire un joueur aléatoire parmi eux, déclenche `TwinRoleEvent`, et révèle le rôle affiché (`getDisplayRole()`) de ce joueur au Twin.
+Information du milieu d'épisode — `onDay(DayEvent)`, à partir du jour 6 : si vivant, `twinList` non null et aucun `WEAKNESS`/`SLOWNESS`, à au moins `TWIN_DISTANCE*2` blocs de l'autre Jumeau. Un joueur à moins de `TWIN_DISTANCE` de l'autre Jumeau est tiré au hasard. En alternance entre les deux Jumeaux :
+- `TwinRoleEvent` révèle son rôle affiché ;
+- `TwinCampEvent` révèle un camp auquel il n'appartient pas, loups ou solitaires.
 
 Aucune condition de victoire perso.
 
@@ -1485,14 +1483,14 @@ Rôle `sharpnessIron/DiamondModifier=1`. `@IntValue WILL_O_THE_WISP_DISTANCE` (5
 
 Commande `/ww` (CommandWillOTheWisp, `requiredPower`, 0 arg, « folie incendiaire ») : `setPower(false)`, cooldown `COOLDOWN_INCENDIARY_MADNESS`. `WillOTheWispIncendiaryMadnessEvent`. Accorde Speed pendant `DURATION_INCENDIARY_MADNESS` (clé `INCENDIARY_MADNESS`).
 
-`onInteraction` (EntityDamageByEntityEvent, WillOTheWisp.java:187) : si le WillOTheWisp a le modifier `INCENDIARY_MADNESS` et frappe un joueur → `setFireTicks(8s)`, tracke 8s.
+`onInteraction` (EntityDamageByEntityEvent, WillOTheWisp.java:187) : si le WillOTheWisp a le modifier `INCENDIARY_MADNESS` et touche un joueur, au corps-à-corps ou avec une flèche → `setFireTicks(8s)`, tracke 8s.
 `onPlayerDamage` (HIGH, WillOTheWisp.java:219) : si un dégât `FIRE_TICK` est annulé (resistance/protection feu) sur un joueur tracké → le ré-active (force le feu).
 
-`onInteractWithFeather` (PlayerInteractEvent, WillOTheWisp.java:235) : clic avec une plume. Si `canBeTeleported` → cooldown `COOLDOWN_TP`, `WillOTheWispTeleportEvent`, `setUse(+1)` (ILimitedUse). Téléporte dans la direction du regard sur `WILL_O_THE_WISP_DISTANCE`, Y = highest block + 10. Applique Wither 400 ticks (20s).
+`onInteractWithFeather` (PlayerInteractEvent) : clic droit avec une plume. Si `canBeTeleported` → cooldown `COOLDOWN_TP`, `WillOTheWispTeleportEvent`, `setUse(+1)` (ILimitedUse). Téléporte à `WILL_O_THE_WISP_DISTANCE` blocs dans la direction du regard, au niveau du sol.
 
-`onCloseInvent` (InventoryCloseEvent, WillOTheWisp.java:282) : si slots d'armure (36-39) vides → devient invisible : Invisibility + Absorption II (permanents). Si infecté et nuit → retire le Strength loup. `setInvisible(true)`, `InvisibleEvent`. Si armure rééquipée → redevient visible, restore le Strength loup si infecté et nuit.
+`onCloseInvent` (InventoryCloseEvent), de jour comme de nuit : sans armure → `vanish()`, avec une pièce d'armure → `appear()`. `second()` met fin à l'invisibilité après `WILL_O_THE_WISP_INVISIBILITY_DURATION` (600s), ou la moitié si `isLastObstacle()`. Il doit alors remettre une pièce d'armure avant de redevenir invisible.
 
-`disableAbilitiesRole` (WillOTheWisp.java:351) : si invisible, retire Strength/Invisibility/Absorption, `setInvisible(false)`.
+Invisible, il voit des traces de pas (`showFootprints`) vers `getTrackedPlayer()` : le joueur vivant le plus proche à 45° ou moins de son regard.
 
 ### Imitateur
 
@@ -1502,13 +1500,11 @@ Commande `/ww` (CommandWillOTheWisp, `requiredPower`, 0 arg, « folie incendiair
 
 `defaultAura = NEUTRAL`. sharpness fer/diamant +1. `auraDescriptionSpecialUseCase` personnalisé.
 
-Effet passif : Strength permanente tant que `power == true`. `recoverPotionEffect()` (Imitator.java:205-214) ajoute Strength si `power` et `isAbilityEnabled()`. `disableAbilitiesRole()` la retire.
+Effet passif : Strength jusqu'au jour 12 (milieu de l'épisode 6, `GameManager.getDayNumber()`), ou jusqu'à la première imitation.
 
-Pouvoir unique (`IPower`, 1 usage, automatique sur kill). `onFirstDeathEvent` (LOWEST, ignoreCancelled, Imitator.java:112-134) : si `victim.getLastKiller() == imitator` et `hasPower()` → `event.setCancelled(true)` (la mort est suspendue), puis après 7 secondes (`scheduleSyncDelayedTask 7*20`) : si toujours vivant et `hasPower()` → `imitatorRecoverRole(victim)` ; sinon re-fire `SecondDeathEvent` (la victime meurt finalement).
+Le pouvoir est dans la classe `Imitation`, qui survit aux changements de rôle. `onFirstDeathEvent` propose par un message cliquable d'imiter la victime (`/ww imiter <uuid>`, `CommandImitator`). `canImitate` exige que le joueur soit le tueur, que la victime ne soit pas ressuscitée et que sa mort date de 10 secondes au plus. Sans choix, la mort suit son cours.
 
-`imitatorRecoverRole` (Imitator.java:137-198) : `setPower(false)`, clone le rôle de la victime (`role.publicClone()`), `HandlerList.unregisterAll(this)`, `setRole(roleClone)`, `BukkitUtils.registerListener(roleClone)`. Gère l'infection (propage `setInfected`) ou, si le rôle cloné est un loup natif, fire `NewWereWolfEvent`. `roleClone.setTransformedToNeutral(true)` (le rôle volé est forcé en camp NEUTRAL). `addDeathRole(IMITATOR)`. `clearPotionEffects(key)`, fire `StealEvent`. Si `isAbilityEnabled()==false` → `disableAbilities()`. `removeTemporaryAuras()`, `recoverPower()`/`recoverPotionEffects()` du clone. Gère `solitary` (si la victime était solitary, +cœurs jusqu'à 30 max 8). Swap des lovers (`lover.swap`). Fire `UpdateNameTagEvent`, puis `game.death(victim)` (la victime meurt réellement après le vol).
-
-Pas de commande dédiée. `recoverPower()` vide. Pas de condition de victoire perso.
+`imitate` retire l'ancien rôle (listeners, effets, cœurs permanents gagnés), clone celui de la victime, force le camp NEUTRAL et rend la mort définitive. Un meurtre suivant permet d'imiter un autre rôle.
 
 ### Joueur de Flûte
 

@@ -13,7 +13,7 @@ The descriptions below only give what differs from these rules.
 
 ## Alerter Werewolf
 
-*Light aura*
+*Neutral aura*
 
 Once per episode, `/ww alerte [Player]` targets a player. After a total of 3 minutes within 20 blocks, the target's role is revealed to another random Werewolf. The two Werewolves learn each other's name. The power has no effect on a Werewolf.
 
@@ -105,7 +105,7 @@ They can howl 3 times per game. Each time another Werewolf howls, they receive R
 
 They slowly corrupt the players within 20 blocks: 100% in 500 seconds on their own, and faster when other Werewolves are near those players.
 
-Once per game, when a player corrupted at 100% is killed by a Werewolf, they can infect them within 7 seconds: the player resurrects, keeps their powers and joins the Werewolves.
+Once per game, when a player corrupted at 100% is killed by a Werewolf, they can infect them within 5 seconds: the player resurrects, keeps their powers and joins the Werewolves.
 
 ## Mischievous Wolf
 
@@ -143,7 +143,7 @@ The other Werewolves know the target. If the target is not in the Village, they 
 
 *Light aura*
 
-Once per game, at night, `/ww darkness` blinds for 15 seconds all players within 100 blocks who are not Werewolves. Being hit by a Werewolf ends the effect. Their aura then becomes Dark.
+Once per game, at night, `/ww darkness` blinds for 15 seconds all players within 100 blocks who are not Werewolves. Being hit in melee by a player ends the effect. Their aura then becomes Dark.
 
 ## Werewolf
 

@@ -40,7 +40,10 @@
       "guess": "guesses a player's role",
       "player_kill": "the player kills another player",
       "player_resurrection": "the player resurrects",
-      "silencer_muzzle": "manages to muzzle a player"
+      "silencer_muzzle": "manages to muzzle a player",
+      "avocat_defend": "defends a player",
+      "bohemian_sacrifice": "gets information about a player",
+      "mesquin_rig_urn": "rigs a ballot box"
     },
     "lovers": {
       "lover": {
@@ -545,9 +548,12 @@
       },
       "imitator": {
         "display": "Imitator",
-        "effect": "Strength until his first kill",
-        "description": "You obtain the role of the first person you kill.",
-        "aura": "§6Imitator§f gets the aura of the player he's stealing"
+        "effect": "Strength until the middle of episode 6, or until the first imitation",
+        "description": "Each time you kill a player, you have 10 seconds to choose to imitate their role. You get their powers, but still have to win alone. You can only imitate one role at a time.",
+        "aura": "§6Imitator§f gets the aura of the player he's stealing",
+        "command": "imitate",
+        "offer": "§b[Imitate the role of &player&]§f Click here within &number& seconds",
+        "cannot_imitate": "You cannot imitate this player"
       },
       "detective": {
         "display": "Detective",
@@ -620,13 +626,13 @@
         "message_werewolf": "§b&player&§r is a §b&role&§r",
         "message_no_info": "You get no information about §b&player&§r",
         "not_enough_life": "You don't have enough life to spy on someone",
-        "werewolf_death": "A Werewolf you discovered died. You get 1 heart back",
         "perform": "Spy on a player who is at less than §b&number&§r blocks of you with §b/ww consulter§r you have §b&timer&",
         "distance": "You have to be at less than 10 blocs of the player",
         "configurations": {
           "distance": "Priestess action range §b&number&"
         },
-        "aura": "§aAngele§f ALWAYS keeps a Luminous aura"
+        "aura": "§aAngele§f ALWAYS keeps a Luminous aura",
+        "spied_death": "A player you spied on died. You get 1 heart back"
       },
       "oracle": {
         "display": "Oracle",
@@ -893,7 +899,7 @@
       "will_o_the_wisp": {
         "display": "Will-O-Wisp",
         "description": "Invisible: you can see the blue particles of the little girl and red of the perfidious wolf. Once per night, right-click a player while invisible to learn their role",
-        "effects": "Invisibility and 4 absorption hearts by removing armor",
+        "effects": "Invisibility by taking off all your armor, day or night, for §b&timer&§f at most (half as long if you are the last one keeping the game from ending). Footprints then lead you to the nearest player in the direction you are looking",
         "command_incendiary": "madness",
         "feather": "Power: You can drop from &number& blocks every §b&timer&§f by right-clicking on a pen\n",
         "incendiary_madness": "You can trigger incendiary madness every §b&timer&§f with §b/ww madness§f. It provides Speed I and sets fire to the player you type for §b&timer2&§f",
@@ -906,7 +912,8 @@
           "distance": "Will O The Wisp action range §b&number&",
           "cooldown_tp": "Cooldown teleportation (§b&timer&§r)",
           "duration_madness": "Incendiary madness (§b&timer&§r)",
-          "cooldown_madness": "Incendiary madness Cooldown (§b&timer&§r)"
+          "cooldown_madness": "Incendiary madness Cooldown (§b&timer&§r)",
+          "duration_invisibility": "Invisibility duration (§b&timer&§r)"
         }
       },
       "howling_werewolf": {
@@ -916,12 +923,11 @@
       },
       "twin": {
         "display": "Twin",
-        "description": "At the beginning of the night, if you are more than §b&number2&§f blocs away from your twin, you receive the list of players in a range of §b&number&§f blocs from your twin or the role of one of those players. The information received alternates between the two Twins each episode.",
+        "description": "In the middle of each episode, starting from episode 3, if you are more than §b&number2&§f blocks away from your Twin, you receive the role of one of the players within §b&number&§f blocks of your Twin, or a camp one of them does not belong to. The information alternates between the two Twins each episode.",
         "effects": "When your twin dies, you get five minutes of Strength 0.5 and Speed 0.5. If one of you eats a golden apple more than §b&number&§f blocs away from the other, the Absorption effect is shared.",
         "timer": "In &timer&you get the nickname of your Twins.",
         "twin_list": "You are a Twin with: &list&",
         "too_near": "You are too close to your twin to obtain any information",
-        "list_near": "The following players are in a range of &number& blocs around your twin, &list&",
         "role_near": "A player at most &number& blocs away from your twin is a §b&role&§f",
         "death": "Your twin &player& died. Enraged by this, you obtain Strength 0.5 and Speed 0.5 for 5 minutes",
         "absorption_shared": "Your twin &player& ate a golden apple. You share their §bAbsorption§f effect.",
@@ -931,13 +937,14 @@
         },
         "timers": {
           "twin_duration": "Twins revelation time (§b&timer&§r)"
-        }
+        },
+        "not_camp_near": "A player within &number& blocks of your Twin does not belong to this camp: §b&camp&§f"
       },
       "analyst": {
         "display": "Analyst",
-        "description": "You can observe (still §b&number&§f times) a player with: \n§b/ww observer§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
-        "has_effects": "The player §b&player&§f §ahas at least one following effects§f : Strength, Resistance, Weakness, Speed, Invisibility",
-        "no_effects": "The player §b&player&§f does §cnot have any of the following effects§f : Strength, Resistance, Weakness, Speed, Invisibility",
+        "description": "You can observe (still §b&number&§f times) a player with: \n§b/ww observer§f to see whether or not they have any of the following effects: \nStrength, Resistance, Weakness, Speed, Invisible, Absorption. \nYou can then analyze the player (1x per game) to know exactly what effects it poses. \nThe analysed player will be informed and §cif he is not a Village member§f, §cil will get the Analyst nickname§f.",
+        "has_effects": "The player §b&player&§f §ahas at least one following effects§f : Strength, Resistance, Weakness, Speed, Invisibility, Absorption",
+        "no_effects": "The player §b&player&§f does §cnot have any of the following effects§f : Strength, Resistance, Weakness, Speed, Invisibility, Absorption",
         "effects": "The playes §b&player&§f has the following effects : &list&",
         "call_back": "An §bAnalyst§f just observed your effects",
         "call_back_no_villager": "The Analyst &player& just observed your effects",
@@ -953,7 +960,7 @@
       "servitor": {
         "display": "Servitor",
         "message": "Your master today is §b&player&§f\n",
-        "description": "You have a master who is chosen randomly every morning. If he kills you, you resurrect. The masters do not have any information about you",
+        "description": "From episode 3, you have a master who is chosen randomly every episode. If he kills you, you resurrect. The masters do not have any information about you",
         "effects": "Strength 0.5 while your master is less than &number& blocs away from you",
         "effects_death": "Weakness 1 while your master is less than &number& blocs away from you",
         "resurrection": "Your master &player& killed you. He stays your master definitvely and grants you Weakness I when closer than &number& blocs",
@@ -994,7 +1001,7 @@
       "druid": {
         "display": "Druid",
         "perform": "You just used your power, there are &number& dark aura(s) in &blocks& blocks",
-        "description": "You may know the amount of dark auras in a range of &number& blocs by eating a golden apple during the night while crouching",
+        "description": "From episode 3, you may know the amount of dark auras in a range of &number& blocks by eating a golden apple while crouching",
         "day": "You may use your power again",
         "configurations": {
           "distance": "Druid action range §b&number&",
@@ -1013,7 +1020,7 @@
       },
       "tenebrous_werewolf": {
         "display": "Tenebrous Wolf",
-        "description": "Once per game, during the night, you can blind all non-wolves within a radius of &number& for &time& seconds or until they are attacked by a wolf",
+        "description": "Once per game, during the night, you can blind all non-wolves within a radius of &number& for &time& seconds or until a player hits them in melee",
         "description_command": "/ww darkness",
         "command": "darkness",
         "darkness": "The Dark Wolf has plunged you into darkness!",
@@ -1142,12 +1149,16 @@
       "spy": {
         "display": "Spy",
         "command": "spy",
-        "description": "After the §b&number&§f day, you may spy on a player. You will know how many story actions that player performs on the following day",
-        "use_power": "You can spy on a new player §b/ww spy",
-        "result": "The player &player& has performed &number& story action(s)",
+        "description": "From day §b&number&§f, you can spy on one or two players for §b&timer&§f with §b/ww spy§f. You then learn whether one of them performed a story action.",
+        "use_power": "You can spy on one or two players with §b/ww spy",
         "perform": "You have started to spy on §b&player&",
         "day": "Power activated Day §b&number&",
-        "not_consecutive": "You cannot spy on the same player twice in a row."
+        "not_consecutive": "You cannot spy on the same player twice in a row.",
+        "result_action": "At least one story action was performed among: §b&players&",
+        "result_no_action": "No story action was performed by: §b&players&",
+        "timers": {
+          "spy_duration": "Spying duration (§b&timer&§r)"
+        }
       },
       "benefactor": {
         "display": "Benefactor",
@@ -1420,7 +1431,8 @@
         "configurations": {
           "cooldown": "Defense cooldown (§b&number&s§f)",
           "defense_duration": "Defense duration (§b&number&s§f)"
-        }
+        },
+        "defense_end_client": "A §bLawyer§f was defending your Honor. Their defense has just ended."
       },
       "prophetess": {
         "display": "Prophetess",
@@ -1474,7 +1486,8 @@
         },
         "timers": {
           "hemorrhage_delay": "Hemorrhage delay (§b&timer&§f)"
-        }
+        },
+        "silence_immune": "§b&player&§f cannot be silenced"
       },
       "pyromane": {
         "display": "Pyromaniac",

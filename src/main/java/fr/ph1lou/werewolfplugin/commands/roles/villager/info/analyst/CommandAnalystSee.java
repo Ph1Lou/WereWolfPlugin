@@ -1,5 +1,8 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.info.analyst;
 
+import org.bukkit.entity.Player;
+import java.util.stream.Collectors;
+import java.util.Set;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.RoleCommand;
@@ -46,7 +49,8 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
         }
 
         List<UniversalPotionEffectType> effects = Arrays.asList(UniversalPotionEffectType.STRENGTH,
-                UniversalPotionEffectType.RESISTANCE, UniversalPotionEffectType.WEAKNESS, UniversalPotionEffectType.SPEED, UniversalPotionEffectType.INVISIBILITY);
+                UniversalPotionEffectType.RESISTANCE, UniversalPotionEffectType.WEAKNESS, UniversalPotionEffectType.SPEED,
+                UniversalPotionEffectType.INVISIBILITY, UniversalPotionEffectType.ABSORPTION);
 
         if (((Analyst) analyst).isCoolDownDisabledPower()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.analyst.cooldown", Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.DAY_DURATION))));
@@ -61,10 +65,10 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
 
         ((ILimitedUse) analyst).setUse(((ILimitedUse) analyst).getUse() + 1);
 
-        AnalystEvent analystEvent = new AnalystEvent(playerWW, playerWW1, playerWW1.getPotionModifiers()
-                .stream()
-                .filter(PotionModifier::isAdd)
-                .map(PotionModifier::getPotionEffectType).anyMatch(effects::contains));
+        Set<UniversalPotionEffectType> activeEffects = getActiveEffects(playerWW1);
+
+        AnalystEvent analystEvent = new AnalystEvent(playerWW, playerWW1,
+                activeEffects.stream().anyMatch(effects::contains));
 
         Bukkit.getPluginManager().callEvent(analystEvent);
 
@@ -75,6 +79,8 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
 
         if (analyst instanceof IAffectedPlayers) {
             ((IAffectedPlayers) analyst).addAffectedPlayer(playerWW1);
+            // Spec : l'analyse porte sur les effets présents au moment de l'observation.
+            ((Analyst) analyst).observe(playerWW1, activeEffects);
         }
 
         if (analystEvent.hasEffect()) {
@@ -84,5 +90,21 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.analyst.no_effects",
                     Formatter.player(playerWW1.getName()));
         }
+    }
+
+    private static Set<UniversalPotionEffectType> getActiveEffects(IPlayerWW playerWW) {
+
+        Set<UniversalPotionEffectType> activeEffects = playerWW.getPotionModifiers()
+                .stream()
+                .filter(PotionModifier::isAdd)
+                .map(PotionModifier::getPotionEffectType)
+                .collect(Collectors.toSet());
+
+        // L'Absorption d'une pomme d'or est un effet de Minecraft, que le plugin ne suit pas.
+        Player player = Bukkit.getPlayer(playerWW.getUUID());
+        if (player != null && player.hasPotionEffect(UniversalPotionEffectType.ABSORPTION.getPotionEffectType())) {
+            activeEffects.add(UniversalPotionEffectType.ABSORPTION);
+        }
+        return activeEffects;
     }
 }

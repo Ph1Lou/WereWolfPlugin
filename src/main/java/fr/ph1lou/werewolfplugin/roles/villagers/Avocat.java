@@ -78,26 +78,24 @@ public class Avocat extends RoleImpl implements IAffectedPlayers {
             this.defendedPlayer = null;
             removeAffectedPlayer(defended);
 
+            // Spec : le client apprend la fin de sa défense, mais aucune valeur.
+            if (defended.isState(StatePlayer.ALIVE)) {
+                defended.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.avocat.defense_end_client");
+            }
+
             if (!this.getPlayerWW().isState(StatePlayer.DEATH)) {
-                int amount;
-                if (!this.anyHonorChange) {
-                    int honorDelta = defended.getHonor() - this.getPlayerWW().getHonor();
-                    if (honorDelta != 0) {
-                        this.getPlayerWW().modifyHonor(honorDelta);
-                    }
-                    amount = honorDelta;
-                    this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
-                            "werewolf.roles.avocat.defense_end_exact",
-                            Formatter.player(defended.getName()),
-                            Formatter.number(defended.getHonor()));
-                } else {
-                    amount = this.preventedDecrease;
+                if (this.anyHonorChange) {
                     this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
                             "werewolf.roles.avocat.defense_end_decrease",
                             Formatter.player(defended.getName()),
                             Formatter.number(this.preventedDecrease));
+                } else {
+                    this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
+                            "werewolf.roles.avocat.defense_end_exact",
+                            Formatter.player(defended.getName()),
+                            Formatter.number(defended.getHonor()));
                 }
-                Bukkit.getPluginManager().callEvent(new AvocatDefenseEndEvent(this.getPlayerWW(), defended, amount));
+                Bukkit.getPluginManager().callEvent(new AvocatDefenseEndEvent(this.getPlayerWW(), defended, this.preventedDecrease));
             }
         }, game.getConfig().getValue(IntValueBase.AVOCAT_DEFENSE_DURATION) * 20L);
     }

@@ -84,6 +84,9 @@ public class Servitor extends RoleImpl implements IPower {
     @RequirePower
     public void onDay(DayEvent event) {
 
+        // Spec : à partir de l'épisode 3.
+        if (event.getNumber() < (game.getConfig().isMeetUp() ? 2 : 5)) return;
+
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         ServitorMasterChosenEvent event1 = new ServitorMasterChosenEvent(getPlayerWW(), Utils.autoSelect(game, getPlayerWW()));

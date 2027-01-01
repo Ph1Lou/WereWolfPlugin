@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -89,7 +90,7 @@ public class Hermit extends RoleImpl {
             if (this.getPlayerWW().isState(StatePlayer.JUDGEMENT)) {
                 game.death(getPlayerWW());
             }
-        }, 14 * 20L);
+        }, (DeathTimings.FINAL - DeathTimings.FIRST) * 20L);
     }
 
 

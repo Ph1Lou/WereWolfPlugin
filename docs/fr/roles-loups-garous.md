@@ -23,7 +23,7 @@ Il a aussi Force I le jour. Quand un autre Loup-Garou meurt, il la perd, puis en
 
 Il corrompt peu à peu les joueurs à moins de 20 blocs : 100 % en 500 secondes s'il est seul, et plus vite quand d'autres Loups sont près d'eux.
 
-Une fois par partie, quand un joueur corrompu à 100 % est tué par un Loup-Garou, il peut l'infecter dans les 7 secondes : le joueur ressuscite, garde ses pouvoirs et rejoint les Loups-Garous.
+Une fois par partie, quand un joueur corrompu à 100 % est tué par un Loup-Garou, il peut l'infecter dans les 5 secondes : le joueur ressuscite, garde ses pouvoirs et rejoint les Loups-Garous.
 
 ## Loup Sanguinaire
 
@@ -37,7 +37,7 @@ Les joueurs blessés laissent des traces rouges au sol pendant 2 minutes, de moi
 
 *Aura Lumineuse*
 
-Une fois par partie, la nuit, `/ww tenebres` aveugle pendant 15 secondes tous les joueurs à moins de 100 blocs qui ne sont pas Loups-Garous. Être frappé par un Loup fait cesser l'effet. Son aura devient alors Obscure.
+Une fois par partie, la nuit, `/ww tenebres` aveugle pendant 15 secondes tous les joueurs à moins de 100 blocs qui ne sont pas Loups-Garous. Être frappé au corps-à-corps par un joueur fait cesser l'effet. Son aura devient alors Obscure.
 
 ## Loup-Garou
 
@@ -47,7 +47,7 @@ Il n'a pas de pouvoir particulier.
 
 ## Loup-Garou Alerteur
 
-*Aura Lumineuse*
+*Aura Neutre*
 
 Une fois par épisode, `/ww alerte [Pseudo]` cible un joueur. Après 3 minutes passées au total à moins de 20 blocs, le rôle de la cible est révélé à un autre Loup-Garou au hasard. Les deux Loups apprennent le pseudo l'un de l'autre. Le pouvoir est sans effet sur un Loup-Garou.
 

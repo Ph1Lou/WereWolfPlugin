@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -11,7 +12,6 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
-import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -66,9 +66,16 @@ public class Druid extends RoleImpl implements IPower {
 
     }
 
+    /** Spec : à partir de l'épisode 3. */
+    private int getFirstDay() {
+        return game.getConfig().isMeetUp() ? 2 : 5;
+    }
+
     @EventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
+
+        if (event.getNumber() < this.getFirstDay()) return;
 
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
@@ -89,7 +96,7 @@ public class Druid extends RoleImpl implements IPower {
 
         if (!this.getPlayerWW().equals(playerWW)) return;
 
-        if (game.isDay(Day.DAY)) {
+        if (((GameManager) game).getDayNumber() < this.getFirstDay()) {
             return;
         }
 

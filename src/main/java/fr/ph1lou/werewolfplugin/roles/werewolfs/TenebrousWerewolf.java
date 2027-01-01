@@ -102,13 +102,8 @@ public class TenebrousWerewolf extends RoleWereWolf implements IPower, IAffected
 
         if (!affectedPlayers.contains(targetWW)) return;
 
-        Player damager = (Player) event.getDamager();
-        IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
-        if (damagerWW == null) return;
-
-        if (damagerWW.getRole().isWereWolf()) {
-            targetWW.addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.BLINDNESS, this.getKey(), 1));
-            affectedPlayers.remove(targetWW);
-        }
+        // Spec : un coup au corps-à-corps de n'importe quel joueur rend la vue.
+        targetWW.addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.BLINDNESS, this.getKey(), 1));
+        affectedPlayers.remove(targetWW);
     }
 }

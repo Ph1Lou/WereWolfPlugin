@@ -32,6 +32,7 @@ public class CycleListener implements Listener {
     public void onDay(DayEvent event) {
 
         game.setDay(Day.DAY);
+        game.setDayNumber(event.getNumber());
 
         if (game.isState(StateGame.END)) return;
 
@@ -60,6 +61,7 @@ public class CycleListener implements Listener {
         long duration = game.getConfig().getTimerValue(TimerBase.DAY_DURATION)
                 - 30;
         game.setDay(Day.NIGHT);
+        game.setDayNumber(event.getNumber());
 
         if (game.isState(StateGame.END)) return;
 
