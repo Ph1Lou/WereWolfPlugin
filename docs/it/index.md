@@ -6,8 +6,7 @@ rigenera da sola e bisogna scoprire chi è in quale campo per sopravvivere.
 !!! info "Da dove vengono queste regole"
     Descrivono quello che fa il plugin [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin), con le sue impostazioni
     predefinite. L'organizzatore può cambiare quasi tutto: `/ww configurazioni`, `/ww configurazioneruoli` e `/ww timers` mostrano
-    le impostazioni della partita in corso. Molte meccaniche seguono quelle della
-    [documentazione di UHC World](https://doc.uhcworld.fr/loup-garou/) (in francese), le cui impostazioni possono essere diverse.
+    le impostazioni della partita in corso.
 
 !!! note "Nomi e comandi"
     I nomi dei ruoli e i comandi sono quelli di un server impostato in italiano. Alcuni hanno ancora il nome francese, come nel gioco.
@@ -77,5 +76,5 @@ Gli scenari attivi di default sono elencati in [Comandi e scenari](comandi.md#sc
 
 ## Comporre una partita
 
-UHC World consiglia da 19 a 30 giocatori, con circa la metà di abitanti, di cui due o tre con informazioni, un buon terzo di lupi
+L'ideale è giocare da 19 a 30 giocatori, con circa la metà di abitanti, di cui due o tre con informazioni, un buon terzo di lupi
 mannari e il resto in ibridi e solitari. Meglio attivare pochi [eventi casuali](eventi-casuali.md) alla volta.

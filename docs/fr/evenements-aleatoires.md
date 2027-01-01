@@ -27,7 +27,7 @@ cachés. Les horaires sont en temps de jeu, avec les réglages par défaut.
 
 | Événement | Effet |
 | --- | --- |
-| **Assemblée nocturne** | Au début de la première nuit d'un épisode, à partir du troisième, les Loups ont 1 minute pour cibler un joueur avec `/ww assemblee [Pseudo]`. Les votants perdent 1 d'Honneur et voient la direction du plus ciblé, les autres gagnent 1 d'Honneur. La cible a Faiblesse I jusqu'à la fin de l'épisode |
+| **Assemblée nocturne** | À partir du troisième épisode, la première nuit s'ouvre par un vote des Loups : ils ont 1 minute pour désigner une cible avec `/ww assemblee [Pseudo]`. Les votants perdent 1 d'Honneur et voient la direction du plus ciblé, les autres gagnent 1 d'Honneur. La cible a Faiblesse I jusqu'à la fin de l'épisode |
 | **Liste à Trous** | Chaque Loup ne connaît que la moitié de ses coéquipiers. Ceux qui rejoignent le camp plus tard ont toute la liste |
 | **Loup-Garou Bourré** | Un Loup au hasard reçoit une fausse liste |
 | **Lune de Sang** | Pendant la nuit 13, les Loups voient des particules rouges aux pieds des autres Loups, et les morts ne sont annoncées qu'au matin |
@@ -47,7 +47,7 @@ cachés. Les horaires sont en temps de jeu, avec les réglages par défaut.
 
 | Événement | Effet |
 | --- | --- |
-| **Aurore Boréale** | Après le premier vote, le chat donne trois duos de joueurs de même aura |
+| **Aurore Boréale** | Une fois le premier vote passé, trois paires de joueurs à l'aura identique sont annoncées |
 | **Exposed** | Entre 85 et 100 minutes, puis 30 minutes plus tard, un joueur au hasard est affiché à côté de 4 rôles, dont le sien et un d'un autre camp. Au moins deux sont du Village si possible |
 | **Exposed Inversé** | Entre 70 et 90 minutes, 5 pseudos sont affichés avec un rôle, celui de l'un d'entre eux |
 | **Ours mal léché** | L'ours du Montreur d'Ours grogne une fois de trop ou une fois de moins, au hasard à chaque épisode |
@@ -57,7 +57,7 @@ cachés. Les horaires sont en temps de jeu, avec les réglages par défaut.
 
 | Événement | Effet |
 | --- | --- |
-| **Feu de Camp** | Le dernier vote a lieu dans des urnes autour d'un feu, à moins de 50 blocs du centre, et non dans les bureaux |
+| **Feu de Camp** | Les bureaux ne servent pas au dernier vote : ses urnes entourent un feu, à moins de 50 blocs du centre |
 | **Gri-gri d'immunité** | À 20 minutes, un Gri-gri apparaît dans le coffre d'un bureau de vote. Si son porteur est le plus voté, ses votes sont annulés, le suivant prend sa place et le Gri-gri disparaît |
 
 ## Terrain

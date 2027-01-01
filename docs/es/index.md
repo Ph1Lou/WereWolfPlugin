@@ -3,7 +3,7 @@
 Werewolf UHC mezcla el UHC de Minecraft con el juego del Hombre Lobo. Cada jugador recibe un rol secreto, la vida no se regenera sola y hay que averiguar quién está en qué bando para sobrevivir.
 
 !!! info "De dónde vienen estas reglas"
-    Describen lo que hace [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) con sus ajustes predeterminados. El anfitrión puede cambiar casi todo: `/ww configurations`, `/ww configroles` y `/ww timers` muestran los ajustes de la partida actual. Muchas mecánicas siguen las de la [documentación de UHC World](https://doc.uhcworld.fr/loup-garou/) (en francés), cuyos ajustes pueden ser distintos.
+    Describen lo que hace [WereWolfPlugin](https://github.com/Ph1Lou/WereWolfPlugin) con sus ajustes predeterminados. El anfitrión puede cambiar casi todo: `/ww configurations`, `/ww configroles` y `/ww timers` muestran los ajustes de la partida actual.
 
 !!! note "Comandos"
     Los comandos están en inglés. Algunos conservan un nombre francés, como en el juego.
@@ -69,4 +69,4 @@ Los escenarios activos por defecto están en [Comandos y escenarios](commands.md
 
 ## Preparar una partida
 
-UHC World recomienda de 19 a 30 jugadores, con cerca de la mitad de aldeanos, entre ellos dos o tres con información, un buen tercio de hombres lobo y el resto híbridos y solitarios. Es mejor activar solo unos pocos [eventos aleatorios](random-events.md) a la vez.
+Lo ideal es jugar de 19 a 30 jugadores, con cerca de la mitad de aldeanos, entre ellos dos o tres con información, un buen tercio de hombres lobo y el resto híbridos y solitarios. Es mejor activar solo unos pocos [eventos aleatorios](random-events.md) a la vez.

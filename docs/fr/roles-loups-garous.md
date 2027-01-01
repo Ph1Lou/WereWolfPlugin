@@ -61,13 +61,13 @@ Au début de chaque nuit, il reçoit 2 ♥ d'Absorption pendant 5 minutes. Son p
 
 *Aura Obscure*
 
-Il n'apparaît dans la liste des Loups qu'à un moment au hasard entre 70 et 90 minutes de jeu. Sa propre liste est vide au départ : il y ajoute chaque Loup approché à moins de 10 blocs. Il n'a pas accès au chat des Loups.
+Les autres Loups ne le découvrent dans leur liste qu'entre 70 et 90 minutes de jeu, à un horaire tiré au hasard. Lui part d'une liste vide, qui se remplit à mesure qu'il croise des Loups (10 blocs). Il n'a pas accès au chat des Loups.
 
 ## Loup-Garou Craintif
 
 *Aura Neutre*
 
-Ses effets dépendent du nombre de Loups-Garous à moins de 20 blocs, lui compris :
+La compagnie des siens l'affaiblit. On compte les Loups-Garous dans un rayon de 20 blocs, et lui avec :
 
 | Loups-Garous | Effet |
 | --- | --- |
@@ -82,7 +82,7 @@ Il ne peut voter que blanc et ne peut pas hurler. Sa mort n'est pas annoncée, e
 
 *Aura Obscure*
 
-Deux fois par partie, `/ww nuire` retire 1 d'Honneur à tous les joueurs à moins de 30 blocs, sauf lui. Les Loups-Garous touchés en sont avertis et apprennent son pseudo.
+`/ww nuire`, utilisable deux fois, fait perdre 1 d'Honneur à quiconque se trouve à moins de 30 blocs de lui. Les Loups-Garous touchés en sont avertis et apprennent son pseudo.
 
 ## Loup-Garou Faussaire
 
@@ -111,13 +111,13 @@ Le premier joueur qu'il tue peut être annoncé avec le rôle d'un Loup-Garou en
 
 *Aura Obscure*
 
-Il peut hurler 3 fois dans la partie. Chaque fois qu'un autre Loup hurle, il reçoit Régénération II pendant 7 secondes et le pseudo du hurleur.
+Il a droit à 3 hurlements au lieu d'un. Quand un autre Loup hurle, il reçoit Régénération II pendant 7 secondes et le pseudo du hurleur.
 
 ## Loup-Garou Mesquin
 
 *Aura Obscure*
 
-Trois fois par partie, il peut trafiquer une urne de vote par un clic droit, même hors des votes. Voter contre un joueur dans cette urne ne rapporte plus d'Honneur.
+Un clic droit sur une urne lui permet de la saboter, à n'importe quel moment et trois fois au total : les votes contre un joueur n'y rapportent alors plus d'Honneur.
 
 ## Loup-Garou Museleur
 
