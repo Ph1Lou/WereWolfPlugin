@@ -3,7 +3,9 @@ package fr.ph1lou.werewolftests;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.events.roles.ronin.RoninDuelEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
+import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
+import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
@@ -11,8 +13,6 @@ import fr.ph1lou.werewolftestkit.Reglage;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.InventoryView;
 
 import static fr.ph1lou.werewolfapi.basekeys.RoleBase.*;
 import static fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType.*;
@@ -23,25 +23,11 @@ import static fr.ph1lou.werewolftestkit.PartieTest.verifier;
  */
 public class EffetsTest {
 
-    private static final String COMMANDE = "werewolf.commands.admin.effects.command";
-
-    @WereWolfTest
-    public void leMenuSAffiche(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup) {
-        regler(partie, "");
-        partie.attendre("le bouton des effets par joueur", () -> {
-            // InventoryView est une classe en 1.8 et une interface en 1.21 : on passe par la réflexion.
-            Object vue = Bukkit.getOnlinePlayers().iterator().next().getOpenInventory();
-            Inventory menu = (Inventory) InventoryView.class.getMethod("getTopInventory").invoke(vue);
-            return menu.getSize() == 9 && menu.getItem(8) != null;
-        });
-        partie.faire(() -> Bukkit.getOnlinePlayers().iterator().next().closeInventory());
-    }
-
     @WereWolfTest
     public void laVitesseSuitLeTaux(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.add(SPEED, "test")));
         verifierMarche(partie, cible, 0.2f);
-        regler(partie, cible.nom() + " speed 40");
+        regler(partie, "Speed", 40);
         // La potion donne déjà 20 % : 0,2 x 1,4 / 1,2
         verifierMarche(partie, cible, 0.2f * 1.4f / 1.2f);
         partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.remove(SPEED, "test", 0)));
@@ -53,7 +39,7 @@ public class EffetsTest {
     public void lHemorragieRalentitMalgreLeTaux(PartieTest partie, @Joue(RONIN) JoueurTest ronin,
                                                 @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         partie.faire(() -> cible.joueurWW().setWalkSpeed(0.22f));
-        regler(partie, cible.nom() + " speed 40");
+        regler(partie, "Speed", 40);
         verifierMarche(partie, cible, 0.24f);
         partie.jour(3);
         cible.changerHonneur(2);
@@ -68,7 +54,7 @@ public class EffetsTest {
     @WereWolfTest
     public void unePotionBueResteActive(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.add(SPEED, "test")));
-        regler(partie, cible.nom() + " speed 30");
+        regler(partie, "Speed", 30);
         partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.add(SPEED, 1200, 1, "potion_drink")));
         partie.laisserPasser(1);
         verifier(partie.surServeur(() -> joueur(cible).getActivePotionEffects().stream()
@@ -80,25 +66,34 @@ public class EffetsTest {
     @WereWolfTest
     public void unBonusTermineNeRevientPas(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         partie.faire(() -> cible.joueurWW().setWalkSpeed(0.22f));
-        regler(partie, cible.nom() + " speed 0");
+        regler(partie, "Speed", 0);
         verifierMarche(partie, cible, 0.2f);
         partie.faire(() -> cible.joueurWW().setWalkSpeed(0.2f));
-        regler(partie, cible.nom() + " speed 20");
+        regler(partie, "Speed", 20);
         verifierMarche(partie, cible, 0.2f);
     }
 
     @WereWolfTest
     public void laResistanceEstPlafonnee(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest cible) {
         partie.faire(() -> cible.joueurWW().addPotionModifier(PotionModifier.add(RESISTANCE, "test")));
-        regler(partie, cible.nom() + " resistance 100");
+        regler(partie, "Resistance", 100);
         loup.blesser(cible, 1);
         int taux = partie.attendre(RequestResistanceRateEvent.class).getResistanceRate();
         verifier(taux == 80, "Taux de Résistance : " + taux);
     }
 
-    private static void regler(PartieTest partie, String arguments) {
-        partie.faire(() -> Bukkit.getOnlinePlayers().iterator().next()
-                .performCommand(("a " + partie.jeu().translate(COMMANDE) + " " + arguments).trim()));
+    /**
+     * Le taux de Vitesse ne fait pas partie de l'API : on passe par la réflexion.
+     */
+    private static void regler(PartieTest partie, String effet, int taux) {
+        partie.surServeur(() -> {
+            IConfiguration config = partie.jeu().getConfig();
+            config.getClass().getMethod("set" + effet + "Rate", int.class).invoke(config, taux);
+            for (IPlayerWW joueurWW : partie.jeu().getPlayersWW()) {
+                joueurWW.getClass().getMethod("updateWalkSpeed").invoke(joueurWW);
+            }
+            return taux;
+        });
     }
 
     private static Player joueur(JoueurTest joueur) {

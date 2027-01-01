@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "Die Partie konfigurieren"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "Den Prozentsatz eines Effekts einstellen, den die Rolle schon gibt",
-          "set": "Effekt von §b&player&§f: &effect&"
         }
       },
       "player": {
@@ -1961,16 +1956,7 @@
         "name": "§bEffekt§r-Einstellungen",
         "strength": "Stärke §b&number&%",
         "speed": "Schnelligkeit §b&number&%",
-        "resistance": "Resistenz §b&number&%",
-        "players": "§bEffekte§f pro Spieler"
-      },
-      "player_effects": {
-        "name": "§bEffekte§f pro Spieler",
-        "player": "§b&player&",
-        "strength": "Stärke §b&number&%",
-        "resistance": "Resistenz §b&number&%",
-        "speed": "Schnelligkeit §b&number&%",
-        "role_only": "§7Nur wenn die Rolle den Effekt schon gibt"
+        "resistance": "Resistenz §b&number&%"
       },
       "troll": {
         "name": "§bTroll-Rolle§r wählen",

@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "Configurar la partida"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "Ajustar el porcentaje de un efecto que ya da el rol",
-          "set": "Efecto de §b&player&§f: &effect&"
         }
       },
       "player": {
@@ -1961,16 +1956,7 @@
         "name": "Ajustes de §befectos",
         "strength": "Fuerza §b&number&%",
         "speed": "Velocidad §b&number&%",
-        "resistance": "Resistencia §b&number&%",
-        "players": "§bEfectos§f por jugador"
-      },
-      "player_effects": {
-        "name": "§bEfectos§f por jugador",
-        "player": "§b&player&",
-        "strength": "Fuerza §b&number&%",
-        "resistance": "Resistencia §b&number&%",
-        "speed": "Velocidad §b&number&%",
-        "role_only": "§7Solo si el rol ya da el efecto"
+        "resistance": "Resistencia §b&number&%"
       },
       "troll": {
         "name": "Elegir el §brol troleo",

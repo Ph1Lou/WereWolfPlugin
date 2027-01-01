@@ -1780,11 +1780,6 @@
         "config": {
           "command": "config",
           "description": "Настроить игру"
-        },
-        "effects": {
-          "command": "effects",
-          "description": "Задать процент эффекта, который уже даёт роль",
-          "set": "Эффект игрока §b&player&§f: &effect&"
         }
       },
       "player": {
@@ -1961,16 +1956,7 @@
         "name": "Настройки §bэффектов",
         "strength": "Сила §b&number&%",
         "speed": "Скорость §b&number&%",
-        "resistance": "Сопротивление §b&number&%",
-        "players": "§bЭффекты§f игроков"
-      },
-      "player_effects": {
-        "name": "§bЭффекты§f игроков",
-        "player": "§b&player&",
-        "strength": "Сила §b&number&%",
-        "resistance": "Сопротивление §b&number&%",
-        "speed": "Скорость §b&number&%",
-        "role_only": "§7Только если роль уже даёт эффект"
+        "resistance": "Сопротивление §b&number&%"
       },
       "troll": {
         "name": "Выбрать §bроль-розыгрыш",
