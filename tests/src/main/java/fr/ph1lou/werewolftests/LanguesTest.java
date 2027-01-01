@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolftests;
 
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
@@ -116,6 +117,14 @@ public class LanguesTest {
         });
         partie.faire(hote::closeInventory);
         verifier(bannieres == HISTORIQUES.length + TRADUITES.length, "Langues proposées : " + bannieres);
+    }
+
+    @WereWolfTest
+    public void unTitreTropLongNEmpechePasLeMenu(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(SEER) JoueurTest voyante) {
+        String titre = "Adivinhe o papel de §bAbcdefghijklmnop";
+        int taille = partie.surServeur(() -> Bukkit.createInventory(null, 9,
+                VersionUtils.getVersionUtils().limitInventoryTitle(titre)).getSize());
+        verifier(taille == 9, "Menu de " + taille + " cases");
     }
 
     private static Plugin plugin() {

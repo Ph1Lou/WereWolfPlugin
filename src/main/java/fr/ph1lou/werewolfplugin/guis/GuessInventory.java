@@ -15,6 +15,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
+import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
 import org.bukkit.Bukkit;
@@ -54,7 +55,7 @@ public class GuessInventory implements InventoryProvider {
                 .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
                 .provider(new GuessInventory(targetWW, categories))
                 .size(6, 9)
-                .title(InventoryUtils.title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.commands.player.guess.title",
+                .title(VersionUtils.getVersionUtils().limitInventoryTitle(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.commands.player.guess.title",
                         Formatter.format("&player&", targetWW.getName()))))
                 .closeable(true)
                 .build();
