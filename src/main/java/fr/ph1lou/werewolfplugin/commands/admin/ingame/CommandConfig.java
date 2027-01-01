@@ -14,6 +14,6 @@ public class CommandConfig implements ICommand {
 
     @Override
     public void execute(WereWolfAPI game, Player player, String[] args) {
-        MainGUI.INVENTORY.open(player);
+        MainGUI.getInventory().open(player);
     }
 }

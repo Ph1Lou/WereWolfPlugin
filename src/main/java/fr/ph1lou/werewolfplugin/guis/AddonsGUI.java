@@ -22,15 +22,17 @@ import java.util.stream.Collectors;
 public class AddonsGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("addonMenu")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new AddonsGUI())
-            .size(4, 9)
-            .title(JavaPlugin.getPlugin(Main.class)
-                    .getWereWolfAPI().translate("werewolf.menus.addon.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("addonMenu")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new AddonsGUI())
+                .size(4, 9)
+                .title(JavaPlugin.getPlugin(Main.class)
+                        .getWereWolfAPI().translate("werewolf.menus.addon.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -55,7 +57,7 @@ public class AddonsGUI implements InventoryProvider {
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(
                 UniversalMaterial.COMPASS.getType())
                 .setDisplayName(game.translate("werewolf.menus.return"))
-                .build()), e -> MainGUI.INVENTORY.open(player)));
+                .build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override

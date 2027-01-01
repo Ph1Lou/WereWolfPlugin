@@ -17,14 +17,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class MeetUpGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("stuffs")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new MeetUpGUI())
-            .size(1, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.meet_up.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("stuffs")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new MeetUpGUI())
+                .size(1, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.meet_up.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -34,7 +36,7 @@ public class MeetUpGUI implements InventoryProvider {
 
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType())
                 .setDisplayName(game.translate("werewolf.menus.return"))
-                .build()), e -> MainGUI.INVENTORY.open(player)));
+                .build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override

@@ -28,18 +28,20 @@ import java.util.List;
 public class RandomEventsGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("random")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new RandomEventsGUI())
-            .size(InventoryUtils
-                    .getRowNumbers(JavaPlugin.getPlugin(Main.class)
-                            .getRegisterManager()
-                            .getRandomEventsRegister()
-                            .size(), false), 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.random_events.name_fix"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("random")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new RandomEventsGUI())
+                .size(InventoryUtils
+                        .getRowNumbers(JavaPlugin.getPlugin(Main.class)
+                                .getRegisterManager()
+                                .getRandomEventsRegister()
+                                .size(), false), 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.random_events.name_fix"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -47,7 +49,7 @@ public class RandomEventsGUI implements InventoryProvider {
         Main main = JavaPlugin.getPlugin(Main.class);
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.INVENTORY.open(player)));
+        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
@@ -93,7 +95,7 @@ public class RandomEventsGUI implements InventoryProvider {
 
                 });
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, () -> INVENTORY, 45);
+        InventoryUtils.fillInventory(game, items, pagination, contents, RandomEventsGUI::getInventory, 45);
     }
 
     private ItemStack getItemStack(GameManager game, Wrapper<ListenerWerewolf, RandomEvent> randomEventRegister) {
