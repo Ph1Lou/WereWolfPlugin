@@ -9,6 +9,8 @@ import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffectType;
+import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 
@@ -81,7 +83,7 @@ public class NewPack extends ListenerWerewolf {
 
         if (!allyInLoneRadius) {
             // Loup isolé : bonus de base, quel que soit l'Honneur.
-            event.setStrengthRate(game.getConfig().getStrengthRate());
+            event.setStrengthRate(PlayerEffects.potionRate(game, wolf, PlayerEffectType.STRENGTH));
             return;
         }
 

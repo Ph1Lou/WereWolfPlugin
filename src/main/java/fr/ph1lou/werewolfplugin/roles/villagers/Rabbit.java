@@ -74,7 +74,7 @@ public class Rabbit extends RoleImpl {
         if (this.belowHearts != null && this.belowHearts == belowHearts) return;
 
         this.belowHearts = belowHearts;
-        player.setWalkSpeed(defaultWalkSpeed * game.getConfig().getValue(belowHearts
+        this.getPlayerWW().setWalkSpeed(defaultWalkSpeed * game.getConfig().getValue(belowHearts
                 ? IntValueBase.RABBIT_LOW_SPEED
                 : IntValueBase.RABBIT_NORMAL_SPEED) / 100f);
     }

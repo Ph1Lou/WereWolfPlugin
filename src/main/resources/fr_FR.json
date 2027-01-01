@@ -2130,9 +2130,6 @@
       },
       "advanced_tool": {
         "name": "Configuration §bAvancée",
-        "resistance": "Resistance §b&number&%",
-        "strength": "Force + §b&number&%",
-        "player_effects": "Effets en pourcentage par joueur",
         "particles": "Particules des Pommes d'Or",
         "particles_on": "§bActivé§r pour tous les joueurs",
         "particles_off": "§4Désactivé§r pour tous les joueurs",

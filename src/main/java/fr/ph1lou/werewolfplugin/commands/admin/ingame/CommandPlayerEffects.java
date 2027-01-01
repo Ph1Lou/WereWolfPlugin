@@ -26,7 +26,7 @@ import org.bukkit.entity.Player;
                 choices = @ChoiceArg(index = 1, required = false, choices = {
                         "force", "strength", "resistance", "vitesse", "speed"
                 }),
-                integers = @IntArg(index = 2, required = false, min = 0)))
+                integers = @IntArg(index = 2, required = false, min = 0, max = PlayerEffectType.MAX_RATE)))
 public class CommandPlayerEffects implements IParameterizedCommand {
 
     @Override
