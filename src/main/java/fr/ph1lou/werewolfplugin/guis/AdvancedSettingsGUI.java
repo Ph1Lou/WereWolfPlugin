@@ -22,15 +22,17 @@ import java.util.Collections;
 public class AdvancedSettingsGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("advancedConfig")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new AdvancedSettingsGUI())
-            .size(1, 9)
-            .title(JavaPlugin.getPlugin(Main.class)
-                    .getWereWolfAPI().translate("werewolf.menus.advanced_tool.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("advancedConfig")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new AdvancedSettingsGUI())
+                .size(1, 9)
+                .title(JavaPlugin.getPlugin(Main.class)
+                        .getWereWolfAPI().translate("werewolf.menus.advanced_tool.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -41,7 +43,7 @@ public class AdvancedSettingsGUI implements InventoryProvider {
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(
                 UniversalMaterial.COMPASS.getType())
                 .setDisplayName(game.translate("werewolf.menus.return"))
-                .build()), e -> MainGUI.INVENTORY.open(player)));
+                .build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
@@ -54,7 +56,7 @@ public class AdvancedSettingsGUI implements InventoryProvider {
         contents.set(0, 4, ClickableItem.of((
                 new ItemBuilder(Material.POTION)
                         .setDisplayName(game.translate("werewolf.menus.effect_settings.name"))
-                        .build()), e -> EffectSettingsGUI.INVENTORY.open(player)));
+                        .build()), e -> EffectSettingsGUI.getInventory().open(player)));
 
         contents.set(0, 6, ClickableItem.of((
                 new ItemBuilder(Material.BREAD)

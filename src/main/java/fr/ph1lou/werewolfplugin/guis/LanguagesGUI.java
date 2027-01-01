@@ -20,14 +20,16 @@ import java.util.Collections;
 public class LanguagesGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("languages")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new LanguagesGUI())
-            .size(2, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.languages.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("languages")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new LanguagesGUI())
+                .size(2, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.languages.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -37,7 +39,7 @@ public class LanguagesGUI implements InventoryProvider {
 
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(game.translate("werewolf.menus.return")).build()),
-                e -> MainGUI.INVENTORY.open(player)));
+                e -> MainGUI.getInventory().open(player)));
 
         addLanguage(contents, 0, 2, "en_EN", "English", "By Jormunth and Havwilla",
                 new Pattern(DyeColor.BLUE, PatternType.BASE),
@@ -98,7 +100,7 @@ public class LanguagesGUI implements InventoryProvider {
 
         contents.set(row, column, ClickableItem.of(banner.build(), e -> {
             game.setLangage(language);
-            LanguagesGUI.INVENTORY.open((Player) e.getWhoClicked());
+            LanguagesGUI.getInventory().open((Player) e.getWhoClicked());
         }));
     }
 

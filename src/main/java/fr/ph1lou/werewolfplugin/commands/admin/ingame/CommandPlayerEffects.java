@@ -37,7 +37,7 @@ public class CommandPlayerEffects implements IParameterizedCommand {
         }
 
         if (!ctx.has(0)) {
-            EffectSettingsGUI.INVENTORY.open(player);
+            EffectSettingsGUI.getInventory().open(player);
             return;
         }
 

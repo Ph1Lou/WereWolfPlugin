@@ -22,14 +22,16 @@ import java.util.List;
 public class EnchantmentsGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("enchantments")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new EnchantmentsGUI())
-            .size(2, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.enchantments.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("enchantments")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new EnchantmentsGUI())
+                .size(2, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.enchantments.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -37,7 +39,7 @@ public class EnchantmentsGUI implements InventoryProvider {
         Main main = JavaPlugin.getPlugin(Main.class);
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.INVENTORY.open(player)));
+        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override

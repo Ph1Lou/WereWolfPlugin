@@ -63,7 +63,7 @@ public class RolesGUI implements InventoryProvider {
         contents.set(0, 0, ClickableItem.of((
                 new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(game.translate("werewolf.menus.return"))
-                        .build()), e -> MainGUI.INVENTORY.open(player)));
+                        .build()), e -> MainGUI.getInventory().open(player)));
 
         contents.set(0, 8, ClickableItem.of((new ItemBuilder(UniversalMaterial.BARRIER.getType())
                 .setDisplayName(game.translate("werewolf.menus.roles.zero")).build()), e -> {

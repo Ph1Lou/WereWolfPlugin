@@ -24,21 +24,23 @@ import java.util.List;
 
 public class PlayerEffectsGUI implements InventoryProvider {
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("playerEffects")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new PlayerEffectsGUI())
-            .size(5, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.player_effects.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("playerEffects")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new PlayerEffectsGUI())
+                .size(5, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.player_effects.name"))
+                .closeable(true)
+                .build();
+    }
 
     @Override
     public void init(Player player, InventoryContents contents) {
         WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
         contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
                 .setDisplayName(game.translate("werewolf.menus.return"))
-                .build(), e -> EffectSettingsGUI.INVENTORY.open(player)));
+                .build(), e -> EffectSettingsGUI.getInventory().open(player)));
     }
 
     @Override
@@ -67,6 +69,6 @@ public class PlayerEffectsGUI implements InventoryProvider {
                     .build(), e -> PlayerEffectEditGUI.getInventory(targetWW.getUUID()).open(player)));
         }
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, () -> INVENTORY, 36);
+        InventoryUtils.fillInventory(game, items, pagination, contents, PlayerEffectsGUI::getInventory, 36);
     }
 }

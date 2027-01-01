@@ -54,7 +54,7 @@ public class TimersGUI implements InventoryProvider {
                 new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(
                                 game.translate("werewolf.menus.return"))
-                        .build()), e -> MainGUI.INVENTORY.open(player)));
+                        .build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override

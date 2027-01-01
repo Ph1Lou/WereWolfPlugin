@@ -54,7 +54,7 @@ public class AdvancedConfigurationsGUI implements InventoryProvider {
 
         contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(game.translate("werewolf.menus.return")).build(),
-                e -> ConfigurationsGUI.INVENTORY.open(player, this.page)));
+                e -> ConfigurationsGUI.getInventory().open(player, this.page)));
 
     }
 

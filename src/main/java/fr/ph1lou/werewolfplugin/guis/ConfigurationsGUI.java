@@ -29,21 +29,23 @@ import java.util.function.Supplier;
 public class ConfigurationsGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("global")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new ConfigurationsGUI())
-            .size(InventoryUtils
-                            .getRowNumbers(JavaPlugin.getPlugin(Main.class)
-                                    .getRegisterManager()
-                                    .getConfigsRegister()
-                                    .stream()
-                                    .mapToInt(value -> 1)
-                                    .sum(), false),
-                    9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.configurations.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("global")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new ConfigurationsGUI())
+                .size(InventoryUtils
+                                .getRowNumbers(JavaPlugin.getPlugin(Main.class)
+                                        .getRegisterManager()
+                                        .getConfigsRegister()
+                                        .stream()
+                                        .mapToInt(value -> 1)
+                                        .sum(), false),
+                        9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.configurations.name"))
+                .closeable(true)
+                .build();
+    }
 
     public static ClickableItem getClickableItem(WereWolfAPI game, Configuration configuration, Supplier<SmartInventory> inventory) {
         IConfiguration config = game.getConfig();
@@ -98,7 +100,7 @@ public class ConfigurationsGUI implements InventoryProvider {
         Main main = JavaPlugin.getPlugin(Main.class);
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.INVENTORY.open(player)));
+        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
@@ -120,7 +122,7 @@ public class ConfigurationsGUI implements InventoryProvider {
                         () -> AdvancedConfigurationsGUI.getInventory(configRegister,
                                 pagination.getPage()))));
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, () -> INVENTORY, 45);
+        InventoryUtils.fillInventory(game, items, pagination, contents, ConfigurationsGUI::getInventory, 45);
     }
 }
 

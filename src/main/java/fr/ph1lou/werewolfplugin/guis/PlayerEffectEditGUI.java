@@ -48,7 +48,7 @@ public class PlayerEffectEditGUI implements InventoryProvider {
         WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
         contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
                 .setDisplayName(game.translate("werewolf.menus.return"))
-                .build(), e -> PlayerEffectsGUI.INVENTORY.open(player)));
+                .build(), e -> PlayerEffectsGUI.getInventory().open(player)));
     }
 
     @Override

@@ -55,7 +55,7 @@ public class AdvancedEventsGUI implements InventoryProvider {
 
         contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(game.translate("werewolf.menus.return")).build(),
-                e -> RandomEventsGUI.INVENTORY.open(player, page)));
+                e -> RandomEventsGUI.getInventory().open(player, page)));
 
     }
 

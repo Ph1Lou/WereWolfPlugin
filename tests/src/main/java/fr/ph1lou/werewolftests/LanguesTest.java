@@ -7,6 +7,7 @@ import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
 import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -103,11 +104,7 @@ public class LanguesTest {
     @WereWolfTest
     public void leMenuProposeToutesLesLangues(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(SEER) JoueurTest voyante) {
         Player hote = partie.surServeur(() -> Bukkit.getOnlinePlayers().iterator().next());
-        partie.surServeur(() -> {
-            Object menu = Class.forName("fr.ph1lou.werewolfplugin.guis.LanguagesGUI", true, plugin().getClass().getClassLoader())
-                    .getField("INVENTORY").get(null);
-            return menu.getClass().getMethod("open", Player.class).invoke(menu, hote);
-        });
+        partie.surServeur(() -> ouvrir("LanguagesGUI", hote));
         // InventoryView est une classe en 1.8 et une interface en 1.21 : on passe par la réflexion.
         long bannieres = partie.surServeur(() -> {
             Object vue = hote.getOpenInventory();
@@ -120,11 +117,42 @@ public class LanguesTest {
     }
 
     @WereWolfTest
+    public void lesTitresDesMenusSuiventLaLangue(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(SEER) JoueurTest voyante) {
+        WereWolfAPI jeu = partie.jeu();
+        String origine = jeu.getLanguage();
+        Player hote = partie.surServeur(() -> Bukkit.getOnlinePlayers().iterator().next());
+        try {
+            for (String langue : new String[]{"es_ES", "de_DE", "fr_FR"}) {
+                partie.faire(() -> jeu.setLangage(langue));
+                String attendu = partie.surServeur(() -> jeu.translate("werewolf.menus.random_events.name_fix"));
+                String obtenu = partie.surServeur(() -> {
+                    ouvrir("RandomEventsGUI", hote);
+                    Object vue = hote.getOpenInventory();
+                    return (String) InventoryView.class.getMethod("getTitle").invoke(vue);
+                });
+                verifier(ChatColor.stripColor(attendu).equals(ChatColor.stripColor(obtenu)),
+                        langue + " : « " + obtenu + " » au lieu de « " + attendu + " »");
+            }
+        } finally {
+            partie.faire(() -> {
+                hote.closeInventory();
+                jeu.setLangage(origine);
+            });
+        }
+    }
+
+    @WereWolfTest
     public void unTitreTropLongNEmpechePasLeMenu(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(SEER) JoueurTest voyante) {
         String titre = "Adivinhe o papel de §bAbcdefghijklmnop";
         int taille = partie.surServeur(() -> Bukkit.createInventory(null, 9,
                 VersionUtils.getVersionUtils().limitInventoryTitle(titre)).getSize());
         verifier(taille == 9, "Menu de " + taille + " cases");
+    }
+
+    private static Object ouvrir(String menu, Player joueur) throws ReflectiveOperationException {
+        Object inventaire = Class.forName("fr.ph1lou.werewolfplugin.guis." + menu, true, plugin().getClass().getClassLoader())
+                .getMethod("getInventory").invoke(null);
+        return inventaire.getClass().getMethod("open", Player.class).invoke(inventaire, joueur);
     }
 
     private static Plugin plugin() {

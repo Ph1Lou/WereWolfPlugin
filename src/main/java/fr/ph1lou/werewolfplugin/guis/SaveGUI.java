@@ -29,24 +29,27 @@ import java.util.logging.Level;
 public class SaveGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("save")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new SaveGUI())
-            .size(3, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.save.name"))
-            .closeable(true)
-            .build();
     private static final int SAVE_MAX = 17;
+    private static int j = 0;
 
-    private int j = 0;
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("save")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new SaveGUI())
+                .size(3, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.save.name"))
+                .closeable(true)
+                .build();
+    }
+
 
     @Override
     public void init(Player player, InventoryContents contents) {
         Main main = JavaPlugin.getPlugin(Main.class);
         WereWolfAPI game = main.getWereWolfAPI();
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()),
-                e -> MainGUI.INVENTORY.open(player)));
+                e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
@@ -126,7 +129,7 @@ public class SaveGUI implements InventoryProvider {
                         return Collections.singletonList(AnvilGUI.ResponseAction.close());
                     })
                     .itemLeft(UniversalMaterial.FEATHER.getStack())
-                    .onClose((player2) -> BukkitUtils.scheduleSyncDelayedTask(game, () -> SaveGUI.INVENTORY.open(player2.getPlayer())))
+                    .onClose((player2) -> BukkitUtils.scheduleSyncDelayedTask(game, () -> SaveGUI.getInventory().open(player2.getPlayer())))
                     .title(game.translate("werewolf.menus.save.save_menu"))
                     .plugin(main)
                     .open(player);

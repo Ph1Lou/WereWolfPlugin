@@ -20,14 +20,16 @@ import java.util.Collections;
 public class WhiteListGUI implements InventoryProvider {
 
 
-    public static final SmartInventory INVENTORY = SmartInventory.builder()
-            .id("whitelist")
-            .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-            .provider(new WhiteListGUI())
-            .size(2, 9)
-            .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.whitelist.name"))
-            .closeable(true)
-            .build();
+    public static SmartInventory getInventory() {
+        return SmartInventory.builder()
+                .id("whitelist")
+                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
+                .provider(new WhiteListGUI())
+                .size(2, 9)
+                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.whitelist.name"))
+                .closeable(true)
+                .build();
+    }
 
 
     @Override
@@ -37,7 +39,7 @@ public class WhiteListGUI implements InventoryProvider {
 
         contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType())
                         .setDisplayName(game.translate("werewolf.menus.return")).build()),
-                e -> MainGUI.INVENTORY.open(player)));
+                e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
