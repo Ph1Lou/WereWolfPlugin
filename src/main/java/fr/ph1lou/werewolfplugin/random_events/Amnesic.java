@@ -34,6 +34,7 @@ public class Amnesic extends ListenerWerewolf {
     public final static String TIMER = "werewolf.random_events.amnesic.timer";
     private final List<IPlayerWW> list = new ArrayList<>();
     private IPlayerWW temp;
+    private boolean ignoreMemory = false;
 
     public Amnesic(WereWolfAPI main) {
         super(main);
@@ -94,13 +95,7 @@ public class Amnesic extends ListenerWerewolf {
 
         IPlayerWW playerWW = game.getPlayerWW(event.getDamager().getUniqueId()).orElse(null);
 
-        if (playerWW == null) {
-            return;
-        }
-
-        AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(temp, playerWW);
-
-        if (!appearInWereWolfListEvent.isAppear()) {
+        if (playerWW == null || !appearsAsWereWolf(playerWW)) {
             return;
         }
 
@@ -129,10 +124,7 @@ public class Amnesic extends ListenerWerewolf {
         WereWolfAPI game = this.getGame();
 
         List<IPlayerWW> playerWWS = game.getAlivePlayersWW().stream()
-                .filter(playerWW -> {
-                    AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(temp, playerWW);
-                    return appearInWereWolfListEvent.isAppear();
-                })
+                .filter(this::appearsAsWereWolf)
                 .filter(playerWW -> !this.list.contains(playerWW))
                 .collect(Collectors.toList());
 
@@ -162,10 +154,24 @@ public class Amnesic extends ListenerWerewolf {
     }
 
 
+    /**
+     * Passe par l'événement, pour respecter les loups cachés et les joueurs qui se font passer pour des loups.
+     */
+    private boolean appearsAsWereWolf(IPlayerWW playerWW) {
+        AppearInWereWolfListEvent event = new AppearInWereWolfListEvent(this.temp, playerWW);
+        this.ignoreMemory = true; // sinon les loups qu'il ne connaît pas encore seraient tous masqués
+        try {
+            Bukkit.getPluginManager().callEvent(event);
+        } finally {
+            this.ignoreMemory = false;
+        }
+        return event.isAppear();
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onAppearInWereWolfList(AppearInWereWolfListEvent event) {
 
-        if (this.temp == null) return;
+        if (this.temp == null || this.ignoreMemory) return;
 
         if (event.getTargetWW().equals(this.temp)) {
             event.setAppear(this.list.contains(event.getPlayerWW()));

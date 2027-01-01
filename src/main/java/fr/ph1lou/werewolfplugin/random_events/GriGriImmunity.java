@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.buildings.IBuildingsManager;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GriGriSpawnEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -39,6 +40,7 @@ import java.util.Map;
 public class GriGriImmunity extends ListenerWerewolf {
 
     private boolean placed = false;
+    private boolean waitingForOffices = false;
 
     public GriGriImmunity(WereWolfAPI main) {
         super(main);
@@ -86,6 +88,20 @@ public class GriGriImmunity extends ListenerWerewolf {
     @EventHandler
     public void onGriGriSpawn(GriGriSpawnEvent event) {
         if (!isRegister()) return;
+        placeGriGri();
+    }
+
+    /**
+     * Avant le premier vote les bureaux sont encore cachés : le grigri attend qu'ils apparaissent.
+     */
+    @EventHandler
+    public void onUrnVote1Start(UrnVote1StartEvent event) {
+        if (!isRegister()) return;
+        if (!waitingForOffices) return;
+        placeGriGri();
+    }
+
+    private void placeGriGri() {
         if (placed) return;
 
         WereWolfAPI game = this.getGame();
@@ -93,7 +109,8 @@ public class GriGriImmunity extends ListenerWerewolf {
 
         IBuildingsManager bm = game.getBuildingsManager();
         List<? extends IVoteOffice> offices = bm.getVoteOffices();
-        if (offices.isEmpty()) return;
+        waitingForOffices = offices.isEmpty();
+        if (waitingForOffices) return;
 
         IVoteOffice office = offices.get(game.getRandom().nextInt(offices.size()));
         Location chestLoc = office.getChestLocation();
