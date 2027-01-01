@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.events.elections.MayorVoteEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.OversizedGroupEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -7,6 +9,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
+import fr.ph1lou.werewolftestkit.Reglage;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
 
 import java.util.List;
@@ -69,5 +72,32 @@ public class MecaniquesTest {
         verifier(sanctionnes.size() == 7 && !sanctionnes.contains(isole.joueurWW()), "Sanctions dans les stats : " + sanctionnes.size());
         partie.jour(4);
         verifier(premier.honneur() == -1, "Il est puni deux fois dans l'épisode");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = ConfigBase.ELECTIONS, valeur = 1)
+    public void revoterPourLeMemeMaireNeCompteQuUneFois(PartieTest partie, @Joue(VILLAGER) JoueurTest electeur,
+                                                        @Joue(SEER) JoueurTest premier, @Joue(WITCH) JoueurTest second) {
+        voterPourLeMaire(partie, electeur, premier);
+        voterPourLeMaire(partie, electeur, premier);
+        verifier(partie.recus(MayorVoteEvent.class).size() == 1, "Un vote répété est enregistré");
+
+        voterPourLeMaire(partie, electeur, second);
+        voterPourLeMaire(partie, electeur, premier);
+        verifier(partie.recus(MayorVoteEvent.class).size() == 3, "Un changement d'avis n'est pas enregistré");
+    }
+
+    /**
+     * Comme un clic dans le menu de l'élection, dont la classe n'est pas dans l'API.
+     */
+    private static void voterPourLeMaire(PartieTest partie, JoueurTest electeur, JoueurTest candidat) {
+        IPlayerWW electeurWW = electeur.joueurWW();
+        IPlayerWW candidatWW = candidat.joueurWW();
+        partie.surServeur(() -> {
+            Object elections = partie.jeu().getListenersManager().getConfiguration(ConfigBase.ELECTIONS)
+                    .orElseThrow(() -> new AssertionError("L'élection du Maire n'est pas activée"));
+            return elections.getClass().getMethod("addVote", IPlayerWW.class, IPlayerWW.class)
+                    .invoke(elections, electeurWW, candidatWW);
+        });
     }
 }
