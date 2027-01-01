@@ -1,0 +1,84 @@
+[project]
+site_name = "قواعد LG UHC"
+site_description = "قواعد Werewolf UHC: مجريات المباراة والآليات والأدوار والأحداث العشوائية"
+site_url = "https://werewolf-rules.ph1lou.fr/ar/"
+repo_url = "https://github.com/Ph1Lou/WereWolfPlugin"
+repo_name = "Ph1Lou/WereWolfPlugin"
+edit_uri = "edit/master/docs/ar/"
+docs_dir = "docs/ar"
+site_dir = "site/ar"
+nav = [
+  { "اللعبة" = "index.md" },
+  { "الآليات" = "mechanics.md" },
+  { "أدوار القرويين" = "villager-roles.md" },
+  { "أدوار المستذئبين" = "werewolf-roles.md" },
+  { "الأدوار المنفردة" = "solitary-roles.md" },
+  { "الأحداث العشوائية" = "random-events.md" },
+  { "الأوامر والسيناريوهات" = "commands.md" },
+]
+
+[project.theme]
+language = "ar"
+font = false
+features = [
+  "navigation.footer",
+  "navigation.top",
+  "content.action.edit",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/moon"
+toggle.name = "التبديل إلى الوضع الداكن"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/sun"
+toggle.name = "التبديل إلى الوضع الفاتح"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/"
+lang = "fr"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/en/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Italiano"
+link = "/it/"
+lang = "it"
+
+[[project.extra.alternate]]
+name = "Español"
+link = "/es/"
+lang = "es"
+
+[[project.extra.alternate]]
+name = "Deutsch"
+link = "/de/"
+lang = "de"
+
+[[project.extra.alternate]]
+name = "Português"
+link = "/pt/"
+lang = "pt-BR"
+
+[[project.extra.alternate]]
+name = "Русский"
+link = "/ru/"
+lang = "ru"
+
+[[project.extra.alternate]]
+name = "العربية"
+link = "/ar/"
+lang = "ar"
+
+[[project.extra.alternate]]
+name = "简体中文"
+link = "/zh/"
+lang = "zh"
