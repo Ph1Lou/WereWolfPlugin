@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StopEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
@@ -48,6 +49,10 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     private StatisticsEvents statisticsEvents;
     private AddonGuard addonGuard;
 
+    public static Main get() {
+        return getPlugin(Main.class);
+    }
+
     @Override
     public InventoryManager getInvManager() {
         return invManager;
@@ -83,7 +88,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
             Bukkit.getScheduler().scheduleSyncRepeatingTask(this, () -> Bukkit.getOnlinePlayers()
                     .forEach(player -> {
                         ActionBarEvent actionBarEvent = new ActionBarEvent(player.getUniqueId());
-                        Bukkit.getPluginManager().callEvent(actionBarEvent);
+                        GameEvents.call(actionBarEvent);
                         VersionUtils.getVersionUtils().sendActionBar(player, actionBarEvent.getActionBar().toString());
                     }), 0, 4);
         });
@@ -93,7 +98,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
 
     @Override
     public void onDisable() {
-        Bukkit.getPluginManager().callEvent(new StopEvent(this.currentGame));
+        GameEvents.call(new StopEvent(this.currentGame));
     }
 
     @Override

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -14,6 +15,7 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -25,6 +27,18 @@ import fr.ph1lou.werewolfapi.events.roles.InvisibleEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispRecoverRoleEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispTeleportEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.ParticleColor;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerClickEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerClickPlayerEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerCloseInventoryEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -37,24 +51,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.Effect;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.block.Action;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
-import org.bukkit.inventory.Inventory;
-import org.bukkit.util.Vector;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -122,7 +118,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     @Override
     public void second() {
 
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
 
         if (player == null) {
             return;
@@ -142,7 +138,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             return;
         }
 
-        this.getTrackedPlayer().ifPresent(target -> this.showFootprints(player, target.getLocation()));
+        this.getTrackedPlayer().ifPresent(target -> this.showFootprints(player, target.getPosition()));
 
         game.getAlivePlayersWW()
                 .stream()
@@ -153,18 +149,17 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
                 .filter(IInvisible::isInvisible)
                 .map(IInvisible -> {
                     if (((IRole) IInvisible).isWereWolf()) {
-                        return new Pair<>(Material.REDSTONE_BLOCK,
+                        return new Pair<>(UniversalMaterial.REDSTONE_BLOCK,
                                 ((IRole) IInvisible).getPlayerUUID());
-                    } else return new Pair<>(Material.LAPIS_BLOCK,
+                    } else return new Pair<>(UniversalMaterial.LAPIS_BLOCK,
                             ((IRole) IInvisible).getPlayerUUID());
                 })
                 .map(objects -> new Pair<>(objects.getValue0(),
-                        Bukkit.getPlayer(objects.getValue1())))
+                        GameServer.getPlayer(objects.getValue1())))
                 .filter(objects -> objects.getValue1() != null)
                 .map(objects -> new Pair<>(objects.getValue0(),
-                        objects.getValue1().getLocation()))
-                .forEach(objects -> player.playEffect(objects.getValue1(),
-                        Effect.STEP_SOUND, objects.getValue0()));
+                        objects.getValue1().getPosition()))
+                .forEach(objects -> player.showBlockBreak(objects.getValue1(), objects.getValue0()));
 
     }
 
@@ -202,61 +197,66 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
      */
     public Optional<IPlayerWW> getTrackedPlayer() {
 
-        Location location = this.getPlayerWW().getLocation();
+        Position location = this.getPlayerWW().getPosition();
 
         return game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> !playerWW.equals(this.getPlayerWW()))
-                .filter(playerWW -> Objects.equals(playerWW.getLocation().getWorld(), location.getWorld()))
-                .filter(playerWW -> isAimedAt(location, playerWW.getLocation()))
+                .filter(playerWW -> Objects.equals(playerWW.getPosition().getWorld(), location.getWorld()))
+                .filter(playerWW -> isAimedAt(location, playerWW.getPosition()))
                 .map(playerWW -> (IPlayerWW) playerWW)
-                .min(Comparator.comparingDouble(playerWW -> playerWW.getLocation().distanceSquared(location)));
+                .min(Comparator.comparingDouble(playerWW -> playerWW.getPosition().distanceSquared(location)));
     }
 
-    private static boolean isAimedAt(Location from, Location to) {
-        Vector toTarget = to.toVector().subtract(from.toVector()).setY(0);
-        if (toTarget.lengthSquared() < 0.01) return true;
-        return horizontalDirection(from).angle(toTarget) <= TRACK_ANGLE;
+    private static boolean isAimedAt(Position from, Position to) {
+        double x = to.getX() - from.getX();
+        double z = to.getZ() - from.getZ();
+        double distance = Math.sqrt(x * x + z * z);
+        if (distance < 0.1) return true;
+        double cos = (x * lookX(from) + z * lookZ(from)) / distance;
+        return Math.acos(Math.max(-1, Math.min(1, cos))) <= TRACK_ANGLE;
     }
 
     /** Direction du regard à plat, définie même s'il regarde droit vers le haut ou le bas. */
-    private static Vector horizontalDirection(Location location) {
-        double yaw = Math.toRadians(location.getYaw());
-        return new Vector(-Math.sin(yaw), 0, Math.cos(yaw));
+    private static double lookX(Position position) {
+        return -Math.sin(Math.toRadians(position.getYaw()));
     }
 
-    private void showFootprints(Player player, Location target) {
+    private static double lookZ(Position position) {
+        return Math.cos(Math.toRadians(position.getYaw()));
+    }
 
-        Location start = player.getLocation();
-        Vector toTarget = target.toVector().subtract(start.toVector()).setY(0);
-        double distance = toTarget.length();
+    private void showFootprints(OnlinePlayer player, Position target) {
+
+        Position start = player.getPosition();
+        double x = target.getX() - start.getX();
+        double z = target.getZ() - start.getZ();
+        double distance = Math.sqrt(x * x + z * z);
 
         if (distance < 1) return;
 
-        Vector direction = toTarget.normalize();
-        Vector side = new Vector(-direction.getZ(), 0, direction.getX()).multiply(0.2);
+        x /= distance;
+        z /= distance;
 
         for (int i = 1; i <= FOOTPRINTS && i * 1.2 < distance; i++) {
-            Location step = start.clone()
-                    .add(direction.clone().multiply(i * 1.2))
-                    .add(side.clone().multiply(i % 2 == 0 ? 1 : -1));
-            VersionUtils.getVersionUtils().spawnColoredParticle(player, onGround(step), Color.WHITE, 2, 0.05, 1f);
+            double side = i % 2 == 0 ? 0.2 : -0.2;
+            Position step = start.add(x * i * 1.2 - z * side, 0, z * i * 1.2 + x * side);
+            player.showColoredParticle(onGround(step), ParticleColor.WHITE, 2, 0.05, 1f);
         }
     }
 
     /** Pose la trace sur le sol, s'il est à quelques blocs au-dessus ou en dessous. */
-    private static Location onGround(Location location) {
+    private static Position onGround(Position location) {
         for (int dy = 3; dy >= -6; dy--) {
-            Location ground = location.clone().add(0, dy, 0);
-            if (ground.getBlock().getType().isSolid() && !ground.clone().add(0, 1, 0).getBlock().getType().isSolid()) {
-                ground.setY(ground.getBlockY() + 1.1);
-                return ground;
+            Position ground = location.add(0, dy, 0);
+            if (ground.getBlock().isSolid() && !ground.add(0, 1, 0).getBlock().isSolid()) {
+                return ground.withY(ground.getBlockY() + 1.1);
             }
         }
         return location;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
         this.canRevealRole = true;
     }
@@ -264,16 +264,15 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     /**
      * Spec : une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
      */
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     @RequireOwner("getPlayer")
-    public void onRightClickPlayer(PlayerInteractEntityEvent event) {
+    public void onRightClickPlayer(PlayerClickPlayerEvent event) {
 
-        if (!(event.getRightClicked() instanceof Player)) return;
         if (!this.canRevealRole || !this.isInvisible() || !game.isDay(Day.NIGHT)) return;
 
-        IPlayerWW target = game.getPlayerWW(event.getRightClicked().getUniqueId()).orElse(null);
+        IPlayerWW target = game.getPlayerWW(event.getTarget().getUniqueId()).orElse(null);
 
         if (target == null || !target.isState(StatePlayer.ALIVE)) return;
 
@@ -290,32 +289,27 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
                 Formatter.role(game.translate(event1.getRoleKey())));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
-    public void onInteraction(EntityDamageByEntityEvent event) {
+    public void onInteraction(PlayerHitEvent event) {
 
         // Spec : au corps-à-corps, ou à distance avec une flèche.
-        Object attacker = event.getDamager() instanceof Arrow
-                ? ((Arrow) event.getDamager()).getShooter()
-                : event.getDamager();
+        OnlinePlayer attacker = event.getAttacker();
 
-        if (!(attacker instanceof Player) || !((Player) attacker).getUniqueId().equals(this.getPlayerUUID())) {
+        if (attacker == null || !attacker.getUniqueId().equals(this.getPlayerUUID())) {
             return;
         }
 
-        if (!(event.getEntity() instanceof Player)) {
-            return;
-        }
 
         if (this.getPlayerWW().getPotionModifiers().stream()
                 .noneMatch(potionModifier -> potionModifier.getIdentifier().equals(INCENDIARY_MADNESS))) {
             return;
         }
 
-        Player damagedPlayer = (Player) event.getEntity();
+        OnlinePlayer damagedPlayer = event.getPlayer();
 
         if (this.onFirePlayers.containsKey(damagedPlayer.getUniqueId())) {
-            Bukkit.getScheduler().cancelTask(this.onFirePlayers.get(damagedPlayer.getUniqueId()));
+            GameScheduler.cancel(this.onFirePlayers.get(damagedPlayer.getUniqueId()));
         }
 
         this.onFirePlayers.put(damagedPlayer.getUniqueId(), BukkitUtils.scheduleSyncDelayedTask(game,
@@ -324,36 +318,30 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         damagedPlayer.setFireTicks(8 * 20);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
-    private void onPlayerDamage(EntityDamageEvent event) {
+    @GameEventHandler(priority = HandlerPriority.HIGH)
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
         if (!event.isCancelled()) {
             return;
         }
 
-        if (event.getCause().equals(EntityDamageEvent.DamageCause.FIRE_TICK)
-            && this.onFirePlayers.containsKey(event.getEntity().getUniqueId())) {
+        if (event.getCause() == DamageCause.FIRE_TICK
+            && this.onFirePlayers.containsKey(event.getPlayerUUID())) {
             event.setCancelled(false);
         }
     }
 
 
-    @EventHandler
-    public void onInteractWithFeather(PlayerInteractEvent playerInteractEvent) {
+    @GameEventHandler
+    public void onInteractWithFeather(PlayerClickEvent event) {
 
 
-        if (playerInteractEvent.getItem() == null || playerInteractEvent.getItem().getType() != Material.FEATHER) {
+        if (!event.isItem(UniversalMaterial.FEATHER) || !event.isRightClick()) {
             return;
         }
 
-        if (playerInteractEvent.getAction() != Action.RIGHT_CLICK_AIR
-                && playerInteractEvent.getAction() != Action.RIGHT_CLICK_BLOCK) {
-            return;
-        }
-
-        if (!playerInteractEvent.getPlayer().getUniqueId().equals(this.getPlayerUUID())) {
+        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) {
             return;
         }
 
@@ -371,7 +359,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         }, game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_COOLDOWN_TP) * 20L);
 
         WillOTheWispTeleportEvent willOTheWispTeleportEvent = new WillOTheWispTeleportEvent(this.getPlayerWW(), this.getUse());
-        Bukkit.getPluginManager().callEvent(willOTheWispTeleportEvent);
+        GameEvents.call(willOTheWispTeleportEvent);
         this.setUse(this.getUse() + 1);
 
         if (willOTheWispTeleportEvent.isCancelled()) {
@@ -379,32 +367,27 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
             return;
         }
 
-        Location destination = this.getPlayerWW().getLocation();
-        destination.add(horizontalDirection(destination)
-                .multiply(game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE)));
-        destination.setY(Objects.requireNonNull(destination.getWorld()).getHighestBlockYAt(destination) + 1);
+        Position start = this.getPlayerWW().getPosition();
+        int distance = game.getConfig().getValue(IntValueBase.WILL_O_THE_WISP_DISTANCE);
+        Position destination = start.add(lookX(start) * distance, 0, lookZ(start) * distance);
 
-        this.getPlayerWW().teleport(destination);
+        this.getPlayerWW().teleport(destination.withY(
+                destination.getWorld().getHighestBlockY(destination.getBlockX(), destination.getBlockZ()) + 1));
     }
 
-    @EventHandler
-    public void onCloseInvent(InventoryCloseEvent event) {
+    @GameEventHandler
+    public void onCloseInvent(PlayerCloseInventoryEvent event) {
 
-        Player player = (Player) event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
 
         if (!uuid.equals(this.getPlayerUUID())) return;
-
-        Inventory inventory = player.getInventory();
 
         if (!this.game.isState(StateGame.GAME)) return;
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        if (inventory.getItem(36) == null &&
-            inventory.getItem(37) == null &&
-            inventory.getItem(38) == null &&
-            inventory.getItem(39) == null) {
+        if (!player.isWearingArmor()) {
             this.vanish();
             return;
         }
@@ -451,8 +434,8 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
 
     private void updateInvisibility(boolean invisible) {
         this.setInvisible(invisible);
-        Bukkit.getPluginManager().callEvent(new InvisibleEvent(this.getPlayerWW(), invisible));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new InvisibleEvent(this.getPlayerWW(), invisible));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
     }
 
     @Override

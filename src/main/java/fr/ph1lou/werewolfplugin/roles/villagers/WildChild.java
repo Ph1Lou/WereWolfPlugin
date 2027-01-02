@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -20,6 +21,7 @@ import fr.ph1lou.werewolfapi.events.roles.wild_child.WildChildTransformationEven
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -28,8 +30,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -81,7 +81,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onAutoModel(AutoModelEvent event) {
 
 
@@ -91,7 +91,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
 
         addAffectedPlayer(model);
         setPower(false);
-        Bukkit.getPluginManager().callEvent(new ModelEvent(this.getPlayerWW(), model));
+        GameEvents.call(new ModelEvent(this.getPlayerWW(), model));
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
             return;
@@ -135,7 +135,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -149,7 +149,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
         WildChildTransformationEvent wildChildTransformationEvent =
                 new WildChildTransformationEvent(this.getPlayerWW(), playerWW);
 
-        Bukkit.getPluginManager().callEvent(wildChildTransformationEvent);
+        GameEvents.call(wildChildTransformationEvent);
 
         if (wildChildTransformationEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(
@@ -160,12 +160,12 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
         setTransformed(true);
 
         if (!super.isWereWolf()) { //au cas ou il est infecté
-            Bukkit.getPluginManager().callEvent(
+            GameEvents.call(
                     new NewWereWolfEvent(getPlayerWW()));
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onHowling(WereWolfHowlingEvent event) {
 
         if (!this.transformed) return;
@@ -178,8 +178,8 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
 
         if (model.getHonor() > 0) {
             IPlayerWW self = this.getPlayerWW();
-            if (self.getLocation().getWorld() == event.getLocation().getWorld()) {
-                int distance = (int) self.getLocation().distance(event.getLocation());
+            if (self.getPosition().isSameWorld(event.getPosition())) {
+                int distance = (int) self.getPosition().distance(event.getPosition());
                 this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.wild_child.howl_distance",
                         Formatter.number(distance));
             }
@@ -188,7 +188,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
             long count = game.getAlivePlayersWW().stream()
                     .filter(p -> !p.equals(howler))
                     .filter(p -> p.getRole().isWereWolf())
-                    .filter(p -> p.getLocation().getWorld() == howler.getLocation().getWorld())
+                    .filter(p -> p.getPosition().isSameWorld(howler.getPosition()))
                     .filter(p -> p.distance(howler) < 50)
                     .count();
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.wild_child.howl_count",
@@ -196,7 +196,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
         StringBuilder sb = event.getEndMessage();

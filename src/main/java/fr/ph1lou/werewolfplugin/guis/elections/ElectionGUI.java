@@ -1,48 +1,43 @@
 package fr.ph1lou.werewolfplugin.guis.elections;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.enums.ElectionState;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.configs.Elections;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
+import org.bukkit.inventory.ItemStack;
 
-public class ElectionGUI implements InventoryProvider {
+public class ElectionGUI implements MenuProvider {
 
-    public ElectionGUI(Player player) {
+    public ElectionGUI(OnlinePlayer player) {
 
     }
 
-    public static SmartInventory getInventory(Player player) {
-        return SmartInventory.builder()
-                .id("election")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new ElectionGUI(player))
-                .size(6, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.elections.election.menu_title"))
-                .closeable(true)
+    public static Menu getInventory(OnlinePlayer player) {
+        return Menu.builder("election", new ElectionGUI(player))
+                .rows(6)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.elections.election.menu_title"))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
+    public void init(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
@@ -50,7 +45,7 @@ public class ElectionGUI implements InventoryProvider {
 
         if (playerWW == null) return;
 
-        contents.fillBorders(ClickableItem.empty(UniversalMaterial.ORANGE_STAINED_GLASS_PANE.getStack()));
+        contents.fillBorders(MenuItem.display(UniversalMaterial.ORANGE_STAINED_GLASS_PANE.getStack()));
 
         AtomicInteger i = new AtomicInteger(10);
 
@@ -62,9 +57,9 @@ public class ElectionGUI implements InventoryProvider {
                         if (!electionManager.isState(ElectionState.ELECTION)) return;
 
                         contents.set(i.get() / 9, i.get() % 9,
-                                ClickableItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
+                                MenuItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
                                         .setHead(candidateWW.getName(),
-                                                Bukkit.getOfflinePlayer(candidateWW.getReviewUUID()))
+                                                candidateWW.getReviewUUID())
                                         .setLore(electionManager.getPlayerMessage(candidateWW).orElse(""))
                                         .build(), event -> {
                                     if (electionManager.isState(ElectionState.ELECTION)) {
@@ -78,9 +73,9 @@ public class ElectionGUI implements InventoryProvider {
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
@@ -109,14 +104,14 @@ public class ElectionGUI implements InventoryProvider {
                                 Formatter.format("&application&", electionManager.getPlayerMessage(candidateWW).orElse(""))));
 
 
-                        contents.get(i.get() / 9, i.get() % 9).ifPresent(clickableItem -> {
-                            ItemBuilder item = new ItemBuilder(clickableItem.getItem()).setLore(lore);
-                            contents.set(i.get() / 9, i.get() % 9, ClickableItem.of(item.build(), event -> {
+                        ItemStack head = contents.getItem(i.get() / 9, i.get() % 9);
+                        if (head != null) {
+                            contents.set(i.get() / 9, i.get() % 9, MenuItem.of(new ItemBuilder(head).setLore(lore).build(), event -> {
                                 if (electionManager.isState(ElectionState.ELECTION)) {
                                     electionManager.addVote(playerWW, candidateWW);
                                 }
                             }));
-                        });
+                        }
                         i.set(i.get() + 2);
                     });
                 });

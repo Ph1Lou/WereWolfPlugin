@@ -9,13 +9,14 @@ import fr.ph1lou.werewolfapi.commands.ICommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.lovers.CupidLoversEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -44,7 +45,7 @@ public class CommandCupid implements ICommandRole {
 
         for (String p : args) {
 
-            Player playerArg = Bukkit.getPlayer(p);
+            OnlinePlayer playerArg = GameServer.getPlayer(p);
 
             if (playerArg == null) {
                 playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.offline_player");
@@ -67,14 +68,14 @@ public class CommandCupid implements ICommandRole {
 
 
         for (String p : args) {
-            Player playerArg = Bukkit.getPlayer(p);
+            OnlinePlayer playerArg = GameServer.getPlayer(p);
 
             if (playerArg != null) {
                 game.getPlayerWW(playerArg.getUniqueId()).ifPresent(((IAffectedPlayers) cupid)::addAffectedPlayer);
             }
         }
         ((IPower) cupid).setPower(false);
-        Bukkit.getPluginManager().callEvent(new CupidLoversEvent(playerWW, Sets.newHashSet(((IAffectedPlayers) cupid).getAffectedPlayers())));
+        GameEvents.call(new CupidLoversEvent(playerWW, Sets.newHashSet(((IAffectedPlayers) cupid).getAffectedPlayers())));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.cupid.designation_perform",
                 Formatter.format("&player1&", args[0]),
                 Formatter.format("&player2&", args[1]));

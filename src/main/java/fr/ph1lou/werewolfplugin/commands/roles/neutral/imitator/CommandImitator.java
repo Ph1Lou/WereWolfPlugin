@@ -7,12 +7,9 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
-import org.bukkit.event.HandlerList;
-import org.bukkit.plugin.RegisteredListener;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Optional;
 
@@ -31,11 +28,7 @@ public class CommandImitator implements IParameterizedCommandRole {
 
         IPlayerWW victimWW = ctx.player(0);
 
-        Optional<Imitation> imitation = HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
-                .stream()
-                .map(RegisteredListener::getListener)
-                .filter(Imitation.class::isInstance)
-                .map(Imitation.class::cast)
+        Optional<Imitation> imitation = GameEvents.getListeners(Imitation.class).stream()
                 .filter(power -> power.isPowerOf(playerWW) && power.canImitate(victimWW))
                 .findFirst();
 

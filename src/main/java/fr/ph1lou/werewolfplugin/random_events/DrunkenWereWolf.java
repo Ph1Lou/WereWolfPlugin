@@ -1,17 +1,18 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.random_events.DrunkenWereWolfEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -32,7 +33,7 @@ public class DrunkenWereWolf extends ListenerWerewolf {
     }
 
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onWereWolfList(WereWolfListEvent event) {
 
         if (this.temp != null) {
@@ -51,7 +52,7 @@ public class DrunkenWereWolf extends ListenerWerewolf {
 
         DrunkenWereWolfEvent event1 = new DrunkenWereWolfEvent(this.temp);
 
-        Bukkit.getPluginManager().callEvent(event1);
+        GameEvents.call(event1);
 
         if (event1.isCancelled()) {
             this.temp = null;
@@ -62,7 +63,7 @@ public class DrunkenWereWolf extends ListenerWerewolf {
 
         if (fakeListPool.size() < playerWWS.size()) {
             this.temp = null;
-            Bukkit.getLogger().warning("[WereWolfPlugin] Failure in FakeList Creation For Drunken Werewolf");
+            GameServer.getLogger().warning("[WereWolfPlugin] Failure in FakeList Creation For Drunken Werewolf");
             return;
         }
 
@@ -81,7 +82,7 @@ public class DrunkenWereWolf extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onAppearInWereWolfList(AppearInWereWolfListEvent event) {
 
         if (this.temp == null) return;

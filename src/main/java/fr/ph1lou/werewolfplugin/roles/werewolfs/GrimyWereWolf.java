@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
@@ -11,6 +12,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
@@ -21,6 +23,8 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.grim_werewolf.GrimEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
@@ -28,12 +32,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -79,7 +77,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
     public void onSecondDeathEvent(SecondDeathEvent event) {
@@ -102,13 +100,12 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        TextComponent grimeMessage = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage grimeMessage = ChatMessage.runCommand(
                 game.translate(Prefix.YELLOW, "werewolf.roles.grimy_werewolf.grime_message",
                         Formatter.player(victim.getName())),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.grimy_werewolf.command"),
-                        victim.getUUID()),
-                ClickEvent.Action.RUN_COMMAND);
+                        victim.getUUID()));
 
         this.getPlayerWW().sendMessage(grimeMessage);
     }
@@ -138,7 +135,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
 
@@ -147,13 +144,13 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
             this.power = false;
         } else if (!this.affectedPlayer.isEmpty()) {
             game.getConfig().removeOneRole(this.affectedPlayer.get(0).getRole().getKey());
-            Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.roles.grimy_werewolf.actualize",
+            GameServer.broadcast(game.translate(Prefix.GREEN, "werewolf.roles.grimy_werewolf.actualize",
                     Formatter.role(game.translate(this.affectedPlayer.get(0).getRole().getKey()))));
         }
 
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onDeathAnnounce(AnnouncementDeathEvent event) {
 
         if (this.affectedPlayer.isEmpty()) {
@@ -165,7 +162,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireOwner
     public void onSelfDeathAnnounce(AnnouncementDeathEvent event) {
 
@@ -176,7 +173,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
 
         if (this.affectedPlayer.isEmpty()) {
@@ -198,7 +195,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         IPlayerWW playerWW = game.getPlayerWW(event.getPlayerUUID()).orElse(null);

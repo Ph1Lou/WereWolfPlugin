@@ -6,11 +6,18 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.ThirdDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.witch.WitchResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -19,16 +26,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -99,7 +96,7 @@ public class Witch extends RoleImpl implements IPowers {
     public void recoverPower() {
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireAbility
     public void onThirdDeathEvent(ThirdDeathEvent event) {
 
@@ -119,57 +116,54 @@ public class Witch extends RoleImpl implements IPowers {
 
         this.pendingOffers.put(playerWW, game.getTimer());
 
-        TextComponent message = new TextComponent(isNear(playerWW)
+        ChatMessage message = ChatMessage.text(isNear(playerWW)
                 ? game.translate(Prefix.YELLOW, "werewolf.roles.witch.death_message",
                 Formatter.player(playerWW.getName()))
                 : game.translate(Prefix.YELLOW, "werewolf.roles.witch.death_message_unknown"));
 
         if (hasPower(POWER_LIFE)) {
-            TextComponent life = VersionUtils.getVersionUtils().createClickableText(
+            ChatMessage life = ChatMessage.runCommand(
                     game.translate("werewolf.roles.witch.life_potion"),
                     String.format("/ww %s %s",
                             game.translate("werewolf.roles.witch.command_life"),
-                            playerWW.getUUID()),
-                    ClickEvent.Action.RUN_COMMAND);
-            message.addExtra(life);
+                            playerWW.getUUID()));
+            message.append(life);
         }
 
         if (hasPower(POWER_DEATH) && playerWW.getLastKiller().isPresent()) {
-            TextComponent death = VersionUtils.getVersionUtils().createClickableText(
+            ChatMessage death = ChatMessage.runCommand(
                     game.translate("werewolf.roles.witch.death_potion"),
                     String.format("/ww %s %s",
                             game.translate("werewolf.roles.witch.command_death"),
-                            playerWW.getUUID()),
-                    ClickEvent.Action.RUN_COMMAND);
-            message.addExtra(death);
+                            playerWW.getUUID()));
+            message.append(death);
         }
 
         this.getPlayerWW().sendMessage(message);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireAbility
     @RequireAlive
-    public void onGoldenAppleEat(PlayerItemConsumeEvent event) {
+    public void onGoldenAppleEat(PlayerConsumeEvent event) {
 
-        if (!event.getItem().getType().equals(Material.GOLDEN_APPLE)) return;
+        if (!event.isItem(UniversalMaterial.GOLDEN_APPLE)) return;
 
-        IPlayerWW eater = game.getPlayerWW(event.getPlayer().getUniqueId()).orElse(null);
+        IPlayerWW eater = game.getPlayerWW(event.getPlayerUUID()).orElse(null);
         if (eater == null) return;
         if (!this.cursedKillers.contains(eater)) return;
 
-        Player killer = Bukkit.getPlayer(eater.getUUID());
+        OnlinePlayer killer = GameServer.getPlayer(eater.getUUID());
         if (killer == null) return;
 
-        BukkitUtils.scheduleSyncDelayedTask(game, () ->
-                VersionUtils.getVersionUtils().removePlayerAbsorptionHealth(killer, ABSORPTION_REDUCTION));
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> killer.removeAbsorptionHealth(ABSORPTION_REDUCTION));
     }
 
     private boolean isNear(IPlayerWW deadWW) {
-        Location death = deadWW.getDeathLocation();
-        Location witch = this.getPlayerWW().getLocation();
+        Position death = deadWW.getDeathPosition();
+        Position witch = this.getPlayerWW().getPosition();
         return death != null
-                && death.getWorld() == witch.getWorld()
+                && death.isSameWorld(witch)
                 && death.distance(witch) < NAME_DISTANCE;
     }
 

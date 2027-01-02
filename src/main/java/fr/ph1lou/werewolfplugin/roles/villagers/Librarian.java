@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -10,14 +11,14 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.librarian.LibrarianDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -76,17 +77,17 @@ public class Librarian extends RoleImpl implements ILimitedUse, IAffectedPlayers
         this.storage.add(message);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (this.storage.isEmpty()) return;
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.librarian.death"));
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.librarian.death"));
         int page = 1;
         for (String message : this.storage) {
-            Bukkit.broadcastMessage(game.translate(
+            GameServer.broadcast(game.translate(
                     Prefix.YELLOW, "werewolf.roles.librarian.book",
                     Formatter.format("&page&", page),
                     Formatter.format("&message&", message)));
@@ -95,6 +96,6 @@ public class Librarian extends RoleImpl implements ILimitedUse, IAffectedPlayers
 
         this.getStorage().clear();
 
-        Bukkit.getPluginManager().callEvent(new LibrarianDeathEvent(getPlayerWW()));
+        GameEvents.call(new LibrarianDeathEvent(getPlayerWW()));
     }
 }

@@ -9,6 +9,8 @@ import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.angel.RegenerationEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -16,8 +18,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Angel;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 @RoleCommand(key = "werewolf.roles.guardian_angel.command",
         roleKeys = {RoleBase.ANGEL, RoleBase.GUARDIAN_ANGEL},
@@ -46,7 +46,7 @@ public class CommandAngelRegen implements IParameterizedCommandRole {
 
         IPlayerWW playerWW1 = ((IAffectedPlayers) guardianAngel).getAffectedPlayers().get(0);
 
-        Player playerProtected = Bukkit.getPlayer(playerWW1.getUUID());
+        OnlinePlayer playerProtected = GameServer.getPlayer(playerWW1.getUUID());
 
         if (playerProtected == null) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.guardian_angel.disconnected_protege");

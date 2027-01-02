@@ -10,12 +10,12 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.wild_child.ModelEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.wild_child.command",
         roleKeys = RoleBase.WILD_CHILD,
@@ -32,7 +32,7 @@ public class CommandWildChild implements IParameterizedCommandRole {
 
         ((IAffectedPlayers) wildChild).addAffectedPlayer(playerWW1);
         ((IPower) wildChild).setPower(false);
-        Bukkit.getPluginManager().callEvent(new ModelEvent(playerWW, playerWW1));
+        GameEvents.call(new ModelEvent(playerWW, playerWW1));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.wild_child.reveal_model",
                 Formatter.player(playerWW1.getName()));
     }

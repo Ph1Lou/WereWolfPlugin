@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.DeathItemsEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.ResurrectionEvent;
@@ -8,27 +10,26 @@ import fr.ph1lou.werewolfapi.events.game.utils.GoldenAppleParticleEvent;
 import fr.ph1lou.werewolfapi.events.roles.InvisibleEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 
-public class InvisibleListener implements Listener {
+public class InvisibleListener extends ListenerWerewolf {
 
 
     private final WereWolfAPI game;
 
     public InvisibleListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEnchantment(EnchantmentEvent event) {
 
         if (!(event.getPlayerWW().getRole() instanceof IInvisible)) {
@@ -43,7 +44,7 @@ public class InvisibleListener implements Listener {
     }
 
     //Remove golden particle when invisible role become invisible and config set to 1
-    @EventHandler
+    @GameEventHandler
     public void onInvisibleRemoveGoldenParticle(InvisibleEvent event) {
 
         if (game.getConfig().getGoldenAppleParticles() != 1) {
@@ -76,7 +77,7 @@ public class InvisibleListener implements Listener {
 
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onResurrection(ResurrectionEvent event) {
 
         if (!(event.getPlayerWW().getRole() instanceof IInvisible)) {
@@ -94,7 +95,7 @@ public class InvisibleListener implements Listener {
         ((IInvisible) event.getPlayerWW().getRole()).setInvisible(false);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(DeathItemsEvent event) {
 
         if (!(event.getPlayerWW().getRole() instanceof IInvisible)) {
@@ -112,7 +113,7 @@ public class InvisibleListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onStealEvent(StealEvent event) {
 
         if (!(event.getPlayerWW().getRole() instanceof IInvisible)) {
@@ -122,7 +123,7 @@ public class InvisibleListener implements Listener {
         ((IInvisible) event.getPlayerWW().getRole()).setInvisible(false);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onGoldenAppleEat(GoldenAppleParticleEvent event) {
 
         if (!(event.getPlayerWW().getRole() instanceof IInvisible)) {

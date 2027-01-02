@@ -1,39 +1,37 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import org.bukkit.block.Block;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.events.PlayerBreakBlockEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerPlaceBlockEvent;
 
-public class BuildingListener implements Listener {
+public class BuildingListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
 
     public BuildingListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
-    @EventHandler
-    public void onBlockBreak(BlockBreakEvent event) {
+    @GameEventHandler
+    public void onBlockBreak(PlayerBreakBlockEvent event) {
         if (game.getState() != StateGame.GAME) {
             return;
         }
-        Block block = event.getBlock();
-        if (game.getBuildingsManager().isProtected(block.getLocation())) {
+        if (game.getBuildingsManager().isProtected(event.getBlock().getPosition())) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
-    public void onBlockPlace(BlockPlaceEvent event) {
+    @GameEventHandler
+    public void onBlockPlace(PlayerPlaceBlockEvent event) {
         if (game.getState() != StateGame.GAME) {
             return;
         }
-        Block block = event.getBlock();
-        if (game.getBuildingsManager().isProtected(block.getLocation())) {
+        if (game.getBuildingsManager().isProtected(event.getBlock().getPosition())) {
             event.setCancelled(true);
         }
     }

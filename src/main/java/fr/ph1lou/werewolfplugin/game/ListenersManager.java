@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.game.IListenersManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.Main;
@@ -14,7 +15,6 @@ import fr.ph1lou.werewolfplugin.listeners.*;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.RegisteredListener;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 
 public class ListenersManager implements IListenersManager {
 
-    private final List<Listener> listeners = new ArrayList<>();
+    private final List<ListenerWerewolf> listeners = new ArrayList<>();
     private final Map<String, ListenerWerewolf> listenersScenarios = new HashMap<>();
     private final Map<String, ListenerWerewolf> listenersConfigurations = new HashMap<>();
     private final Map<String, ListenerWerewolf> listenersTimers = new HashMap<>();
@@ -81,16 +81,16 @@ public class ListenersManager implements IListenersManager {
 
     public void delete() {
 
-        listeners.forEach(HandlerList::unregisterAll);
+        listeners.forEach(GameEvents::unregister);
 
         // Rôles, couples, scénarios, configurations, minuteurs et événements aléatoires.
-        HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
+        HandlerList.getRegisteredListeners(Main.get())
                 .stream()
                 .map(RegisteredListener::getListener)
                 .filter(listener -> listener instanceof IRole
                         || listener instanceof ILover
                         || listener instanceof ListenerWerewolf)
-                .forEach(HandlerList::unregisterAll);
+                .forEach(GameEvents::unregister);
 
         this.deleteAddonListeners();
     }
@@ -113,7 +113,7 @@ public class ListenersManager implements IListenersManager {
 
         addonListeners.forEach(listener -> guard.run(listener.getClass(), "delete", () -> {
             if (this.belongsToGame(listener)) {
-                HandlerList.unregisterAll(listener);
+                GameEvents.unregister(listener);
             }
         }));
     }

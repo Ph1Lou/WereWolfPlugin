@@ -1,14 +1,17 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
 import fr.ph1lou.werewolfapi.events.random_events.CampfireEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
@@ -16,13 +19,10 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
 import fr.ph1lou.werewolfplugin.buildings.VoteOffice;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -53,7 +53,7 @@ public class Campfire extends ListenerWerewolf {
     /**
      * Priorité LOWEST : on remplace les bureaux avant que la session 3 ne démarre (UrnVote).
      */
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onLastVote(UrnVote3StartEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -99,19 +99,19 @@ public class Campfire extends ListenerWerewolf {
         voteOffices.clear();
         voteOffices.addAll(offices);
 
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.random_events.campfire.message",
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.random_events.campfire.message",
                 Formatter.format("&x&", fire.getBlockX()),
                 Formatter.format("&z&", fire.getBlockZ())));
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         if (contains(this.protectedBlocks, event.getBlock().getLocation())) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onOldUrn(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         Block block = event.getClickedBlock();

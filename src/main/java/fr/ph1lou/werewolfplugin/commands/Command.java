@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.RoleCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.*;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
@@ -206,7 +207,7 @@ public class Command implements TabExecutor {
         if (commandPlayer instanceof IParameterizedCommand) {
             Optional<CommandContext> ctx = argumentResolver.resolve(
                     game, game.getPlayerWW(player.getUniqueId()).orElse(null),
-                    MessageSender.forPlayer(game, player),
+                    MessageSender.forPlayer(game, BukkitAdapter.player(player)),
                     command.args(), args);
             if (!ctx.isPresent()) {
                 return "";

@@ -66,6 +66,16 @@ public class AdministrationTest {
                 "Le changement d'organisateur a échoué");
     }
 
+    @WereWolfTest
+    public void modesDeJeu(PartieTest partie, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest hote) {
+        GameMode[] attendus = {GameMode.SURVIVAL, GameMode.CREATIVE, GameMode.ADVENTURE, GameMode.SPECTATOR};
+        for (int numero = attendus.length - 1; numero >= 0; numero--) {
+            commande(partie, hote, "gamemode", numero);
+            GameMode obtenu = partie.surServeur(() -> Bukkit.getPlayer(hote.nom()).getGameMode());
+            verifier(obtenu == attendus[numero], "Mode de jeu " + numero + " : " + obtenu);
+        }
+    }
+
     /**
      * Les bots sont opérateurs : ils ont accès à toutes les commandes.
      */

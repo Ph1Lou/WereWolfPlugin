@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -12,7 +13,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Furnace;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.FurnaceBurnEvent;
 
@@ -31,7 +31,7 @@ public class FastSmelting extends ListenerWerewolf {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onFurnacePlace(BlockPlaceEvent event) {
 
         if(event.getBlockPlaced().getType() == UniversalMaterial.FURNACE.getType()){
@@ -43,7 +43,7 @@ public class FastSmelting extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBurn(FurnaceBurnEvent event) {
 
         Block block = event.getBlock();

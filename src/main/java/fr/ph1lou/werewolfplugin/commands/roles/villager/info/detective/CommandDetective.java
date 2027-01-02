@@ -11,6 +11,7 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.detective.InvestigateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
@@ -19,9 +20,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Detective;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 
 @RoleCommand(key = "werewolf.roles.detective.command",
         roleKeys = RoleBase.DETECTIVE,
@@ -74,11 +72,10 @@ public class CommandDetective implements IParameterizedCommandRole {
 
         detectiveRole.onInvestigated();
         if (detectiveRole.canGuess()) {
-            TextComponent msg = VersionUtils.getVersionUtils().createClickableText(
+            ChatMessage msg = ChatMessage.suggestCommand(
                     game.translate(Prefix.YELLOW, "werewolf.roles.detective.guess_available",
                             Formatter.format("&command&", game.translate("werewolf.roles.detective.command_guess"))),
-                    "/ww " + game.translate("werewolf.roles.detective.command_guess") + " ",
-                    ClickEvent.Action.SUGGEST_COMMAND);
+                    "/ww " + game.translate("werewolf.roles.detective.command_guess") + " ");
             playerWW.sendMessage(msg);
 
             final IPlayerWW detectiveWW = playerWW;

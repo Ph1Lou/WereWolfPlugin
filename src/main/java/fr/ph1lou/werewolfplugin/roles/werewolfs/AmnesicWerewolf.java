@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -19,7 +20,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -80,7 +80,7 @@ public class AmnesicWerewolf extends RoleWereWolf {
                 .forEach(knownWolves::add);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAppearInWereWolfList(AppearInWereWolfListEvent event) {
 
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
@@ -95,14 +95,14 @@ public class AmnesicWerewolf extends RoleWereWolf {
     }
 
     /** Spec (Chat des Loups) : l'Amnésique ne peut ni lire ni écrire dans le chat des Loups. */
-    @EventHandler
+    @GameEventHandler
     public void onChatSpeak(WereWolfCanSpeakInChatEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             event.setCanSpeak(false);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWereWolfChat(WereWolfChatEvent event) {
         if (event.getTargetWW().equals(this.getPlayerWW())) {
             event.setCancelled(true);

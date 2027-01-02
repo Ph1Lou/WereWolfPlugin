@@ -1,7 +1,5 @@
 package fr.ph1lou.werewolfplugin.guis;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
@@ -9,10 +7,11 @@ import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,7 +23,7 @@ import java.util.stream.Stream;
 
 public class AdvancedConfigurationUtils {
 
-    public static List<? extends ClickableItem> getIntConfigs(WereWolfAPI game, IntValue[] values) {
+    public static List<? extends MenuItem> getIntConfigs(WereWolfAPI game, IntValue[] values) {
 
         return Arrays.stream(values)
                 .map(intValue -> {
@@ -32,7 +31,7 @@ public class AdvancedConfigurationUtils {
                     List<String> lore = new ArrayList<>(Arrays.asList(game.translate("werewolf.menus.lore.left"),
                             game.translate("werewolf.menus.lore.right")));
 
-                    return ClickableItem.of(new ItemBuilder(intValue.item().getStack())
+                    return MenuItem.of(new ItemBuilder(intValue.item().getStack())
                             .setLore(lore)
                             .setDisplayName(game.translate(intValue.key(),
                                     Formatter.number(config.getValue(intValue.key()))))
@@ -55,7 +54,7 @@ public class AdvancedConfigurationUtils {
                 }).collect(Collectors.toList());
     }
 
-    public static List<? extends ClickableItem> getTimers(WereWolfAPI game, Timer[] timers) {
+    public static List<? extends MenuItem> getTimers(WereWolfAPI game, Timer[] timers) {
 
         return Arrays.stream(timers)
                 .map(timerRegister -> {
@@ -67,7 +66,7 @@ public class AdvancedConfigurationUtils {
                             .map(s -> Arrays.stream(s.split("\\n"))
                                     .collect(Collectors.toList()))
                             .forEach(lore::addAll);
-                    return ClickableItem.of(new ItemBuilder(UniversalMaterial.CLOCK.getStack())
+                    return MenuItem.of(new ItemBuilder(UniversalMaterial.CLOCK.getStack())
                             .setLore(lore)
                             .setDisplayName(game.translate(timerRegister.key(),
                                     Formatter.timer(game, timerRegister.key())))
@@ -89,7 +88,7 @@ public class AdvancedConfigurationUtils {
                 }).collect(Collectors.toList());
     }
 
-    public static List<? extends ClickableItem> getConfigs(WereWolfAPI game, Configuration[] configurations, Supplier<SmartInventory> inventory) {
+    public static List<? extends MenuItem> getConfigs(WereWolfAPI game, Configuration[] configurations, Supplier<Menu> inventory) {
         return Arrays.stream(configurations)
                 .map(configRegister -> ConfigurationsGUI.getClickableItem(game, configRegister,  inventory))
                 .collect(Collectors.toList());
@@ -157,21 +156,21 @@ public class AdvancedConfigurationUtils {
                 .collect(Collectors.toList());
     }
 
-    public static List<? extends ClickableItem> getConfigBasic(WereWolfAPI game, ConfigurationBasic[] configurations) {
+    public static List<? extends MenuItem> getConfigBasic(WereWolfAPI game, ConfigurationBasic[] configurations) {
 
         return Arrays.stream(configurations)
                 .map(configuration -> {
                     IConfiguration config = game.getConfig();
                     List<String> lore = new ArrayList<>();
                     String key = configuration.key();
-                    ItemStack itemStack;
+                    UniversalMaterial material;
 
                     if (game.getConfig().isConfigActive(key)) {
                         lore.add(0, game.translate("werewolf.utils.enable"));
-                        itemStack = UniversalMaterial.GREEN_TERRACOTTA.getStack();
+                        material = UniversalMaterial.GREEN_TERRACOTTA;
                     } else {
                         lore.add(0, game.translate("werewolf.utils.disable"));
-                        itemStack = UniversalMaterial.RED_TERRACOTTA.getStack();
+                        material = UniversalMaterial.RED_TERRACOTTA;
                     }
 
                     Optional<String> incompatible = Arrays.stream(configuration
@@ -183,7 +182,7 @@ public class AdvancedConfigurationUtils {
                             .ifPresent(configuration1 -> lore.add(game.translate("werewolf.menus.configurations.incompatible",
                                     Formatter.format("&configuration&", configuration1))));
 
-                    return ClickableItem.of(new ItemBuilder(itemStack)
+                    return MenuItem.of(new ItemBuilder(material.getStack())
                             .setDisplayName(game.translate(key))
                             .setLore(lore)
                             .build(), e -> {

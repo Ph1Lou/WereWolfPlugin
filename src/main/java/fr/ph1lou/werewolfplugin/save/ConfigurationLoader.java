@@ -21,7 +21,7 @@ public class ConfigurationLoader {
 
     public static void deleteConfig(String name) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         File fileConfigPlugin = new File(main.getDataFolder() + File.separator + "configs", name + ".json");
         fileConfigPlugin.delete();
 
@@ -42,7 +42,7 @@ public class ConfigurationLoader {
 
     public static void saveConfig(WereWolfAPI game, String name) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         File file = new File(main.getDataFolder()
                 + File.separator + "configs"
@@ -71,7 +71,7 @@ public class ConfigurationLoader {
 
     public static void loadConfig(GameManager game, String name) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         Map<String, StorageConfiguration> configurationMap = new HashMap<>();
 

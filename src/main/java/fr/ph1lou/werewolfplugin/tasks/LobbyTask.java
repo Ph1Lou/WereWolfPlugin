@@ -1,13 +1,13 @@
 package fr.ph1lou.werewolfplugin.tasks;
 
 import fr.ph1lou.werewolfapi.enums.StateGame;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.scoreboards.ScoreBoard;
-import org.bukkit.scheduler.BukkitRunnable;
 
 
-public class LobbyTask extends BukkitRunnable {
+public class LobbyTask {
 
 
     private final GameManager game;
@@ -16,18 +16,24 @@ public class LobbyTask extends BukkitRunnable {
         this.game = game;
     }
 
-    @Override
-    public void run() {
+    /**
+     * Met à jour le tableau d'affichage chaque seconde, jusqu'au début de la téléportation.
+     */
+    public void start() {
+        GameScheduler.repeat(this::run, 0, 20);
+    }
+
+    private void run(GameScheduler.Task task) {
 
         if (game.isState(StateGame.END)) {
-            cancel();
+            task.cancel();
             return;
         }
 
         ((ScoreBoard) game.getScoreboard()).updateBoard();
 
         if (game.isState(StateGame.TRANSPORTATION)) {
-            cancel();
+            task.cancel();
             BukkitUtils.registerListener(new TransportationTask(game));
         }
     }

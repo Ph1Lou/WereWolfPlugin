@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -11,6 +12,8 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.vote.MultiVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -18,11 +21,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -54,7 +52,7 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onMultiVoteResultEvent(MultiVoteResultEvent multiVoteResultEvent) {
 
@@ -64,21 +62,20 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
         multiVoteResultEvent.getPlayerWW()
                 .forEach(iPlayerWW -> {
-                    TextComponent select = VersionUtils.getVersionUtils().createClickableText(
+                    ChatMessage select = ChatMessage.runCommand(
                             game.translate("werewolf.roles.scape_goat.select", Formatter.player(iPlayerWW.getName())),
                             String.format("/ww %s %s",
                                     game.translate("werewolf.roles.scape_goat.command_name"),
-                                    iPlayerWW.getUUID().toString()),
-                            ClickEvent.Action.RUN_COMMAND
+                                    iPlayerWW.getUUID().toString())
                     );
                     getPlayerWW().sendMessage(select);
                 });
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                     if (this.playerWW != null) {
-                        Bukkit.getPluginManager().callEvent(new VoteResultEvent(this.playerWW));
+                        GameEvents.call(new VoteResultEvent(this.playerWW));
                     } else if (!multiVoteResultEvent.getPlayerWW().isEmpty()) {
-                        Bukkit.getPluginManager().callEvent(new VoteResultEvent(this.getPlayerWW()));
+                        GameEvents.call(new VoteResultEvent(this.getPlayerWW()));
                     }
                     this.setPower(false);
                     this.clearAffectedPlayer();
@@ -87,7 +84,7 @@ public class ScapeGoat extends RoleImpl implements IPower, IAffectedPlayers {
 
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireAlive
     public void onVoteResultEvent(VoteResultEvent voteResultEvent) {
 

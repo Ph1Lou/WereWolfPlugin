@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -11,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.assassin.AssassinEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -18,11 +20,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -57,14 +54,14 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
         this.use = use;
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onNight(NightEvent event) {
         this.getPlayerWW()
                 .addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.STRENGTH, this.getKey(), 0));
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onDay(DayEvent event) {
         this.getPlayerWW()
@@ -72,7 +69,7 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
 
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         if (this.use >= 2) return;
@@ -97,13 +94,12 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
 
         if (!this.getPlayerWW().isState(fr.ph1lou.werewolfapi.enums.StatePlayer.ALIVE)) return;
 
-        TextComponent assassinateMessage = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage assassinateMessage = ChatMessage.runCommand(
                 game.translate(Prefix.YELLOW, "werewolf.roles.assassin.assassinate_message",
                         Formatter.player(victim.getName())),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.assassin.command"),
-                        victim.getUUID()),
-                ClickEvent.Action.RUN_COMMAND);
+                        victim.getUUID()));
 
         this.getPlayerWW().sendMessage(assassinateMessage);
     }
@@ -130,7 +126,7 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
                 Formatter.role(game.translate(victim.getRole().getKey())));
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onAnnouncementDeath(AnnouncementDeathEvent event) {
 
         if (this.assassinated.contains(event.getPlayerWW().getUUID())) {

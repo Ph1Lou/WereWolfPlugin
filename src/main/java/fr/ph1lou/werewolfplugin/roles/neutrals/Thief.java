@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
@@ -14,6 +16,7 @@ import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -23,10 +26,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
@@ -87,7 +86,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
 
     }
 
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOWEST, ignoreCancelled = true)
     public void onFirstDeathEvent(FirstDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -105,7 +104,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
                     && hasPower()) {
                 thiefRecoverRole(playerWW);
             } else {
-                BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(
+                BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(
                         new SecondDeathEvent(playerWW, event.getLastStrikers())), 20L);
             }
 
@@ -123,7 +122,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
             return;
         }
 
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
 
         this.getPlayerWW().setRole(roleClone);
 
@@ -131,7 +130,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
         if (this.isInfected()) {
             roleClone.setInfected();
         } else if (roleClone.isWereWolf()) {
-            Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(getPlayerWW()));
+            GameEvents.call(new NewWereWolfEvent(getPlayerWW()));
         }
 
         this.getPlayerWW().addDeathRole(this.getKey());
@@ -142,7 +141,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
 
         this.getPlayerWW().clearPotionEffects(this.getKey());
 
-        Bukkit.getPluginManager().callEvent(new StealEvent(this.getPlayerWW(),
+        GameEvents.call(new StealEvent(this.getPlayerWW(),
                 playerWW,
                 roleClone.getKey()));
 
@@ -171,7 +170,7 @@ public class Thief extends RoleNeutral implements IAffectedPlayersList, IPower {
                 i--;
             }
         }
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
         game.death(playerWW);
     }
 

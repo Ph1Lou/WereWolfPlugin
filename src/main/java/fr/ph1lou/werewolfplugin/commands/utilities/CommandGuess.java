@@ -9,11 +9,11 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
 import fr.ph1lou.werewolfplugin.guis.GuessInventory;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -46,7 +46,7 @@ public class CommandGuess implements IParameterizedCommandRole {
             categories.add(Category.WEREWOLF);
         }
 
-        Player player = Bukkit.getPlayer(playerWW.getUUID());
+        OnlinePlayer player = GameServer.getPlayer(playerWW.getUUID());
 
         if (player != null) {
             GuessInventory.getInventory(targetWW, categories).open(player);

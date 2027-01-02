@@ -4,11 +4,11 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfplugin.game.Configuration;
 import fr.ph1lou.werewolfplugin.game.StorageConfiguration;
 import org.apache.commons.io.FileUtils;
-import org.bukkit.Bukkit;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
@@ -59,7 +59,7 @@ public class Serializer {
         try {
             return gson().fromJson(FileUtils_.loadContent(file), type);
         } catch (JsonParseException e) {
-            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Unreadable configuration file " + file
+            GameServer.getLogger().log(Level.WARNING, "[WereWolfPlugin] Unreadable configuration file " + file
                     + ", default values are used", e);
             keepUnreadableFile(file);
             return null;
@@ -75,9 +75,9 @@ public class Serializer {
                 + File.separator + file.lastModified() + "-" + file.getName());
         try {
             FileUtils.copyFile(file, copy);
-            Bukkit.getLogger().warning("[WereWolfPlugin] The unreadable file is kept in " + copy);
+            GameServer.getLogger().warning("[WereWolfPlugin] The unreadable file is kept in " + copy);
         } catch (IOException e) {
-            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to keep a copy of " + file, e);
+            GameServer.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to keep a copy of " + file, e);
         }
     }
 

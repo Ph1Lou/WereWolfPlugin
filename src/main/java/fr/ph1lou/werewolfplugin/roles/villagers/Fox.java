@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -15,6 +16,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -24,6 +26,7 @@ import fr.ph1lou.werewolfapi.events.roles.fox.SniffEvent;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -34,9 +37,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -100,7 +100,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
         this.progress = progress;
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onNight(NightEvent event) {
 
         this.recoverPotionEffect();
@@ -117,7 +117,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         this.halfSpeed.update(this.getPlayerWW(), false);
@@ -127,11 +127,11 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
         setProgress(0f);
         this.lastDisplayedPct = -1;
         if (former != null) {
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(former));
+            GameEvents.call(new UpdateNameTagEvent(former));
         }
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     @RequireAbility
     @RequireAlive
     @RequireOwner("getTargetUUID")
@@ -222,7 +222,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
         int pct = (int) Math.min(100, Math.floor(temp));
         if (pct != this.lastDisplayedPct) {
             this.lastDisplayedPct = pct;
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+            GameEvents.call(new UpdateNameTagEvent(playerWW));
         }
 
         if (temp >= 100) {
@@ -234,7 +234,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
             SniffEvent sniffEvent = new SniffEvent(this.getPlayerWW(),
                     playerWW, isWereWolf);
 
-            Bukkit.getPluginManager().callEvent(sniffEvent);
+            GameEvents.call(sniffEvent);
 
             if (!sniffEvent.isCancelled()) {
 
@@ -267,7 +267,7 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
             clearAffectedPlayer();
             setProgress(0f);
             this.lastDisplayedPct = -1;
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+            GameEvents.call(new UpdateNameTagEvent(playerWW));
         }
     }
 }

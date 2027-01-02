@@ -10,11 +10,11 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.bonesetter.BonesetterChooseEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Bonesetter;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.bonesetter.command",
         roleKeys = RoleBase.BONESETTER,
@@ -43,7 +43,7 @@ public class CommandBonesetter implements IParameterizedCommandRole {
         }
 
         BonesetterChooseEvent bonesetterChooseEvent = new BonesetterChooseEvent(playerWW, targetWW);
-        Bukkit.getPluginManager().callEvent(bonesetterChooseEvent);
+        GameEvents.call(bonesetterChooseEvent);
 
         if (bonesetterChooseEvent.isCancelled()) return;
 

@@ -3,23 +3,23 @@ package fr.ph1lou.werewolfplugin.commands.elections;
 import fr.ph1lou.werewolfapi.annotations.PlayerCommand;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.ElectionState;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfplugin.configs.Elections;
 import fr.ph1lou.werewolfplugin.guis.elections.ElectionGUI;
-import org.bukkit.entity.Player;
 
 @PlayerCommand(key = "werewolf.elections.election.command", descriptionKey = "",
         statesGame = StateGame.GAME,
         statesPlayer = StatePlayer.ALIVE)
-public class ElectionCommand implements ICommand {
+public class ElectionCommand implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI wereWolfAPI, Player player, String[] args) {
+    public void execute(WereWolfAPI wereWolfAPI, OnlinePlayer player, String[] args) {
 
         wereWolfAPI.getListenersManager().getConfiguration(ConfigBase.ELECTIONS)
                 .ifPresent(electionManager1 -> {

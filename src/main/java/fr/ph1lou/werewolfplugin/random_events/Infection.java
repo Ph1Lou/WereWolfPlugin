@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
@@ -9,11 +10,11 @@ import fr.ph1lou.werewolfapi.events.random_events.InfectionRandomEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -30,7 +31,7 @@ public class Infection extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         WereWolfAPI game = this.getGame();
 
@@ -54,19 +55,19 @@ public class Infection extends ListenerWerewolf {
 
                 InfectionRandomEvent infectionRandomEvent = new InfectionRandomEvent(role1.getPlayerWW());
 
-                Bukkit.getPluginManager().callEvent(infectionRandomEvent);
+                GameEvents.call(infectionRandomEvent);
 
                 if (infectionRandomEvent.isCancelled()) return;
 
                 infectionRandomEvent.getPlayerWW().getRole().setInfected();
-                Bukkit.getPluginManager().callEvent(
+                GameEvents.call(
                         new NewWereWolfEvent(infectionRandomEvent.getPlayerWW()));
 
                 game.checkVictory();
 
                 register(false);
 
-                Bukkit.broadcastMessage(game.translate("werewolf.random_events.infection.message"));
+                GameServer.broadcast(game.translate("werewolf.random_events.infection.message"));
             }
         }, (long) (20L * game.getConfig().getTimerValue(TIMER_START) +
                    game.getRandom().nextDouble() * game.getConfig().getTimerValue(PERIOD) * 20));

@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -14,15 +15,13 @@ import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -60,7 +59,7 @@ public class SiameseTwin extends RoleImpl {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfList(WereWolfListEvent event) {
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.siamese_twin.siamese_twin_list",
                 Formatter.format("&list&", this.getBrother()));
@@ -96,10 +95,10 @@ public class SiameseTwin extends RoleImpl {
                 .map(IPlayerWW::getRole)
                 .filter(roles -> roles.isKey(RoleBase.SIAMESE_TWIN))
                 .map(IRole::getPlayerUUID)
-                .map(Bukkit::getPlayer)
+                .map(GameServer::getPlayer)
                 .filter(Objects::nonNull)
                 .mapToDouble(player -> player.getHealth() /
-                                       VersionUtils.getVersionUtils().getPlayerMaxHealth(player))
+                                       player.getMaxHealth())
                 .average()
                 .orElse(0);
 
@@ -108,20 +107,18 @@ public class SiameseTwin extends RoleImpl {
                 .map(IPlayerWW::getRole)
                 .filter(roles -> roles.isKey(RoleBase.SIAMESE_TWIN))
                 .map(IRole::getPlayerUUID)
-                .map(Bukkit::getPlayer)
+                .map(GameServer::getPlayer)
                 .filter(Objects::nonNull)
                 .filter(player -> health *
-                                  VersionUtils.getVersionUtils().getPlayerMaxHealth(player)
+                                  player.getMaxHealth()
                                   > 10)
                 .forEach(player -> {
-                    if (health * VersionUtils.getVersionUtils()
-                            .getPlayerMaxHealth(player) + 1
+                    if (health * player.getMaxHealth() + 1
                         < player.getHealth()) {
                         Sound.BURP.play(player);
                     }
                     player.setHealth(health *
-                                     VersionUtils.getVersionUtils()
-                                             .getPlayerMaxHealth(player));
+                                     player.getMaxHealth());
                 });
 
     }

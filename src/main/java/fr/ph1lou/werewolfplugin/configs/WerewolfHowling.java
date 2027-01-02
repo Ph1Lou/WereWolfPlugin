@@ -2,22 +2,22 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanHowlingEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,14 +31,14 @@ import java.util.UUID;
 public class WerewolfHowling extends ListenerWerewolf {
 
     private final Set<IPlayerWW> playerWhoHaveHowling = new HashSet<>();
-    private final Map<UUID, List<Location>> howlingLocation = new HashMap<>();
+    private final Map<UUID, List<Position>> howlingLocation = new HashMap<>();
 
 
     public WerewolfHowling(WereWolfAPI game) {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onWerewolfRequestHowling(WereWolfCanHowlingEvent event) {
 
         if (!event.getPlayerWW().getRole().isWereWolf()) {
@@ -52,7 +52,7 @@ public class WerewolfHowling extends ListenerWerewolf {
         event.setCanHowling(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onWerewolfRequestHowlingFinal(WereWolfCanHowlingEvent event) {
 
         if (getGame().getConfig().isConfigActive(ConfigBase.WEREWOLF_HOWLING)) {
@@ -68,13 +68,13 @@ public class WerewolfHowling extends ListenerWerewolf {
 
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onWerewolfHowlingFirstCheck(WereWolfHowlingEvent event) {
 
         event.setCancelled(!event.getTargetWW().getRole().isWereWolf());
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onWerewolfHowling(WereWolfHowlingEvent event) {
 
         UUID targetUUID = event.getTargetWW().getUUID();
@@ -82,23 +82,23 @@ public class WerewolfHowling extends ListenerWerewolf {
         event.getTargetWW().sendSound(Sound.WOLF_HOWL);
         event.getTargetWW().sendMessageWithKey(Prefix.RED, "werewolf.configurations.werewolf_howling.warn");
 
-        List<Location> locationList = howlingLocation.getOrDefault(targetUUID, new ArrayList<>());
-        locationList.add(event.getLocation());
+        List<Position> locationList = howlingLocation.getOrDefault(targetUUID, new ArrayList<>());
+        locationList.add(event.getPosition());
         howlingLocation.put(targetUUID, locationList);
         BukkitUtils.scheduleSyncDelayedTask(getGame(),
-                () -> howlingLocation.get(targetUUID).remove(event.getLocation()),
+                () -> howlingLocation.get(targetUUID).remove(event.getPosition()),
                 event.getDuration());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarEvent(ActionBarEvent event) {
 
-        List<Location> locationList = howlingLocation.get(event.getPlayerUUID());
+        List<Position> locationList = howlingLocation.get(event.getPlayerUUID());
         if (locationList == null || locationList.isEmpty()) {
             return;
         }
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) {
             return;

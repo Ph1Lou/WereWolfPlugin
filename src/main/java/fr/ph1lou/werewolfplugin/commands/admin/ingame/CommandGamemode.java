@@ -5,11 +5,11 @@ import fr.ph1lou.werewolfapi.annotations.IntArg;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
-import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
+import fr.ph1lou.werewolfapi.commands.IParameterizedPlayerCommand;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.PlayerMode;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.GameMode;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -18,23 +18,23 @@ import java.util.UUID;
         moderatorAccess = true,
         argNumbers = 1,
         args = @Params(integers = @IntArg(index = 0)))
-public class CommandGamemode implements IParameterizedCommand {
+public class CommandGamemode implements IParameterizedPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, CommandContext ctx) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, CommandContext ctx) {
 
         UUID uuid = player.getUniqueId();
         int gamemode = ctx.intValue(0);
-        int j = 2;
+        PlayerMode mode = PlayerMode.ADVENTURE;
         if (gamemode == 0) {
-            j = 1;
+            mode = PlayerMode.SURVIVAL;
         } else if (gamemode == 1) {
-            j = 0;
+            mode = PlayerMode.CREATIVE;
         } else if (gamemode == 3) {
-            j = 3;
+            mode = PlayerMode.SPECTATOR;
         }
 
-        player.setGameMode(GameMode.values()[j]);
+        player.setMode(mode);
         String message = game.translate(Prefix.YELLOW, "werewolf.commands.admin.gamemode.send",
                 Formatter.player(player.getName()),
                 Formatter.number(gamemode));

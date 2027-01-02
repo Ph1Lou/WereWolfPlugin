@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.lovers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Lover;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
@@ -14,14 +16,12 @@ import fr.ph1lou.werewolfapi.events.lovers.CursedLoverDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,7 +33,7 @@ import java.util.UUID;
                 defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.CURSED_LOVER_HEALTH_PENALTY,
                         defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.SKELETON_SKULL)})
-public class CursedLover extends LoverBaseImpl implements ILover, Listener {
+public class CursedLover extends LoverBaseImpl implements ILover {
     public static final String COLOR = "werewolf.lovers.cursed_lover.color";
 
     private final WereWolfAPI game;
@@ -58,7 +58,7 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
         return new ArrayList<>(Arrays.asList(cursedLover1, cursedLover2));
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (this.death) return;
@@ -68,7 +68,7 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
         this.death = true;
         IPlayerWW playerWW1 = getOtherLover(event.getPlayerWW());
 
-        Bukkit.getPluginManager().callEvent(
+        GameEvents.call(
                 new CursedLoverDeathEvent(event.getPlayerWW(), playerWW1));
 
         playerWW1.sendMessageWithKey(Prefix.RED, "werewolf.lovers.cursed_lover.death_cursed_lover");
@@ -99,16 +99,15 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
         }
     }
 
-    @EventHandler
-    private void onPlayerDamage(EntityDamageEvent event) {
+    @GameEventHandler
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
         if (this.death) return;
 
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) return;
+        if (event.getCause() != DamageCause.FALL) return;
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = game.getPlayerWW(uuid).orElse(null);
 
@@ -117,7 +116,7 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -132,7 +131,7 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
                 Formatter.player(playerWW1.getName() + " ")));
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onDetectVictoryCancel(WinConditionsCheckEvent event) {
 
         if (event.isWin()) return;

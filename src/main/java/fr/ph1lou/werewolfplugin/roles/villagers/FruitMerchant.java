@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -8,6 +9,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -15,6 +17,8 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -23,11 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -106,7 +105,7 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
         return this.goldenAppleNumber.getOrDefault(playerWW1, 0);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDeath(FinalDeathEvent event) {
         if (this.getPlayerWW().isState(StatePlayer.DEATH)) {
             return;
@@ -130,10 +129,10 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
         this.removeAffectedPlayer(event.getPlayerWW());
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onAppleEat(PlayerItemConsumeEvent event) {
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
+    public void onAppleEat(PlayerConsumeEvent event) {
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
         if (playerWW == null) return;
@@ -142,22 +141,22 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
             return;
         }
 
-        if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
+        if (event.isItem(UniversalMaterial.GOLDEN_APPLE)) {
             if (game.getRandom().nextInt(4) == 0) {
                 playerWW.addPlayerHealth(2);
             }
         }
     }
 
-    @EventHandler
-    public void onEat(PlayerItemConsumeEvent event) {
+    @GameEventHandler
+    public void onEat(PlayerConsumeEvent event) {
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
         if (playerWW == null) return;
 
-        if (!event.getItem().getType().isEdible()) {
+        if (!event.isEdible()) {
             return;
         }
 

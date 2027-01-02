@@ -3,15 +3,15 @@ package fr.ph1lou.werewolfplugin.commands.randomevents.rumors;
 import fr.ph1lou.werewolfapi.annotations.PlayerCommand;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -19,10 +19,10 @@ import java.util.UUID;
         statesGame = StateGame.GAME,
         statesPlayer = StatePlayer.ALIVE,
         autoCompletion = false)
-public class CommandRumor implements ICommand {
+public class CommandRumor implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = game.getPlayerWW(uuid).orElse(null);
 

@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -11,21 +12,21 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageEvent;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
@@ -65,7 +66,7 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
         return (this.affectedPlayer);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onDay(DayEvent event) {
 
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
@@ -100,11 +101,10 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
 
     }
 
-    @EventHandler
-    private void onPlayerDamage(EntityDamageEvent event) {
+    @GameEventHandler
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = game.getPlayerWW(uuid).orElse(null);
 
@@ -112,7 +112,7 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
 
         if (!playerWW.equals(last)) return;
 
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) return;
+        if (event.getCause() != DamageCause.FALL) return;
 
         event.setDamage(event.getDamage() * (100 - game.getConfig().getValue(IntValueBase.PROTECTOR_FALL_REDUCTION)) / 100.0);
 

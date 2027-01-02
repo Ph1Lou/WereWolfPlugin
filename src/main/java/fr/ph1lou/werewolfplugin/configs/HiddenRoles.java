@@ -2,9 +2,11 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
@@ -13,8 +15,6 @@ import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -32,7 +32,7 @@ public class HiddenRoles extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     public void onRole(RepartitionEvent event) {
 
         if (this.getGame().getPlayersWW()
@@ -55,7 +55,7 @@ public class HiddenRoles extends ListenerWerewolf {
         this.playerWW = playerWWs.get(0);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     private void sendDeathMessage(AnnouncementDeathEvent event) {
 
         if (this.playerWW == null) {
@@ -101,12 +101,12 @@ public class HiddenRoles extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         IPlayerWW playerWW = this.getGame().getPlayerWW(event.getPlayerUUID()).orElse(null);

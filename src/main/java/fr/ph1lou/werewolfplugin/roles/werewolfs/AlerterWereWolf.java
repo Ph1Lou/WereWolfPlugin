@@ -9,14 +9,13 @@ import fr.ph1lou.werewolfapi.enums.*;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.alerter_werewolf.AlerterEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,7 +58,7 @@ public class AlerterWereWolf extends RoleWereWolf implements IPower, IAffectedPl
         this.setPower(false);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -111,7 +110,7 @@ public class AlerterWereWolf extends RoleWereWolf implements IPower, IAffectedPl
         IPlayerWW alertedWolf = wolves.get(game.getRandom().nextInt(wolves.size()));
 
         AlerterEvent alerterEvent = new AlerterEvent(this.getPlayerWW(), alertedWolf);
-        Bukkit.getPluginManager().callEvent(alerterEvent);
+        GameEvents.call(alerterEvent);
 
         if (alerterEvent.isCancelled()) {
             return;

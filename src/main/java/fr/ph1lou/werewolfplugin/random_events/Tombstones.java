@@ -1,7 +1,9 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -12,18 +14,16 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ArmorStand;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -62,7 +62,7 @@ public class Tombstones extends ListenerWerewolf {
      * Passe après les autres listeners (Honneur, Not All..., etc.) : on capture le message
      * exactement tel qu'il aurait été envoyé à chaque joueur, puis on le retient.
      */
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onAnnouncement(AnnouncementDeathEvent event) {
 
         IPlayerWW dead = event.getPlayerWW();
@@ -101,7 +101,7 @@ public class Tombstones extends ListenerWerewolf {
      * La composition ne doit pas trahir une mort encore cachée : on retient la mise à jour
      * et on la rejoue à l'annonce.
      */
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onComposition(UpdateCompositionEvent event) {
 
         if (event.getReason() != UpdateCompositionReason.DEATH) return;
@@ -114,7 +114,7 @@ public class Tombstones extends ListenerWerewolf {
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @GameEventHandler(priority = HandlerPriority.MONITOR)
     public void onFinalDeath(FinalDeathEvent event) {
 
         Tombstone tombstone = this.tombstones.get(event.getPlayerWW().getUUID());
@@ -131,7 +131,7 @@ public class Tombstones extends ListenerWerewolf {
         this.place(tombstone);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
 
         Location to = event.getTo();
@@ -159,7 +159,7 @@ public class Tombstones extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onInteract(PlayerInteractEvent event) {
 
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
@@ -178,7 +178,7 @@ public class Tombstones extends ListenerWerewolf {
         this.reveal(tombstone);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
         if (this.getTombstone(event.getBlock().getLocation()) != null) {
             event.setCancelled(true);
@@ -229,7 +229,7 @@ public class Tombstones extends ListenerWerewolf {
         if (tombstone.compositionKey != null) {
             UpdateCompositionEvent compositionEvent = new UpdateCompositionEvent(tombstone.dead,
                     tombstone.compositionKey, UpdateCompositionReason.DEATH, -1);
-            Bukkit.getPluginManager().callEvent(compositionEvent);
+            GameEvents.call(compositionEvent);
             if (!compositionEvent.isCancelled()) {
                 game.getConfig().removeOneRole(tombstone.compositionKey);
             }

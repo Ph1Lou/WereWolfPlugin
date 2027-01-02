@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -8,6 +9,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -25,8 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -55,7 +55,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         this.last = playerWW;
     }
 
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOWEST, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         if (!this.powerFinal) {
@@ -96,7 +96,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         return (this.affectedPlayer);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onDay(DayEvent event) {
 
         if (this.last != null) {
@@ -144,7 +144,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
     }
 
     /** Spec : Resistance 0.5 après avoir sauvé son protégé. */
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;

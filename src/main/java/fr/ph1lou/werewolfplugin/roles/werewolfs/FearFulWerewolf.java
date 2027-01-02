@@ -1,5 +1,9 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -29,10 +33,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -65,7 +65,7 @@ public class FearFulWerewolf extends RoleWereWolf {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUpdateCompo(UpdateCompositionEvent event) {
 
         if (event.getReason() != UpdateCompositionReason.DEATH) {
@@ -79,13 +79,13 @@ public class FearFulWerewolf extends RoleWereWolf {
         event.setCancelled(true);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onVote(VoteEvent event) {
         event.setCancelled(true);
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.LOWEST)
     @RequireOwner
     public void onFirstDeath(FirstDeathEvent event) {
         event.setCancelled(true);
@@ -97,13 +97,13 @@ public class FearFulWerewolf extends RoleWereWolf {
         }, (DeathTimings.FINAL - DeathTimings.FIRST) * 20L);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onDeath(AnnouncementDeathEvent event) {
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireOwner("getPlayerUUID")
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
@@ -114,14 +114,14 @@ public class FearFulWerewolf extends RoleWereWolf {
         event.setTabVisibility(false);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDeathMessage(AnnouncementLoverDeathEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW()) || this.getPlayerWW().getLovers().contains(event.getLover())) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onRequestHowling(WereWolfCanHowlingEvent event) {
         event.setCanHowling(false);
@@ -139,9 +139,9 @@ public class FearFulWerewolf extends RoleWereWolf {
             return;
         }
 
-        long number = Bukkit.getOnlinePlayers()
+        long number = GameServer.getOnlinePlayers()
                 .stream()
-                .map(Entity::getUniqueId)
+                .map(OnlinePlayer::getUniqueId)
                 .filter(uuid -> !this.getPlayerUUID().equals(uuid))
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)

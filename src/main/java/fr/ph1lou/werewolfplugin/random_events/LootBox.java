@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -12,6 +13,8 @@ import fr.ph1lou.werewolfapi.events.random_events.FindAllLootBoxEvent;
 import fr.ph1lou.werewolfapi.events.random_events.LootBoxEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -24,7 +27,6 @@ import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
 import org.bukkit.block.Sign;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
@@ -47,7 +49,7 @@ public class LootBox extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onVillagerDeath(FinalDeathEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -91,7 +93,7 @@ public class LootBox extends ListenerWerewolf {
         location2.getBlock().setType(sign.getType());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarRequest(ActionBarEvent event) {
 
         StringBuilder stringBuilder = event.getActionBar();
@@ -138,7 +140,7 @@ public class LootBox extends ListenerWerewolf {
 
         LootBoxEvent lootBoxEvent = new LootBoxEvent(playerWW, nbTarget);
 
-        Bukkit.getPluginManager().callEvent(lootBoxEvent);
+        GameEvents.call(lootBoxEvent);
 
         if (lootBoxEvent.isCancelled()) return;
 
@@ -159,12 +161,12 @@ public class LootBox extends ListenerWerewolf {
             chestHasBeenOpen.put(location, false);
         }
 
-        Bukkit.broadcastMessage(game.translate("werewolf.random_events.loot_box.villager_death",
+        GameServer.broadcast(game.translate("werewolf.random_events.loot_box.villager_death",
                 Formatter.player(deathName),
                 Formatter.number(nbTarget)));
     }
 
-    @EventHandler
+    @GameEventHandler
     private void catchChestOpen(InventoryOpenEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -202,8 +204,8 @@ public class LootBox extends ListenerWerewolf {
         chestLocation.clear();
         chestHasBeenOpen.clear();
         register(false);
-        Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.random_events.loot_box.all_chest_find"));
+        GameServer.broadcast(game.translate(Prefix.GREEN, "werewolf.random_events.loot_box.all_chest_find"));
 
-        Bukkit.getPluginManager().callEvent(new FindAllLootBoxEvent());
+        GameEvents.call(new FindAllLootBoxEvent());
     }
 }

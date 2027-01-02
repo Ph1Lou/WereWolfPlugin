@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
@@ -20,6 +22,8 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -29,15 +33,8 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRoleExtended;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.addons.RoleFactory;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -111,7 +108,7 @@ public class Interpreter extends RoleImpl implements IPower {
                 .build();
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onNight(NightEvent nightEvent) {
 
         // Un épisode commence un jour impair : on ne propose que la nuit qui le précède,
@@ -155,7 +152,7 @@ public class Interpreter extends RoleImpl implements IPower {
         return Math.max(1, dayDuration * 4 - (game.getTimer() - this.proposalTimer)) * 20L;
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     @RequireOwner
     public void onDeath(FinalDeathEvent event) {
 
@@ -167,13 +164,13 @@ public class Interpreter extends RoleImpl implements IPower {
             return;
         }
 
-        HandlerList.unregisterAll(this.role);
+        GameEvents.unregister(this.role);
 
         this.role = null;
         this.getPlayerWW().setRole(this);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     @RequireAbility
     @RequireAlive
     @RequirePower
@@ -250,13 +247,13 @@ public class Interpreter extends RoleImpl implements IPower {
 
         BukkitUtils.registerListener(newRole);
 
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
 
         this.getPlayerWW().setRole(newRole);
 
         this.getPlayerWW().addDeathRole(this.getKey());
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
 
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.interpreter.perform",
                 Formatter.role(game.translate(roleKey)));
@@ -275,7 +272,7 @@ public class Interpreter extends RoleImpl implements IPower {
 
             if (!this.getPlayerWW().isState(StatePlayer.DEATH)) {
 
-                HandlerList.unregisterAll(this.role);
+                GameEvents.unregister(this.role);
                 BukkitUtils.registerListener(this);
 
                 // Retire vitesse, invisibilité... sans toucher à l'état du rôle, qui pourra resservir
@@ -288,7 +285,7 @@ public class Interpreter extends RoleImpl implements IPower {
                 this.getPlayerWW().setRole(this);
                 this.getPlayerWW().removeDeathRole(this.getKey());
 
-                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+                GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
                 this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.interpreter.end");
 
                 // Le rôle interprété n'écoutait pas la nuit : la proposition se fait ici
@@ -304,13 +301,12 @@ public class Interpreter extends RoleImpl implements IPower {
 
     }
 
-    private TextComponent changeRole(String roleKey) {
-        return VersionUtils.getVersionUtils().createClickableText(
+    private ChatMessage changeRole(String roleKey) {
+        return ChatMessage.runCommand(
                 this.game.translate(Prefix.GREEN, "werewolf.roles.interpreter.click",
                 Formatter.role(game.translate(roleKey))),
                 String.format("/ww %s %s",
                         this.game.translate("werewolf.roles.interpreter.command"), roleKey),
-                ClickEvent.Action.RUN_COMMAND,
                 this.game.translate(roleKey)
                 );
     }

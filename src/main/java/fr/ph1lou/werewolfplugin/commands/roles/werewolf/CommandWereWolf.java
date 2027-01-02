@@ -11,9 +11,9 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestSeeWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.werewolf.command",
         argNumbers = 0,
@@ -30,7 +30,7 @@ public class CommandWereWolf implements IParameterizedCommandRole {
         }
 
         RequestSeeWereWolfListEvent requestSeeWereWolfListEvent = new RequestSeeWereWolfListEvent(playerWW);
-        Bukkit.getPluginManager().callEvent(requestSeeWereWolfListEvent);
+        GameEvents.call(requestSeeWereWolfListEvent);
 
         if (!requestSeeWereWolfListEvent.isAccept()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.werewolf.not_werewolf");
@@ -42,7 +42,7 @@ public class CommandWereWolf implements IParameterizedCommandRole {
         for (IPlayerWW playerWW1 : game.getAlivePlayersWW()) {
 
             AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(playerWW, playerWW1);
-            Bukkit.getPluginManager().callEvent(appearInWereWolfListEvent);
+            GameEvents.call(appearInWereWolfListEvent);
 
             if (appearInWereWolfListEvent.isAppear()) {
                 list.append(playerWW1.getName()).append(" ");

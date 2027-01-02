@@ -10,10 +10,10 @@ import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanSpeakInChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfSiteChatEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.configs.WerewolfChat;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.commands.player.ww_chat.command",
         roleKeys = {},
@@ -33,7 +33,7 @@ public class CommandWereWolfChat implements ICommandRole {
         WereWolfCanSpeakInChatEvent wereWolfCanSpeakInChatEvent =
                 new WereWolfCanSpeakInChatEvent(playerWW);
 
-        Bukkit.getPluginManager().callEvent(wereWolfCanSpeakInChatEvent);
+        GameEvents.call(wereWolfCanSpeakInChatEvent);
 
         if (wereWolfCanSpeakInChatEvent.canSpeak()) {
 
@@ -51,9 +51,9 @@ public class CommandWereWolfChat implements ICommandRole {
                     game.getAlivePlayersWW()
                             .forEach(playerWW1 -> {
                                 WereWolfChatEvent wereWolfChatEvent = new WereWolfChatEvent(playerWW, playerWW1, sb.toString());
-                                Bukkit.getPluginManager().callEvent(wereWolfChatEvent);
+                                GameEvents.call(wereWolfChatEvent);
                             });
-                    Bukkit.getPluginManager().callEvent(new WereWolfSiteChatEvent(playerWW, sb.toString()));
+                    GameEvents.call(new WereWolfSiteChatEvent(playerWW, sb.toString()));
                 } else {
                     playerWW.sendMessageWithKey(Prefix.RED, "werewolf.commands.player.ww_chat.timer");
                 }

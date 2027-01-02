@@ -6,7 +6,6 @@ import fr.ph1lou.werewolfapi.buildings.BuildingDefinition;
 import fr.ph1lou.werewolfapi.buildings.BuildingType;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.save.FileUtils_;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.InputStreamReader;
@@ -33,7 +32,7 @@ public class BuildingLoader {
     }
 
     public void load() {
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         extractDefaults(main);
         loadFromFolder(main);
     }

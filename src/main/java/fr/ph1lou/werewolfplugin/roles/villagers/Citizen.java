@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
-import fr.ph1lou.werewolfapi.GetWereWolfAPI;
 import fr.ph1lou.werewolfapi.annotations.*;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.*;
@@ -17,6 +16,10 @@ import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenCancelVoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenChangeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
@@ -27,14 +30,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -85,8 +81,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
 
     public Citizen(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
-        GetWereWolfAPI getWereWolfAPI = Bukkit.getServer().getServicesManager().load(GetWereWolfAPI.class);
-        this.registerManager = getWereWolfAPI.getRegisterManager();
+        this.registerManager = GameServer.getWereWolfAPI().getRegisterManager();
         powers.add(POWER_REDIRECT)
               .add(POWER_SEE_VOTE, Math.max(0, game.getConfig().getValue(IntValueBase.CITIZEN_SEE_VOTE_NUMBER)));
     }
@@ -105,7 +100,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
     public void recoverPower() {
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -144,7 +139,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
                 Formatter.format("&role3&", game.translate(three.get(2))));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onVoteEnd(VoteEndEvent event) {
@@ -167,7 +162,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
         }, delay);
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @GameEventHandler(priority = HandlerPriority.NORMAL)
     @RequireAbility
     @RequireAlive
     public void onVoteResult(VoteResultEvent event) {
@@ -177,7 +172,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
 
         if (this.redirectTarget != null) {
             CitizenChangeVoteEvent changeVoteEvent = new CitizenChangeVoteEvent(this.getPlayerWW(), this.redirectTarget);
-            Bukkit.getPluginManager().callEvent(changeVoteEvent);
+            GameEvents.call(changeVoteEvent);
 
             if (changeVoteEvent.isCancelled()) {
                 this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -190,19 +185,18 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
         }
     }
 
-    private TextComponent buildSeeVoteMessage() {
-        TextComponent seeVote = VersionUtils.getVersionUtils().createClickableText(
+    private ChatMessage buildSeeVoteMessage() {
+        ChatMessage seeVote = ChatMessage.runCommand(
                 game.translate("werewolf.roles.citizen.click"),
                 String.format("/ww %s", game.translate("werewolf.roles.citizen.command_1")),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.citizen.see"));
-        TextComponent see = new TextComponent(game.translate(Prefix.YELLOW, "werewolf.roles.citizen.see_vote_message",
+        ChatMessage see = ChatMessage.text(game.translate(Prefix.YELLOW, "werewolf.roles.citizen.see_vote_message",
                 Formatter.number(this.getPowerUses(POWER_SEE_VOTE))));
-        see.addExtra(seeVote);
+        see.append(seeVote);
         return see;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onUrnVoteCast(UrnVoteCastEvent event) {
         if (event.getOffice() != null) {
@@ -211,19 +205,19 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote1Start(UrnVote1StartEvent event) {
         currentUrnSession = 1;
         scheduleUrnVoteInfo(1);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote2Start(UrnVote2StartEvent event) {
         currentUrnSession = 2;
         scheduleUrnVoteInfo(2);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote3Start(UrnVote3StartEvent event) {
         currentUrnSession = 3;
         scheduleUrnVoteInfo(3);
@@ -258,7 +252,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
         }, duration * 20L);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireAbility
     @RequireAlive
     public void onRumor(RumorsWriteEvent event) {
@@ -274,12 +268,12 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
 
     @Nullable
     public IVoteOffice findNearestOffice() {
-        Location loc = this.getPlayerWW().getLocation();
+        Position loc = this.getPlayerWW().getPosition();
         IVoteOffice nearest = null;
         double nearestDist = game.getConfig().getValue(IntValueBase.CITIZEN_OFFICE_PROXIMITY);
         for (IVoteOffice office : game.getBuildingsManager().getVoteOffices()) {
-            Location oLoc = office.getUrnLocation();
-            if (oLoc == null || oLoc.getWorld() != loc.getWorld()) continue;
+            Position oLoc = office.getUrnPosition();
+            if (oLoc == null || !oLoc.isSameWorld(loc)) continue;
             double d = loc.distance(oLoc);
             if (d < nearestDist) {
                 nearestDist = d;

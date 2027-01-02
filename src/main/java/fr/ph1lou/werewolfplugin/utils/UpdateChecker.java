@@ -1,7 +1,8 @@
 package fr.ph1lou.werewolfplugin.utils;
 
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.Plugin;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,11 +13,9 @@ import java.util.function.Consumer;
 
 public class UpdateChecker {
 
-    private final Plugin plugin;
     private final int resourceId;
 
-    public UpdateChecker(Plugin plugin, int resourceId) {
-        this.plugin = plugin;
+    public UpdateChecker(int resourceId) {
         this.resourceId = resourceId;
     }
 
@@ -28,19 +27,20 @@ public class UpdateChecker {
         return connection.getInputStream();
     }
 
+    /**
+     * @param consumer reçoit la dernière version publiée, sur le fil principal
+     */
     public void getVersion(final Consumer<String> consumer) {
-        Bukkit.getScheduler().runTaskAsynchronously(this.plugin, () -> {
-            try (InputStream inputStream = this.open(); Scanner scanner = new Scanner(inputStream)) {
-                if (scanner.hasNext()) {
-                    String version = scanner.next();
-                    // Bukkit player and world APIs must only be used on the server thread.
-                    if (this.plugin.isEnabled()) {
-                        Bukkit.getScheduler().runTask(this.plugin, () -> consumer.accept(version));
-                    }
-                }
-            } catch (IOException exception) {
-                this.plugin.getLogger().info("Cannot look for updates: " + exception.getMessage());
-            }
-        });
+        GameScheduler.supplyAsync(this::fetchVersion, consumer);
+    }
+
+    @Nullable
+    private String fetchVersion() {
+        try (InputStream inputStream = this.open(); Scanner scanner = new Scanner(inputStream)) {
+            return scanner.hasNext() ? scanner.next() : null;
+        } catch (IOException exception) {
+            GameServer.getLogger().info("[WereWolfPlugin] Cannot look for updates: " + exception.getMessage());
+            return null;
+        }
     }
 }

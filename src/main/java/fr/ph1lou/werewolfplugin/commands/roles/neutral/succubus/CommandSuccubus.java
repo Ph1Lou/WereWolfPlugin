@@ -11,12 +11,12 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.succubus.BeginCharmEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import org.bukkit.Location;
 
 @RoleCommand(key = "werewolf.roles.succubus.command",
         roleKeys = RoleBase.SUCCUBUS,
@@ -37,10 +37,10 @@ public class CommandSuccubus implements IParameterizedCommandRole {
 
         IPlayerWW playerWW1 = ctx.player(0);
 
-        Location location = playerWW.getLocation();
-        Location locationTarget = playerWW1.getLocation();
+        Position location = playerWW.getPosition();
+        Position locationTarget = playerWW1.getPosition();
 
-        if (location.getWorld() == locationTarget.getWorld()) {
+        if (location.isSameWorld(locationTarget)) {
             if (location.distance(locationTarget) > game.getConfig().getValue(IntValueBase.SUCCUBUS_DISTANCE)) {
                 playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.succubus.not_enough_near");
                 return;

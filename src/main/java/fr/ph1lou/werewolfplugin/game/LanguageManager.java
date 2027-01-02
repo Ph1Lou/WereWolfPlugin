@@ -4,10 +4,10 @@ package fr.ph1lou.werewolfplugin.game;
 import com.eclipsesource.json.JsonValue;
 import fr.ph1lou.werewolfapi.game.ILanguageManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -28,9 +28,9 @@ public class LanguageManager implements ILanguageManager {
     public void loadTranslations(String key, Map<String, JsonValue> map) {
         this.texts.put(key, map);
         if (Main.KEY.startsWith(key)) { //Update ScoreBoard Title
-            Bukkit.getOnlinePlayers()
+            GameServer.getOnlinePlayers()
                     .stream()
-                    .map(Entity::getUniqueId)
+                    .map(OnlinePlayer::getUniqueId)
                     .filter(uuid -> ((GameManager) game).getBoards().containsKey(uuid))
                     .map(uuid -> ((GameManager) game).getBoards().get(uuid))
                     .forEach(fastBoard -> fastBoard.updateTitle(

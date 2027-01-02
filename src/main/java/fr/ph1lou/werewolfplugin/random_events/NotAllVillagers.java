@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
@@ -20,8 +22,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.List;
 import java.util.Objects;
@@ -40,7 +40,7 @@ public class NotAllVillagers extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onRoles(RepartitionEvent event) {
 
         if (!EventUtils.callCancellable(new NotAllVillagersEvent())) {
@@ -57,27 +57,27 @@ public class NotAllVillagers extends ListenerWerewolf {
         defaultVillagers.forEach(r -> this.getGame().getConfig().addOneRole(RoleBase.VILLAGER));
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onDeathAnnounce(AnnouncementDeathEvent event) {
         if (!this.isDefaultVillager(event.getRole())) return;
 
         event.setRole(RoleBase.VILLAGER);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onAnnounceDeath(FinalDeathEvent event) {
         if (!this.isDefaultVillager(event.getPlayerWW())) return;
         this.getGame().getConfig().removeOneRole(RoleBase.VILLAGER);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         if (!this.isDefaultVillager(event.getKey())) return;
         if (event.getReason() != UpdateCompositionReason.DEATH) return;
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
         IPlayerWW playerWW = this.getGame().getPlayerWW(event.getPlayerUUID()).orElse(null);
 

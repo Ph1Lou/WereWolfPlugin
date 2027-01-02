@@ -1,6 +1,6 @@
 package fr.ph1lou.werewolfplugin.worldloader;
 
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import org.bukkit.World;
 
 import java.io.EOFException;
@@ -123,7 +123,7 @@ public class WorldFileData {
     public boolean doesChunkExist(int x, int z) {
         CoordXZ region = new CoordXZ(CoordXZ.chunkToRegion(x), CoordXZ.chunkToRegion(z));
         List<Boolean> regionChunks = this.getRegionData(region);
-//		Bukkit.getLogger().info("x: "+x+"  z: "+z+"  offset: "+coordToRegionOffset(x, z));
+//		GameServer.getLogger().info("x: "+x+"  z: "+z+"  offset: "+coordToRegionOffset(x, z));
         return regionChunks.get(coordToRegionOffset(x, z));
     }
 
@@ -218,7 +218,7 @@ public class WorldFileData {
 
     // send a message to the server console/log and possibly to an in-game player
     private void sendMessage(String text) {
-        Bukkit.getLogger().info("[WorldData] " + text);
+        GameServer.getLogger().info("[WorldData] " + text);
     }
 
     // file filter used for region files

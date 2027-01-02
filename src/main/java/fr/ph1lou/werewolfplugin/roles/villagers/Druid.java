@@ -1,5 +1,9 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
@@ -25,11 +29,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -71,7 +70,7 @@ public class Druid extends RoleImpl implements IPower {
         return game.getConfig().isMeetUp() ? 2 : 5;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -84,10 +83,10 @@ public class Druid extends RoleImpl implements IPower {
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.druid.day");
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
-    public void onAppleEat(PlayerItemConsumeEvent event) {
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
+    public void onAppleEat(PlayerConsumeEvent event) {
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
@@ -100,7 +99,7 @@ public class Druid extends RoleImpl implements IPower {
             return;
         }
 
-        if (!event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
+        if (!event.isItem(UniversalMaterial.GOLDEN_APPLE)) {
             return;
         }
 

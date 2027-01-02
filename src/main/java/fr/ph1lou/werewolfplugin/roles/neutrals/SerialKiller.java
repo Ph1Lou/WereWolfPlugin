@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -13,16 +14,13 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.serial_killer.SerialKillerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 @Role(key = RoleBase.SERIAL_KILLER,
@@ -84,7 +82,7 @@ public class SerialKiller extends RoleNeutral implements IPower {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
 
@@ -94,7 +92,7 @@ public class SerialKiller extends RoleNeutral implements IPower {
 
         if (!playerWW.getLastKiller().get().equals(getPlayerWW())) return;
 
-        Bukkit.getPluginManager().callEvent(new SerialKillerEvent(
+        GameEvents.call(new SerialKillerEvent(
                 this.getPlayerWW(),
                 playerWW));
         if (hasPower()) {
@@ -106,7 +104,7 @@ public class SerialKiller extends RoleNeutral implements IPower {
         int healthPerKill = game.getConfig().getValue(IntValueBase.SERIAL_KILLER_HEALTH_PER_KILL);
         this.getPlayerWW().addPlayerMaxHealth(healthPerKill);
         extraHeart += healthPerKill;
-        this.getPlayerWW().addItem(new ItemStack(Material.GOLDEN_APPLE,
+        this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack(
                 Math.max(1, game.getConfig().getValue(IntValueBase.SERIAL_KILLER_GOLDEN_APPLES))));
     }
 

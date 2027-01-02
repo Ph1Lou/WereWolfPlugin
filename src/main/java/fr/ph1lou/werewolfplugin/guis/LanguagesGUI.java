@@ -1,106 +1,109 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
+import fr.ph1lou.werewolfapi.enums.BannerColor;
+import fr.ph1lou.werewolfapi.enums.BannerPattern;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.DyeColor;
-import org.bukkit.block.banner.Pattern;
-import org.bukkit.block.banner.PatternType;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Collections;
 
-public class LanguagesGUI implements InventoryProvider {
+public class LanguagesGUI implements MenuProvider {
 
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("languages")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new LanguagesGUI())
-                .size(2, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.languages.name"))
-                .closeable(true)
+    public static Menu getInventory() {
+        return Menu.builder("languages", new LanguagesGUI())
+                .rows(2)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.menus.languages.name"))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType())
+        contents.set(0, 0, MenuItem.of((new ItemBuilder(UniversalMaterial.COMPASS)
                         .setDisplayName(game.translate("werewolf.menus.return")).build()),
                 e -> MainGUI.getInventory().open(player)));
 
         addLanguage(contents, 0, 2, "en_EN", "English", "By Jormunth and Havwilla",
-                new Pattern(DyeColor.BLUE, PatternType.BASE),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNLEFT),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_DOWNRIGHT),
-                new Pattern(DyeColor.RED, PatternType.CROSS),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE),
-                new Pattern(DyeColor.RED, PatternType.STRAIGHT_CROSS));
+                banner()
+                        .addPattern(BannerColor.BLUE, BannerPattern.BASE)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_DOWNLEFT)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_DOWNRIGHT)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_DOWNRIGHT)
+                        .addPattern(BannerColor.RED, BannerPattern.CROSS)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_CENTER)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_MIDDLE)
+                        .addPattern(BannerColor.RED, BannerPattern.STRAIGHT_CROSS));
 
         addLanguage(contents, 0, 4, "fr_FR", "Français", "Par Ph1Lou",
-                new Pattern(DyeColor.BLUE, PatternType.STRIPE_LEFT),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
-                new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
+                banner()
+                        .addPattern(BannerColor.BLUE, BannerPattern.STRIPE_LEFT)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_CENTER)
+                        .addPattern(BannerColor.RED, BannerPattern.STRIPE_RIGHT));
 
         addLanguage(contents, 0, 6, "it_IT", "Italiano", "Di MarioMatto22",
-                new Pattern(DyeColor.GREEN, PatternType.STRIPE_LEFT),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_CENTER),
-                new Pattern(DyeColor.RED, PatternType.STRIPE_RIGHT));
+                banner()
+                        .addPattern(BannerColor.GREEN, BannerPattern.STRIPE_LEFT)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_CENTER)
+                        .addPattern(BannerColor.RED, BannerPattern.STRIPE_RIGHT));
 
         addLanguage(contents, 1, 1, "es_ES", "Español", "Traducido por IA",
-                new Pattern(DyeColor.YELLOW, PatternType.BASE),
-                new Pattern(DyeColor.RED, PatternType.STRIPE_TOP),
-                new Pattern(DyeColor.RED, PatternType.STRIPE_BOTTOM));
+                banner()
+                        .addPattern(BannerColor.YELLOW, BannerPattern.BASE)
+                        .addPattern(BannerColor.RED, BannerPattern.STRIPE_TOP)
+                        .addPattern(BannerColor.RED, BannerPattern.STRIPE_BOTTOM));
 
         addLanguage(contents, 1, 2, "de_DE", "Deutsch", "Von KI übersetzt",
-                new Pattern(DyeColor.RED, PatternType.BASE),
-                new Pattern(DyeColor.BLACK, PatternType.STRIPE_TOP),
-                new Pattern(DyeColor.YELLOW, PatternType.STRIPE_BOTTOM));
+                banner()
+                        .addPattern(BannerColor.RED, BannerPattern.BASE)
+                        .addPattern(BannerColor.BLACK, BannerPattern.STRIPE_TOP)
+                        .addPattern(BannerColor.YELLOW, BannerPattern.STRIPE_BOTTOM));
 
         addLanguage(contents, 1, 3, "pt_BR", "Português (Brasil)", "Traduzido por IA",
-                new Pattern(DyeColor.YELLOW, PatternType.BASE),
-                new Pattern(DyeColor.GREEN, PatternType.BORDER));
+                banner()
+                        .addPattern(BannerColor.YELLOW, BannerPattern.BASE)
+                        .addPattern(BannerColor.GREEN, BannerPattern.BORDER));
 
         addLanguage(contents, 1, 5, "ru_RU", "Русский", "Перевод ИИ",
-                new Pattern(DyeColor.BLUE, PatternType.BASE),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_TOP),
-                new Pattern(DyeColor.RED, PatternType.STRIPE_BOTTOM));
+                banner()
+                        .addPattern(BannerColor.BLUE, BannerPattern.BASE)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_TOP)
+                        .addPattern(BannerColor.RED, BannerPattern.STRIPE_BOTTOM));
 
         addLanguage(contents, 1, 6, "ar_SA", "العربية", "ترجمة بالذكاء الاصطناعي",
-                new Pattern(DyeColor.GREEN, PatternType.BASE),
-                new Pattern(DyeColor.WHITE, PatternType.STRIPE_MIDDLE));
+                banner()
+                        .addPattern(BannerColor.GREEN, BannerPattern.BASE)
+                        .addPattern(BannerColor.WHITE, BannerPattern.STRIPE_MIDDLE));
 
         addLanguage(contents, 1, 7, "zh_CN", "简体中文", "由 AI 翻译",
-                new Pattern(DyeColor.RED, PatternType.BASE),
-                new Pattern(DyeColor.YELLOW, PatternType.SQUARE_TOP_LEFT));
+                banner()
+                        .addPattern(BannerColor.RED, BannerPattern.BASE)
+                        .addPattern(BannerColor.YELLOW, BannerPattern.SQUARE_TOP_LEFT));
     }
 
-    private void addLanguage(InventoryContents contents, int row, int column, String language, String name, String lore, Pattern... patterns) {
-        WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
-        ItemBuilder banner = new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
-        for (Pattern pattern : patterns) {
-            banner.addPattern(pattern);
-        }
+    private static ItemBuilder banner() {
+        return new ItemBuilder(UniversalMaterial.WHITE_BANNER.getStack());
+    }
+
+    private void addLanguage(MenuContents contents, int row, int column, String language, String name, String lore, ItemBuilder banner) {
+        WereWolfAPI game = Main.get().getWereWolfAPI();
         banner.setDisplayName(name);
         banner.setLore(Collections.singletonList(lore));
 
-        contents.set(row, column, ClickableItem.of(banner.build(), e -> {
+        contents.set(row, column, MenuItem.of(banner.build(), e -> {
             game.setLangage(language);
-            LanguagesGUI.getInventory().open((Player) e.getWhoClicked());
+            LanguagesGUI.getInventory().open(e.getPlayer());
         }));
     }
 

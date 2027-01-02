@@ -1,11 +1,13 @@
 package fr.ph1lou.werewolfplugin.timers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.TrollEvent;
@@ -14,6 +16,7 @@ import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -24,11 +27,6 @@ import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.addons.RoleFactory;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.villagers.Villager;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -63,16 +61,14 @@ public class RoleDuration extends ListenerWerewolf {
 
         if (this.getGame().getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) return;
 
-        for (ItemStack i : getGame().getStuffs().getStuffRole(iRole.getKey())) {
-            playerWW.addItem(i);
-        }
+        getGame().getStuffs().getStuffRole(iRole.getKey()).forEach(playerWW::addItem);
     }
 
     private void registerRole(IRole role) {
         AddonGuard.get().run(role.getClass(), "register", () -> BukkitUtils.registerListener(role));
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
 
         GameManager game = (GameManager) this.getGame();
@@ -106,7 +102,7 @@ public class RoleDuration extends ListenerWerewolf {
             IRole role = RoleFactory.create(roleRegister, game, playerWW).orElseGet(() -> new Villager(game, playerWW));
             this.registerRole(role);
             playerWW.setRole(role);
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+            GameEvents.call(new UpdateNameTagEvent(playerWW));
         }
         game.getPlayersWW()
                 .forEach(this::roleAnnouncement);
@@ -115,15 +111,15 @@ public class RoleDuration extends ListenerWerewolf {
     }
 
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onRepartitionFirst(RepartitionEvent event) {
         if (this.getGame().getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) {
-            Bukkit.getPluginManager().callEvent(new TrollEvent(this.getGame().getConfig().getTrollKey()));
+            GameEvents.call(new TrollEvent(this.getGame().getConfig().getTrollKey()));
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTroll(TrollEvent event) {
 
         GameManager game = (GameManager) this.getGame();
@@ -142,7 +138,7 @@ public class RoleDuration extends ListenerWerewolf {
                                             .orElseGet(() -> new Villager(game, playerWW));
                                     this.registerRole(role);
                                     playerWW.setRole(role);
-                                    Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+                                    GameEvents.call(new UpdateNameTagEvent(playerWW));
                                 });
                     }
                 });
@@ -155,7 +151,7 @@ public class RoleDuration extends ListenerWerewolf {
 
             game.getPlayersWW()
                     .forEach(playerWW -> {
-                        HandlerList.unregisterAll(playerWW.getRole());
+                        GameEvents.unregister(playerWW.getRole());
                         Sound.PORTAL_TRIGGER.play(playerWW);
                         playerWW.clearPotionEffects();
                         playerWW.sendMessageWithKey(Prefix.RED, "werewolf.announcement.troll");
@@ -164,17 +160,17 @@ public class RoleDuration extends ListenerWerewolf {
             game.getPlayersWW().forEach(IPlayerWW::clearLover);
             Iterator<? extends ILover> iterator = game.getLoversManager().getLovers().iterator();
             while (iterator.hasNext()) {
-                HandlerList.unregisterAll(iterator.next());
+                GameEvents.unregister(iterator.next());
                 iterator.remove();
             }
 
             if (game.getConfig().isConfigActive(ConfigBase.DOUBLE_TROLL)) {
-                Bukkit.getPluginManager().callEvent(new TrollEvent(game.getConfig().getTrollKey()));
+                GameEvents.call(new TrollEvent(game.getConfig().getTrollKey()));
                 game.getConfig().switchConfigValue(ConfigBase.DOUBLE_TROLL);
                 game.setDebug(false);
             } else {
                 game.getConfig().setConfig(ConfigBase.TROLL_ROLE, false);
-                Bukkit.getPluginManager().callEvent(new RepartitionEvent());
+                GameEvents.call(new RepartitionEvent());
             }
 
         }, 1800L);

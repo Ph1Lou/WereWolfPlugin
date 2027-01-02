@@ -1,19 +1,18 @@
 package fr.ph1lou.werewolfplugin.guis;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -24,7 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class ColorsGUI implements InventoryProvider {
+public class ColorsGUI implements MenuProvider {
 
     private final List<IPlayerWW> iPlayerWWS;
 
@@ -51,30 +50,26 @@ public class ColorsGUI implements InventoryProvider {
         this.iPlayerWWS = iPlayerWWS;
     }
 
-    public static SmartInventory getInventory(List<IPlayerWW> playerWW, Player player) {
+    public static Menu getInventory(List<IPlayerWW> playerWW, OnlinePlayer player) {
         boolean mode = pastilleModePlayers.contains(player.getUniqueId());
         String titleKey = mode ? "werewolf.commands.player.color.pastille_choice" : "werewolf.commands.player.color.color_choice";
-        return SmartInventory.builder()
-                .id("color_choice")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new ColorsGUI(playerWW))
-                .size(3, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI()
+        return Menu.builder("color_choice", new ColorsGUI(playerWW))
+                .rows(3)
+                .title(Main.get().getWereWolfAPI()
                         .translate(titleKey))
-                .closeable(true)
                 .build();
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
+    public void init(OnlinePlayer player, MenuContents contents) {
 
-        GameManager game = (GameManager) JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
+        GameManager game = (GameManager) Main.get().getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> ChoiceGui.getInventory(player).open(player)));
+        contents.set(0, 0, MenuItem.of((new ItemBuilder(UniversalMaterial.COMPASS).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> ChoiceGui.getInventory(player).open(player)));
 
         boolean mode = pastilleModePlayers.contains(player.getUniqueId());
 
-        contents.set(0, 8, ClickableItem.of((new ItemBuilder(UniversalMaterial.NAME_TAG.getStack())
+        contents.set(0, 8, MenuItem.of((new ItemBuilder(UniversalMaterial.NAME_TAG.getStack())
                 .setDisplayName(game.translate(mode ? "werewolf.commands.player.color.pastille_mode_on" : "werewolf.commands.player.color.pastille_mode_off"))
                 .setLore(Arrays.asList(game.translate("werewolf.commands.player.color.pastille_mode_lore")))
                 .build()), e -> {
@@ -87,13 +82,13 @@ public class ColorsGUI implements InventoryProvider {
         }));
 
         if (mode) {
-            contents.set(0, 7, ClickableItem.of((new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+            contents.set(0, 7, MenuItem.of((new ItemBuilder(UniversalMaterial.BARRIER.getStack())
                     .setDisplayName(game.translate("werewolf.commands.player.color.pastille_remove"))
                     .build()), e -> {
                 game.getPlayerWW(player.getUniqueId()).ifPresent(playerWW1 -> {
                     iPlayerWWS.forEach(iPlayerWW -> {
                         playerWW1.removePastille(iPlayerWW);
-                        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+                        GameEvents.call(new UpdateNameTagEvent(player));
                     });
                 });
                 ChoiceGui.getInventory(player).open(player);
@@ -103,7 +98,7 @@ public class ColorsGUI implements InventoryProvider {
         AtomicInteger i = new AtomicInteger();
 
         COLORS.forEach((universalMaterial, chatColor) -> {
-            contents.set(i.get() / 9 + 1, i.get() % 9, ClickableItem.of((new ItemBuilder(universalMaterial.getStack()).build()),
+            contents.set(i.get() / 9 + 1, i.get() % 9, MenuItem.of((new ItemBuilder(universalMaterial.getStack()).build()),
                     e -> {
                         game.getPlayerWW(player.getUniqueId()).ifPresent(playerWW1 -> {
                             iPlayerWWS.forEach(iPlayerWW -> {
@@ -112,7 +107,7 @@ public class ColorsGUI implements InventoryProvider {
                                 } else {
                                     playerWW1.setColor(iPlayerWW, chatColor);
                                 }
-                                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+                                GameEvents.call(new UpdateNameTagEvent(player));
                             });
                         });
                         ChoiceGui.getInventory(player).open(player);

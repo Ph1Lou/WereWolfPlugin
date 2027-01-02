@@ -11,12 +11,12 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.roles.thug.ThugEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.thug.command",
         roleKeys = RoleBase.THUG,
@@ -41,6 +41,6 @@ public class CommandThug implements IParameterizedCommandRole {
 
         playerWW1.sendMessageWithKey(Prefix.RED, "werewolf.roles.thug.alert");
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW1));
+        GameEvents.call(new UpdateNameTagEvent(playerWW1));
     }
 }

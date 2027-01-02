@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.info.seer;
 
-import fr.ph1lou.werewolfapi.GetWereWolfAPI;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -15,6 +14,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.seer.SeerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
@@ -23,7 +23,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +73,7 @@ public class CommandSeer implements IParameterizedCommandRole {
                 Formatter.format("&role2&", game.translate(secondRole)));
 
         if (game.getConfig().isConfigActive(ConfigBase.CHATTY_SEER)) {
-            Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.chatty_seer.see_perform",
+            GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.chatty_seer.see_perform",
                     Formatter.format("&role1&", game.translate(firstRole)),
                     Formatter.format("&role2&", game.translate(secondRole))));
         }
@@ -82,11 +81,7 @@ public class CommandSeer implements IParameterizedCommandRole {
 
     private String pickDecoy(WereWolfAPI game, String targetRole) {
 
-        GetWereWolfAPI api = Bukkit.getServer().getServicesManager().load(GetWereWolfAPI.class);
-        if (api == null) {
-            return RoleBase.VILLAGER;
-        }
-        IRegisterManager register = api.getRegisterManager();
+        IRegisterManager register = GameServer.getWereWolfAPI().getRegisterManager();
 
         Optional<Category> targetCategory = register.getCategory(targetRole);
         boolean needVillage = !targetCategory.isPresent() || targetCategory.get() != Category.VILLAGER;

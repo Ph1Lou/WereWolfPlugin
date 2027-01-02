@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -17,6 +18,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
@@ -29,6 +31,10 @@ import fr.ph1lou.werewolfapi.events.roles.angel.AngelTargetEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.AutoAngelEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.FallenAngelTargetDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -38,13 +44,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -144,11 +143,11 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
      * @return nb de coeur en plus qu'a l'ange plus le texte
      */
 
-    private Pair<Integer, TextComponent> heartAndMessageTargetManagement() {
+    private Pair<Integer, ChatMessage> heartAndMessageTargetManagement() {
 
         int extraHearts = 4;
 
-        TextComponent textComponent = new TextComponent(" ");
+        ChatMessage textComponent = ChatMessage.text(" ");
 
         if (isChoice(AngelForm.ANGEL)) {
             textComponent = choiceAngel();
@@ -198,40 +197,38 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
                 }
             }
 
-            textComponent = new TextComponent(sb.toString());
+            textComponent = ChatMessage.text(sb.toString());
         }
 
         return new Pair<>(extraHearts, textComponent);
     }
 
-    public TextComponent choiceAngel() {
+    public ChatMessage choiceAngel() {
 
-        TextComponent guardian = VersionUtils.getVersionUtils().createClickableText(
-                ChatColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
+        ChatMessage guardian = ChatMessage.runCommand(
+                TextColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_1")),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate(
                         game.getConfig().isConfigActive(ConfigBase.SWEET_ANGEL)
                                 ? "werewolf.roles.angel.guardian_choice" :
                                 "werewolf.roles.angel.guardian_choice_patch"));
 
-        TextComponent fallen = VersionUtils.getVersionUtils().createClickableText(
-                ChatColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
+        ChatMessage fallen = ChatMessage.runCommand(
+                TextColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_2")),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.angel.fallen_choice")
         );
 
-        TextComponent choice = new TextComponent(
+        ChatMessage choice = ChatMessage.text(
                 game.translate(Prefix.YELLOW, "werewolf.roles.angel.angel_choice"));
 
-        choice.addExtra(guardian);
-        choice.addExtra(new TextComponent(
+        choice.append(guardian);
+        choice.append(ChatMessage.text(
                 game.translate("werewolf.roles.angel.or")));
-        choice.addExtra(fallen);
-        choice.addExtra(new TextComponent(
+        choice.append(fallen);
+        choice.append(ChatMessage.text(
                 game.translate("werewolf.roles.angel.time",
                         Formatter.timer(game, TimerBase.ANGEL_DURATION
                         ))));
@@ -243,14 +240,14 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
     @Override
     public void recoverPower() {
 
-        Pair<Integer, TextComponent> pair = heartAndMessageTargetManagement();
+        Pair<Integer, ChatMessage> pair = heartAndMessageTargetManagement();
 
         this.getPlayerWW().addPlayerMaxHealth(pair.getValue0());
 
         this.getPlayerWW().sendMessage(pair.getValue1());
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onAutoAngel(AutoAngelEvent event) {
 
@@ -267,7 +264,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
                         Formatter.format("&form&", game.translate(RoleBase.GUARDIAN_ANGEL)));
                 setChoice(AngelForm.GUARDIAN_ANGEL);
             }
-            Bukkit.getPluginManager().callEvent(new AngelChoiceEvent(this.getPlayerWW(), getChoice()));
+            GameEvents.call(new AngelChoiceEvent(this.getPlayerWW(), getChoice()));
         }
 
         IPlayerWW targetWW = Utils.autoSelect(game, getPlayerWW());
@@ -287,13 +284,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
         }
         this.getPlayerWW().sendSound(Sound.PORTAL_TRIGGER);
 
-        Bukkit.getPluginManager().callEvent(
+        GameEvents.call(
                 new AngelTargetEvent(this.getPlayerWW(), targetWW));
 
         game.checkVictory();
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
@@ -308,7 +305,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeath(FinalDeathEvent event) {
 
@@ -318,14 +315,14 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Bukkit.getPluginManager().callEvent(new AngelTargetDeathEvent(this.getPlayerWW(),
+        GameEvents.call(new AngelTargetDeathEvent(this.getPlayerWW(),
                 playerWW));
         if (isChoice(AngelForm.FALLEN_ANGEL)) {
 
             if (event.getLastStrikers().contains(this.getPlayerWW()) ||
                 (playerWW.getLastKiller().isPresent() &&
                  this.getPlayerWW().equals(playerWW.getLastKiller().get()))) {
-                Bukkit.getPluginManager().callEvent(
+                GameEvents.call(
                         new FallenAngelTargetDeathEvent(this.getPlayerWW(), playerWW));
                 this.getPlayerWW().addPlayerMaxHealth(6);
                 this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fallen_angel.deadly_target");
@@ -347,13 +344,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
 
         StringBuilder stringBuilder = event.getActionBar();
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) return;
 
@@ -371,7 +368,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
                         .append(playerWW.getName())
                         .append(" ")
                         .append(Utils.updateArrow(player,
-                                playerWW.getLocation()));
+                                playerWW.getPosition()));
             }
         }
     }
@@ -390,7 +387,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
         return Aura.LIGHT;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLover(AroundLoverEvent event) {
 
         if (!choice.equals(AngelForm.GUARDIAN_ANGEL)) return;
@@ -412,7 +409,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDetectVictoryWithProtege(WinConditionsCheckEvent event) {
 
         if (event.isWin()) return;

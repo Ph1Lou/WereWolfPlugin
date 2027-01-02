@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -19,15 +20,14 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfKillEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -77,7 +77,7 @@ public class Hunter extends RoleImpl implements IPower {
         return Math.min(1, Math.round(level * 100) / 100.0);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeathEvent(FinalDeathEvent event) {
         IPlayerWW playerWW = event.getPlayerWW();
@@ -102,31 +102,30 @@ public class Hunter extends RoleImpl implements IPower {
         }
     }
 
-    @EventHandler
-    public void onPlayerdamage(EntityDamageByEntityEvent event) {
+    @GameEventHandler
+    public void onPlayerdamage(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
         if (!isAbilityEnabled()) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
 
         //also handles case damagerWW == null
         if (!getPlayerWW().equals(damagerWW)) return;
 
-        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) return;
+        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH)) return;
 
-        Player target = (Player) event.getEntity();
+        OnlinePlayer target = event.getPlayer();
         IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
         if (targetWW == null || !targetWW.getRole().isWereWolf()) return;
 
         event.setDamage(event.getDamage() * (1 + (game.getConfig().getStrengthRate() / 100f) * getStrengthLevel()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfKillEvent(WereWolfKillEvent event) {
         if (event.getVictimWW().equals(getPlayerWW())) {
             event.setCancelled(true);

@@ -1,15 +1,15 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.enums.StateGame;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameBlock;
+import fr.ph1lou.werewolfapi.platform.events.PlayerPlaceBlockEvent;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.block.BlockPlaceEvent;
 
 @Scenario(key = ScenarioBase.AUTO_BREAK, meetUpValue = true)
 public class AutoBreak extends ListenerWerewolf {
@@ -18,21 +18,21 @@ public class AutoBreak extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler
-    public void onBlockPlace(BlockPlaceEvent event) {
+    @GameEventHandler
+    public void onBlockPlace(PlayerPlaceBlockEvent event) {
 
         if (getGame().isState(StateGame.LOBBY)) {
             return;
         }
 
-        Block block = event.getBlock(); // Récupère le bloc placé
-        Material blockType = block.getType();
+        GameBlock block = event.getBlock();
+        String placedType = block.getTypeName();
 
         BukkitUtils.scheduleSyncDelayedTask(getGame(), () -> {
-            if (block.getType() == blockType) {
-                block.setType(Material.AIR);
+            // Le bloc a pu être remplacé entre-temps.
+            if (block.getTypeName().equals(placedType)) {
+                block.setType(UniversalMaterial.AIR);
             }
-
         }, 30 * 20);
     }
 }

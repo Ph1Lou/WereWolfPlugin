@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.addons;
 
 import fr.ph1lou.werewolfapi.addons.IAddonGuard;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventException;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.EventExecutor;
@@ -116,7 +117,9 @@ public final class AddonGuard implements IAddonGuard {
         }
 
         EntryPoint entryPoint = this.entryPoint(listener.getClass(), handler.getName());
-        Class<?> eventClass = handler.getParameterTypes()[0];
+        Class<?> parameter = handler.getParameterTypes()[0];
+        // Une vue de platform.events n'est pas un événement Bukkit : c'est l'exécuteur qui la construit et la filtre.
+        Class<?> eventClass = Event.class.isAssignableFrom(parameter) ? parameter : Event.class;
 
         return (target, event) -> {
             // Bukkit transmet aussi les événements voisins, qui partagent la même HandlerList.

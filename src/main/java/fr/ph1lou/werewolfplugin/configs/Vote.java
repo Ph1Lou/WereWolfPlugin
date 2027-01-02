@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
@@ -18,13 +20,12 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteEndEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteStartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.VOTE,
         defaultValue = false,
@@ -63,7 +64,7 @@ public class Vote extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onVoteStartEvent(VoteStartEvent event) {
         this.getGame().getVoteManager().setStatus(VoteStatus.NOT_IN_PROGRESS);
         this.getGame().getConfig().setScenario(ScenarioBase.NO_POISON, false);
@@ -72,7 +73,7 @@ public class Vote extends ListenerWerewolf {
                 .ifPresent(scenario -> scenario.register(false));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onVoteEnd(VoteEndEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -83,7 +84,7 @@ public class Vote extends ListenerWerewolf {
         voteManager.triggerResult();
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onDay(DayEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -94,7 +95,7 @@ public class Vote extends ListenerWerewolf {
         }
 
         if (game.getPlayersCount() < game.getConfig().getValue(IntValueBase.VOTE_END)) {
-            Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.vote_deactivate"));
+            GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.vote_deactivate"));
             voteManager.setStatus(VoteStatus.ENDED);
             return;
         }
@@ -105,11 +106,11 @@ public class Vote extends ListenerWerewolf {
 
         int duration = game.getConfig().getTimerValue(TimerBase.VOTE_DURATION);
 
-        Bukkit.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.vote_time",
+        GameServer.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.vote_time",
                 Formatter.timer(Utils.conversion(duration))));
         voteManager.setStatus(VoteStatus.IN_PROGRESS);
-        Bukkit.getPluginManager().callEvent(new VoteBeginEvent());
-        BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new VoteEndEvent()), duration * 20L);
+        GameEvents.call(new VoteBeginEvent());
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new VoteEndEvent()), duration * 20L);
     }
 }

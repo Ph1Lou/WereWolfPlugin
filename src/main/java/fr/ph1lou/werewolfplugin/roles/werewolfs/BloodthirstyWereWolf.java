@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -7,10 +8,16 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.ParticleColor;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
@@ -19,14 +26,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -71,7 +70,7 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
     /** Joueur blessé -> instant (timer de la partie, en s) de sa dernière plaie. */
     private final Map<UUID, Integer> wounds = new HashMap<>();
     private final List<Trace> traces = new ArrayList<>();
-    private final Map<UUID, Location> lastTraces = new HashMap<>();
+    private final Map<UUID, Position> lastTraces = new HashMap<>();
     private boolean havePower = false;
     @Nullable
     private IPlayerWW trackedPlayerWW = null;
@@ -153,11 +152,10 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
     /**
      * Une plaie = un coup reçu d'une entité (mêlée ou projectile).
      */
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onWound(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
+    @GameEventHandler(priority = HandlerPriority.MONITOR, ignoreCancelled = true)
+    public void onWound(PlayerHitEvent event) {
         if (event.getFinalDamage() <= 0) return;
-        UUID uuid = event.getEntity().getUniqueId();
+        UUID uuid = event.getPlayerUUID();
         if (uuid.equals(this.getPlayerUUID())) return;
         if (!game.getPlayerWW(uuid).isPresent()) return;
         this.wounds.put(uuid, game.getTimer());
@@ -172,15 +170,15 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE) || !this.isAbilityEnabled()) return;
 
-        Player player = Bukkit.getPlayer(this.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(this.getPlayerUUID());
         if (player == null) return;
-        Location location = player.getLocation();
+        Position location = player.getPosition();
 
         for (Trace trace : this.traces) {
-            if (trace.location.getWorld() != location.getWorld()) continue;
+            if (!trace.location.isSameWorld(location)) continue;
             if (trace.location.distance(location) > VIEW_DISTANCE) continue;
             float size = trace.tracked ? 2.0f : 1.0f;
-            VersionUtils.getVersionUtils().spawnColoredParticle(player, trace.location, Color.RED,
+            player.showColoredParticle(trace.location, ParticleColor.RED,
                     trace.tracked ? 4 : 2, 0.15, size);
         }
     }
@@ -217,12 +215,12 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
             double intensity = 1 - (double) elapsed / healDuration;
             if (game.getRandom().nextDouble() > intensity) continue;
 
-            Player player = Bukkit.getPlayer(uuid);
+            OnlinePlayer player = GameServer.getPlayer(uuid);
             if (player == null || !player.isOnGround()) continue;
 
-            Location ground = player.getLocation().add(0, 0.1, 0);
-            Location last = this.lastTraces.get(uuid);
-            if (last != null && last.getWorld() == ground.getWorld()
+            Position ground = player.getPosition().add(0, 0.1, 0);
+            Position last = this.lastTraces.get(uuid);
+            if (last != null && last.isSameWorld(ground)
                 && last.distance(ground) < MIN_TRACE_SPACING) {
                 continue;
             }
@@ -232,7 +230,7 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
         }
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @GameEventHandler(priority = HandlerPriority.NORMAL)
     public void onPlayerFinalDeath(FinalDeathEvent event) {
 
         if (!event.getPlayerWW().equals(this.trackedPlayerWW)) {
@@ -250,11 +248,11 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
 
     private static final class Trace {
 
-        private final Location location;
+        private final Position location;
         private final int time;
         private final boolean tracked;
 
-        private Trace(Location location, int time, boolean tracked) {
+        private Trace(Position location, int time, boolean tracked) {
             this.location = location;
             this.time = time;
             this.tracked = tracked;

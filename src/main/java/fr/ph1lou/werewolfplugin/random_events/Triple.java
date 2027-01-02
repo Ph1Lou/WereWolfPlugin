@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
@@ -7,11 +8,10 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.random_events.TroupleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.roles.lovers.LoverImpl;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 import java.util.HashSet;
 import java.util.List;
@@ -24,7 +24,7 @@ public class Triple extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onRevealLover(RevealLoversEvent event) {
         WereWolfAPI game = this.getGame();
 
@@ -49,7 +49,7 @@ public class Triple extends ListenerWerewolf {
                 IPlayerWW playerWW = playerWWS.get((int) Math.floor(game.getRandom().nextDouble() * playerWWS.size()));
 
                 TroupleEvent troupleEvent = new TroupleEvent(playerWW, new HashSet<>(loverImpl.getLovers()));
-                Bukkit.getPluginManager().callEvent(troupleEvent);
+                GameEvents.call(troupleEvent);
 
                 if (troupleEvent.isCancelled()) return;
 

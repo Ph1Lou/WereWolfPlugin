@@ -1,6 +1,8 @@
 package fr.ph1lou.werewolftests;
 
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
@@ -152,7 +154,7 @@ public class LanguesTest {
     private static Object ouvrir(String menu, Player joueur) throws ReflectiveOperationException {
         Object inventaire = Class.forName("fr.ph1lou.werewolfplugin.guis." + menu, true, plugin().getClass().getClassLoader())
                 .getMethod("getInventory").invoke(null);
-        return inventaire.getClass().getMethod("open", Player.class).invoke(inventaire, joueur);
+        return inventaire.getClass().getMethod("open", OnlinePlayer.class).invoke(inventaire, BukkitAdapter.player(joueur));
     }
 
     private static Plugin plugin() {

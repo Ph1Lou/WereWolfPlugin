@@ -2,6 +2,8 @@ package fr.ph1lou.werewolfplugin.buildings;
 
 import fr.ph1lou.werewolfapi.buildings.BuildingType;
 import fr.ph1lou.werewolfapi.buildings.IBuilding;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import org.bukkit.Location;
 import org.bukkit.World;
 
@@ -56,6 +58,14 @@ public abstract class Building implements IBuilding {
     /**
      * @return vrai si la position se trouve dans l'emprise du bâtiment
      */
+    public boolean isInside(Position position) {
+        return this.isInside(BukkitAdapter.location(position));
+    }
+
+    public Position getMiddlePosition() {
+        return BukkitAdapter.position(this.getMiddle());
+    }
+
     public boolean isInside(Location location) {
         return location.getWorld() == world
                 && location.getBlockX() >= baseX && location.getBlockX() < baseX + width

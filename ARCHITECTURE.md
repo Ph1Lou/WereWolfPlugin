@@ -102,6 +102,10 @@ Bukkit.getServicesManager().
 register(GetWereWolfAPI .class, this,this,ServicePriority.Normal);
 ```
 
+> Le plugin passe par des abstractions de l'API plutôt que par Bukkit (`GameEvents`, `@GameEventHandler`, `OnlinePlayer`,
+> `Menu`…). Les extraits de ce document qui montrent l'ancienne écriture restent valables pour un addon. Voir
+> [ABSTRACTION_BUKKIT.md](ABSTRACTION_BUKKIT.md).
+
 ### 2.2 Le scan — `Register.java`
 
 `WereWolfPlugin/src/main/java/fr/ph1lou/werewolfplugin/Register.java` (~470 lignes)

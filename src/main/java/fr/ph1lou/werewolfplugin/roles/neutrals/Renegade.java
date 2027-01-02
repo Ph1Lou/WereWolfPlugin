@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -16,6 +17,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -25,6 +27,10 @@ import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeJoinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeSwapEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -32,12 +38,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -104,15 +104,15 @@ public class Renegade extends RoleNeutral implements IPower {
         if (this.joined) return;
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Location renegadeLoc = this.getPlayerWW().getLocation();
+        Position renegadeLoc = this.getPlayerWW().getPosition();
         IPlayerWW nearest = null;
         double nearestDist = Double.MAX_VALUE;
 
         for (IPlayerWW p : game.getAlivePlayersWW()) {
             if (p.equals(this.getPlayerWW())) continue;
             if (p.getRole() instanceof IInvisible && ((IInvisible) p.getRole()).isInvisible()) continue;
-            Location loc = p.getLocation();
-            if (loc.getWorld() != renegadeLoc.getWorld()) continue;
+            Position loc = p.getPosition();
+            if (!loc.isSameWorld(renegadeLoc)) continue;
             double dist = renegadeLoc.distance(loc);
             if (dist < nearestDist) {
                 nearestDist = dist;
@@ -165,7 +165,7 @@ public class Renegade extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onDay(DayEvent event) {
         if (this.joined) return;
@@ -191,13 +191,13 @@ public class Renegade extends RoleNeutral implements IPower {
         RenegadeColor joinedColor = (camp == Camp.VILLAGER) == this.blueIsVillage
                 ? RenegadeColor.BLUE : RenegadeColor.RED;
 
-        Bukkit.getPluginManager().callEvent(new RenegadeJoinCampEvent(this.getPlayerWW(), camp));
+        GameEvents.call(new RenegadeJoinCampEvent(this.getPlayerWW(), camp));
 
         if (camp == Camp.VILLAGER) {
             setTransformedToVillager(true);
         } else {
             setInfected();
-            Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(this.getPlayerWW()));
+            GameEvents.call(new NewWereWolfEvent(this.getPlayerWW()));
         }
 
         int oppositeCount = 0;
@@ -248,7 +248,7 @@ public class Renegade extends RoleNeutral implements IPower {
         this.power = power;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireAbility
     @RequireAlive
     public void onActionBar(ActionBarEvent event) {
@@ -275,13 +275,12 @@ public class Renegade extends RoleNeutral implements IPower {
         sb.insert(0, bar.toString() + " ");
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onDamage(EntityDamageByEntityEvent event) {
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
+    public void onDamage(PlayerHitEvent event) {
         if (!this.joined) return;
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         if (!player.getUniqueId().equals(this.getPlayerWW().getUUID())) return;
 
         boolean isNight = game.isDay(Day.NIGHT);

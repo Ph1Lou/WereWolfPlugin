@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -8,14 +9,9 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.ExperienceOrb;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.inventory.ItemStack;
+import fr.ph1lou.werewolfapi.platform.BlockGroup;
+import fr.ph1lou.werewolfapi.platform.GameBlock;
+import fr.ph1lou.werewolfapi.platform.events.PlayerBreakBlockEvent;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -33,35 +29,31 @@ public class DiamondLimit extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(ignoreCancelled = true)
-    private void onBlockBreak(BlockBreakEvent event) {
+    @GameEventHandler(ignoreCancelled = true)
+    private void onBlockBreak(PlayerBreakBlockEvent event) {
 
         WereWolfAPI game = this.getGame();
+
         if (game.isState(StateGame.LOBBY)) return;
 
         String playerName = event.getPlayer().getName();
-        Block block = event.getBlock();
+        GameBlock block = event.getBlock();
 
-        if (!UniversalMaterial.isDiamondOre(block.getType())) return;
+        if (!block.isIn(BlockGroup.DIAMOND_ORE)) return;
 
-        Location loc = new Location(block.getWorld(),
-                block.getLocation().getBlockX() + 0.5,
-                block.getLocation().getBlockY() + 0.5,
-                block.getLocation().getBlockZ() + 0.5);
-
-        Material tool = VersionUtils.getVersionUtils().getItemInHand(event.getPlayer()).getType();
-
-        if (tool != Material.DIAMOND_PICKAXE &&
-            tool != Material.IRON_PICKAXE &&
-            tool != UniversalMaterial.NETHERITE_PICKAXE.getType()) {
+        if (!event.getPlayer().isHolding(UniversalMaterial.DIAMOND_PICKAXE,
+                UniversalMaterial.IRON_PICKAXE,
+                UniversalMaterial.NETHERITE_PICKAXE)) {
             return;
         }
+
         if (diamondPerPlayer.getOrDefault(playerName, 0) >=
             game.getConfig().getValue(IntValueBase.DIAMOND_LIMIT)) {
-            block.getWorld().dropItem(loc, new ItemStack(Material.GOLD_INGOT, 1));
-            block.getWorld().spawn(loc, ExperienceOrb.class).setExperience(event.getExpToDrop());
-            block.setType(Material.AIR);
+            block.getWorld().dropItem(block.getCenter(), UniversalMaterial.GOLD_INGOT.getStack());
+            block.getWorld().dropExperience(block.getCenter(), event.getExperience());
+            block.setType(UniversalMaterial.AIR);
         }
+
         diamondPerPlayer.put(playerName, diamondPerPlayer.getOrDefault(playerName, 0) + 1);
     }
 }

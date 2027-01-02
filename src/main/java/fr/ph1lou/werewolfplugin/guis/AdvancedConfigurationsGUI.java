@@ -1,24 +1,22 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class AdvancedConfigurationsGUI implements InventoryProvider {
+public class AdvancedConfigurationsGUI implements MenuProvider {
 
     private final Configuration configuration;
     private final int page;
@@ -28,40 +26,35 @@ public class AdvancedConfigurationsGUI implements InventoryProvider {
         this.page = page;
     }
 
-    public static SmartInventory getInventory(Configuration configuration, int page) {
+    public static Menu getInventory(Configuration configuration, int page) {
 
-        Main api = JavaPlugin.getPlugin(Main.class);
+        Main api = Main.get();
 
         WereWolfAPI game = api.getWereWolfAPI();
-        return SmartInventory.builder()
-                .id("advanced" + configuration.config().key())
-                .manager(api.getInvManager())
-                .provider(new AdvancedConfigurationsGUI(configuration, page))
-                .size(InventoryUtils.getRowNumbers((configuration.timers().length +
-                                configuration.configValues().length + configuration.configurations().length) * 2, true),
-                        9)
-                .title(VersionUtils.getVersionUtils().limitInventoryTitle(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(configuration.config().key())))))
-                .closeable(true)
+        return Menu.builder("advanced" + configuration.config().key(), new AdvancedConfigurationsGUI(configuration, page))
+                .rows(InventoryUtils.getRowNumbers((configuration.timers().length +
+                                configuration.configValues().length + configuration.configurations().length) * 2, true))
+                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(configuration.config().key()))))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
+        contents.set(0, 0, MenuItem.of(new ItemBuilder(UniversalMaterial.COMPASS)
                         .setDisplayName(game.translate("werewolf.menus.return")).build(),
                 e -> ConfigurationsGUI.getInventory().open(player, this.page)));
 
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
         AtomicInteger i = new AtomicInteger(2);
 

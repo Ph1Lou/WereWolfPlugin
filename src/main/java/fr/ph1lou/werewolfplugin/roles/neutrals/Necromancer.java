@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -10,6 +11,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -21,6 +23,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.necromancer.NecromancerResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -29,9 +32,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -80,7 +80,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
 
     }
 
-    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.NORMAL, ignoreCancelled = true)
     @RequireAbility
     @RequireAlive
     public void OnFirstDeath(SecondDeathEvent event) {
@@ -102,7 +102,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
 
         this.clearAffectedPlayer();
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
 
         this.playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.necromancer.resurrection");
 
@@ -114,7 +114,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
                 Formatter.player(event.getPlayerWW().getName()));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDeadAliveDeath(FinalDeathEvent event) {
 
@@ -170,7 +170,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
                         if (!this.getAffectedPlayers().contains(iPlayerWW)) {
                             this.addAffectedPlayer(iPlayerWW);
                             BukkitUtils.scheduleSyncDelayedTask(game, () -> this.removeAffectedPlayer(iPlayerWW), 5 * 60 * 20);
-                            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+                            GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
                         }
                     });
 
@@ -206,7 +206,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireOwner("getTargetUUID")
     public void onNameTagUpdate(UpdatePlayerNameTagEvent event) {
 
@@ -218,7 +218,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBar(ActionBarEvent event) {
 
         if (!this.game.isState(StateGame.GAME)) return;

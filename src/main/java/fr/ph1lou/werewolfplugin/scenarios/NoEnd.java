@@ -1,12 +1,12 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerPortalEvent;
-import org.bukkit.event.player.PlayerTeleportEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerPortalCrossingEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerTeleportationEvent;
 
 @Scenario(key = ScenarioBase.NO_END, defaultValue = true, meetUpValue = true)
 public class NoEnd extends ListenerWerewolf {
@@ -15,19 +15,19 @@ public class NoEnd extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
-    private void onPlayerTeleport(PlayerTeleportEvent event) {
+    @GameEventHandler
+    private void onPlayerTeleport(PlayerTeleportationEvent event) {
 
-        if (event.getCause().equals(PlayerTeleportEvent.TeleportCause.END_PORTAL)) {
+        if (event.isEndPortal()) {
             event.setCancelled(true);
         }
     }
 
     /**
-     * PlayerPortalEvent a sa propre liste d'écouteurs : la méthode précédente ne le reçoit pas.
+     * Le passage d'un portail a sa propre liste d'écouteurs : la méthode précédente ne le reçoit pas.
      */
-    @EventHandler
-    private void onPlayerPortal(PlayerPortalEvent event) {
+    @GameEventHandler
+    private void onPlayerPortal(PlayerPortalCrossingEvent event) {
         this.onPlayerTeleport(event);
     }
 }

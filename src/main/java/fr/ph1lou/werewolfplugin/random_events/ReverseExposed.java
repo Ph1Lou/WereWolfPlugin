@@ -1,16 +1,16 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,7 +37,7 @@ public class ReverseExposed extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         WereWolfAPI game = this.getGame();
         long delay = (long) (20L * game.getConfig().getTimerValue(TIMER_START)
@@ -64,7 +64,7 @@ public class ReverseExposed extends ListenerWerewolf {
         IPlayerWW owner = chosen.get(game.getRandom().nextInt(PLAYERS));
         Collections.shuffle(chosen, game.getRandom());
 
-        Bukkit.broadcastMessage(game.translate(Prefix.LIGHT_BLUE, "werewolf.random_events.reverse_exposed.message",
+        GameServer.broadcast(game.translate(Prefix.LIGHT_BLUE, "werewolf.random_events.reverse_exposed.message",
                 Formatter.role(game.translate(owner.getRole().getDisplayRole())),
                 Formatter.format("&players&", chosen.stream()
                         .map(IPlayerWW::getName)

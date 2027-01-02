@@ -11,12 +11,12 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -142,7 +142,7 @@ public class ArgumentResolver {
                 return null; // unreachable
             }
         } else {
-            Player bukkitPlayer = Bukkit.getPlayerExact(raw);
+            OnlinePlayer bukkitPlayer = GameServer.getPlayerExact(raw);
             if (bukkitPlayer == null) {
                 fail(sender, "werewolf.check.offline_player");
             }
@@ -187,7 +187,7 @@ public class ArgumentResolver {
     }
 
     private Object resolveBukkitPlayer(MessageSender sender, PlayerBukkitArg spec, String raw) {
-        Player bukkitPlayer = Bukkit.getPlayerExact(raw);
+        OnlinePlayer bukkitPlayer = GameServer.getPlayerExact(raw);
         if (bukkitPlayer == null) {
             fail(sender, "werewolf.check.offline_player");
         }
@@ -272,8 +272,8 @@ public class ArgumentResolver {
         }
         for (PlayerBukkitArg spec : params.bukkitPlayers()) {
             if (spec.index() == index) {
-                return Bukkit.getOnlinePlayers().stream()
-                        .map(Player::getName)
+                return GameServer.getOnlinePlayers().stream()
+                        .map(OnlinePlayer::getName)
                         .filter(n -> n.toLowerCase().startsWith(lower))
                         .collect(Collectors.toList());
             }

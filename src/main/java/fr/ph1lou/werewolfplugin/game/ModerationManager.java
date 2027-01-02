@@ -4,6 +4,8 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.commands.Admin;
 import org.bukkit.Bukkit;
@@ -54,11 +56,11 @@ public class ModerationManager implements IModerationManager {
 
         if (!this.queue.contains(uuid)) {
             this.queue.add(uuid);
-            Bukkit.broadcastMessage(this.game.translate(Prefix.YELLOW, "werewolf.announcement.queue",
+            GameServer.broadcast(this.game.translate(Prefix.YELLOW, "werewolf.announcement.queue",
                     Formatter.player(player.getName()),
                     Formatter.number(this.queue.indexOf(uuid) + 1)));
             player.sendMessage(this.game.translate("werewolf.announcement.rank"));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+            GameEvents.call(new UpdateNameTagEvent(player));
         }
     }
 

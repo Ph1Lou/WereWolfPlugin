@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -12,6 +13,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -19,17 +21,16 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.bear_trainer.GrowlEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -54,10 +55,10 @@ public class BearTrainer extends RoleImpl {
         super(api, playerWW);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
             return;
@@ -74,7 +75,7 @@ public class BearTrainer extends RoleImpl {
 
         if (!isAbilityEnabled()) return;
 
-        Location oursLocation = player.getLocation();
+        Position oursLocation = player.getPosition();
         Set<IPlayerWW> growled = game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> playerWW.distance(getPlayerWW()) < game.getConfig().getValue(IntValueBase.BEAR_TRAINER_DISTANCE))
@@ -84,10 +85,10 @@ public class BearTrainer extends RoleImpl {
                 .collect(Collectors.toSet());
 
         GrowlEvent growlEvent = new GrowlEvent(this.getPlayerWW(), growled);
-        Bukkit.getPluginManager().callEvent(growlEvent);
+        GameEvents.call(growlEvent);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireOwner
     public void onGrowl(GrowlEvent event) {
 
@@ -98,7 +99,7 @@ public class BearTrainer extends RoleImpl {
             return;
         }
 
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
 
         if (player == null) return;
 
@@ -111,10 +112,10 @@ public class BearTrainer extends RoleImpl {
                         game.translate("werewolf.roles.bear_trainer.growling"))
                 .collect(Collectors.joining());
 
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .forEach(Sound.WOLF_GROWL::play);
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.bear_trainer.growling_message",
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.bear_trainer.growling_message",
                 Formatter.format("&growling&", builder)));
 
         int growl = event.getPlayerWWS().size();

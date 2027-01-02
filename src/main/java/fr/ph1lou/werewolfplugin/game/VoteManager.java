@@ -4,9 +4,11 @@
 
 package fr.ph1lou.werewolfplugin.game;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
 import fr.ph1lou.werewolfapi.events.game.vote.AbsentionistListVoteEvent;
@@ -14,15 +16,14 @@ import fr.ph1lou.werewolfapi.events.game.vote.MultiVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class VoteManager implements Listener, IVoteManager {
+public class VoteManager extends ListenerWerewolf implements IVoteManager {
     private static final Integer MIN_VOTE = 3;
     private static final int POISON_SECONDS = 15;
     private final WereWolfAPI game;
@@ -45,10 +46,11 @@ public class VoteManager implements Listener, IVoteManager {
     private VoteStatus currentStatus = VoteStatus.NOT_BEGIN;
 
     public VoteManager(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onVoteResult(VoteResultEvent event) {
 
         if (!event.isCancelled() && this.currentStatus == VoteStatus.WAITING) {
@@ -78,7 +80,7 @@ public class VoteManager implements Listener, IVoteManager {
             return;
         }
         VoteEvent voteEvent = new VoteEvent(voterWW, vote);
-        Bukkit.getPluginManager().callEvent(voteEvent);
+        GameEvents.call(voteEvent);
 
         if (voteEvent.isCancelled()) {
             voterWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -119,25 +121,25 @@ public class VoteManager implements Listener, IVoteManager {
 
         List<IPlayerWW> results = this.getResult(this.votes);
 
-        Bukkit.getPluginManager().callEvent(new AbsentionistListVoteEvent(game.getAlivePlayersWW()
+        GameEvents.call(new AbsentionistListVoteEvent(game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> !this.voters.containsKey(playerWW))
                 .collect(Collectors.toList())));
 
         if (results.isEmpty()) {
-            BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new VoteResultEvent(null)),
+            BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new VoteResultEvent(null)),
                     game.getConfig().getTimerValue(TimerBase.VOTE_WAITING) * 20L);
             return;
         }
 
         if (results.size() > 1) {
-            Bukkit.getPluginManager().callEvent(new MultiVoteResultEvent(results));
-            BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new VoteResultEvent(results.get(game.getRandom().nextInt(results.size())))),
+            GameEvents.call(new MultiVoteResultEvent(results));
+            BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new VoteResultEvent(results.get(game.getRandom().nextInt(results.size())))),
                     game.getConfig().getTimerValue(TimerBase.VOTE_WAITING) * 20L + 5);
             return;
         }
 
-        BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new VoteResultEvent(results.get(0))),
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new VoteResultEvent(results.get(0))),
                 game.getConfig().getTimerValue(TimerBase.VOTE_WAITING) * 20L);
     }
 
@@ -192,22 +194,22 @@ public class VoteManager implements Listener, IVoteManager {
 
 
         if (playerWW == null) {
-            Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.no_result_more_one"));
+            GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.no_result_more_one"));
             return;
         }
         int vote = getVotes(playerWW);
 
         playerWW.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.POISON, POISON_SECONDS * 20, 1, "werewolf.vote"));
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.configurations.vote.vote_result",
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.configurations.vote.vote_result",
                 Formatter.player(playerWW.getName()),
                 Formatter.number(vote == 0 ? MIN_VOTE : vote)));
 
         game.getAlivePlayersWW()
                 .stream()
                 // distance() lève une exception entre deux mondes, ce qui bloquerait les votes suivants.
-                .filter(playerWW1 -> playerWW1.getLocation().getWorld() == playerWW.getLocation().getWorld())
+                .filter(playerWW1 -> playerWW1.getPosition().isSameWorld(playerWW.getPosition()))
                 .forEach(playerWW1 -> playerWW1.sendMessageWithKey(Prefix.YELLOW,
                         "werewolf.configurations.vote.distance_voted",
-                        Formatter.number(((int) playerWW1.getLocation().distance(playerWW.getLocation())) / 100 * 100 + 100)));
+                        Formatter.number(((int) playerWW1.getPosition().distance(playerWW.getPosition())) / 100 * 100 + 100)));
     }
 }

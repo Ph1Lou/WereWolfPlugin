@@ -1,71 +1,57 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
-import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.guis.utils.LootEditor;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.GameMode;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.plugin.java.JavaPlugin;
-
-import java.util.UUID;
-
-public class StuffsGUI implements InventoryProvider {
 
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("stuffs")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new StuffsGUI())
-                .size(2, 9)
-                .title(VersionUtils.getVersionUtils().limitInventoryTitle(
-                        JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.stuff.name")))
-                .closeable(true)
+public class StuffsGUI implements MenuProvider {
+
+
+    public static Menu getInventory() {
+        return Menu.builder("stuffs", new StuffsGUI())
+                .rows(2)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.menus.stuff.name"))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
+        contents.set(0, 0, MenuItem.of((new ItemBuilder(UniversalMaterial.COMPASS).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
-        UUID uuid = player.getUniqueId();
 
-        contents.set(0, 4, ClickableItem.of((new ItemBuilder(Material.JUKEBOX).setDisplayName(game.translate("werewolf.menus.stuff.chill"))).build(),
+        contents.set(0, 4, MenuItem.of((new ItemBuilder(UniversalMaterial.JUKEBOX).setDisplayName(game.translate("werewolf.menus.stuff.chill"))).build(),
                 e -> StuffLoader.loadStuffChill(game)));
 
-        contents.set(0, 2, ClickableItem.of((new ItemBuilder(Material.EGG).setDisplayName(game.translate("werewolf.menus.stuff.reset"))).build(),
+        contents.set(0, 2, MenuItem.of((new ItemBuilder(UniversalMaterial.EGG).setDisplayName(game.translate("werewolf.menus.stuff.reset"))).build(),
                 e -> StuffLoader.loadAllStuffDefault(game)));
 
-        contents.set(1, 1, ClickableItem.of((new ItemBuilder(Material.BARRIER).setDisplayName(game.translate("werewolf.menus.stuff.delete"))).build(), e -> {
+        contents.set(1, 1, MenuItem.of((new ItemBuilder(UniversalMaterial.BARRIER).setDisplayName(game.translate("werewolf.menus.stuff.delete"))).build(), e -> {
             game.getStuffs().clearStartLoot();
             game.getStuffs().clearDeathLoot();
         }));
-        contents.set(1, 4, ClickableItem.of((new ItemBuilder(Material.CHEST).setDisplayName(game.translate("werewolf.menus.stuff.start"))).build(), e -> {
+        contents.set(1, 4, MenuItem.of((new ItemBuilder(UniversalMaterial.CHEST).setDisplayName(game.translate("werewolf.menus.stuff.start"))).build(), e -> {
 
 
             if (!game.getModerationManager()
@@ -75,33 +61,15 @@ public class StuffsGUI implements InventoryProvider {
                 return;
             }
 
-            IStuffManager stuffManager = game.getStuffs();
-            PlayerInventory inventory = player.getInventory();
-            player.setGameMode(GameMode.CREATIVE);
+            LootEditor.open(player, game.getStuffs(), game.getStuffs().getStartLoot());
 
-            if (!stuffManager.isInTempStuff(uuid)) {
-                ItemStack[] items = new ItemStack[40];
-                for (int i = 0; i < 40; i++) {
-                    items[i] = inventory.getItem(i);
-                }
-                stuffManager.putTempStuff(uuid, items);
-            }
+            ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.stuff_start.valid"),
+                    String.format("/a %s", game.translate("werewolf.commands.admin.stuff_start.command")));
 
-            inventory.clear();
-
-            ItemStack itemStack = new ItemStack(Material.BARRIER);
-            inventory.setArmorContents(new ItemStack[]{itemStack, itemStack, itemStack, itemStack});
-
-            game.getStuffs().getStartLoot().forEach(inventory::addItem);
-
-            TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.stuff_start.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.stuff_start.command")),
-                    ClickEvent.Action.RUN_COMMAND);
-
-            player.spigot().sendMessage(msg);
+            player.sendMessage(msg);
             player.closeInventory();
         }));
-        contents.set(1, 7, ClickableItem.of((new ItemBuilder(Material.ENDER_CHEST).setDisplayName(game.translate("werewolf.menus.stuff.death"))).build(), e -> {
+        contents.set(1, 7, MenuItem.of((new ItemBuilder(UniversalMaterial.ENDER_CHEST).setDisplayName(game.translate("werewolf.menus.stuff.death"))).build(), e -> {
 
             if (!game.getModerationManager()
                     .checkAccessAdminCommand(
@@ -110,29 +78,11 @@ public class StuffsGUI implements InventoryProvider {
                 return;
             }
 
-            IStuffManager stuffManager = game.getStuffs();
-            PlayerInventory inventory = player.getInventory();
-            player.setGameMode(GameMode.CREATIVE);
+            LootEditor.open(player, game.getStuffs(), game.getStuffs().getDeathLoot());
 
-            if (!stuffManager.isInTempStuff(uuid)) {
-                ItemStack[] items = new ItemStack[40];
-                for (int i = 0; i < 40; i++) {
-                    items[i] = inventory.getItem(i);
-                }
-                stuffManager.putTempStuff(uuid, items);
-            }
-
-            inventory.clear();
-
-            ItemStack itemStack = new ItemStack(Material.BARRIER);
-            inventory.setArmorContents(new ItemStack[]{itemStack, itemStack, itemStack, itemStack});
-
-            stuffManager.getDeathLoot().forEach(inventory::addItem);
-
-            TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_death.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.loot_death.command")),
-                    ClickEvent.Action.RUN_COMMAND);
-            player.spigot().sendMessage(msg);
+            ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_death.valid"),
+                    String.format("/a %s", game.translate("werewolf.commands.admin.loot_death.command")));
+            player.sendMessage(msg);
             player.closeInventory();
         }));
 

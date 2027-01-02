@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -21,7 +22,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
@@ -63,13 +63,13 @@ public class AlphaWereWolf extends RoleWereWolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onNight(NightEvent event) {
         this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.ABSORPTION, 6000, 0, this.getKey()));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onChat(WereWolfChatPrefixEvent event) {
 

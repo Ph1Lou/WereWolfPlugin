@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -33,8 +35,6 @@ import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -79,7 +79,7 @@ public class Servitor extends RoleImpl implements IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     @RequirePower
@@ -99,7 +99,7 @@ public class Servitor extends RoleImpl implements IPower {
                 Formatter.player(master.getName()));
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
     public void onSecondDeathEvent(SecondDeathEvent event) {
@@ -173,7 +173,7 @@ public class Servitor extends RoleImpl implements IPower {
     }
 
     /** Spec : Strength 0.5 près de son maître. */
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.STRENGTH, this.getKey())) return;

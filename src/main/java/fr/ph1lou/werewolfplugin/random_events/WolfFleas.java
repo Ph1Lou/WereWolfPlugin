@@ -1,24 +1,26 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.events.random_events.WolfFleasEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.BlockGroup;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -73,21 +75,17 @@ public class WolfFleas extends ListenerWerewolf {
         new HashSet<>(this.fleas.keySet()).stream()
                 .filter(this::hasFleas)
                 .filter(p -> {
-                    Player player = Bukkit.getPlayer(p.getUUID());
-                    return player != null &&
-                           player.getInventory().getHelmet() == null
-                           && player.getInventory().getChestplate() == null
-                           && player.getInventory().getLeggings() == null
-                           && player.getInventory().getBoots() == null;
+                    OnlinePlayer player = GameServer.getPlayer(p.getUUID());
+                    return player != null && !player.isWearingArmor();
                 })
-                .filter(p -> UniversalMaterial.isWater(p.getEyeLocation().getBlock().getType()))
+                .filter(p -> p.getPosition().add(0, 1.8, 0).getBlock().isIn(BlockGroup.WATER))
                 .forEach(p -> {
                     p.sendMessageWithKey(Prefix.GREEN, "werewolf.random_events.wolf_fleas.cleaned");
                     this.fleas.remove(p);
                 });
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         List<IPlayerWW> defaultWereWolfs = this.getGame()
                 .getPlayersWW().stream()
@@ -98,7 +96,7 @@ public class WolfFleas extends ListenerWerewolf {
 
         WolfFleasEvent wolfFleasEvent = new WolfFleasEvent();
 
-        Bukkit.getPluginManager().callEvent(wolfFleasEvent);
+        GameEvents.call(wolfFleasEvent);
 
         if (wolfFleasEvent.isCancelled()) {
             return;

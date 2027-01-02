@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.lovers;
 
 import com.google.common.collect.Sets;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Lover;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -20,15 +22,12 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealAmnesiacLoversEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
-import org.bukkit.event.Listener;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,7 +43,7 @@ import java.util.UUID;
         step = 2,
         item = UniversalMaterial.PINK_WOOL
 ))
-public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
+public class AmnesiacLover extends LoverBaseImpl implements ILover {
 
     public static final String COLOR = "werewolf.lovers.amnesiac_lover.color";
 
@@ -69,7 +68,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         return playerWW.equals(this.amnesiacLover1) ? this.amnesiacLover2 : this.amnesiacLover1;
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (this.death) return;
@@ -78,7 +77,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
 
         this.death = true;
 
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
 
         if (!this.find) return;
 
@@ -86,7 +85,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
 
         game.getPlayersWW().forEach(playerWW -> {
             AnnouncementLoverDeathEvent event1 = new AnnouncementLoverDeathEvent(this, event.getPlayerWW(), playerWW, "werewolf.lovers.lover.lover_death");
-            Bukkit.getPluginManager().callEvent(event1);
+            GameEvents.call(event1);
 
             if (!event1.isCancelled()) {
                 playerWW.sendMessageWithKey("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()));
@@ -96,13 +95,13 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
 
         game.getModerationManager().getModerators().stream()
                 .filter(uuid -> !game.getPlayerWW(uuid).isPresent())
-                .map(Bukkit::getPlayer)
+                .map(GameServer::getPlayer)
                 .filter(Objects::nonNull)
                 .forEach(player1 -> player1.sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()))));
 
-        Bukkit.getConsoleSender().sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
+        GameServer.sendConsoleMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
 
-        Bukkit.getPluginManager().callEvent(
+        GameEvents.call(
                 new AmnesiacLoverDeathEvent(event.getPlayerWW(), playerWW1));
         game.death(playerWW1);
         game.getConfig().removeOneLover(LoverBase.AMNESIAC_LOVER);
@@ -119,10 +118,10 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         if (amnesiacLover1.distance(amnesiacLover2) <
             this.game.getConfig().getValue(IntValueBase.AMNESIAC_LOVER_DISTANCE)) {
 
-            Bukkit.getPluginManager().callEvent(new RevealAmnesiacLoversEvent(
+            GameEvents.call(new RevealAmnesiacLoversEvent(
                     Sets.newHashSet(this.amnesiacLover1, this.amnesiacLover2)));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.amnesiacLover1));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.amnesiacLover2));
+            GameEvents.call(new UpdateNameTagEvent(this.amnesiacLover1));
+            GameEvents.call(new UpdateNameTagEvent(this.amnesiacLover2));
 
             this.find = true;
             announceAmnesiacLoversOnJoin(this.amnesiacLover1);
@@ -148,7 +147,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
     }
 
 
-    private void buildActionbarLover(Player player, StringBuilder sb, List<IPlayerWW> list) {
+    private void buildActionbarLover(OnlinePlayer player, StringBuilder sb, List<IPlayerWW> list) {
 
         list
                 .stream()
@@ -159,10 +158,10 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
                         .append(" "))
                 .forEach(playerWW -> sb
                         .append(Utils.updateArrow(player,
-                                playerWW.getLocation())));
+                                playerWW.getPosition())));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarGameLoverEvent(ActionBarEvent event) {
 
         if (!this.find) return;
@@ -177,7 +176,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         if (!getLovers().contains(playerWW)) return;
 
         StringBuilder sb = event.getActionBar();
-        Player player = Bukkit.getPlayer(uuid);
+        OnlinePlayer player = GameServer.getPlayer(uuid);
 
         if (player == null) return;
 
@@ -194,7 +193,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
                 new ArrayList<>(Arrays.asList(this.amnesiacLover1, this.amnesiacLover2)));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -219,7 +218,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         if (this.death) return;
         this.death = true;
         getLovers().forEach(playerWW -> playerWW.removeLover(this));
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
         this.game.getLoversManager().removeLover(this);
     }
 
@@ -250,7 +249,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         return true;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAroundLoverEvent(AroundLoverEvent event) {
 
         if (this.death) return;

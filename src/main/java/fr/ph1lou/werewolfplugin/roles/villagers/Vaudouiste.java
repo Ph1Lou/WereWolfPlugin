@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -17,6 +18,8 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.vaudouiste.VoodooCreateDollEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -24,9 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntityDamageEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -176,15 +176,14 @@ public class Vaudouiste extends RoleImpl implements IAffectedPlayers {
                 Formatter.number(game.getConfig().getValue(IntValueBase.VAUDOUISTE_SACRIFICE_HEALTH)));
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireAbility
     @RequireAlive
-    public void onDamage(EntityDamageEvent event) {
+    public void onDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
         if (event.getFinalDamage() <= 0) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
         if (playerWW == null) return;
         if (!dolls.containsKey(playerWW)) return;
@@ -197,7 +196,7 @@ public class Vaudouiste extends RoleImpl implements IAffectedPlayers {
                 Formatter.number(hearts));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeath(FinalDeathEvent event) {
 

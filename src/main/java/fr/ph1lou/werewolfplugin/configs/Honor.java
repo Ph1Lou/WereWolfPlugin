@@ -1,5 +1,12 @@
 package fr.ph1lou.werewolfplugin.configs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerKilledEvent;
 import fr.ph1lou.werewolfplugin.utils.GroupUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -31,12 +38,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -53,7 +54,7 @@ public class Honor extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onFinalDeathEvent(FinalDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -77,14 +78,14 @@ public class Honor extends ListenerWerewolf {
                 });
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onVoteResult(VoteResultEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
         playerWW.modifyHonor(-2);
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGHEST)
     public void onAbstentionistList(AbsentionistListVoteEvent event) {
 
         event.getAbstentionistList()
@@ -93,7 +94,7 @@ public class Honor extends ListenerWerewolf {
                 .forEach(playerWW -> playerWW.modifyHonor(-1));
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGHEST)
     public void onVoteEvent(VoteEvent event) {
 
         // Le doublage dépend de l'Honneur d'avant ce vote, comme aux urnes.
@@ -130,12 +131,12 @@ public class Honor extends ListenerWerewolf {
         voteManager.setVotes(event.getTargetWW(), 1 + voteManager.getVotes(event.getTargetWW()));
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         event.setCancelled(true);
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGH)
     public void onAnnouncementDeathEvent(AnnouncementDeathEvent event) {
 
         IPlayerWW targetPlayer = event.getTargetPlayer();
@@ -162,7 +163,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGH)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGH)
     public void onAnnouncementDeathEvent2(AnnouncementDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -192,14 +193,14 @@ public class Honor extends ListenerWerewolf {
 
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onVote(VoteEvent event) {
         if (event.getPlayerWW().getHonor() == -3) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDeathMessage(AnnouncementLoverDeathEvent event) {
 
         if (!event.getPlayerWW().getRole().isCamp(Camp.VILLAGER)) {
@@ -210,7 +211,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         IPlayerWW playerWW = getGame().getPlayerWW(event.getPlayerUUID()).orElse(null);
@@ -233,7 +234,7 @@ public class Honor extends ListenerWerewolf {
 
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.LOWEST)
     public void onFirstDeath(FirstDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -256,7 +257,7 @@ public class Honor extends ListenerWerewolf {
         }, (DeathTimings.FINAL - DeathTimings.FIRST) * 20L);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onVoteBegin(VoteBeginEvent event) {
 
         getGame().getAlivePlayersWW()
@@ -266,7 +267,7 @@ public class Honor extends ListenerWerewolf {
                 .forEach(playerWW -> getGame().getVoteManager().setVotes(playerWW, getGame().getVoteManager().getVotes(playerWW) + 1));
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onHonorChange(HonorChangeEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -286,7 +287,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onHonorChangeNeutral(HonorChangeEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -315,7 +316,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onPatchPotion(RequestStrengthRateEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -337,7 +338,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onNight(NightEvent event) {
 
         getGame().getAlivePlayersWW()
@@ -362,7 +363,7 @@ public class Honor extends ListenerWerewolf {
                 });
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onDay(DayEvent event) {
 
         // Un épisode commence un jour impair
@@ -415,7 +416,7 @@ public class Honor extends ListenerWerewolf {
         if (playersWW.isEmpty()) return;
 
         OversizedGroupEvent event = new OversizedGroupEvent(playersWW);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) return;
 
@@ -449,12 +450,11 @@ public class Honor extends ListenerWerewolf {
                 });
     }
 
-    @EventHandler(ignoreCancelled = true)
-    private void onPlayerDamage(EntityDamageEvent event) {
+    @GameEventHandler(ignoreCancelled = true)
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = getGame().getPlayerWW(uuid).orElse(null);
 
@@ -462,7 +462,7 @@ public class Honor extends ListenerWerewolf {
 
         if (playerWW.getRole().isCamp(Camp.VILLAGER)) return;
 
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) return;
+        if (event.getCause() != DamageCause.FALL) return;
 
         if (playerWW.getHonor() != -3) {
             return;
@@ -471,12 +471,12 @@ public class Honor extends ListenerWerewolf {
         event.setCancelled(true);
     }
 
-    @EventHandler(ignoreCancelled = true)
-    public void onPlayerDeathBySolo(PlayerDeathEvent event) {
+    @GameEventHandler(ignoreCancelled = true)
+    public void onPlayerDeathBySolo(PlayerKilledEvent event) {
 
-        if (event.getEntity().getKiller() == null) return;
+        if (event.getKiller() == null) return;
 
-        Player killer = event.getEntity().getKiller();
+        OnlinePlayer killer = event.getKiller();
 
         IPlayerWW playerWW = getGame().getPlayerWW(killer.getUniqueId()).orElse(null);
 
@@ -505,7 +505,7 @@ public class Honor extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onSpyInfo(SpyInfoEvent event) {
 
         IPlayerWW target = event.getTargetWW();

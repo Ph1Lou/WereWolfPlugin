@@ -1,5 +1,11 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.ParticleColor;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.utils.GroupUtils;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
@@ -33,16 +39,8 @@ import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
-import org.bukkit.Bukkit;
-import org.bukkit.Color;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -134,14 +132,14 @@ public class Ronin extends RoleNeutral implements IPower {
                 PotionModifier.remove(UniversalPotionEffectType.SPEED, getKey(), 0));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onHonorChange(HonorChangeEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW()) && !syncing) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onSwap(SwapEvent event) {
         if (!event.getPlayerWW1().equals(this.getPlayerWW()) && !event.getPlayerWW2().equals(this.getPlayerWW())) {
             return;
@@ -155,7 +153,7 @@ public class Ronin extends RoleNeutral implements IPower {
         syncing = false;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onFinalDeath(FinalDeathEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             endHemorrhage();
@@ -181,21 +179,21 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onVoteResult(VoteResultEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             applyHonorChange(HonorSource.VOTED);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onVote(VoteEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             applyHonorChange(HonorSource.VOTING);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onSanctuaryVisit(SanctuaryVisitEvent event) {
         this.visitedSanctuaries.add(event.getColor());
@@ -210,7 +208,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -245,31 +243,30 @@ public class Ronin extends RoleNeutral implements IPower {
     }
 
     private void sendHonorParticles() {
-        Player roninPlayer = Bukkit.getPlayer(this.getPlayerWW().getUUID());
+        OnlinePlayer roninPlayer = GameServer.getPlayer(this.getPlayerWW().getUUID());
         if (roninPlayer == null) return;
-        Location roninLoc = roninPlayer.getLocation();
+        Position roninLoc = roninPlayer.getPosition();
 
         for (IPlayerWW p : game.getAlivePlayersWW()) {
             if (p.equals(this.getPlayerWW())) continue;
-            Location loc = p.getLocation();
-            if (loc.getWorld() != roninLoc.getWorld()) continue;
+            Position loc = p.getPosition();
+            if (!loc.isSameWorld(roninLoc)) continue;
             if (roninLoc.distance(loc) > 60) continue;
 
-            Player targetPlayer = Bukkit.getPlayer(p.getUUID());
+            OnlinePlayer targetPlayer = GameServer.getPlayer(p.getUUID());
             if (targetPlayer == null) continue;
 
             int honor = p.getHonor();
-            Color color;
+            ParticleColor color;
             if (honor > 0) {
-                color = Color.WHITE;
+                color = ParticleColor.WHITE;
             } else if (honor < 0) {
-                color = Color.RED;
+                color = ParticleColor.RED;
             } else {
                 this.honorZeroToggle = !this.honorZeroToggle;
-                color = this.honorZeroToggle ? Color.WHITE : Color.RED;
+                color = this.honorZeroToggle ? ParticleColor.WHITE : ParticleColor.RED;
             }
-            VersionUtils.getVersionUtils().spawnColoredParticle(
-                    roninPlayer, targetPlayer.getLocation().clone().add(0, 1, 0), color);
+            roninPlayer.showColoredParticle(targetPlayer.getPosition().add(0, 1, 0), color);
         }
     }
 
@@ -432,10 +429,9 @@ public class Ronin extends RoleNeutral implements IPower {
         target.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.ronin.silence_end");
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void onDamage(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
-        Player entityPlayer = (Player) event.getEntity();
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
+    public void onDamage(PlayerHitEvent event) {
+        OnlinePlayer entityPlayer = event.getPlayer();
         UUID entityUUID = entityPlayer.getUniqueId();
 
         if (entityUUID.equals(this.getPlayerWW().getUUID()) && this.isAbilityEnabled()) {
@@ -450,13 +446,13 @@ public class Ronin extends RoleNeutral implements IPower {
             if (this.hemorrhageResistanceDebuff != 0) {
                 event.setDamage(event.getDamage() * (1 - this.hemorrhageResistanceDebuff * 0.20));
             }
-            if (event.getDamager() instanceof Player) {
-                Player damager = (Player) event.getDamager();
+            if (event.getMeleeAttacker() != null) {
+                OnlinePlayer damager = event.getMeleeAttacker();
                 if (damager.getUniqueId().equals(this.getPlayerWW().getUUID())
                         && this.isAbilityEnabled()) {
                     final IPlayerWW target = this.hemorrhageTarget;
                     BukkitUtils.scheduleSyncDelayedTask(game, () -> {
-                        Player p = Bukkit.getPlayer(target.getUUID());
+                        OnlinePlayer p = GameServer.getPlayer(target.getUUID());
                         if (p != null && target.isState(StatePlayer.ALIVE)) {
                             p.damage(game.getConfig().getValue(IntValueBase.RONIN_HEMORRHAGE_DAMAGE));
                         }
@@ -466,7 +462,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireAlive
     public void onActionBar(ActionBarEvent event) {
         if (!this.getPlayerWW().getUUID().equals(event.getPlayerUUID())) return;

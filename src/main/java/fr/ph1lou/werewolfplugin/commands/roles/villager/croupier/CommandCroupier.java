@@ -11,12 +11,12 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.croupier.CroupierChooseEventEvent;
 import fr.ph1lou.werewolfapi.events.roles.croupier.CroupierEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Croupier;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -59,7 +59,7 @@ public class CommandCroupier implements IParameterizedCommandRole {
 
         CroupierChooseEventEvent croupierChooseEventEvent = new CroupierChooseEventEvent(playerWW, playerRevealed);
 
-        Bukkit.getPluginManager().callEvent(croupierChooseEventEvent);
+        GameEvents.call(croupierChooseEventEvent);
 
         if (croupierChooseEventEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.check.cancel");
@@ -105,7 +105,7 @@ public class CommandCroupier implements IParameterizedCommandRole {
 
         CroupierEvent croupierEvent = new CroupierEvent(playerRevealed, new HashSet<>(Arrays.asList(playerRevealed, role1.getPlayerWW(), role2.getPlayerWW())));
 
-        Bukkit.getPluginManager().callEvent(croupierEvent);
+        GameEvents.call(croupierEvent);
 
         targetWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.croupier.card", Formatter.format("&player&", playerRevealed.getName()),
                 Formatter.format("&role1&", game.translate(roles.get(0))),

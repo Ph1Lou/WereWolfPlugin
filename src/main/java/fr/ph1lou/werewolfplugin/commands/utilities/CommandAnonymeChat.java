@@ -2,17 +2,15 @@ package fr.ph1lou.werewolfplugin.commands.utilities;
 
 import fr.ph1lou.werewolfapi.annotations.PlayerCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -20,10 +18,10 @@ import java.util.UUID;
         descriptionKey = "werewolf.commands.player.anonymous_chat.description",
         statesGame = { StateGame.START, StateGame.GAME },
         statesPlayer = StatePlayer.ALIVE)
-public class CommandAnonymeChat implements ICommand {
+public class CommandAnonymeChat implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         StringBuilder sb = new StringBuilder();
 
@@ -44,7 +42,7 @@ public class CommandAnonymeChat implements ICommand {
             if (moderationManager.getHosts().contains(player.getUniqueId())) {
                 try{
                     UUID uuid = UUID.fromString(args[1]);
-                    Player player1 = Bukkit.getPlayer(uuid);
+                    OnlinePlayer player1 = GameServer.getPlayer(uuid);
                     if (player1 != null) {
                         String response = sb.substring(args[0].length() + args[1].length() + 2);
                         player1.sendMessage(game.translate("werewolf.commands.player.message.received",
@@ -65,35 +63,33 @@ public class CommandAnonymeChat implements ICommand {
         int i = 0;
 
         for (UUID uuid : moderationManager.getModerators()) {
-            Player player1 = Bukkit.getPlayer(uuid);
+            OnlinePlayer player1 = GameServer.getPlayer(uuid);
 
             if (player1 != null) {
-                TextComponent anonymizeMessage = VersionUtils.getVersionUtils().createClickableText(game.translate("werewolf.commands.player.anonymous_chat.send",
+                ChatMessage anonymizeMessage = ChatMessage.suggestCommand(game.translate("werewolf.commands.player.anonymous_chat.send",
                         Formatter.player(player.getName()),
                         Formatter.format("&message&", sb.toString())),
-                        String.format("/tell %s", player.getName()),
-                        ClickEvent.Action.SUGGEST_COMMAND);
-                player1.spigot().sendMessage(anonymizeMessage);
+                        String.format("/tell %s", player.getName()));
+                player1.sendMessage(anonymizeMessage);
                 i++;
             }
         }
 
         if (i == 0) {
             for (UUID uuid : moderationManager.getHosts()) {
-                Player player1 = Bukkit.getPlayer(uuid);
+                OnlinePlayer player1 = GameServer.getPlayer(uuid);
 
                 if (player1 != null) {
-                    TextComponent anonymeMessage =
-                            VersionUtils.getVersionUtils().createClickableText(game.translate(
+                    ChatMessage anonymeMessage =
+                            ChatMessage.suggestCommand(game.translate(
                                             "werewolf.commands.player.anonymous_chat.send",
                                             Formatter.player(game.translate("werewolf.commands.player.anonymous_chat.anonyme")),
                                             Formatter.format("&message&", sb.toString())),
                                     String.format("/ww %s ? %s ",
                                             game.translate("werewolf.commands.player.anonymous_chat.command"),
-                                            player.getUniqueId()),
-                                    ClickEvent.Action.SUGGEST_COMMAND
+                                            player.getUniqueId())
                             );
-                    player1.spigot().sendMessage(anonymeMessage);
+                    player1.sendMessage(anonymeMessage);
                     i++;
                 }
             }

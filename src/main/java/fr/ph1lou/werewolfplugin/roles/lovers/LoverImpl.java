@@ -1,21 +1,22 @@
 package fr.ph1lou.werewolfplugin.roles.lovers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Lover;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.utils.EndPlayerMessageEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AnnouncementLoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.events.lovers.LoverDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.List;
 import java.util.Objects;
@@ -32,7 +33,7 @@ public class LoverImpl extends AbstractLover {
 
 
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (this.death) return;
@@ -45,7 +46,7 @@ public class LoverImpl extends AbstractLover {
                 .forEach(playerWW1 -> {
                     game.getPlayersWW().forEach(playerWW -> {
                         AnnouncementLoverDeathEvent event1 = new AnnouncementLoverDeathEvent(this, event.getPlayerWW(), playerWW, "werewolf.lovers.lover.lover_death");
-                        Bukkit.getPluginManager().callEvent(event1);
+                        GameEvents.call(event1);
 
                         if (!event1.isCancelled()) {
                             playerWW.sendMessageWithKey("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()));
@@ -55,19 +56,19 @@ public class LoverImpl extends AbstractLover {
 
                     game.getModerationManager().getModerators().stream()
                             .filter(uuid -> !game.getPlayerWW(uuid).isPresent())
-                            .map(Bukkit::getPlayer)
+                            .map(GameServer::getPlayer)
                             .filter(Objects::nonNull)
                             .forEach(player1 -> player1.sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()))));
 
-                    Bukkit.getConsoleSender().sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
+                    GameServer.sendConsoleMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
                     this.game.death(playerWW1);
                 });
-        Bukkit.getPluginManager().callEvent(new LoverDeathEvent(this));
+        GameEvents.call(new LoverDeathEvent(this));
 
         this.game.getConfig().removeOneLover(LoverBase.LOVER);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -111,7 +112,7 @@ public class LoverImpl extends AbstractLover {
         return true;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAroundLoverEvent(AroundLoverEvent event) {
 
 

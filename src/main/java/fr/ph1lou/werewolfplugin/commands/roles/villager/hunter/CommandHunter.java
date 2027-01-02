@@ -11,11 +11,12 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.hunter.HunterShotEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.hunter.command",
         roleKeys = RoleBase.HUNTER,
@@ -36,7 +37,7 @@ public class CommandHunter implements IParameterizedCommandRole {
         }
         ((IPower) playerWW.getRole()).setPower(false);
         HunterShotEvent event = new HunterShotEvent(playerWW, targetWW);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) return;
 
@@ -44,7 +45,7 @@ public class CommandHunter implements IParameterizedCommandRole {
 
         // 6♥ en moins, sans descendre sous 1♥
         event.getTargetWW().removePlayerHealth(Math.max(0, Math.min(12, event.getTargetWW().getHealth() - 2)));
-        Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.roles.hunter.success", Formatter.format("&target&",
+        GameServer.broadcast(game.translate(Prefix.RED, "werewolf.roles.hunter.success", Formatter.format("&target&",
                 event.getTargetWW().getName())));
     }
 }

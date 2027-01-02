@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
@@ -8,10 +9,10 @@ import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.events.random_events.PutrefactionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerMovementEvent;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.Objects;
 
@@ -29,7 +30,7 @@ public class Putrefaction extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         WereWolfAPI game = this.getGame();
 
@@ -37,19 +38,19 @@ public class Putrefaction extends ListenerWerewolf {
             if (isRegister()) {
 
                 PutrefactionEvent putrefactionEvent = new PutrefactionEvent();
-                Bukkit.getPluginManager().callEvent(putrefactionEvent);
+                GameEvents.call(putrefactionEvent);
 
                 if (putrefactionEvent.isCancelled()) return;
 
                 active = true;
 
-                Bukkit.broadcastMessage(game.translate("werewolf.random_events.putrefaction.message"));
+                GameServer.broadcast(game.translate("werewolf.random_events.putrefaction.message"));
 
                 BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                     if (isRegister()) {
                         active = false;
                         register(false);
-                        Bukkit.broadcastMessage(game.translate("werewolf.random_events.putrefaction.end"));
+                        GameServer.broadcast(game.translate("werewolf.random_events.putrefaction.end"));
                     }
                 }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 40L);
             }
@@ -57,8 +58,8 @@ public class Putrefaction extends ListenerWerewolf {
                 game.getRandom().nextDouble() * game.getConfig().getTimerValue(PERIOD) * 20));
     }
 
-    @EventHandler
-    public void onPlayerMove(PlayerMoveEvent event) {
+    @GameEventHandler
+    public void onPlayerMove(PlayerMovementEvent event) {
 
         if (!active) return;
 

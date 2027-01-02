@@ -1,57 +1,51 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.text.DecimalFormat;
 
-public class BordersGUI implements InventoryProvider {
+public class BordersGUI implements MenuProvider {
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("borders")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new BordersGUI())
-                .size(3, 9)
-                .title(JavaPlugin.getPlugin(Main.class)
+    public static Menu getInventory() {
+        return Menu.builder("borders", new BordersGUI())
+                .rows(3)
+                .title(Main.get()
                         .getWereWolfAPI()
                         .translate("werewolf.menus.border.name"))
-                .closeable(true)
                 .build();
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of(
-                (new ItemBuilder(UniversalMaterial.COMPASS.getType())
+        contents.set(0, 0, MenuItem.of(
+                (new ItemBuilder(UniversalMaterial.COMPASS)
                         .setDisplayName(game.translate("werewolf.menus.return"))
                         .build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
         IConfiguration config = game.getConfig();
 
-        contents.set(0, 3, ClickableItem.of(
-                (new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(0, 3, MenuItem.of(
+                (new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                         .setDisplayName(game.translate("werewolf.utils.display",
                                 Formatter.format("&field&", "-"),
                                 Formatter.format("&value&", config.getBorderMax())))
@@ -66,10 +60,10 @@ public class BordersGUI implements InventoryProvider {
                                 .build());
                     }
                 }));
-        contents.set(0, 4, ClickableItem.empty((new ItemBuilder(Material.GLASS)
+        contents.set(0, 4, MenuItem.display((new ItemBuilder(UniversalMaterial.GLASS)
                 .setDisplayName(game.translate("werewolf.menus.border.radius_border_max",
                         Formatter.format("&size&", config.getBorderMax()))).build())));
-        contents.set(0, 5, ClickableItem.of((new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(0, 5, MenuItem.of((new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                 .setDisplayName(game.translate("werewolf.utils.display",
                         Formatter.format("&field&", "+"),
                         Formatter.format("&value&", config.getBorderMax())))
@@ -82,7 +76,7 @@ public class BordersGUI implements InventoryProvider {
                             Formatter.format("&value&", config.getBorderMax())))
                     .build());
         }));
-        contents.set(1, 3, ClickableItem.of((new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(1, 3, MenuItem.of((new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                 .setDisplayName(game.translate("werewolf.utils.display",
                         Formatter.format("&field&", "-"),
                         Formatter.format("&value&", config.getBorderMin())))
@@ -98,10 +92,10 @@ public class BordersGUI implements InventoryProvider {
         }));
 
 
-        contents.set(1, 4, ClickableItem.empty((new ItemBuilder(Material.GLASS)
+        contents.set(1, 4, MenuItem.display((new ItemBuilder(UniversalMaterial.GLASS)
                 .setDisplayName(game.translate("werewolf.menus.border.radius_border_min",
                         Formatter.format("&size&", config.getBorderMin()))).build())));
-        contents.set(1, 5, ClickableItem.of((new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(1, 5, MenuItem.of((new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                 .setDisplayName(game.translate("werewolf.utils.display",
                         Formatter.format("&field&", "+"),
                         Formatter.format("&value&", config.getBorderMin())))
@@ -117,7 +111,7 @@ public class BordersGUI implements InventoryProvider {
         String borderSpeed = new DecimalFormat("0.0")
                 .format(config.getBorderSpeed());
 
-        contents.set(2, 3, ClickableItem.of((new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(2, 3, MenuItem.of((new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                 .setDisplayName(game.translate("werewolf.utils.display",
                         Formatter.format("&field&", "-"),
                         Formatter.format("&value&", borderSpeed)))
@@ -132,10 +126,10 @@ public class BordersGUI implements InventoryProvider {
                         .build());
             }
         }));
-        contents.set(2, 4, ClickableItem.empty((new ItemBuilder(Material.GLASS)
+        contents.set(2, 4, MenuItem.display((new ItemBuilder(UniversalMaterial.GLASS)
                 .setDisplayName(game.translate("werewolf.menus.border.speed",
                         Formatter.format("&speed&", borderSpeed))).build())));
-        contents.set(2, 5, ClickableItem.of((new ItemBuilder(Material.STONE_BUTTON)
+        contents.set(2, 5, MenuItem.of((new ItemBuilder(UniversalMaterial.STONE_BUTTON)
                 .setDisplayName(game.translate("werewolf.utils.display",
                         Formatter.format("&field&", "+"),
                         Formatter.format("&value&", borderSpeed)))

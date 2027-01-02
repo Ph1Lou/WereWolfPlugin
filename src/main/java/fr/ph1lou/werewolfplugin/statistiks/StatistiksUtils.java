@@ -4,14 +4,15 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.save.FileUtils_;
 import fr.ph1lou.werewolfplugin.save.Serializer;
 import fr.ph1lou.werewolfplugin.utils.Contributor;
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
@@ -53,14 +54,14 @@ public class StatistiksUtils {
 
     public static void loadMessages() {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         String language = main.getConfig().getString("lang", "");
         // Traduction calculée sur le thread principal, avant de partir en asynchrone.
         String prefix = main.getWereWolfAPI().translate(Prefix.LIGHT_BLUE);
         Type type = new TypeToken<Map<String, List<String>>>() {
         }.getType();
 
-        StatistiksUtils.<Map<String, List<String>>>load(main, "messages.json", type,
+        StatistiksUtils.<Map<String, List<String>>>load("messages.json", type,
                 result -> messages = result.getOrDefault(language, Collections.emptyList())
                         .stream()
                         .filter(Objects::nonNull)
@@ -69,7 +70,7 @@ public class StatistiksUtils {
     }
 
     public static void loadContributors() {
-        StatistiksUtils.<Contributor[]>load(JavaPlugin.getPlugin(Main.class), "contributeurs.json", Contributor[].class,
+        StatistiksUtils.<Contributor[]>load("contributeurs.json", Contributor[].class,
                 result -> contributors.addAll(Arrays.stream(result)
                         .filter(contributor -> contributor != null && contributor.getUuid() != null)
                         .filter(contributor -> !contributor.getUuid().equals(AUTHOR))
@@ -79,19 +80,18 @@ public class StatistiksUtils {
     /**
      * Lit un fichier en ligne hors du thread principal, puis passe le résultat au thread principal.
      */
-    private static <T> void load(Main main, String file, Type type, Consumer<T> onMainThread) {
-        Bukkit.getScheduler().runTaskAsynchronously(main, () -> {
-            T result;
-            try {
-                result = new Gson().fromJson(WebClient.get(ONLINE_FOLDER + file), type);
-            } catch (IOException | JsonParseException exception) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Unable to read " + file + " online: " + exception);
-                return;
-            }
-            if (result != null && main.isEnabled()) {
-                Bukkit.getScheduler().runTask(main, () -> onMainThread.accept(result));
-            }
-        });
+    private static <T> void load(String file, Type type, Consumer<T> onMainThread) {
+        GameScheduler.supplyAsync(() -> StatistiksUtils.<T>read(file, type), onMainThread);
+    }
+
+    @Nullable
+    private static <T> T read(String file, Type type) {
+        try {
+            return new Gson().fromJson(WebClient.get(ONLINE_FOLDER + file), type);
+        } catch (IOException | JsonParseException exception) {
+            GameServer.getLogger().warning("[WereWolfPlugin] Unable to read " + file + " online: " + exception);
+            return null;
+        }
     }
 
     /**

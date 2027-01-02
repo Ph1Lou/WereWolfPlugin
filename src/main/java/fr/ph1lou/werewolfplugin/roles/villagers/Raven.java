@@ -1,11 +1,13 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVoteCastEvent;
@@ -16,8 +18,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,7 +68,7 @@ public class Raven extends RoleImpl {
     /**
      * Le joueur contre lequel le Corbeau vote subit Faiblesse I (à distance ou dans une urne).
      */
-    @EventHandler
+    @GameEventHandler
     public void onUrnVoteCast(UrnVoteCastEvent event) {
 
         if (event.isBlank()) return;
@@ -85,7 +85,7 @@ public class Raven extends RoleImpl {
     /**
      * Si le joueur désigné est celui que le Corbeau visait, son prochain bulletin n'est pas compté.
      */
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onUrnVoteResult(UrnVoteResultEvent event) {
 
         if (event.isCancelled()) return;

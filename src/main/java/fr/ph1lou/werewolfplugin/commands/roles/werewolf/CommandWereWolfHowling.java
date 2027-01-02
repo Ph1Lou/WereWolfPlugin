@@ -9,10 +9,10 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanHowlingEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
 
 @RoleCommand(key = "werewolf.configurations.werewolf_howling.command",
         roleKeys = {},
@@ -26,7 +26,7 @@ public class CommandWereWolfHowling implements IParameterizedCommandRole {
 
         WereWolfCanHowlingEvent wereWolfCanHowlingEvent = new WereWolfCanHowlingEvent(playerWW);
 
-        Bukkit.getPluginManager().callEvent(wereWolfCanHowlingEvent);
+        GameEvents.call(wereWolfCanHowlingEvent);
 
         if (!wereWolfCanHowlingEvent.isCanHowling()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.configurations.werewolf_howling.not_allowed");
@@ -34,11 +34,11 @@ public class CommandWereWolfHowling implements IParameterizedCommandRole {
         }
 
 
-        Location location = playerWW.getLocation();
+        Position location = playerWW.getPosition();
 
         game.getAlivePlayersWW()
                 .stream().filter(playerWW1 -> !playerWW1.equals(playerWW))
-                .forEach(playerWW1 -> Bukkit.getPluginManager().callEvent(new WereWolfHowlingEvent(playerWW, playerWW1, location)));
+                .forEach(playerWW1 -> GameEvents.call(new WereWolfHowlingEvent(playerWW, playerWW1, location)));
 
         int numberOfNearWolves = (int) game.getAlivePlayersWW()
                 .stream()

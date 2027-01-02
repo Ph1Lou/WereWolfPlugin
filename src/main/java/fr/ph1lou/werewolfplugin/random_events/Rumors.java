@@ -1,22 +1,21 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,27 +38,26 @@ public class Rumors extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         WereWolfAPI game = this.getGame();
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             if (isRegister()) {
                 RumorsEvent rumorEvent = new RumorsEvent();
-                Bukkit.getPluginManager().callEvent(rumorEvent);
+                GameEvents.call(rumorEvent);
 
                 if (rumorEvent.isCancelled()) return;
 
                 active = true;
 
-                TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
+                ChatMessage textComponent = ChatMessage.suggestCommand(
                         game.translate(
                                 "werewolf.random_events.rumors.message"),
                         String.format("/ww %s ",
-                                game.translate("werewolf.random_events.rumors.command")),
-                        ClickEvent.Action.SUGGEST_COMMAND);
+                                game.translate("werewolf.random_events.rumors.command")));
 
-                Bukkit.getOnlinePlayers().forEach(player -> player.spigot().sendMessage(textComponent));
+                GameServer.getOnlinePlayers().forEach(player -> player.sendMessage(textComponent));
 
                 BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                     if (isRegister()) {
@@ -73,7 +71,7 @@ public class Rumors extends ListenerWerewolf {
 
                         Collections.shuffle(rumors, game.getRandom());
 
-                        Bukkit.broadcastMessage(game.translate("werewolf.random_events.rumors.rumors_announcement",
+                        GameServer.broadcast(game.translate("werewolf.random_events.rumors.rumors_announcement",
                                 Formatter.format("&rumors&", String.join("\n", rumors))));
                     }
                 }, 20L * WRITING_DURATION);
@@ -82,7 +80,7 @@ public class Rumors extends ListenerWerewolf {
                 game.getRandom().nextDouble() * 20 * game.getConfig().getTimerValue(PERIOD)));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onPlayerWriteMessage(RumorsWriteEvent event) {
 
         if (!active) return;

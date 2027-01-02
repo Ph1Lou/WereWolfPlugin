@@ -1,24 +1,23 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalParticle;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -53,14 +52,14 @@ public class Occultist extends Villager {
         super(api, playerWW);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     @RequireOwner("getTargetPlayer")
     public void onAnnouncementOriginal(AnnouncementDeathEvent event) {
         if (!this.isAbilityEnabled()) return;
         this.originalRoles.put(event.getPlayerWW().getUUID(), event.getRole());
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     @RequireAbility
     @RequireOwner("getTargetPlayer")
     public void onAnnouncement(AnnouncementDeathEvent event) {
@@ -80,7 +79,7 @@ public class Occultist extends Villager {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @GameEventHandler(priority = HandlerPriority.MONITOR)
     public void onFinalDeath(FinalDeathEvent event) {
         event.getPlayerWW().getLastKiller()
                 .filter(killer -> !killer.equals(event.getPlayerWW()))
@@ -108,16 +107,16 @@ public class Occultist extends Villager {
         // Affichage : seul l'Occultiste voit les particules.
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE) || !this.isAbilityEnabled()) return;
 
-        Player occultist = Bukkit.getPlayer(this.getPlayerUUID());
+        OnlinePlayer occultist = GameServer.getPlayer(this.getPlayerUUID());
         if (occultist == null) return;
 
         this.marked.forEach((uuid, deathTime) -> {
             if (now - deathTime < VISIBLE_DELAY) return;
-            Player carrier = Bukkit.getPlayer(uuid);
-            if (carrier == null || carrier.getWorld() != occultist.getWorld()) return;
+            OnlinePlayer carrier = GameServer.getPlayer(uuid);
+            if (carrier == null || !carrier.getWorld().equals(occultist.getWorld())) return;
             if (!game.getPlayerWW(uuid).map(playerWW -> playerWW.isState(StatePlayer.ALIVE)).orElse(false)) return;
-            VersionUtils.getVersionUtils().spawnParticle(occultist, UniversalParticle.SQUID_INK,
-                    carrier.getLocation().add(0, 1.0, 0), 6, 0.3, 0.5, 0.3, 0.0);
+            occultist.showParticle(UniversalParticle.SQUID_INK,
+                    carrier.getPosition().add(0, 1.0, 0), 6, 0.3, 0.5, 0.3, 0.0);
         });
     }
 

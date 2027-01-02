@@ -1,17 +1,17 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
 import fr.ph1lou.werewolfapi.events.game.utils.EnchantmentEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.enchantment.EnchantItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryType;
@@ -22,16 +22,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class EnchantmentListener implements Listener {
+public class EnchantmentListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
 
 
     public EnchantmentListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onPrepareAnvilEvent(InventoryClickEvent event) {
 
         if (!event.getInventory().getType().equals(InventoryType.ANVIL)) return;
@@ -51,7 +52,7 @@ public class EnchantmentListener implements Listener {
                 (Player) event.getWhoClicked(), current));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onItemEnchant(EnchantItemEvent event) {
         BukkitUtils.scheduleSyncDelayedTask(game, () -> event.getInventory().setItem(0, checkEnchant(event.getEnchantsToAdd(),
                 event.getEnchanter(), event.getItem())));
@@ -110,7 +111,7 @@ public class EnchantmentListener implements Listener {
         }
 
         EnchantmentEvent enchantEvent = new EnchantmentEvent(playerWW, result, UniversalEnchantment.getUniversalEnchantment(enchant), UniversalEnchantment.getUniversalEnchantment(tempEnchant));
-        Bukkit.getPluginManager().callEvent(enchantEvent);
+        GameEvents.call(enchantEvent);
 
         // Le résultat décidé par les listeners (NoFireWeapon, rôles invisibles, Trublion…) fait foi.
         tempEnchant.keySet().removeIf(enchantment -> UniversalEnchantment.getUniversalEnchantment(enchantment) != null);

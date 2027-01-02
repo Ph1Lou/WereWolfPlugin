@@ -1,53 +1,47 @@
 package fr.ph1lou.werewolfplugin.guis;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.game.Configuration;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class EffectSettingsGUI implements InventoryProvider {
+public class EffectSettingsGUI implements MenuProvider {
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("effectSettings")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new EffectSettingsGUI())
-                .size(1, 9)
-                .title(JavaPlugin.getPlugin(Main.class)
+    public static Menu getInventory() {
+        return Menu.builder("effectSettings", new EffectSettingsGUI())
+                .rows(1)
+                .title(Main.get()
                         .getWereWolfAPI().translate("werewolf.menus.effect_settings.name"))
-                .closeable(true)
                 .build();
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
-        contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
+    public void init(OnlinePlayer player, MenuContents contents) {
+        WereWolfAPI game = Main.get().getWereWolfAPI();
+        contents.set(0, 0, MenuItem.of(new ItemBuilder(UniversalMaterial.COMPASS)
                 .setDisplayName(game.translate("werewolf.menus.return"))
                 .build(), e -> AdvancedSettingsGUI.getInventory().open(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
-        WereWolfAPI game = JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
+    public void update(OnlinePlayer player, MenuContents contents) {
+        WereWolfAPI game = Main.get().getWereWolfAPI();
         Configuration config = (Configuration) game.getConfig();
         List<String> lore = Arrays.asList(game.translate("werewolf.menus.lore.left"),
                 game.translate("werewolf.menus.lore.right"));
 
-        contents.set(0, 2, ClickableItem.of(new ItemBuilder(Material.POTION)
+        contents.set(0, 2, MenuItem.of(new ItemBuilder(UniversalMaterial.POTION)
                 .setDisplayName(game.translate("werewolf.menus.effect_settings.strength",
                         Formatter.number(config.getStrengthRate())))
                 .setLore(lore)
@@ -64,7 +58,7 @@ public class EffectSettingsGUI implements InventoryProvider {
                     .build());
         }));
 
-        contents.set(0, 4, ClickableItem.of(new ItemBuilder(Material.POTION)
+        contents.set(0, 4, MenuItem.of(new ItemBuilder(UniversalMaterial.POTION)
                 .setDisplayName(game.translate("werewolf.menus.effect_settings.speed",
                         Formatter.number(config.getSpeedRate())))
                 .setLore(lore)
@@ -85,7 +79,7 @@ public class EffectSettingsGUI implements InventoryProvider {
                     .build());
         }));
 
-        contents.set(0, 6, ClickableItem.of(new ItemBuilder(Material.POTION)
+        contents.set(0, 6, MenuItem.of(new ItemBuilder(UniversalMaterial.POTION)
                 .setDisplayName(game.translate("werewolf.menus.effect_settings.resistance",
                         Formatter.number(config.getResistanceRate())))
                 .setLore(lore)

@@ -1,11 +1,6 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
-import fr.minuskube.inv.content.Pagination;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
@@ -14,6 +9,11 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
@@ -23,8 +23,6 @@ import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.guis.utils.Filter;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,40 +30,36 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public class RolesGUI implements InventoryProvider {
+public class RolesGUI implements MenuProvider {
 
     private Filter<?> currentFilter;
 
-    public RolesGUI(Player player, Filter<?> currentFilter) {
+    public RolesGUI(OnlinePlayer player, Filter<?> currentFilter) {
         this.currentFilter = currentFilter;
     }
 
-    public static SmartInventory getInventory(Player player, Filter<?> filter) {
+    public static Menu getInventory(OnlinePlayer player, Filter<?> filter) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
-        return SmartInventory.builder()
-                .id("roles")
-                .manager(main.getInvManager())
-                .provider(new RolesGUI(player, filter))
-                .size(6, 9)
+        Main main = Main.get();
+        return Menu.builder("roles", new RolesGUI(player, filter))
+                .rows(6)
                 .title(main.getWereWolfAPI().translate("werewolf.menus.roles.name"))
-                .closeable(true)
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         GameManager game = (GameManager) main.getWereWolfAPI();
         IConfiguration config = game.getConfig();
 
-        contents.set(0, 0, ClickableItem.of((
-                new ItemBuilder(UniversalMaterial.COMPASS.getType())
+        contents.set(0, 0, MenuItem.of((
+                new ItemBuilder(UniversalMaterial.COMPASS)
                         .setDisplayName(game.translate("werewolf.menus.return"))
                         .build()), e -> MainGUI.getInventory().open(player)));
 
-        contents.set(0, 8, ClickableItem.of((new ItemBuilder(UniversalMaterial.BARRIER.getType())
+        contents.set(0, 8, MenuItem.of((new ItemBuilder(UniversalMaterial.BARRIER)
                 .setDisplayName(game.translate("werewolf.menus.roles.zero")).build()), e -> {
             for (Wrapper<IRole, Role> roleRegister : main.getRegisterManager().getRolesRegister()) {
                 config.setRole(roleRegister.getMetaDatas().key(), 0);
@@ -78,18 +72,17 @@ public class RolesGUI implements InventoryProvider {
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         GameManager game = (GameManager) main.getWereWolfAPI();
         IConfiguration config = game.getConfig();
-        Pagination pagination = contents.pagination();
 
         List<String> lore = new ArrayList<>(Arrays.asList(game.translate("werewolf.menus.lore.left"),
                 game.translate("werewolf.menus.lore.right")));
 
         contents.set(0, 1,
-                ClickableItem.of((
+                MenuItem.of((
                         new ItemBuilder(
                                 UniversalMaterial.MAP
                                         .getStack())
@@ -109,7 +102,7 @@ public class RolesGUI implements InventoryProvider {
 
         if (config.getLoverCount(LoverBase.LOVER) > 0) {
             contents.set(0, 2,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(
                                     UniversalMaterial.GREEN_TERRACOTTA
                                             .getStack(config.getLoverCount(LoverBase.LOVER)))
@@ -128,7 +121,7 @@ public class RolesGUI implements InventoryProvider {
                     }));
         } else
             contents.set(0, 2,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(
                                     UniversalMaterial.RED_TERRACOTTA
                                             .getStack())
@@ -143,7 +136,7 @@ public class RolesGUI implements InventoryProvider {
 
         if (config.getLoverCount(LoverBase.AMNESIAC_LOVER) > 0) {
             contents.set(0, 4,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(
                                     UniversalMaterial.GREEN_TERRACOTTA
                                             .getStack(config.getLoverCount(LoverBase.AMNESIAC_LOVER)))
@@ -160,7 +153,7 @@ public class RolesGUI implements InventoryProvider {
                     }));
         } else
             contents.set(0, 4,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(UniversalMaterial.RED_TERRACOTTA
                                     .getStack())
                                     .setDisplayName(game.translate(LoverBase.AMNESIAC_LOVER))
@@ -173,7 +166,7 @@ public class RolesGUI implements InventoryProvider {
 
         if (config.getLoverCount(LoverBase.CURSED_LOVER) > 0) {
             contents.set(0, 6,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(
                                     UniversalMaterial.GREEN_TERRACOTTA
                                             .getStack(config.getLoverCount(LoverBase.CURSED_LOVER)))
@@ -190,7 +183,7 @@ public class RolesGUI implements InventoryProvider {
                     }));
         } else
             contents.set(0, 6,
-                    ClickableItem.of((
+                    MenuItem.of((
                             new ItemBuilder(
                                     UniversalMaterial.RED_TERRACOTTA
                                             .getStack())
@@ -204,7 +197,7 @@ public class RolesGUI implements InventoryProvider {
 
         this.currentFilter.setColumnFilter(contents, game);
 
-        List<ClickableItem> items = new ArrayList<>();
+        List<MenuItem> items = new ArrayList<>();
 
         main.getRegisterManager().getRolesRegister()
                 .stream()
@@ -258,7 +251,7 @@ public class RolesGUI implements InventoryProvider {
                                         Formatter.role(role))));
 
                         if (config.getRoleCount(key) > 0) {
-                            items.add(ClickableItem.of((
+                            items.add(MenuItem.of((
                                     new ItemBuilder(UniversalMaterial.GREEN_TERRACOTTA.getStack())
                                             .setAmount(config.getRoleCount(key))
                                             .setLore(lore2)
@@ -266,7 +259,7 @@ public class RolesGUI implements InventoryProvider {
                                             .build()), e -> {
 
                                 if (e.isShiftClick()) {
-                                    AdvancedRolesGUI.getInventory(roleRegister.getMetaDatas(), pagination.getPage()).open(player);
+                                    AdvancedRolesGUI.getInventory(roleRegister.getMetaDatas(), contents.getPage()).open(player);
                                 } else if (e.isLeftClick()) {
                                     selectPlus(game, key);
                                 } else if (e.isRightClick()) {
@@ -281,13 +274,13 @@ public class RolesGUI implements InventoryProvider {
                             }));
                         } else {
 
-                            items.add(ClickableItem.of((new ItemBuilder(UniversalMaterial.RED_TERRACOTTA.getStack())
+                            items.add(MenuItem.of((new ItemBuilder(UniversalMaterial.RED_TERRACOTTA.getStack())
                                     .setAmount(1)
                                     .setLore(lore2)
                                     .setDisplayName(game.translate(key)).build()), e -> {
 
                                 if (e.isShiftClick()) {
-                                    AdvancedRolesGUI.getInventory(roleRegister.getMetaDatas(), pagination.getPage()).open(player);
+                                    AdvancedRolesGUI.getInventory(roleRegister.getMetaDatas(), contents.getPage()).open(player);
                                 } else if (e.isLeftClick()) {
                                     if (incompatible.isPresent()) {
                                         return;
@@ -307,7 +300,7 @@ public class RolesGUI implements InventoryProvider {
                     }
                 });
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, () -> getInventory(player, this.currentFilter), 36);
+        InventoryUtils.fillInventory(game, items, contents, () -> getInventory(player, this.currentFilter), 36);
     }
 
     public void selectMinus(GameManager game, String key) {

@@ -1,49 +1,44 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 
-public class MapsGUI implements InventoryProvider {
+public class MapsGUI implements MenuProvider {
 
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("maps")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new MapsGUI())
-                .size(2, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.maps.name"))
-                .closeable(true)
+    public static Menu getInventory() {
+        return Menu.builder("maps", new MapsGUI())
+                .rows(2)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.menus.maps.name"))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
+        contents.set(0, 0, MenuItem.of((new ItemBuilder(UniversalMaterial.COMPASS).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
         File repertoire = new File(main.getDataFolder() + File.separator + "maps");
@@ -52,8 +47,8 @@ public class MapsGUI implements InventoryProvider {
         int i = 1;
 
         for (File file : files) {
-            contents.set(0, i, ClickableItem.of((
-                            new ItemBuilder(UniversalMaterial.MAP.getType())
+            contents.set(0, i, MenuItem.of((
+                            new ItemBuilder(UniversalMaterial.MAP)
                                     .setDisplayName(game.translate("werewolf.menus.maps.map",
                                             Formatter.format("&world&", file.getName()))).build()),
                     e -> {
@@ -67,8 +62,8 @@ public class MapsGUI implements InventoryProvider {
         }
 
 
-        contents.set(1, 1, ClickableItem.of((
-                        new ItemBuilder(UniversalMaterial.LAVA_BUCKET.getType())
+        contents.set(1, 1, MenuItem.of((
+                        new ItemBuilder(UniversalMaterial.LAVA_BUCKET)
                                 .setDisplayName(game.translate("werewolf.menus.maps.new")).build()),
                 e -> BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                     if (!game.isState(StateGame.LOBBY)) {

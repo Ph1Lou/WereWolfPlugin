@@ -10,10 +10,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.bloodthirsty_werewolf.BloodthirstyWerewolfHuntDownEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.BloodthirstyWereWolf;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.bloodthirsty_werewolf.command",
         roleKeys = RoleBase.BLOODTHIRSTY_WEREWOLF,
@@ -31,7 +31,7 @@ public class CommandBloodthirsty implements IParameterizedCommandRole {
 
         BloodthirstyWerewolfHuntDownEvent event = new BloodthirstyWerewolfHuntDownEvent(playerWW, selectedPlayerWW);
 
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if(event.isCancelled()){
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.bloodthirsty_werewolf.player_cant_be_traqued", Formatter.player(selectedPlayerWW.getName()));

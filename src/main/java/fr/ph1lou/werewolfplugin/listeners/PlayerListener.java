@@ -1,12 +1,14 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
 import fr.mrmicky.fastboard.FastBoard;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -16,8 +18,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
@@ -29,15 +29,16 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import java.util.UUID;
 
 
-public class PlayerListener implements Listener {
+public class PlayerListener extends ListenerWerewolf {
 
     private final GameManager game;
 
     public PlayerListener(WereWolfAPI game) {
+        super(game);
         this.game = (GameManager) game;
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onDropItem(PlayerDropItemEvent event) {
 
         Player player = event.getPlayer();
@@ -52,7 +53,7 @@ public class PlayerListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPlayerDamageByPlayer(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -73,7 +74,7 @@ public class PlayerListener implements Listener {
     }
 
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onPlayerDamage(EntityDamageEvent event) {
 
 
@@ -112,7 +113,7 @@ public class PlayerListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPreJoin(PlayerLoginEvent event) {
 
         Player player = event.getPlayer();
@@ -134,7 +135,7 @@ public class PlayerListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onJoin(PlayerJoinEvent event) {
 
         Player player = event.getPlayer();
@@ -210,7 +211,7 @@ public class PlayerListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onQuit(PlayerQuitEvent event) {
 
         Player player = event.getPlayer();

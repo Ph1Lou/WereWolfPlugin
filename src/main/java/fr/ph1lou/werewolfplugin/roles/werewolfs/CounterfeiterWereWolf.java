@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -11,6 +12,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -20,6 +22,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.counterfeiter_werewolf.CounterfeiterFalsifyEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -29,9 +32,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -120,7 +120,7 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
 
         this.falsifiedTarget = target;
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(target));
+        GameEvents.call(new UpdateNameTagEvent(target));
 
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
                 "werewolf.roles.counterfeiter_werewolf.perform",
@@ -135,10 +135,10 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
         targetRole.setDisplayRole(this.savedDisplayRole);
         targetRole.setDisplayCamp(this.savedDisplayCamp);
         targetRole.removeAuraModifier(AURA_MODIFIER_NAME);
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(target));
+        GameEvents.call(new UpdateNameTagEvent(target));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -150,7 +150,7 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
@@ -172,7 +172,7 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onAnnouncementDeath(AnnouncementDeathEvent event) {
         if (this.falsifiedTarget == null) return;
         if (!event.getPlayerWW().equals(this.falsifiedTarget)) return;

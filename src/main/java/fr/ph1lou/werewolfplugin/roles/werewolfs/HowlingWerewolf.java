@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -17,7 +18,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 
@@ -44,7 +44,7 @@ public class HowlingWerewolf extends RoleWereWolf {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onRequestHowling(WereWolfCanHowlingEvent event) {
 
@@ -56,7 +56,7 @@ public class HowlingWerewolf extends RoleWereWolf {
         this.power++;
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireOwner("getTargetWW")
     public void onHowling(WereWolfHowlingEvent event) {
 

@@ -12,12 +12,12 @@ import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.tenebrous_werewolf.TenebrousEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.TenebrousWerewolf;
-import org.bukkit.Location;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -36,13 +36,13 @@ public class CommandTenebrous implements IParameterizedCommandRole {
             return;
         }
 
-        Location location = playerWW.getLocation();
+        Position location = playerWW.getPosition();
 
         int range = game.getConfig().getValue(IntValueBase.TENEBROUS_WEREWOLF_DISTANCE);
 
         List<IPlayerWW> affectedPlayers = game.getAlivePlayersWW().stream()
                 .filter(player1 -> !player1.getRole().isWereWolf())
-                .filter(player1 -> player1.getLocation().distance(location) < range)
+                .filter(player1 -> player1.getPosition().distance(location) < range)
                 .collect(Collectors.toList());
 
         TenebrousEvent event = new TenebrousEvent(playerWW, affectedPlayers);

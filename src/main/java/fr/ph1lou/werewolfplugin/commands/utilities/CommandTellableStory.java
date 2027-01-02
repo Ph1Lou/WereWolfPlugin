@@ -6,15 +6,14 @@ import fr.ph1lou.werewolfapi.annotations.TellableStoryEvent;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Event;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -24,17 +23,17 @@ import java.util.Map;
 @PlayerCommand(key = "werewolf.commands.player.tellable_story.command",
         descriptionKey = "werewolf.commands.player.tellable_story.description",
         argNumbers = 0)
-public class CommandTellableStory implements ICommand {
+public class CommandTellableStory implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         boolean hidden = game.getConfig().isConfigActive(ConfigBase.HIDE_COMPOSITION);
 
         Map<String, List<String>> actionsByRole = new LinkedHashMap<>();
         List<String> genericActions = new ArrayList<>();
 
-        for (Wrapper<Event, StatisticsEvent> wrapper : Register.get().getEventsClass()) {
+        for (Wrapper<?, StatisticsEvent> wrapper : Register.get().getEventsClass()) {
             TellableStoryEvent tellable = wrapper.getClazz().getAnnotation(TellableStoryEvent.class);
             if (tellable == null) {
                 continue;
@@ -77,19 +76,19 @@ public class CommandTellableStory implements ICommand {
                 }
                 categoryHasAny = true;
                 any = true;
-                categorySb.append(ChatColor.AQUA)
+                categorySb.append(TextColor.AQUA)
                         .append(game.translate(role.key()))
-                        .append(ChatColor.WHITE).append(" :\n");
+                        .append(TextColor.WHITE).append(" :\n");
                 for (String action : actions) {
-                    categorySb.append("  ").append(ChatColor.GRAY).append("-")
-                            .append(ChatColor.WHITE).append(" ").append(action).append('\n');
+                    categorySb.append("  ").append(TextColor.GRAY).append("-")
+                            .append(TextColor.WHITE).append(" ").append(action).append('\n');
                 }
             }
 
             if (categoryHasAny) {
                 sb.append(game.translate(category.getChatColor()))
                         .append(game.translate(category.getKey()))
-                        .append(ChatColor.WHITE).append(" :\n");
+                        .append(TextColor.WHITE).append(" :\n");
                 sb.append(categorySb);
             }
         }
@@ -98,8 +97,8 @@ public class CommandTellableStory implements ICommand {
             any = true;
             sb.append(game.translate(Prefix.YELLOW, "werewolf.commands.player.tellable_story.generic")).append('\n');
             for (String action : genericActions) {
-                sb.append("  ").append(ChatColor.GRAY).append("-")
-                        .append(ChatColor.WHITE).append(" ").append(action).append('\n');
+                sb.append("  ").append(TextColor.GRAY).append("-")
+                        .append(TextColor.WHITE).append(" ").append(action).append('\n');
             }
         }
 

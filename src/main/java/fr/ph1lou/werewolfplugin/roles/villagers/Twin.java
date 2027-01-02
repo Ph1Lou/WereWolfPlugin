@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import java.util.stream.Stream;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
@@ -28,6 +29,9 @@ import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -36,12 +40,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -95,7 +93,7 @@ public class Twin extends RoleImpl {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTwinReveal(AutoTwinEvent event) {
 
         this.twinList = game.getPlayersWW()
@@ -119,7 +117,7 @@ public class Twin extends RoleImpl {
     public void recoverPower() {
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onTwinDeath(FinalDeathEvent event) {
@@ -144,20 +142,19 @@ public class Twin extends RoleImpl {
         }, 6000);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
-    public void onTwinRageDamage(EntityDamageByEntityEvent event) {
+    public void onTwinRageDamage(PlayerHitEvent event) {
 
         if (!this.rageActive) return;
 
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         if (!damager.getUniqueId().equals(this.getPlayerUUID())) return;
 
-        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) return;
+        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH)) return;
 
         event.setDamage(event.getDamage() * (1 + game.getConfig().getStrengthRate() / 200f));
     }
@@ -167,7 +164,7 @@ public class Twin extends RoleImpl {
         return game.getConfig().isMeetUp() ? 2 : 6;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -253,18 +250,17 @@ public class Twin extends RoleImpl {
                 Formatter.role(game.translate(twinRoleEvent.getTargetWW().getRole().getDisplayRole())));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
-    public void onGoldenAppleEat(PlayerItemConsumeEvent event) {
+    public void onGoldenAppleEat(PlayerConsumeEvent event) {
 
         if (this.twinList == null) return;
 
-        if (!event.getPlayer().getUniqueId().equals(this.getPlayerUUID())) return;
+        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) return;
 
-        ItemStack item = event.getItem();
-        if (UniversalMaterial.ENCHANTED_GOLDEN_APPLE.getStack(item.getAmount()).equals(item)) return;
-        if (!item.getType().equals(Material.GOLDEN_APPLE)) return;
+        if (event.isExactly(UniversalMaterial.ENCHANTED_GOLDEN_APPLE)) return;
+        if (!event.isItem(UniversalMaterial.GOLDEN_APPLE)) return;
 
         this.twinList.stream()
                 .filter(twin -> twin.isState(StatePlayer.ALIVE))

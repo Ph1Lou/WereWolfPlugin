@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -16,13 +17,12 @@ import fr.ph1lou.werewolfapi.events.game.actionablestory.ActionableStoryEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.storyteller.StoryTellerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -45,12 +45,12 @@ public class StoryTeller extends RoleImpl {
         super(game, playerWW);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionableStory(ActionableStoryEvent event) {
         players.add(event.getPlayer());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         int firstDay = game.getConfig().getValue(IntValueBase.STORY_TELLER_DAY);
@@ -70,7 +70,7 @@ public class StoryTeller extends RoleImpl {
 
                         StoryTellerEvent storyTellerEvent = new StoryTellerEvent(this.getPlayerWW(), this.players);
 
-                        Bukkit.getPluginManager().callEvent(storyTellerEvent);
+                        GameEvents.call(storyTellerEvent);
 
                         if (storyTellerEvent.isCancelled()) {
                             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

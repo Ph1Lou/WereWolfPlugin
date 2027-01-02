@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -11,20 +12,20 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.game.utils.EnchantmentEvent;
 import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -56,17 +57,17 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayersList, IPow
         powers.add(POWER_SWITCH).add(POWER_TPALL).add(POWER_TP);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
 
-        Bukkit.getPluginManager().callEvent(new TroubleMakerDeathEvent(getPlayerWW()));
+        GameEvents.call(new TroubleMakerDeathEvent(getPlayerWW()));
 
         // Dispersion automatique à la mort uniquement si le /lg tpall n'a pas été utilisé.
         if (!hasPower(POWER_TPALL)) return;
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.troublemaker.troublemaker_death"));
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.troublemaker.troublemaker_death"));
 
         AtomicInteger i = new AtomicInteger();
 
@@ -101,7 +102,7 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayersList, IPow
     /**
      * Ferme la fenêtre du /lg switch une fois la liste des loups révélée.
      */
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onWereWolfList(WereWolfListEvent event) {
         this.wwListRevealed = true;
@@ -111,7 +112,7 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayersList, IPow
      * Mode solitaire : +1 Sharpness sur l'épée enchantée (table/enclume),
      * via le système {@link EnchantmentEvent} (cf. rôle Fencer).
      */
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onEnchantment(EnchantmentEvent event) {
 
@@ -120,8 +121,7 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayersList, IPow
         if (!event.getEnchants().containsKey(UniversalEnchantment.SHARPNESS)) return;
 
         int rolled = event.getEnchants().get(UniversalEnchantment.SHARPNESS);
-        Material type = event.getItem().getType();
-        int limit = type.equals(Material.DIAMOND_SWORD)
+        int limit = event.getItem().getType() == UniversalMaterial.DIAMOND_SWORD.getType()
                 ? game.getConfig().getLimitSharpnessDiamond()
                 : game.getConfig().getLimitSharpnessIron();
 

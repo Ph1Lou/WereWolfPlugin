@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.commands.ICommandRole;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
@@ -86,13 +87,13 @@ public class Register implements IRegisterManager {
                 String prefix = moduleWerewolf.key().split("\\.")[0];
 
                 if (!plugin.equals(main) && prefix.equals(mainPrefix)) {
-                    Bukkit.getLogger().severe(String.format("Addon keys %s can't start with '%s'", moduleWerewolf.key(), mainPrefix));
+                    GameServer.getLogger().severe(String.format("Addon keys %s can't start with '%s'", moduleWerewolf.key(), mainPrefix));
                     return;
                 }
 
                 if (this.modules.stream().anyMatch(javaPluginModuleWerewolfWrapper -> javaPluginModuleWerewolfWrapper.getAddonKey().split("\\.")[0]
                         .equals(prefix))) {
-                    Bukkit.getLogger().warning(String.format("An addon key already starts with %s", prefix));
+                    GameServer.getLogger().warning(String.format("An addon key already starts with %s", prefix));
                     return;
                 }
 
@@ -170,13 +171,13 @@ public class Register implements IRegisterManager {
                                             role,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The role key %s does not have the same prefix as the addon key %s",
                                             role.key(), prefix));
                                 }
 
                             } else {
-                                Bukkit.getLogger().warning(String.format("Role %s doesn't implement IRole", role.key()));
+                                GameServer.getLogger().warning(String.format("Role %s doesn't implement IRole", role.key()));
                             }
                         } else if (clazz.getAnnotation(Scenario.class) != null) {
 
@@ -189,13 +190,13 @@ public class Register implements IRegisterManager {
                                             scenario,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The scenario key %s does not have the same prefix as the addon key %s",
                                             scenario.key(), prefix));
                                 }
 
                             } else {
-                                Bukkit.getLogger().warning(String.format("Scenario %s doesn't extend ListenerWerewolf", scenario.key()));
+                                GameServer.getLogger().warning(String.format("Scenario %s doesn't extend ListenerWerewolf", scenario.key()));
                             }
                         } else if (clazz.getAnnotation(RandomEvent.class) != null) {
 
@@ -208,12 +209,12 @@ public class Register implements IRegisterManager {
                                             event,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The event key %s does not have the same prefix as the addon key %s",
                                             event.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format("Event %s doesn't extend ListenerWerewolf", event.key()));
+                                GameServer.getLogger().warning(String.format("Event %s doesn't extend ListenerWerewolf", event.key()));
                             }
                         } else if (clazz.getAnnotation(Configuration.class) != null) {
 
@@ -224,7 +225,7 @@ public class Register implements IRegisterManager {
                                         configuration,
                                         addon.key()));
                             } else {
-                                Bukkit.getLogger().warning(String.format(
+                                GameServer.getLogger().warning(String.format(
                                         "The configuration key %s does not have the same prefix as the addon key %s",
                                         configuration.config().key(), prefix));
                             }
@@ -237,7 +238,7 @@ public class Register implements IRegisterManager {
                                         timer,
                                         addon.key()));
                             } else {
-                                Bukkit.getLogger().warning(String.format(
+                                GameServer.getLogger().warning(String.format(
                                         "The timer key %s does not have the same prefix as the addon key %s",
                                         timer.key(), prefix));
                             }
@@ -252,12 +253,12 @@ public class Register implements IRegisterManager {
                                             playerCommand,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The playercommand key %s does not have the same prefix as the addon key %s",
                                             playerCommand.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format("PlayerCommand %s doesn't implement ICommand", playerCommand.key()));
+                                GameServer.getLogger().warning(String.format("PlayerCommand %s doesn't implement ICommand", playerCommand.key()));
                             }
                         } else if (clazz.getAnnotation(RoleCommand.class) != null) {
 
@@ -270,12 +271,12 @@ public class Register implements IRegisterManager {
                                             roleCommand,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The rolecommand key %s does not have the same prefix as the addon key %s",
                                             roleCommand.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format("RoleCommand %s doesn't implement ICommandRole", roleCommand.key()));
+                                GameServer.getLogger().warning(String.format("RoleCommand %s doesn't implement ICommandRole", roleCommand.key()));
                             }
                         } else if (clazz.getAnnotation(AdminCommand.class) != null) {
 
@@ -288,12 +289,12 @@ public class Register implements IRegisterManager {
                                             adminCommand,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The admincommand key %s does not have the same prefix as the addon key %s",
                                             adminCommand.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format("AdminCommand %s doesn't implement ICommand", adminCommand.key()));
+                                GameServer.getLogger().warning(String.format("AdminCommand %s doesn't implement ICommand", adminCommand.key()));
                             }
                         } else if (clazz.getAnnotation(Lover.class) != null) {
 
@@ -306,12 +307,12 @@ public class Register implements IRegisterManager {
                                             lover,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The lover key %s does not have the same prefix as the addon key %s",
                                             lover.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format("Lover %s doesn't implement ILover", lover.key()));
+                                GameServer.getLogger().warning(String.format("Lover %s doesn't implement ILover", lover.key()));
                             }
                         } else if (clazz.getAnnotation(StatisticsEvent.class) != null) {
 
@@ -324,12 +325,12 @@ public class Register implements IRegisterManager {
                                             statisticsEvent,
                                             addon.key()));
                                 } else {
-                                    Bukkit.getLogger().warning(String.format(
+                                    GameServer.getLogger().warning(String.format(
                                             "The event key %s does not have the same prefix as the addon key %s",
                                             statisticsEvent.key(), prefix));
                                 }
                             } else {
-                                Bukkit.getLogger().warning(String.format(
+                                GameServer.getLogger().warning(String.format(
                                         "The event class %s doesn't extend Event bukkit class",
                                         clazz.getName()));
                             }
@@ -338,12 +339,12 @@ public class Register implements IRegisterManager {
                         } catch (RuntimeException | LinkageError exception) {
                             // Une classe cassée (dépendance absente, annotation illisible…) ne doit pas
                             // empêcher l'enregistrement du reste du module.
-                            Bukkit.getLogger().log(Level.WARNING, String.format("[WereWolfPlugin] Skipping class %s of %s",
+                            GameServer.getLogger().log(Level.WARNING, String.format("[WereWolfPlugin] Skipping class %s of %s",
                                     clazz.getName(), addon.key()), exception);
                         }
                     });
         } catch (IOException e) {
-            Bukkit.getLogger().log(Level.SEVERE, String.format("[WereWolfPlugin] Failed to scan module %s", addon.key()), e);
+            GameServer.getLogger().log(Level.SEVERE, String.format("[WereWolfPlugin] Failed to scan module %s", addon.key()), e);
         }
     }
 

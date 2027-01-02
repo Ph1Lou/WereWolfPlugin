@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -9,22 +10,18 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Assassin;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -56,7 +53,7 @@ public class Shaman extends RoleImpl implements IAffectedPlayersList {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onFirstDeathEvent(FinalDeathEvent event) {
@@ -72,11 +69,10 @@ public class Shaman extends RoleImpl implements IAffectedPlayersList {
             return;
         }
 
-        TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage textComponent = ChatMessage.runCommand(
                 game.translate(Prefix.YELLOW, "werewolf.roles.shaman.choice_message"),
                 String.format("/ww %s %s",
-                        game.translate("werewolf.roles.shaman.command"), playerWW.getUUID()),
-                ClickEvent.Action.RUN_COMMAND
+                        game.translate("werewolf.roles.shaman.command"), playerWW.getUUID())
         );
 
         this.getPlayerWW().sendMessage(textComponent);
@@ -93,7 +89,7 @@ public class Shaman extends RoleImpl implements IAffectedPlayersList {
                 || Assassin.isAssassinated(game, playerWW);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     @RequireAbility
     @RequireOwner("getTargetPlayer")
     public void onAnnounceDeath(AnnouncementDeathEvent event) {

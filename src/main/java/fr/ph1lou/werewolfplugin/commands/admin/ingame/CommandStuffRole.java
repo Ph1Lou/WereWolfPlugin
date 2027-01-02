@@ -2,15 +2,15 @@ package fr.ph1lou.werewolfplugin.commands.admin.ingame;
 
 import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.UpdateStuffEvent;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.PlayerMode;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
@@ -24,10 +24,10 @@ import java.util.stream.Collectors;
         argNumbers = 1,
         autoCompletion = false,
         moderatorAccess = true)
-public class CommandStuffRole implements ICommand {
+public class CommandStuffRole implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         IStuffManager stuffManager = game.getStuffs();
         UUID uuid = player.getUniqueId();
@@ -38,7 +38,7 @@ public class CommandStuffRole implements ICommand {
 
         List<ItemStack> items = new ArrayList<>();
         for (int i = 0; i < 36; i++) {
-            items.add(player.getInventory().getItem(i));
+            items.add(player.getItem(i));
         }
 
         stuffManager.setStuffRole(args[0], items.stream()
@@ -50,16 +50,16 @@ public class CommandStuffRole implements ICommand {
 
         ItemStack[] oldItems = stuffManager.recoverTempStuff(uuid);
         for (int i = 0; i < 40; i++) {
-            player.getInventory().setItem(i, oldItems[i]);
+            player.setItem(i, oldItems[i]);
         }
 
         if(game.isState(StateGame.LOBBY)){
-            player.setGameMode(GameMode.ADVENTURE);
+            player.setMode(PlayerMode.ADVENTURE);
         }
         else{
-            player.setGameMode(GameMode.SURVIVAL);
+            player.setMode(PlayerMode.SURVIVAL);
         }
 
-        Bukkit.getPluginManager().callEvent(new UpdateStuffEvent());
+        GameEvents.call(new UpdateStuffEvent());
     }
 }

@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -12,12 +13,11 @@ import fr.ph1lou.werewolfapi.events.buildings.UrnVote2StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.URN_VOTE,
         defaultValue = true, meetUpValue = true,
@@ -38,18 +38,18 @@ public class UrnVote extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote1(UrnVote1StartEvent event) {
         startSession(1);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote2(UrnVote2StartEvent event) {
         startSession(2);
         scheduleSanctuaries();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote3(UrnVote3StartEvent event) {
         startSession(3);
     }
@@ -67,8 +67,8 @@ public class UrnVote extends ListenerWerewolf {
         ((GameManager) game).getBuildingsManager().getUrnVoteManager().startSession(n);
 
         int duration = game.getConfig().getTimerValue(TimerBase.URN_VOTE_DURATION);
-        Bukkit.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_time",
+        GameServer.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_time",
                 Formatter.number(n),
                 Formatter.timer(Utils.conversion(duration))));
 

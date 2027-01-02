@@ -1,7 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
-import fr.ph1lou.werewolfapi.GetWereWolfAPI;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -13,6 +13,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -20,6 +21,11 @@ import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.poacher.PoacherRecoverFurEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -27,13 +33,6 @@ import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Effect;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -70,7 +69,7 @@ public class Poacher extends RoleImpl {
         super(api, playerWW);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireOwner("getTargetPlayer")
     public void onAnnouncementDeath(AnnouncementDeathEvent event) {
 
@@ -94,11 +93,7 @@ public class Poacher extends RoleImpl {
 
     private Optional<Category> resolveCategory(String roleKey) {
         if (this.registerManager == null) {
-            GetWereWolfAPI api = Bukkit.getServer().getServicesManager().load(GetWereWolfAPI.class);
-            if (api == null) {
-                return Optional.empty();
-            }
-            this.registerManager = api.getRegisterManager();
+            this.registerManager = GameServer.getWereWolfAPI().getRegisterManager();
         }
         return this.registerManager.getCategory(roleKey);
     }
@@ -169,21 +164,21 @@ public class Poacher extends RoleImpl {
             return;
         }
 
-        Location poacherLoc = this.getPlayerWW().getLocation();
-        Player poacher = Bukkit.getPlayer(this.getPlayerWW().getUUID());
+        Position poacherLoc = this.getPlayerWW().getPosition();
+        OnlinePlayer poacher = GameServer.getPlayer(this.getPlayerWW().getUUID());
 
         IPlayerWW nearestForRecovery = null;
 
         for (Carcass carcass : this.carcasses.values()) {
-            Location deathLoc = carcass.playerWW.getDeathLocation();
-            if (deathLoc == null || deathLoc.getWorld() != poacherLoc.getWorld()) {
+            Position deathLoc = carcass.playerWW.getDeathPosition();
+            if (deathLoc == null || !deathLoc.isSameWorld(poacherLoc)) {
                 continue;
             }
 
             double dist = deathLoc.distance(poacherLoc);
 
             if (poacher != null && dist <= game.getConfig().getValue(IntValueBase.POACHER_DETECTION_DISTANCE)) {
-                poacher.playEffect(deathLoc, Effect.MOBSPAWNER_FLAMES, null);
+                poacher.showFlames(deathLoc);
             }
 
             if (nearestForRecovery == null
@@ -209,7 +204,7 @@ public class Poacher extends RoleImpl {
                 PoacherRecoverFurEvent event =
                         new PoacherRecoverFurEvent(this.getPlayerWW(), this.furNumbers + 1);
 
-                Bukkit.getPluginManager().callEvent(event);
+                GameEvents.call(event);
 
                 if (event.isCancelled()) {
                     this.trackedCarcass = null;
@@ -227,7 +222,7 @@ public class Poacher extends RoleImpl {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireAlive
     public void onActionBarEvent(ActionBarEvent event) {
 
@@ -239,20 +234,20 @@ public class Poacher extends RoleImpl {
             return;
         }
 
-        Player player = Bukkit.getPlayer(this.getPlayerWW().getUUID());
+        OnlinePlayer player = GameServer.getPlayer(this.getPlayerWW().getUUID());
         if (player == null) {
             return;
         }
 
-        Location poacherLoc = player.getLocation();
+        Position poacherLoc = player.getPosition();
 
         IPlayerWW nearest = null;
         double nearestDist = Double.MAX_VALUE;
         boolean withinRecovery = false;
 
         for (Carcass carcass : this.carcasses.values()) {
-            Location deathLoc = carcass.playerWW.getDeathLocation();
-            if (deathLoc == null || deathLoc.getWorld() != poacherLoc.getWorld()) {
+            Position deathLoc = carcass.playerWW.getDeathPosition();
+            if (deathLoc == null || !deathLoc.isSameWorld(poacherLoc)) {
                 continue;
             }
             double dist = deathLoc.distance(poacherLoc);
@@ -277,28 +272,25 @@ public class Poacher extends RoleImpl {
             sb.append(" ").append(actionBar);
         } else if (nearest != null && nearestDist <= game.getConfig().getValue(IntValueBase.POACHER_DETECTION_DISTANCE)) {
             int palier = (int) Math.round(nearestDist / 10.0) * 10;
-            String arrow = Utils.getArrow(player, nearest.getDeathLocation());
+            String arrow = Utils.getArrow(player, nearest.getDeathPosition());
             sb.insert(0, game.translate("werewolf.roles.poacher.actionbar_distance",
                     Formatter.format("&text&", palier + " " + arrow)) + " ");
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
-    private void onPatchPotion(EntityDamageByEntityEvent event) {
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
+    private void onPatchPotion(PlayerHitEvent event) {
 
         if (this.furNumbers <= 0) {
             return;
         }
 
-        if (!(event.getEntity() instanceof Player)) {
+
+        if (event.getMeleeAttacker() == null) {
             return;
         }
 
-        if (!(event.getDamager() instanceof Player)) {
-            return;
-        }
-
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
 
         if (!player.getUniqueId().equals(this.getPlayerWW().getUUID())) {
             return;

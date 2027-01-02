@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Sound;
@@ -7,14 +8,13 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfSiteChatEvent;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import fr.ph1lou.werewolfplugin.utils.Contributor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 
@@ -22,17 +22,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-public class ChatListener implements Listener {
+public class ChatListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
     private final List<? extends Contributor> contributors;
 
     public ChatListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
         this.contributors = StatistiksUtils.getContributors();
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onCommand(PlayerCommandPreprocessEvent event) {
 
         Player player = event.getPlayer();
@@ -92,7 +93,7 @@ public class ChatListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onChat(AsyncPlayerChatEvent event) {
 
         Player player = event.getPlayer();
@@ -197,7 +198,7 @@ public class ChatListener implements Listener {
         return returnMessage.toString();
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onChatWW(WereWolfSiteChatEvent event) {
 
         game.getModerationManager().getModerators().stream()

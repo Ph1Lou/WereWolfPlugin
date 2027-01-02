@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -28,7 +29,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -103,7 +103,7 @@ public class PlayerWW implements IPlayerWW {
             this.mojangUUID = this.uuid;
         } else {
             // Never perform HTTP requests on Bukkit's main thread during player joins.
-            final Main plugin = JavaPlugin.getPlugin(Main.class);
+            final Main plugin = Main.get();
             Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                 final UUID resolved;
                 try {
@@ -501,7 +501,7 @@ public class PlayerWW implements IPlayerWW {
     public void setRole(IRole role) {
         this.role = role;
         this.role.setPlayerWW(this);
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this));
+        GameEvents.call(new UpdateNameTagEvent(this));
     }
 
     @Override
@@ -860,7 +860,7 @@ public class PlayerWW implements IPlayerWW {
 
         if (oldHonor != this.honor) {
             HonorChangeEvent event = new HonorChangeEvent(this, oldHonor);
-            Bukkit.getPluginManager().callEvent(event);
+            GameEvents.call(event);
             if (event.isCancelled()) {
                 this.honor = oldHonor;
             }

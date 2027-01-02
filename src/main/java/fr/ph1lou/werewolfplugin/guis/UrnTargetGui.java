@@ -1,15 +1,15 @@
 package fr.ph1lou.werewolfplugin.guis;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
-import fr.minuskube.inv.content.Pagination;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
@@ -19,15 +19,12 @@ import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class UrnTargetGui implements InventoryProvider {
+public class UrnTargetGui implements MenuProvider {
 
     private final IVoteOffice office;
 
@@ -35,21 +32,16 @@ public class UrnTargetGui implements InventoryProvider {
         this.office = office;
     }
 
-    public static SmartInventory getInventory(IVoteOffice office) {
-        return SmartInventory.builder()
-                .id("urn-target")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new UrnTargetGui(office))
-                .size(5, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.configurations.buildings.urn_target_menu"))
-                .closeable(true)
+    public static Menu getInventory(IVoteOffice office) {
+        return Menu.builder("urn-target", new UrnTargetGui(office))
+                .rows(5)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.configurations.buildings.urn_target_menu"))
                 .build();
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        GameManager game = (GameManager) JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
-        Pagination pagination = contents.pagination();
+    public void init(OnlinePlayer player, MenuContents contents) {
+        GameManager game = (GameManager) Main.get().getWereWolfAPI();
 
         Optional<IPlayerWW> voterWW = game.getPlayerWW(player.getUniqueId());
 
@@ -57,7 +49,7 @@ public class UrnTargetGui implements InventoryProvider {
             return;
         }
 
-        List<ClickableItem> items = new ArrayList<>();
+        List<MenuItem> items = new ArrayList<>();
 
         game.getAlivePlayersWW().forEach(targetWW -> {
             if (targetWW.getUUID().equals(player.getUniqueId())) {
@@ -72,8 +64,8 @@ public class UrnTargetGui implements InventoryProvider {
             if (game.getBuildingsManager().getUrnVoteManager().isElected(targetWW)) {
                 return;
             }
-            items.add(ClickableItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
-                            .setHead(targetWW.getName(), Bukkit.getOfflinePlayer(targetWW.getReviewUUID()))
+            items.add(MenuItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
+                            .setHead(targetWW.getName(), targetWW.getReviewUUID())
                             .setDisplayName(game.translate("werewolf.configurations.buildings.urn_target",
                                     fr.ph1lou.werewolfapi.player.utils.Formatter.player(targetWW.getName())))
                             .build(),
@@ -83,11 +75,11 @@ public class UrnTargetGui implements InventoryProvider {
                     }));
         });
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, () -> getInventory(office), 36);
+        InventoryUtils.fillInventory(game, items, contents, () -> getInventory(office), 36);
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
     }
 
     private void recordVoteAgainst(GameManager game, IPlayerWW playerWW, IVoteOffice office, IPlayerWW target) {
@@ -101,7 +93,7 @@ public class UrnTargetGui implements InventoryProvider {
 
         if (result == UrnVoteManager.CastResult.COUNTED
                 && !(playerWW.getRole().isCamp(Camp.VILLAGER)
-                && MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation()))) {
+                && MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnPosition()))) {
             Ronin.changeHonor(playerWW, 1);
         }
 

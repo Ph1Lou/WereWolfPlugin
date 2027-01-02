@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireOwner;
@@ -10,6 +11,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -18,6 +20,8 @@ import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -25,10 +29,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -91,7 +91,7 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
         return this.power;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfListEvent(WereWolfListEvent event) {
 
         List<IPlayerWW> wolves = game.getAlivePlayersWW()
@@ -109,7 +109,7 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeathEvent(FinalDeathEvent event) {
 
@@ -129,7 +129,7 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
         getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.witness.culprit_death");
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTargetIsStolen(StealEvent event) {
         IPlayerWW player = event.getTargetWW();
         IPlayerWW thief = event.getPlayerWW();
@@ -144,7 +144,7 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
         getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.witness.change", Formatter.format("&player&", thief.getName()));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireOwner
     public void onStealEvent(StealEvent event) {
 
@@ -155,7 +155,7 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequirePower
     public void onSwap(SwapEvent event) {
         if (getPlayerWW().isState(StatePlayer.DEATH)) return;
@@ -181,20 +181,19 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequirePower
-    public void onPlayerDamage(EntityDamageByEntityEvent event) {
+    public void onPlayerDamage(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
 
         if (damagerWW == null || !damagerWW.equals(getPlayerWW())) return;
 
-        Player target = (Player) event.getEntity();
+        OnlinePlayer target = event.getPlayer();
         IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
         if (targetWW == null) return;
 

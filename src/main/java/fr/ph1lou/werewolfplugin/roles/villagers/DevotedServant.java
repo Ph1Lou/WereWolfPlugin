@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
@@ -19,6 +21,8 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.devoted_servant.DevotedServantEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -27,13 +31,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,7 +53,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
         super(game, playerWW);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onAnnouncementDeath(AnnouncementDeathEvent event) {
@@ -70,7 +67,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
 
         if (this.playerWW == null) {
@@ -92,7 +89,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         IPlayerWW playerWW = game.getPlayerWW(event.getPlayerUUID())
@@ -111,7 +108,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
         event.setSuffix(game.translate(this.getKey()));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     @RequirePower
@@ -127,13 +124,12 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
             return;
         }
 
-        TextComponent resurrectionMessage = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage resurrectionMessage = ChatMessage.runCommand(
                 game.translate(
                         Prefix.YELLOW, "werewolf.roles.devoted_servant.click"),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.devoted_servant.command"),
-                        event.getPlayerWW().getUUID()),
-                ClickEvent.Action.RUN_COMMAND
+                        event.getPlayerWW().getUUID())
         );
 
         getPlayerWW().sendMessage(resurrectionMessage);
@@ -158,7 +154,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
 
             DevotedServantEvent devotedServantEvent = new DevotedServantEvent(this.getPlayerWW(), event.getPlayerWW());
 
-            Bukkit.getPluginManager().callEvent(devotedServantEvent);
+            GameEvents.call(devotedServantEvent);
 
             this.setPower(false);
 
@@ -168,7 +164,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
             }
 
             IRole role = this.playerWW.getRole();
-            HandlerList.unregisterAll(this);
+            GameEvents.unregister(this);
             IRole roleClone = role.publicClone();
             this.getPlayerWW().setRole(roleClone);
             assert roleClone != null;
@@ -176,7 +172,7 @@ public class DevotedServant extends RoleImpl implements IPower, IAffectedPlayers
             if (this.isInfected()) {
                 roleClone.setInfected();
             } else if (roleClone.isWereWolf()) {
-                Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(getPlayerWW()));
+                GameEvents.call(new NewWereWolfEvent(getPlayerWW()));
             }
             if (this.isSolitary()) {
                 roleClone.setSolitary(true);
