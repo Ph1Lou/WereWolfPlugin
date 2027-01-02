@@ -16,7 +16,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.priestess.command",
         roleKeys = RoleBase.PRIESTESS,
@@ -45,12 +45,7 @@ public class CommandPriestess implements IParameterizedCommandRole {
             IRole role1 = playerWW1.getRole();
 
             PriestessEvent priestessEvent = new PriestessEvent(playerWW, playerWW1, role1.getDisplayCamp());
-            Bukkit.getPluginManager().callEvent(priestessEvent);
-
-            if (priestessEvent.isCancelled()) {
-                playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                return;
-            }
+            if (!EventUtils.callCancellable(priestessEvent, playerWW)) return;
 
             ((IPower) priestess).setPower(false);
             ((IAffectedPlayers) priestess).addAffectedPlayer(playerWW1);

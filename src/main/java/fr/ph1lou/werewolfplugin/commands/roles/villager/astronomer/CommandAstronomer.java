@@ -13,7 +13,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 import java.util.Collections;
 import java.util.List;
@@ -52,12 +52,7 @@ public class CommandAstronomer implements IParameterizedCommandRole {
 
         TrackEvent trackEvent = new TrackEvent(playerWW, playerWW1);
         ((IPower) astronomer).setPower(false);
-        Bukkit.getPluginManager().callEvent(trackEvent);
-
-        if (trackEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(trackEvent, playerWW)) return;
 
         ((IAffectedPlayers) astronomer).clearAffectedPlayer();
         ((IAffectedPlayers) astronomer).addAffectedPlayer(playerWW1);

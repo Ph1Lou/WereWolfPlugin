@@ -11,7 +11,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -30,7 +30,7 @@ import java.util.List;
         defaultAura = Aura.DARK,
         attribute = RoleAttribute.MINOR_INFORMATION,
         auraDescriptionSpecialUseCase = "werewolf.roles.astronomer.aura")
-public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
+public class Astronomer extends RoleImpl implements IAffectedPlayersList, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private boolean power = true;
@@ -58,16 +58,6 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
         this.affectedPlayer.add(playerWW);
         this.targetLocation = playerWW.getLocation();
         this.playerLocation = this.getPlayerWW().getLocation();
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -445,9 +446,8 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
     @EventHandler
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
-
-        if (!getPlayerUUID().equals(event.getPlayerUUID())) return;
 
         Player player = Bukkit.getPlayer(event.getPlayerUUID());
         if (player == null) return;

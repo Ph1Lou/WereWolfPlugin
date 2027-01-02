@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -23,7 +24,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -37,7 +38,7 @@ import java.util.List;
         auraDescriptionSpecialUseCase = "werewolf.roles.priestess.aura",
         attribute = RoleAttribute.INFORMATION,
         configValues = { @IntValue(key = IntValueBase.PRIESTESS_DISTANCE, defaultValue = 10, meetUpValue = 10, step = 2, item = UniversalMaterial.BLUE_WOOL) })
-public class Priestess extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Priestess extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
 
@@ -45,21 +46,6 @@ public class Priestess extends RoleWithLimitedSelectionDuration implements IAffe
         super(main, playerWW);
 
         setPower(false);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -117,11 +103,8 @@ public class Priestess extends RoleWithLimitedSelectionDuration implements IAffe
 
     @EventHandler(priority = EventPriority.HIGHEST)
     @RequireAbility
+    @RequireOwner("getTargetPlayer")
     public void onAnnounceDeath(AnnouncementDeathEvent event) {
-
-        if (!event.getTargetPlayer().equals(getPlayerWW())) {
-            return;
-        }
 
         event.setFormat("werewolf.announcement.death_message_with_role");
         event.setRole(event.getPlayerWW().getRole().getKey());

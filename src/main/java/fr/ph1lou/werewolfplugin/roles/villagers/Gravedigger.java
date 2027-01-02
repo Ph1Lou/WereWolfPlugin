@@ -15,9 +15,10 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -50,7 +51,7 @@ import java.util.stream.Collectors;
         defaultAura = Aura.DARK,
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION)
-public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
+public class Gravedigger extends RoleImpl implements IAffectedPlayersList, IPower {
 
     private static final int MAX_CROSSED = 6;
     /** Distance à partir de laquelle deux joueurs sont considérés comme s'étant croisés. */
@@ -98,22 +99,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayers.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return this.affectedPlayers;
     }
 
@@ -269,12 +255,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
 
         TriggerGravediggerClueEvent clueEvent = new TriggerGravediggerClueEvent(this.getPlayerWW(),
                 corpse.dead, state, corpse.location, corpse.lastCrossed.size(), names, roleKey);
-        Bukkit.getPluginManager().callEvent(clueEvent);
-
-        if (clueEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(clueEvent, this.getPlayerWW())) return;
 
         this.affectedPlayers.add(corpse.dead);
 

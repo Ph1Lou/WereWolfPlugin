@@ -10,7 +10,7 @@ import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -46,12 +46,7 @@ public class CommandRumor implements ICommand {
                         }
 
                         RumorsWriteEvent event = new RumorsWriteEvent(playerWW, sb.toString());
-                        Bukkit.getPluginManager().callEvent(event);
-
-                        if (event.isCancelled()) {
-                            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                            return;
-                        }
+                        if (!EventUtils.callCancellable(event, playerWW)) return;
 
                         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.random_events.rumors.perform");
                     } else {

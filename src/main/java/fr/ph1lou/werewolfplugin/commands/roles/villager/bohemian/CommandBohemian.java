@@ -13,8 +13,8 @@ import fr.ph1lou.werewolfapi.events.roles.bohemian.BohemianSacrificeEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Bohemian;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.bohemian.command",
         roleKeys = RoleBase.BOHEMIAN,
@@ -41,13 +41,7 @@ public class CommandBohemian implements IParameterizedCommandRole {
             return;
         }
 
-        BohemianSacrificeEvent event = new BohemianSacrificeEvent(playerWW, target, amount);
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new BohemianSacrificeEvent(playerWW, target, amount), playerWW)) return;
 
         bohemian.sacrificeHonor(amount);
         bohemian.setPower(false);

@@ -30,6 +30,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.Building;
@@ -137,12 +138,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
         }
 
         PyromaneIgniteEvent event = new PyromaneIgniteEvent(this.getPlayerWW(), targets);
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, this.getPlayerWW())) return;
 
         usePower(POWER_IGNITE);
 

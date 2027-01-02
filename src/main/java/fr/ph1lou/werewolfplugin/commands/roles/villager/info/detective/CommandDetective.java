@@ -18,10 +18,10 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Detective;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.detective.command",
         roleKeys = RoleBase.DETECTIVE,
@@ -61,12 +61,7 @@ public class CommandDetective implements IParameterizedCommandRole {
         ((IPower) detective).setPower(false);
 
         InvestigateEvent event = new InvestigateEvent(playerWW, Sets.newHashSet(playerWW1, playerWW2), isLG1.equals(isLG2));
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, playerWW)) return;
 
         ((IAffectedPlayers) detective).addAffectedPlayer(playerWW1);
         ((IAffectedPlayers) detective).addAffectedPlayer(playerWW2);

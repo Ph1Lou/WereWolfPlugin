@@ -16,7 +16,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -52,14 +52,7 @@ public class CommandShaman implements IParameterizedCommandRole {
 
         ((IAffectedPlayers) playerWW.getRole()).addAffectedPlayer(playerWW1);
 
-        ShamanEvent shamanEvent = new ShamanEvent(playerWW, playerWW1);
-
-        Bukkit.getPluginManager().callEvent(shamanEvent);
-
-        if (shamanEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new ShamanEvent(playerWW, playerWW1), playerWW)) return;
 
         playerWW.removePlayerMaxHealth(2);
         playerWW.getRole().addAuraModifier(new AuraModifier(playerWW.getRole().getKey(), Aura.DARK, 1, false));

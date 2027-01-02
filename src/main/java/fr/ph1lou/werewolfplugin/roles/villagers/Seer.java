@@ -16,7 +16,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
@@ -32,7 +32,7 @@ import java.util.List;
         @Configuration(config = @ConfigurationBasic(key = ConfigBase.SEER_EVERY_OTHER_DAY, defaultValue = true)),
         @Configuration(config = @ConfigurationBasic(key = ConfigBase.CHATTY_SEER))
 })
-public class Seer extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Seer extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private int dayNumber = -8;
@@ -40,21 +40,6 @@ public class Seer extends RoleWithLimitedSelectionDuration implements IAffectedP
     public Seer(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
         setPower(false);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

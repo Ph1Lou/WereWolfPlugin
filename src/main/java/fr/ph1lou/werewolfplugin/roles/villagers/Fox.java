@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -27,7 +28,7 @@ import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
@@ -49,7 +50,7 @@ import java.util.List;
         configValues = {
                 @IntValue(key = IntValueBase.FOX_SMELL_NUMBER, defaultValue = 3, meetUpValue = 3, step = 1, item = UniversalMaterial.CARROT),
                 @IntValue(key = IntValueBase.FOX_DISTANCE, defaultValue = 15, meetUpValue = 15, step = 5, item = UniversalMaterial.ORANGE_WOOL) })
-public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPlayers, IPower {
+public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPlayersList, IPower {
 
     private final HalfSpeed halfSpeed = new HalfSpeed();
 
@@ -72,21 +73,6 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -148,9 +134,9 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @EventHandler(priority = EventPriority.LOW)
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getTargetUUID")
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
 
-        if (!event.getTargetUUID().equals(this.getPlayerUUID())) return;
         if (getAffectedPlayers().isEmpty()) return;
 
         IPlayerWW viewed = game.getPlayerWW(event.getPlayerUUID()).orElse(null);
