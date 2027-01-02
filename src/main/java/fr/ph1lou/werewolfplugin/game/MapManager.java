@@ -83,7 +83,9 @@ public class MapManager implements IMapManager {
         WorldCreator wc = new WorldCreator("werewolf_map");
         wc.environment(World.Environment.NORMAL);
         wc.type(WorldType.NORMAL);
+        long start = System.currentTimeMillis();
         this.world = ForestTerrain.createWorld(wc);
+        Bukkit.getLogger().info("[WereWolfPlugin] World created in " + (System.currentTimeMillis() - start) + " ms");
         setWorld(roofed);
     }
 

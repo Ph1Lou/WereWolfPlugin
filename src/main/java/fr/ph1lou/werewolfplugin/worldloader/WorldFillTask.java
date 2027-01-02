@@ -4,9 +4,12 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import io.papermc.lib.PaperLib;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.Server;
 import org.bukkit.World;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.text.DecimalFormat;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,8 +20,9 @@ import java.util.concurrent.CompletableFuture;
 
 public class WorldFillTask implements Runnable {
     private static final Runtime rt = Runtime.getRuntime();
+    private static final Method ASYNC_CHUNK = findAsyncChunkMethod();
     private World world;
-    private final int chunksPerRun;
+    private final FillRate fillRate;
     private final boolean forceLoad;
     private final CoordXZ lastChunk = new CoordXZ(0, 0);
     // general task-related reference data
@@ -51,18 +55,25 @@ public class WorldFillTask implements Runnable {
     // several others.
     private Set<UnloadDependency> preventUnload;
     private boolean ended = false;
+    // pour donner la durée de la génération à la fin
+    private final long startTime = System.currentTimeMillis();
+    private long lastRun = 0;
+    private long longestPause = 0;
+    private int requestedChunks = 0;
 
     public WorldFillTask(World world,
                          int chunksPerRun,
                          boolean forceLoad,
                          int radius) {
         this.server = Bukkit.getServer();
-        this.chunksPerRun = chunksPerRun;
+        this.fillRate = new FillRate(chunksPerRun);
         this.forceLoad = forceLoad;
 
         this.world = world;
 
-        this.border = new BorderData(x, z, radius, radius, true, false);
+        // La partie se joue autour du point d'apparition, placé dans la forêt trouvée, et non autour de 0, 0.
+        Location center = world.getSpawnLocation();
+        this.border = new BorderData(center.getBlockX(), center.getBlockZ(), radius, radius, true, false);
 
 
         // load up a new WorldFileData for the world in question, used to scan region files for which chunks are already fully generated and such
@@ -81,6 +92,8 @@ public class WorldFillTask implements Runnable {
         this.border.setRadiusZ(border.getRadiusZ() + fillDistance);
         this.x = CoordXZ.blockToChunk((int) border.getX());
         this.z = CoordXZ.blockToChunk((int) border.getZ());
+        this.lastChunk.x = this.x;
+        this.lastChunk.z = this.z;
 
         int chunkWidthX = (int) Math.ceil((double) ((border.getRadiusX() + 16) * 2) / 16);
         int chunkWidthZ = (int) Math.ceil((double) ((border.getRadiusZ() + 16) * 2) / 16);
@@ -117,6 +130,9 @@ public class WorldFillTask implements Runnable {
         readyToGo = false;
         // and this is tracked to keep one iteration from dragging on too long and possibly choking the system if the user specified a really high frequency
         long loopStartTime = System.currentTimeMillis();
+        long millisSinceLastRun = lastRun == 0 ? 0 : loopStartTime - lastRun;
+        lastRun = loopStartTime;
+        longestPause = Math.max(longestPause, millisSinceLastRun);
 
         // Process async results from last time. We don't make a difference
         // whether they were really async, or sync.
@@ -172,13 +188,7 @@ public class WorldFillTask implements Runnable {
         // but doesn't push user-induced chunk generations behind a very
         // long queue of fill-generations.
 
-        int chunksToProcess = chunksPerRun;
-        if (chunksProcessedLastTick > 0 || pendingChunks.size() > 0) {
-            // Note we generally queue 3 chunks, so real numbers are 1/3 of chunksProcessedLastTick and pendingchunks.size
-            int chunksExpectedToGetProcessed = (chunksProcessedLastTick - pendingChunks.size()) / 3 + 3;
-            if (chunksExpectedToGetProcessed < chunksToProcess)
-                chunksToProcess = chunksExpectedToGetProcessed;
-        }
+        int chunksToProcess = fillRate.chunksToRequest(chunksProcessedLastTick, pendingChunks.size(), millisSinceLastRun);
 
         for (int loop = 0; loop < chunksToProcess; loop++) {
             // in case the task has been paused while we're repeating...
@@ -220,18 +230,19 @@ public class WorldFillTask implements Runnable {
                 }
             }
 
-            pendingChunks.put(getPaperLibChunk(world, x, z, true), new CoordXZ(x, z));
+            pendingChunks.put(loadChunk(world, x, z, true), new CoordXZ(x, z));
+            requestedChunks++;
 
             // There need to be enough nearby chunks loaded to make the server populate a chunk with trees, snow, etc.
             // So, we keep the last few chunks loaded, and need to also temporarily load an extra inside chunk (neighbor closest to center of map)
             int popX = !isZLeg ? x : (x + (isNeg ? -1 : 1));
             int popZ = isZLeg ? z : (z + (!isNeg ? -1 : 1));
 
-            pendingChunks.put(getPaperLibChunk(world, popX, popZ, false), new CoordXZ(popX, popZ));
+            pendingChunks.put(loadChunk(world, popX, popZ, false), new CoordXZ(popX, popZ));
             preventUnload.add(new UnloadDependency(popX, popZ, x, z));
 
             // make sure the previous chunk in our spiral is loaded as well (might have already existed and been skipped over)
-            pendingChunks.put(getPaperLibChunk(world, lastChunk.x, lastChunk.z, false), new CoordXZ(lastChunk.x, lastChunk.z)); // <-- new CoordXZ as lastChunk isn't immutable
+            pendingChunks.put(loadChunk(world, lastChunk.x, lastChunk.z, false), new CoordXZ(lastChunk.x, lastChunk.z)); // <-- new CoordXZ as lastChunk isn't immutable
             preventUnload.add(new UnloadDependency(lastChunk.x, lastChunk.z, x, z));
 
             // move on to next chunk
@@ -301,7 +312,8 @@ public class WorldFillTask implements Runnable {
         reportProgress();
         world.save();
         this.ended = true;
-        sendMessage("task successfully completed for world \"" + refWorld() + "\"!");
+        sendMessage("task successfully completed for world \"" + refWorld() + "\"! " + requestedChunks + " chunks in "
+                + (System.currentTimeMillis() - startTime) / 1000 + " s, longest pause between two runs: " + longestPause + " ms");
         this.stop();
     }
 
@@ -405,8 +417,33 @@ public class WorldFillTask implements Runnable {
         return ((double) (reportTotal + reportNum) / (double) reportTarget) * 100;
     }
 
-    private CompletableFuture<Void> getPaperLibChunk(World world, int x, int z, boolean gen) {
-        return PaperLib.getChunkAtAsync(world, x, z, gen).thenAccept((Chunk chunk) ->
+    /**
+     * Chargement asynchrone de Paper (1.13+), null sur Spigot. PaperLib ne sait pas lire la version « 26.1.2 » et
+     * chargerait alors les chunks sur le fil du serveur : on cherche donc la méthode elle-même.
+     */
+    private static Method findAsyncChunkMethod() {
+        try {
+            Method method = World.class.getMethod("getChunkAtAsync", int.class, int.class, boolean.class);
+            return CompletableFuture.class.isAssignableFrom(method.getReturnType()) ? method : null;
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static CompletableFuture<Chunk> getChunk(World world, int x, int z, boolean gen) {
+        if (ASYNC_CHUNK != null) {
+            try {
+                return (CompletableFuture<Chunk>) ASYNC_CHUNK.invoke(world, x, z, gen);
+            } catch (IllegalAccessException | InvocationTargetException e) {
+                // PaperLib prend le relais
+            }
+        }
+        return PaperLib.getChunkAtAsync(world, x, z, gen);
+    }
+
+    private CompletableFuture<Void> loadChunk(World world, int x, int z, boolean gen) {
+        return getChunk(world, x, z, gen).thenAccept((Chunk chunk) ->
         {
             if (chunk != null) {
                 // toggle "force loaded" flag on for chunk to prevent it from being unloaded while we need it
