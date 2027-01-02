@@ -3,12 +3,18 @@ package fr.ph1lou.werewolfplugin.game;
 import fr.ph1lou.werewolfapi.game.IListenersManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.configs.Honor;
 import fr.ph1lou.werewolfplugin.listeners.*;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
+import org.bukkit.plugin.RegisteredListener;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
@@ -87,6 +93,18 @@ public class ListenersManager implements IListenersManager {
         listenersConfigurations.values().forEach(HandlerList::unregisterAll);
 
         listenersRandomEvents.values().forEach(HandlerList::unregisterAll);
+
+        Imitation.clear();
+
+        // Ceux que la partie ne connaît plus : rôle d'un joueur retiré, faux couples du troll...
+        // Un seul oubli garderait toute la partie en mémoire, et il réagirait encore aux parties suivantes.
+        HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
+                .stream()
+                .map(RegisteredListener::getListener)
+                .filter(listener -> listener instanceof IRole
+                        || listener instanceof ILover
+                        || listener instanceof ListenerWerewolf)
+                .forEach(HandlerList::unregisterAll);
     }
 
 

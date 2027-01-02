@@ -22,8 +22,8 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * Le pouvoir de l'Imitateur. Il survit à ses changements de rôle : à chaque meurtre,
@@ -31,8 +31,11 @@ import java.util.WeakHashMap;
  */
 public class Imitation implements Listener {
 
-    /** Retrouve le pouvoir à partir du rôle imité, tant que ce rôle existe. */
-    private static final Map<IRole, Imitation> IMITATIONS = new WeakHashMap<>();
+    /**
+     * Retrouve le pouvoir à partir du rôle imité. Vidé à la fin de la partie : une WeakHashMap ne libérerait rien,
+     * car le pouvoir garde lui-même une référence vers le rôle.
+     */
+    private static final Map<IRole, Imitation> IMITATIONS = new HashMap<>();
 
     private final WereWolfAPI game;
     /** Le rôle joué en ce moment : l'Imitateur lui-même, puis les rôles imités. */
@@ -50,6 +53,14 @@ public class Imitation implements Listener {
     @Nullable
     public static Imitation of(IRole role) {
         return IMITATIONS.get(role);
+    }
+
+    /**
+     * À appeler à la fin de la partie : le pouvoir n'est le rôle de personne, rien d'autre ne le désinscrit.
+     */
+    public static void clear() {
+        IMITATIONS.values().forEach(HandlerList::unregisterAll);
+        IMITATIONS.clear();
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
