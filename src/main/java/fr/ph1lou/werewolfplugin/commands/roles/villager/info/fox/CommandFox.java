@@ -18,8 +18,8 @@ import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.commands.CommandCheck;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.fox.command",
         roleKeys = RoleBase.FOX,
@@ -43,13 +43,7 @@ public class CommandFox implements IParameterizedCommandRole {
 
         ((IPower) fox).setPower(false);
 
-        BeginSniffEvent beginSniffEvent = new BeginSniffEvent(playerWW, playerWW1);
-        Bukkit.getPluginManager().callEvent(beginSniffEvent);
-
-        if (beginSniffEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new BeginSniffEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) fox).clearAffectedPlayer();
         ((IAffectedPlayers) fox).addAffectedPlayer(playerWW1);

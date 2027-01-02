@@ -22,8 +22,8 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
@@ -71,12 +71,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
 
         GuardResurrectionEvent guardResurrectionEvent = new GuardResurrectionEvent(this.getPlayerWW(), this.last);
 
-        Bukkit.getPluginManager().callEvent(guardResurrectionEvent);
-
-        if (guardResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(guardResurrectionEvent, this.getPlayerWW())) return;
 
         this.game.resurrection(this.last);
 

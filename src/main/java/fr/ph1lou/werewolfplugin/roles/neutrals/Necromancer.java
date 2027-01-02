@@ -27,6 +27,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -94,13 +95,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
         NecromancerResurrectionEvent necromancerResurrectionEvent =
                 new NecromancerResurrectionEvent(this.getPlayerWW(), event.getPlayerWW());
 
-        Bukkit.getPluginManager().callEvent(necromancerResurrectionEvent);
-
-        if (necromancerResurrectionEvent.isCancelled()) {
-            this.getPlayerWW()
-                    .sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(necromancerResurrectionEvent, this.getPlayerWW())) return;
 
         this.playerWW = event.getPlayerWW();
 

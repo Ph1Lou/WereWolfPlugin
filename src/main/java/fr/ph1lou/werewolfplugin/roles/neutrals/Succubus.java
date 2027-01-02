@@ -30,6 +30,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -217,12 +218,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         SuccubusResurrectionEvent succubusResurrectionEvent =
                 new SuccubusResurrectionEvent(this.getPlayerWW(), targetWW);
 
-        Bukkit.getPluginManager().callEvent(succubusResurrectionEvent);
-
-        if (succubusResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(succubusResurrectionEvent, this.getPlayerWW())) return;
 
         clearAffectedPlayer();
         event.setCancelled(true);

@@ -23,6 +23,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -119,12 +120,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
         VillageIdiotEvent villageIdiotEvent =
                 new VillageIdiotEvent(this.getPlayerWW(), killerWW.get());
-        Bukkit.getPluginManager().callEvent(villageIdiotEvent);
-
-        if (villageIdiotEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(villageIdiotEvent, this.getPlayerWW())) return;
         this.game.resurrection(getPlayerWW());
         Player player = Bukkit.getPlayer(getPlayerUUID());
         if (player != null) {

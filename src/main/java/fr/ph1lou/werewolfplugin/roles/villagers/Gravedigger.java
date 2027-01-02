@@ -18,6 +18,7 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -269,12 +270,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
 
         TriggerGravediggerClueEvent clueEvent = new TriggerGravediggerClueEvent(this.getPlayerWW(),
                 corpse.dead, state, corpse.location, corpse.lastCrossed.size(), names, roleKey);
-        Bukkit.getPluginManager().callEvent(clueEvent);
-
-        if (clueEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(clueEvent, this.getPlayerWW())) return;
 
         this.affectedPlayers.add(corpse.dead);
 

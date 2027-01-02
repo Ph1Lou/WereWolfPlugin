@@ -28,10 +28,10 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
@@ -90,12 +90,7 @@ public class Servitor extends RoleImpl implements IPower {
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         ServitorMasterChosenEvent event1 = new ServitorMasterChosenEvent(getPlayerWW(), Utils.autoSelect(game, getPlayerWW()));
-        Bukkit.getPluginManager().callEvent(event1);
-
-        if (event1.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event1, this.getPlayerWW())) return;
 
         this.master = event1.getTargetWW();
 
@@ -131,12 +126,7 @@ public class Servitor extends RoleImpl implements IPower {
         ServitorDefinitiveMasterEvent servitorDefinitiveMasterEvent = new ServitorDefinitiveMasterEvent(getPlayerWW(), master);
 
 
-        Bukkit.getPluginManager().callEvent(servitorDefinitiveMasterEvent);
-
-        if (servitorDefinitiveMasterEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(servitorDefinitiveMasterEvent, this.getPlayerWW())) return;
         game.resurrection(getPlayerWW());
     }
 
