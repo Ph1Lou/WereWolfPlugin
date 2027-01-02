@@ -22,6 +22,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalParticle;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneIgniteEvent;
+import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneTrapEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -197,6 +198,8 @@ public class Pyromane extends RoleNeutral implements IPowers {
      * Spec : le bâtiment est piégé pendant 20 minutes et s'enflamme dès qu'un joueur y entre.
      */
     public void trapBuilding(Building building) {
+        if (!EventUtils.callCancellable(new PyromaneTrapEvent(this.getPlayerWW(), building), this.getPlayerWW())) return;
+
         usePower(POWER_BURN);
         this.burnedBuilding = building;
         this.trapEndTimer = game.getTimer() + game.getConfig().getTimerValue(TimerBase.PYROMANE_FIRE_DURATION);

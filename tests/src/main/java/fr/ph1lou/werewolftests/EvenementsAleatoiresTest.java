@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
+import fr.ph1lou.werewolfapi.events.buildings.UrnVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
@@ -14,17 +15,26 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.ThirdDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.random_events.AmnesicEvent;
+import fr.ph1lou.werewolfapi.events.random_events.AuroraBorealisEvent;
 import fr.ph1lou.werewolfapi.events.random_events.BloodMoonEvent;
+import fr.ph1lou.werewolfapi.events.random_events.CampfireEvent;
+import fr.ph1lou.werewolfapi.events.random_events.CupidIndecisiveEvent;
+import fr.ph1lou.werewolfapi.events.random_events.CupidRancunierEvent;
 import fr.ph1lou.werewolfapi.events.random_events.DiscordEvent;
 import fr.ph1lou.werewolfapi.events.random_events.DrunkenWereWolfEvent;
 import fr.ph1lou.werewolfapi.events.random_events.ExposedEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GodMiracleEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GriGriAppearEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GriGriProtectEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GriGriSpawnEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GrumpyBearEvent;
 import fr.ph1lou.werewolfapi.events.random_events.IncompleteListEvent;
 import fr.ph1lou.werewolfapi.events.random_events.InfectionRandomEvent;
 import fr.ph1lou.werewolfapi.events.random_events.LootBoxEvent;
+import fr.ph1lou.werewolfapi.events.random_events.LoveAtFirstSightEvent;
 import fr.ph1lou.werewolfapi.events.random_events.MysanthropeSisterEvent;
 import fr.ph1lou.werewolfapi.events.random_events.NightAssemblyEndEvent;
+import fr.ph1lou.werewolfapi.events.random_events.NotAllVillagersEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
@@ -39,10 +49,18 @@ import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
 import fr.ph1lou.werewolftestkit.Reglage;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Chest;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 
 import static fr.ph1lou.werewolfapi.basekeys.RoleBase.*;
 import static fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType.WEAKNESS;
@@ -86,6 +104,9 @@ public class EvenementsAleatoiresTest {
         partie.declencher(new VoteResultEvent(temoin.joueurWW()));
         temoin.attendreMessage(CLE + "aurora_borealis.message");
         temoin.attendreMessage(CLE + "aurora_borealis.pair");
+        for (List<IPlayerWW> duo : partie.attendre(AuroraBorealisEvent.class).getPairs()) {
+            verifier(duo.size() == 2 && duo.get(0).getRole().getAura() == duo.get(1).getRole().getAura(), "Un duo n'a pas la même aura");
+        }
     }
 
     @WereWolfTest(evenement = EventBase.BEARING_RITUAL)
@@ -118,10 +139,12 @@ public class EvenementsAleatoiresTest {
     public void feuDeCamp(PartieTest partie, @Joue(VILLAGER) JoueurTest villageois) {
         partie.declencher(new UrnVote3StartEvent());
         villageois.attendreMessage(CLE + "campfire.message");
+        partie.attendre(CampfireEvent.class);
     }
 
     @WereWolfTest(evenement = EventBase.CUPID_INDECISIVE)
     public void coupleAleatoire(PartieTest partie, @Joue(CUPID) JoueurTest cupidon, @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second) {
+        partie.attendre(CupidIndecisiveEvent.class);
         cupidon.commande("command", premier, second);
         verifier(cupidon.aUnPouvoir(), "Cupidon a choisi le couple");
         verifier(partie.attendre(RevealLoversEvent.class).getLovers().size() == 1, "Aucun couple n'a été tiré au sort");
@@ -136,6 +159,7 @@ public class EvenementsAleatoiresTest {
         partie.jour(9);
         loup.tue(premier);
         partie.attendre("la vengeance de Cupidon", () -> cupidon.role(IRole::isSolitary));
+        verifier(cupidon.est(partie.attendre(CupidRancunierEvent.class).getPlayerWW()), "Mauvais Cupidon enregistré");
     }
 
     @WereWolfTest(evenement = EventBase.DISCORD)
@@ -187,10 +211,25 @@ public class EvenementsAleatoiresTest {
     @WereWolfTest(evenement = EventBase.GRI_GRI_IMMUNITY)
     @Reglage(cle = ConfigBase.URN_VOTE, valeur = 1)
     @Reglage(cle = ConfigBase.BUILDINGS, valeur = 1)
-    public void grigriDImmunite(PartieTest partie, @Joue(VILLAGER) JoueurTest villageois) {
+    public void grigriDImmunite(PartieTest partie, @Joue(VILLAGER) JoueurTest villageois, @Joue(WEREWOLF) JoueurTest loup) {
         partie.declencher(new GriGriSpawnEvent());
         partie.declencher(new UrnVote1StartEvent()); // les bureaux de vote sont cachés avant le premier vote
         villageois.attendreMessage(CLE + "gri_gri_immunity.appeared");
+
+        // Le villageois prend le Gri-gri : le vote désigne le suivant.
+        Location coffre = partie.attendre(GriGriAppearEvent.class).getLocation();
+        partie.faire(() -> {
+            Inventory contenu = ((Chest) coffre.getBlock().getState()).getInventory();
+            ItemStack gri = contenu.getItem(contenu.first(Material.NETHER_STAR));
+            Bukkit.getPlayer(villageois.joueurWW().getUUID()).getInventory().addItem(gri.clone());
+        });
+        Map<IPlayerWW, Integer> voix = new HashMap<>();
+        voix.put(villageois.joueurWW(), 3);
+        voix.put(loup.joueurWW(), 1);
+        UrnVoteResultEvent resultat = new UrnVoteResultEvent(villageois.joueurWW(), 3, 1, voix);
+        partie.declencher(resultat);
+        verifier(villageois.est(partie.attendre(GriGriProtectEvent.class).getPlayerWW()), "Mauvais joueur protégé");
+        verifier(loup.est(resultat.getPlayerWW()), "Le Gri-gri ne protège pas le joueur désigné");
     }
 
     @WereWolfTest(evenement = CLE + "grumpy_bear.name")
@@ -199,6 +238,7 @@ public class EvenementsAleatoiresTest {
         partie.jour(3);
         int grognements = partie.attendre(GrowlEvent.class).getPlayerWWS().size();
         verifier(grognements == 0 || grognements == 2, "L'ours grogne " + grognements + " fois pour un loup");
+        verifier(partie.attendre(GrumpyBearEvent.class).getModifier() == grognements - 1, "Le changement enregistré est faux");
     }
 
     @WereWolfTest(evenement = EventBase.INCOMPLETE_LIST)
@@ -226,6 +266,7 @@ public class EvenementsAleatoiresTest {
     @Reglage(cle = TimerBase.LOVER_DURATION, valeur = 10)
     public void coupDeFoudre(PartieTest partie, @Joue(CUPID) JoueurTest cupidon, @Joue(WEREWOLF) JoueurTest loup,
                              @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second) {
+        partie.attendre(LoveAtFirstSightEvent.class);
         cupidon.commande("command", premier, second);
         partie.attendre(RevealLoversEvent.class);
         loup.tue(premier);
@@ -260,6 +301,7 @@ public class EvenementsAleatoiresTest {
 
     @WereWolfTest(evenement = CLE + "not_all_villagers.name")
     public void pasTousVillageois(PartieTest partie, @Joue(SEER) JoueurTest voyante, @Joue(WEREWOLF) JoueurTest loup) {
+        partie.attendre(NotAllVillagersEvent.class);
         partie.fixerHasard(AnnouncementDeathEvent.class, GRAINE_FAIBLE);
         loup.tue(voyante);
         String annonce = partie.attendre(AnnouncementDeathEvent.class).getRole();

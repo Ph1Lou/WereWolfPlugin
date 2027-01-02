@@ -7,11 +7,13 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
+import fr.ph1lou.werewolfapi.events.roles.detective.DetectiveGuessEvent;
 import fr.ph1lou.werewolfapi.events.roles.detective.InvestigateEvent;
 import fr.ph1lou.werewolfapi.events.roles.falsifier_werewolf.NewDisplayRole;
 import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeSwapEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterSeeRoleEvent;
 import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerEvent;
+import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerScatterEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -84,6 +86,7 @@ public class PouvoirsTest {
 
         trublion.commande("command_tpall");
         trublion.attendreMessage("tpall_perform");
+        partie.attendre(TroubleMakerScatterEvent.class);
         loup.tue(trublion);
         partie.laisserPasser(1);
         verifier(!loup.aRecuMessage("werewolf.roles.troublemaker.troublemaker_death"), "Sa mort disperse les joueurs une seconde fois");
@@ -166,6 +169,8 @@ public class PouvoirsTest {
         detective.commande("command", village.get(3), village.get(4));
         detective.commande("command_guess", bleu ? "jaune" : "bleu");
         detective.attendreMessage("guess_wrong");
+        List<DetectiveGuessEvent> essais = partie.recus(DetectiveGuessEvent.class);
+        verifier(essais.size() == 2 && essais.get(0).isCorrect() && !essais.get(1).isCorrect(), "Les deux essais ne sont pas enregistrés");
         partie.jour(13);
         verifier(!detective.aUnPouvoir(), "Il enquête encore après s'être trompé");
     }

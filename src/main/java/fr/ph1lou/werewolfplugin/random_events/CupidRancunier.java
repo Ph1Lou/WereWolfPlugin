@@ -10,12 +10,14 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AmnesiacLoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.lovers.LoverDeathEvent;
+import fr.ph1lou.werewolfapi.events.random_events.CupidRancunierEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.event.EventHandler;
 
 import java.util.ArrayList;
@@ -81,6 +83,8 @@ public class CupidRancunier extends ListenerWerewolf {
         if (cupidWW == null) {
             return;
         }
+
+        if (!EventUtils.callCancellable(new CupidRancunierEvent(cupidWW))) return;
 
         IRole cupidRole = cupidWW.getRole();
 

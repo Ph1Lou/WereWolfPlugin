@@ -5,8 +5,10 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
+import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerScatterEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Troublemaker;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -26,6 +28,8 @@ public class CommandTpAll implements IParameterizedCommandRole {
     public void execute(WereWolfAPI game, IPlayerWW playerWW, CommandContext ctx) {
 
         Troublemaker troublemaker = (Troublemaker) playerWW.getRole();
+
+        if (!EventUtils.callCancellable(new TroubleMakerScatterEvent(playerWW), playerWW)) return;
 
         troublemaker.usePower(Troublemaker.POWER_TPALL);
 

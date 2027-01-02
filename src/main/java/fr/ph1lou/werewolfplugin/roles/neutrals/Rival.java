@@ -26,6 +26,10 @@ import fr.ph1lou.werewolfapi.events.lovers.LoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalAnalyseEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalBonusEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalGuessEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalIsolateEvent;
 import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -39,6 +43,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.lovers.LoverImpl;
 import org.bukkit.Bukkit;
@@ -54,8 +59,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Role(key = RoleBase.RIVAL,
@@ -216,21 +223,26 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
 
         String loverKey = event.getLover().getKey();
         if (loverKey.equals(LoverBase.LOVER) || loverKey.equals(LoverBase.AMNESIAC_LOVER)) {
-            applyPenalty(event.getLover());
+            if (event.getLover().equals(lover)) {
+                applyPenalty();
+            }
         }
     }
 
     @EventHandler
     public void onAmnesiacLoverDeath(AmnesiacLoverDeathEvent event) {
-        applyPenalty(null);
+        if (lover != null && lover.getLovers().contains(event.getPlayerWW1())) {
+            applyPenalty();
+        }
     }
 
-    private void applyPenalty(@Nullable ILover deadLover) {
+    private void applyPenalty() {
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
         if (!power) return;
         if (lover == null) return;
-        if (deadLover != null && !deadLover.equals(lover)) return;
+
+        List<IPlayerWW> deadLovers = new ArrayList<>(lover.getLovers());
 
         power = false;
         lover = null;
@@ -246,7 +258,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 (long) game.getConfig().getValue(IntValueBase.RIVAL_REGEN_COUNT) * regenIntervalTicks + 100L);
 
         this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.rival.penalty");
-        Bukkit.getPluginManager().callEvent(new RivalLoverDeathEvent(this.getPlayerWW(), new ArrayList<>()));
+        Bukkit.getPluginManager().callEvent(new RivalLoverDeathEvent(this.getPlayerWW(), deadLovers));
     }
 
     @EventHandler
@@ -268,15 +280,18 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                     Formatter.number((int) Math.ceil(remaining / 60.0)));
             return;
         }
-        lastAnalyse = now;
 
-        long count = Arrays.asList(p1, p2, p3).stream()
+        Set<IPlayerWW> targets = new LinkedHashSet<>(Arrays.asList(p1, p2, p3));
+        int count = (int) targets.stream()
                 .filter(p -> lover.getLovers().contains(p))
-                .distinct()
                 .count();
 
+        if (!EventUtils.callCancellable(new RivalAnalyseEvent(this.getPlayerWW(), targets, count), this.getPlayerWW())) return;
+
+        lastAnalyse = now;
+
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.rival.analyse_result",
-                Formatter.number((int) count));
+                Formatter.number(count));
     }
 
     public void deviner(IPlayerWW p1, IPlayerWW p2) {
@@ -296,11 +311,15 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                     Formatter.number((int) Math.ceil(remaining / 60.0)));
             return;
         }
-        lastDeviner = now;
 
         List<? extends IPlayerWW> couple = lover.getLovers();
         boolean correct = couple.size() == 2
                 && couple.contains(p1) && couple.contains(p2) && !p1.equals(p2);
+
+        Set<IPlayerWW> targets = new LinkedHashSet<>(Arrays.asList(p1, p2));
+        if (!EventUtils.callCancellable(new RivalGuessEvent(this.getPlayerWW(), targets, correct), this.getPlayerWW())) return;
+
+        lastDeviner = now;
 
         if (correct) {
             guessed = true;
@@ -345,6 +364,8 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
             return;
         }
 
+        if (!EventUtils.callCancellable(new RivalIsolateEvent(this.getPlayerWW(), nearest), this.getPlayerWW())) return;
+
         isolatedLover = nearest;
         isolationEnd = game.getTimer() + game.getConfig().getTimerValue(TimerBase.RIVAL_ISOLATE_DURATION);
         isolateUse++;
@@ -372,6 +393,8 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.rival.bonus_invalid");
             return;
         }
+
+        if (!EventUtils.callCancellable(new RivalBonusEvent(this.getPlayerWW(), choice), this.getPlayerWW())) return;
 
         bonusChosen = true;
 
