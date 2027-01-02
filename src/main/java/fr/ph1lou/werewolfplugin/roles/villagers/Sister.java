@@ -8,12 +8,14 @@ import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
+import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.AutoSisterEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
@@ -42,14 +44,12 @@ import java.util.List;
                 meetUpValue = 20,
                 step = 2,
                 item = UniversalMaterial.GRAY_WOOL) },
-        timers = { @Timer(key = Sister.SISTER_LIST,
+        timers = { @Timer(key = TimerBase.SISTER_LIST,
                 defaultValue = 30 * 60, meetUpValue = 5 * 60,
                 decrementAfterRole = true,
                 onZero = AutoSisterEvent.class) },
         requireDouble = true)
 public class Sister extends RoleImpl implements IAffectedPlayers {
-
-    public static final String SISTER_LIST = "werewolf.roles.sister.timers.sister_list";
 
     final List<IPlayerWW> killerWWS = new ArrayList<>();
 
@@ -63,9 +63,9 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
         String extraLines;
 
-        if (game.getConfig().getTimerValue(SISTER_LIST) > 0) {
+        if (game.getConfig().getTimerValue(TimerBase.SISTER_LIST) > 0) {
             extraLines = game.translate("werewolf.roles.sister.timer",
-                    Formatter.timer(game, SISTER_LIST));
+                    Formatter.timer(game, TimerBase.SISTER_LIST));
         } else {
             extraLines = game.translate("werewolf.roles.sister.sisters_list",
                     Formatter.format("&list&", this.getSister()));

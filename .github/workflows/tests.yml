@@ -17,5 +17,4 @@ jobs:
     with:
       accepter-eula: true # https://aka.ms/MinecraftEULA
       plugin-ref: ${{ github.sha }}
-      api-ref: nuit/addons # à retirer avant la fusion, une fois la PR de WereWolfAPI fusionnée
       tests-officiels: true
