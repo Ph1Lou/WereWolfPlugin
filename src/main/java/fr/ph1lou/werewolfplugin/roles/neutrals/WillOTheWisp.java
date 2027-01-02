@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -266,9 +267,9 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     @EventHandler
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getPlayer")
     public void onRightClickPlayer(PlayerInteractEntityEvent event) {
 
-        if (!event.getPlayer().getUniqueId().equals(this.getPlayerUUID())) return;
         if (!(event.getRightClicked() instanceof Player)) return;
         if (!this.canRevealRole || !this.isInvisible() || !game.isDay(Day.NIGHT)) return;
 

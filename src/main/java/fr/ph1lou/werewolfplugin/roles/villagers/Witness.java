@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -144,9 +145,8 @@ public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
     }
 
     @EventHandler
+    @RequireOwner
     public void onStealEvent(StealEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         if (power) {
             getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.witness.reveal_culprit", Formatter.format("&player&", getAffectedPlayers().get(0).getName()));

@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -412,9 +413,8 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
     @EventHandler
     @RequireAbility
     @RequireAlive
+    @RequireOwner
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
 
         long count = this.affectedPlayer.stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))

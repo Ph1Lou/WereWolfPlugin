@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -155,9 +156,8 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @EventHandler(priority = EventPriority.LOW)
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getTargetUUID")
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getTargetUUID().equals(this.getPlayerUUID())) return;
 
         IPlayerWW viewed = game.getPlayerWW(event.getPlayerUUID()).orElse(null);
         if (viewed == null || viewed.equals(this.getPlayerWW())) return;
@@ -173,9 +173,9 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @EventHandler(priority = EventPriority.HIGH)
     @RequireAbility
     @RequireAlive
+    @RequireOwner
     public void onCorruptionComplete(CorruptionCompleteEvent event) {
 
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (event.isCancelled()) return;
 
         getPlayerWW().sendMessageWithKey(Prefix.YELLOW,

@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -293,9 +294,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
     }
 
     @EventHandler
+    @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         StringBuilder sb = event.getEndMessage();
         if (isKey(RoleBase.ANGEL) && !isChoice(AngelForm.ANGEL)) {
@@ -348,9 +348,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimited
     }
 
     @EventHandler
+    @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
-
-        if (!getPlayerUUID().equals(event.getPlayerUUID())) return;
 
         StringBuilder stringBuilder = event.getActionBar();
 

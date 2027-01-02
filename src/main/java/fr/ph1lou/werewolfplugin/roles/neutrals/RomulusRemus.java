@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -275,11 +276,8 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayersList, ITra
 
     @EventHandler
     @RequireAbility
+    @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
-
-        if (!getPlayerUUID().equals(event.getPlayerUUID())) {
-            return;
-        }
 
         if (this.transformed) {
             return;

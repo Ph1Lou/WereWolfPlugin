@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -138,9 +139,8 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
     }
 
     @EventHandler
+    @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
 
         if (this.power) {
             game.getConfig().removeOneRole(RoleBase.WEREWOLF);
@@ -166,11 +166,8 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList,
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
+    @RequireOwner
     public void onSelfDeathAnnounce(AnnouncementDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (!this.affectedPlayer.isEmpty()) {
             event.setRole(this.affectedPlayer.get(0).getRole().getKey());

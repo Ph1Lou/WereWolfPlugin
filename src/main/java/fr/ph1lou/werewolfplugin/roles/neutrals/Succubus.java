@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -188,9 +189,8 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     @RequireAbility
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!this.getPlayerWW().equals(event.getPlayerWW())) return;
 
         if (getAffectedPlayers().isEmpty()) return;
 

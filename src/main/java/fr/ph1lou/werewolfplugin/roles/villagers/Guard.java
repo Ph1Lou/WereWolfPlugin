@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -144,8 +145,8 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
 
     /** Spec : Resistance 0.5 après avoir sauvé son protégé. */
     @EventHandler
+    @RequireOwner
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;
         event.setResistanceRate(event.getResistanceRate() / 2);
     }

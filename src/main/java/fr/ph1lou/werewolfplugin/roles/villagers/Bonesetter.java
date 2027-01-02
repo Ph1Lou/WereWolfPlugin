@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -98,9 +99,8 @@ public class Bonesetter extends RoleImpl implements IAffectedPlayersList, ILimit
     }
 
     @EventHandler
+    @RequireOwner("getPlayer")
     public void onConsume(PlayerItemConsumeEvent event) {
-        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID())) return;
-
         if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
             getPlayerWW().addPlayerHealth(game.getConfig().getValue(IntValueBase.BONESETTER_BONUS_HEALTH));
         }

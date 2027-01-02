@@ -201,8 +201,8 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
     }
 
     @EventHandler
+    @RequireOwner
     public void onUrnVoteCast(UrnVoteCastEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (event.getOffice() != null) {
             this.votedOffice = event.getOffice();
             this.votedSession = event.getSession();

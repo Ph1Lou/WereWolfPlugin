@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -196,9 +197,8 @@ public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransf
     }
 
     @EventHandler
+    @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
-
         StringBuilder sb = event.getEndMessage();
 
         if (!getAffectedPlayers().isEmpty()) {

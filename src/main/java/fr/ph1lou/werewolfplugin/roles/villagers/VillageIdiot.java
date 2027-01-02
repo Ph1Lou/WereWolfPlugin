@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -87,9 +88,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
     @EventHandler(priority = EventPriority.HIGH)
     @RequireAlive
+    @RequireOwner("getPlayerUUID")
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getPlayerUUID().equals(getPlayerUUID())) return;
 
         if (this.power) return;
 
@@ -100,11 +100,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         Optional<IPlayerWW> killerWW = this.getPlayerWW().getLastKiller();
 

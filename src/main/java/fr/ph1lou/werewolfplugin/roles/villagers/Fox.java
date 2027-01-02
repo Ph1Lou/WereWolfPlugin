@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -133,9 +134,9 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @EventHandler(priority = EventPriority.LOW)
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getTargetUUID")
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
 
-        if (!event.getTargetUUID().equals(this.getPlayerUUID())) return;
         if (getAffectedPlayers().isEmpty()) return;
 
         IPlayerWW viewed = game.getPlayerWW(event.getPlayerUUID()).orElse(null);

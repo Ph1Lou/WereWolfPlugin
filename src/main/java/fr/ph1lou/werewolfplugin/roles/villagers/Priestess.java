@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -102,11 +103,8 @@ public class Priestess extends RoleWithLimitedSelectionDuration implements IAffe
 
     @EventHandler(priority = EventPriority.HIGHEST)
     @RequireAbility
+    @RequireOwner("getTargetPlayer")
     public void onAnnounceDeath(AnnouncementDeathEvent event) {
-
-        if (!event.getTargetPlayer().equals(getPlayerWW())) {
-            return;
-        }
 
         event.setFormat("werewolf.announcement.death_message_with_role");
         event.setRole(event.getPlayerWW().getRole().getKey());
