@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.configs.Honor;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfplugin.listeners.*;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.RegisteredListener;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
@@ -81,17 +83,14 @@ public class ListenersManager implements IListenersManager {
 
         listeners.forEach(HandlerList::unregisterAll);
 
-        game.getPlayersWW().forEach(player -> HandlerList.unregisterAll(player.getRole()));
-
-        game.getLoversManager().getLovers().forEach(HandlerList::unregisterAll);
-
-        listenersTimers.values().forEach(HandlerList::unregisterAll);
-
-        listenersScenarios.values().forEach(HandlerList::unregisterAll);
-
-        listenersConfigurations.values().forEach(HandlerList::unregisterAll);
-
-        listenersRandomEvents.values().forEach(HandlerList::unregisterAll);
+        // Rôles, couples, scénarios, configurations, minuteurs et événements aléatoires.
+        HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
+                .stream()
+                .map(RegisteredListener::getListener)
+                .filter(listener -> listener instanceof IRole
+                        || listener instanceof ILover
+                        || listener instanceof ListenerWerewolf)
+                .forEach(HandlerList::unregisterAll);
 
         this.deleteAddonListeners();
     }

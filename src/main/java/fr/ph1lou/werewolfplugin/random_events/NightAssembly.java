@@ -14,15 +14,13 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -38,7 +36,7 @@ public class NightAssembly extends ListenerWerewolf {
     private boolean triggered = false;
     private boolean assemblyActive = false;
     @Nullable
-    private BukkitTask assemblyTask = null;
+    private Integer assemblyTask = null;
     private final Map<UUID, UUID> votes = new HashMap<>();
     private final Set<UUID> voters = new HashSet<>();
     @Nullable
@@ -79,7 +77,7 @@ public class NightAssembly extends ListenerWerewolf {
         }
 
         cancelAssemblyTask();
-        assemblyTask = Bukkit.getScheduler().runTaskLater(JavaPlugin.getPlugin(Main.class), () -> {
+        assemblyTask = BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             if (game.isState(StateGame.END) || !assemblyActive) return;
             Set<IPlayerWW> voterWWs = new HashSet<>();
             voters.forEach(uuid -> game.getPlayerWW(uuid).ifPresent(voterWWs::add));
@@ -98,7 +96,7 @@ public class NightAssembly extends ListenerWerewolf {
 
     private void cancelAssemblyTask() {
         if (assemblyTask != null) {
-            assemblyTask.cancel();
+            Bukkit.getScheduler().cancelTask(assemblyTask);
             assemblyTask = null;
         }
     }
