@@ -2624,6 +2624,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "附加组件 §b&addon&§f 反复出错：§b&element&§f 已暂停。详情见控制台",
+      "command_error": "执行此命令时发生错误"
+    },
     "check": {
       "death": "你必须存活才能这样做",
       "distance": "你必须在该玩家 §b&number&§f 格以内",

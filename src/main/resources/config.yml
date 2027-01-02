@@ -21,3 +21,14 @@ debug: false
 # Set enabled to false to keep them on this server only.
 publication:
   enabled: true
+
+# Protection against badly written addons. Their errors never stop the game: they are written once in the console.
+addons:
+  # A method of an addon failing this many times in a row is suspended, then retried. 0: never suspend.
+  errors_before_suspension: 50
+  # Duration of a suspension, in seconds.
+  suspension_seconds: 60
+  # Warn in the console when a method of an addon often takes longer than this, in milliseconds. 0: never warn.
+  slow_call_ms: 50
+  # Warn in the console when an addon uses more than this per second, in milliseconds. 0: never warn.
+  slow_second_ms: 250
