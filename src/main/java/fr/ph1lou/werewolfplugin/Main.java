@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin;
 
 import fr.minuskube.inv.InventoryManager;
 import fr.ph1lou.werewolfapi.GetWereWolfAPI;
+import fr.ph1lou.werewolfapi.addons.IAddonGuard;
 import fr.ph1lou.werewolfapi.annotations.Author;
 import fr.ph1lou.werewolfapi.annotations.ModuleWerewolf;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -23,12 +24,9 @@ import fr.ph1lou.werewolfplugin.statistiks.GamePublisher;
 import fr.ph1lou.werewolfplugin.statistiks.StatisticsEvents;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.event.Listener;
-import org.bukkit.plugin.EventExecutor;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -64,6 +62,8 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     public void onEnable() {
         saveDefaultConfig();
         this.addonGuard = this.createAddonGuard();
+        // BukkitUtils s'en sert pour isoler les écouteurs et les tâches des addons.
+        Bukkit.getServicesManager().register(IAddonGuard.class, this.addonGuard, this, ServicePriority.Normal);
         Bukkit.getServicesManager()
                 .register(GetWereWolfAPI.class,
                         this,
@@ -131,20 +131,6 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
                 .alertHostsAndModerators(this.currentGame.translate(Prefix.ORANGE, "werewolf.addons.suspended",
                         Formatter.format("&addon&", addon),
                         Formatter.format("&element&", element)));
-    }
-
-    // Les trois méthodes suivantes complètent GetWereWolfAPI. Sans @Override, pour que le plugin se compile
-    // aussi avec une version de l'API qui ne les a pas encore.
-    public boolean isIsolated(Object element) {
-        return this.addonGuard.isAddon(element.getClass());
-    }
-
-    public EventExecutor isolate(Listener listener, Method handler, EventExecutor executor) {
-        return this.addonGuard.guard(listener, handler, executor);
-    }
-
-    public Runnable isolate(Runnable task) {
-        return this.addonGuard.guard(task);
     }
 
     public void createGame() {

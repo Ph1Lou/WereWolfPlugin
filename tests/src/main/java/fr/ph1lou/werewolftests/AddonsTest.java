@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolftests;
 
-import fr.ph1lou.werewolfapi.GetWereWolfAPI;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Category;
@@ -20,7 +19,6 @@ import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.logging.Filter;
@@ -61,9 +59,6 @@ public class AddonsTest {
     @WereWolfTest
     public void unEcouteurCasseNEstSignaleQuUneFois(PartieTest partie, @Joue(VILLAGER) JoueurTest villageois,
                                                     @Joue(WEREWOLF) JoueurTest loup) {
-        if (Arrays.stream(GetWereWolfAPI.class.getMethods()).noneMatch(methode -> methode.getName().equals("isIsolated"))) {
-            return; // version de WereWolfAPI qui n'isole pas encore les écouteurs des addons
-        }
         try (Console console = new Console(partie)) {
             int appels = partie.surServeur(() -> {
                 EcouteurCasse ecouteur = new EcouteurCasse(partie.jeu());
