@@ -31,6 +31,7 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.RoleFactory;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -220,16 +221,11 @@ public class Interpreter extends RoleImpl implements IPower {
             return null;
         }
 
-        try {
-            IRole created = (IRole) wrapper.getClazz()
-                    .getConstructor(WereWolfAPI.class, IPlayerWW.class)
-                    .newInstance(game, this.getPlayerWW());
+        IRole created = RoleFactory.create(wrapper, game, this.getPlayerWW()).orElse(null);
+        if (created != null) {
             this.playedRoles.put(roleKey, created);
-            return created;
-        } catch (ReflectiveOperationException exception) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
-            return null;
         }
+        return created;
     }
 
     public void activateRole(String roleKey) {

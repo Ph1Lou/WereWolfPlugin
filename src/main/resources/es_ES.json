@@ -2624,6 +2624,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "El addon §b&addon&§f falla repetidamente: §b&element&§f queda suspendido. Detalles en la consola",
+      "command_error": "Se produjo un error al ejecutar este comando"
+    },
     "check": {
       "death": "Debes estar vivo para hacer esto",
       "distance": "Debes estar a menos de §b&number&§f bloques del jugador",

@@ -2682,6 +2682,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "L'addon §b&addon&§r genera errori ripetuti: §b&element&§r è sospeso. Dettagli nella console",
+      "command_error": "Si è verificato un errore durante questo comando"
+    },
     "check": {
       "death": "Dovete essere in vita per farlo",
       "distance": "Dovete essere a meno di §b&number&§r blocchi dal giocatore",
