@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.GameManager;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -125,7 +126,7 @@ public class UrnChoiceGui implements InventoryProvider {
         }
 
         if (additional) {
-            playerWW.modifyHonor(-1);
+            Ronin.changeHonor(playerWW, -1);
         }
 
         urn.fireCastEvent(playerWW, null, true, office);

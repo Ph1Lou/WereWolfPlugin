@@ -208,7 +208,7 @@ Un joueur réduit au silence ne peut plus utiliser son rôle : ses pouvoirs et s
 objectif et la vie déjà gagnée.
 
 Le silence du troisième vote dure jusqu'à la fin, sauf en visitant les 4 sanctuaires. Celui du Loup-Garou Museleur ou du Ronin est
-temporaire.
+temporaire : il se termine même si son auteur meurt avant.
 
 ## Actions racontables { #actions-racontables }
 

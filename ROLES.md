@@ -1690,7 +1690,7 @@ Rôle `requireDouble=true`, `attribute=HYBRID`, `@IntValue ROMULUS_REMUS_DISTANC
 
 Rôle `defaultAura=DARK` basé sur un système d'honneur. `recoverPower()` (Ronin.java:86) : `roninHonor=-4`, `highestHonor=-4`, `power=false`, `applyHonorEffects()`.
 
-Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, NEUTRE +2, VILLAGER -1 ; être voté -2 ; voter +2 ; abstention -1 ; groupe trop important -1 ; visiter tous les sanctuaires +2. Borné [-4, +4]. **Les effets sont basés sur `highestHonor` (pic atteint), pas sur l'honneur courant** — on garde son meilleur bonus même en cas de chute.
+Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, NEUTRE +2, VILLAGER -1 ; être désigné par le vote -2 ; voter contre un joueur +2 ; vote blanc dans une urne de plus -1 ; abstention 0 ; être visé par `/ww nuire` -1 ; groupe trop important -1 ; visiter tous les sanctuaires +2. Borné [-4, +4]. **Les effets sont basés sur `highestHonor` (pic atteint), pas sur l'honneur courant** — on garde son meilleur bonus même en cas de chute.
 
 `applyHonorEffects()` (Ronin.java:303) selon `highestHonor` :
 - PV max : h4→+6, h3→+4, h2→+2, h1/h0→0, h-1/h-2→-2, h-3/h-4→-4.
@@ -1702,11 +1702,11 @@ Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, N
 
 Pouvoir — commande `/ww <cible>` (CommandRonin, `requiredPower`) → `startDuel(target)` (Ronin.java:340) : `setPower(false)`, puis selon l'honneur de la cible : >0 → hémorragie, <0 → silence, ==0 → aléatoire.
 - Hémorragie (Ronin.java:358) : durée selon `highestHonor` (120s à h4 → 30s). Malus de walk speed (jusqu'à -75 %). Malus de resistance. `onDamage` (Ronin.java:410) : si le Ronin frappe la cible hémorragique → +1 dégât différé (5 ticks). La cible subit aussi le malus de resistance.
-- Silence (Ronin.java:378) : `target.getRole().disableAbilities()` pour une durée selon `highestHonor` (20min à h4 → 4min). À la fin, `enableAbilities()`.
+- Silence (Ronin.java:378) : `target.getRole().disableAbilities()` pour une durée selon `highestHonor` (20min à h4 → 4min). À la fin, `enableAbilities()` par une tâche différée, même si le Ronin est mort entre-temps, sauf si le troisième vote a rendu le silence permanent.
 
 `onDay` (Ronin.java:203) : `setPower(true)`, vérifie `isInOversizedGroup()` (≥ `game.getGroup()` joueurs vivants dans un rayon de 30 blocs) → -1 honneur.
 
-`onFinalDeath` (Ronin.java:137) : si le Ronin meurt → fin hémorragie+silence. Si la cible d'hémorragie/silence meurt → nettoie. Si le Ronin est le tueur → gain d'honneur selon le camp de la victime. `onVoteResult`/`onVote`/`onAbstention` : changements d'honneur. `onSanctuaryVisit` (Ronin.java:188) : tracke les couleurs de sanctuaires visités ; tous visités → +2, reset.
+`onFinalDeath` (Ronin.java:137) : si le Ronin ou la cible d'hémorragie meurt → fin de l'hémorragie. Si le Ronin est le tueur → gain d'honneur selon le camp de la victime. `onVoteResult`/`onVote` : changements d'honneur du vote à main levée ; les urnes et le Déloyal passent par `Ronin.changeHonor`. `onSanctuaryVisit` (Ronin.java:188) : tracke les couleurs de sanctuaires visités ; tous visités → +2, reset.
 
 `sendHonorParticles` (Ronin.java:238) : toutes les 2s, particules blanches (honneur positif) ou rouges (négatif) au-dessus des joueurs vivants à moins de 60 blocs.
 

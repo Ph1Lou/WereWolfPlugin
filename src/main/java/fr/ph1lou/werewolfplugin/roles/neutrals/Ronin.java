@@ -20,7 +20,6 @@ import fr.ph1lou.werewolfapi.events.buildings.SanctuaryVisitEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
-import fr.ph1lou.werewolfapi.events.game.vote.AbsentionistListVoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
@@ -70,7 +69,7 @@ public class Ronin extends RoleNeutral implements IPower {
 
     private enum HonorSource {
         KILL_WEREWOLF, KILL_NEUTRAL, KILL_VILLAGER,
-        VOTED, VOTING, ABSTENTION,
+        VOTED, VOTING,
         GROUP_NON_COMPLIANCE, SANCTUARIES
     }
 
@@ -195,13 +194,6 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onAbstention(AbsentionistListVoteEvent event) {
-        if (event.getAbstentionistList().contains(this.getPlayerWW())) {
-            applyHonorChange(HonorSource.ABSTENTION);
-        }
-    }
-
     @EventHandler
     public void onSanctuaryVisit(SanctuaryVisitEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
@@ -300,12 +292,24 @@ public class Ronin extends RoleNeutral implements IPower {
             case VOTED:
                 actual = -2;
                 break;
-            case ABSTENTION:
-                actual = -1;
-                break;
             default:
                 actual = 0;
         }
+        moveHonor(actual);
+    }
+
+    /**
+     * Change l'Honneur d'un joueur. Le Ronin a le sien : ses gains sont doublés, ses pertes inchangées.
+     */
+    public static void changeHonor(IPlayerWW playerWW, int amount) {
+        if (playerWW.getRole() instanceof Ronin) {
+            ((Ronin) playerWW.getRole()).moveHonor(amount > 0 ? amount * 2 : amount);
+        } else {
+            playerWW.modifyHonor(amount);
+        }
+    }
+
+    private void moveHonor(int actual) {
         int newHonor = Math.max(game.getConfig().getValue(IntValueBase.RONIN_HONOR_MIN), Math.min(game.getConfig().getValue(IntValueBase.RONIN_HONOR_MAX), this.roninHonor + actual));
         if (newHonor == this.roninHonor) return;
         this.roninHonor = newHonor;

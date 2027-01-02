@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.events.roles.disloyal_werewolf.DisloyalHarmEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.DisloyalWerewolf;
 import org.bukkit.Bukkit;
 
@@ -48,7 +49,7 @@ public class CommandDisloyalNuire implements IParameterizedCommandRole {
 
         int affected = 0;
         for (IPlayerWW p : targets) {
-            p.modifyHonor(-1);
+            Ronin.changeHonor(p, -1);
             affected++;
             if (p.getRole().isWereWolf()) {
                 p.sendMessageWithKey(Prefix.RED, "werewolf.roles.disloyal_werewolf.nuire_warn",

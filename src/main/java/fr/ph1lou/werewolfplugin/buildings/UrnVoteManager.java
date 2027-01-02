@@ -335,7 +335,7 @@ public class UrnVoteManager implements IUrnVoteManager {
             return;
         }
 
-        target.modifyHonor(-2);
+        Ronin.changeHonor(target, -2);
 
         if (session >= 2) {
             // Spec : -2♥ permanents (4 PV).
