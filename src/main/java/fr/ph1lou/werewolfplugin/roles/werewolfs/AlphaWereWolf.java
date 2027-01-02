@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -69,9 +70,8 @@ public class AlphaWereWolf extends RoleWereWolf {
     }
 
     @EventHandler
+    @RequireOwner
     public void onChat(WereWolfChatPrefixEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
 
         if (!event.getRequester().getRole().isWereWolf()) return;
 

@@ -14,7 +14,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.jetbrains.annotations.NotNull;
 
@@ -34,7 +34,7 @@ import java.util.List;
                 defaultValue = 5 * 60, meetUpValue = 5 * 60, step = 30),
                 @Timer(key = TimerBase.BENEFACTOR_REGEN_INTERVAL,
                         defaultValue = 60, meetUpValue = 60, step = 5)})
-public class Benefactor extends RoleImpl implements IAffectedPlayers {
+public class Benefactor extends RoleImpl implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private int lastUseTimer;
@@ -80,22 +80,7 @@ public class Benefactor extends RoleImpl implements IAffectedPlayers {
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayers.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return this.affectedPlayers;
     }
 }

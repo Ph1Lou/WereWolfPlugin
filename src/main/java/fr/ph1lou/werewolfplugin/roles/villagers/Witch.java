@@ -18,6 +18,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -184,12 +185,7 @@ public class Witch extends RoleImpl implements IPowers {
 
         WitchResurrectionEvent witchResurrectionEvent =
                 new WitchResurrectionEvent(this.getPlayerWW(), this.getPlayerWW());
-        Bukkit.getPluginManager().callEvent(witchResurrectionEvent);
-
-        if (witchResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return false;
-        }
+        if (!EventUtils.callCancellable(witchResurrectionEvent, this.getPlayerWW())) return false;
 
         usePower(POWER_LIFE);
         game.resurrection(this.getPlayerWW());

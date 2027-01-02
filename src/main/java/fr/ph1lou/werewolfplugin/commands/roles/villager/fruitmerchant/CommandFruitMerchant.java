@@ -15,6 +15,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.villagers.FruitMerchant;
 import org.bukkit.Bukkit;
@@ -52,12 +53,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
 
         FruitMerchantCommandEvent fruitMerchantCommandEvent = new FruitMerchantCommandEvent(playerWW, players);
 
-        Bukkit.getPluginManager().callEvent(fruitMerchantCommandEvent);
-
-        if (fruitMerchantCommandEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(fruitMerchantCommandEvent, playerWW)) return;
 
         fruitMerchant.clearAffectedPlayer();
 
@@ -82,12 +78,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
                 fruitMerchant.clearAffectedPlayer();
                 FruitMerchantRecoverInformationEvent fruitMerchantRecoverInformationEvent = new FruitMerchantRecoverInformationEvent(playerWW, goldenCountMap);
 
-                Bukkit.getPluginManager().callEvent(fruitMerchantRecoverInformationEvent);
-
-                if (fruitMerchantRecoverInformationEvent.isCancelled()) {
-                    playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                    return;
-                }
+                if (!EventUtils.callCancellable(fruitMerchantRecoverInformationEvent, playerWW)) return;
 
                 playerWW.sendMessageWithKey(Prefix.LIGHT_BLUE, "werewolf.roles.fruit_merchant.announce_info");
                 fruitMerchantRecoverInformationEvent.getPlayerWWS().forEach(playerWW1 -> playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fruit_merchant.info",

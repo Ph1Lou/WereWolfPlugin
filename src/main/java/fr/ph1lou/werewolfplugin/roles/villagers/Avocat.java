@@ -18,7 +18,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
@@ -37,7 +37,7 @@ import java.util.List;
                 defaultValue = 600, meetUpValue = 600, step = 30, item = UniversalMaterial.CLOCK),
                 @IntValue(key = IntValueBase.AVOCAT_DEFENSE_DURATION,
                         defaultValue = 600, meetUpValue = 600, step = 30, item = UniversalMaterial.PAPER)})
-public class Avocat extends RoleImpl implements IAffectedPlayers {
+public class Avocat extends RoleImpl implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private int lastUseTimer = -600;
@@ -117,21 +117,6 @@ public class Avocat extends RoleImpl implements IAffectedPlayers {
             this.preventedDecrease += (oldHonor - newHonor);
             event.setCancelled(true);
         }
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

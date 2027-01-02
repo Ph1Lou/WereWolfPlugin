@@ -17,10 +17,10 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
@@ -120,13 +120,7 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
 
     public void assassinate(IPlayerWW victim) {
 
-        AssassinEvent assassinEvent = new AssassinEvent(this.getPlayerWW(), victim);
-        Bukkit.getPluginManager().callEvent(assassinEvent);
-
-        if (assassinEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new AssassinEvent(this.getPlayerWW(), victim), this.getPlayerWW())) return;
 
         this.use++;
         this.assassinated.add(victim.getUUID());

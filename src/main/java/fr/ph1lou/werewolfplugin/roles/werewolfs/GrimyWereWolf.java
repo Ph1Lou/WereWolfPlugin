@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -23,9 +24,10 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -43,7 +45,7 @@ import java.util.stream.Collectors;
         category = Category.WEREWOLF,
         attribute = RoleAttribute.WEREWOLF,
         defaultAura = Aura.LIGHT)
-public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPower {
+public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayersList, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private boolean power = true;
@@ -52,21 +54,6 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
 
     public GrimyWereWolf(WereWolfAPI main, IPlayerWW playerWW) {
         super(main, playerWW);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -128,13 +115,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
 
     public void grime(IPlayerWW victim) {
 
-        GrimEvent grimEvent = new GrimEvent(this.getPlayerWW(), victim);
-        Bukkit.getPluginManager().callEvent(grimEvent);
-
-        if (grimEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new GrimEvent(this.getPlayerWW(), victim), this.getPlayerWW())) return;
 
         this.power = false;
 
@@ -158,9 +139,8 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
     }
 
     @EventHandler
+    @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
 
         if (this.power) {
             game.getConfig().removeOneRole(RoleBase.WEREWOLF);
@@ -186,11 +166,8 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
+    @RequireOwner
     public void onSelfDeathAnnounce(AnnouncementDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (!this.affectedPlayer.isEmpty()) {
             event.setRole(this.affectedPlayer.get(0).getRole().getKey());

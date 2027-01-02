@@ -84,13 +84,6 @@ public class Honor extends ListenerWerewolf {
         playerWW.modifyHonor(-2);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onVoteResult(VoteEvent event) {
-
-        IPlayerWW playerWW = event.getPlayerWW();
-        playerWW.modifyHonor(1);
-    }
-
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onAbstentionistList(AbsentionistListVoteEvent event) {
 
@@ -102,6 +95,13 @@ public class Honor extends ListenerWerewolf {
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
     public void onVoteEvent(VoteEvent event) {
+
+        // Le doublage dépend de l'Honneur d'avant ce vote, comme aux urnes.
+        this.doubleVote(event);
+        event.getPlayerWW().modifyHonor(1);
+    }
+
+    private void doubleVote(VoteEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
 

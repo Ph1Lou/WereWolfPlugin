@@ -15,7 +15,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Location;
 
 @RoleCommand(key = "werewolf.roles.succubus.command",
@@ -49,14 +49,7 @@ public class CommandSuccubus implements IParameterizedCommandRole {
             return;
         }
 
-        BeginCharmEvent beginCharmEvent = new BeginCharmEvent(playerWW, playerWW1);
-
-        Bukkit.getPluginManager().callEvent(beginCharmEvent);
-
-        if (beginCharmEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new BeginCharmEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) succubus).addAffectedPlayer(playerWW1);
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.succubus.charming_beginning",

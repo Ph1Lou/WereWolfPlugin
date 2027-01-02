@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -22,7 +23,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
@@ -43,7 +44,7 @@ import java.util.List;
                 decrementAfterRole = true,
                 onZero = AutoModelEvent.class)},
         attribute = RoleAttribute.HYBRID)
-public class WildChild extends RoleImpl implements IAffectedPlayers, ITransformed, IPower {
+public class WildChild extends RoleImpl implements IAffectedPlayersList, ITransformed, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     boolean transformed = false;
@@ -72,21 +73,6 @@ public class WildChild extends RoleImpl implements IAffectedPlayers, ITransforme
     @Override
     public void setTransformed(boolean transformed) {
         this.transformed = transformed;
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -211,9 +197,8 @@ public class WildChild extends RoleImpl implements IAffectedPlayers, ITransforme
     }
 
     @EventHandler
+    @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
-
         StringBuilder sb = event.getEndMessage();
 
         if (!getAffectedPlayers().isEmpty()) {

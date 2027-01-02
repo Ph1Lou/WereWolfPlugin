@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -79,11 +80,8 @@ public class Hermit extends RoleImpl {
     }
 
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
+    @RequireOwner
     public void onFirstDeath(FirstDeathEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
-
         event.setCancelled(true);
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
@@ -95,11 +93,8 @@ public class Hermit extends RoleImpl {
 
 
     @EventHandler
+    @RequireOwner
     public void onVote(VoteEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
-
         event.setCancelled(true);
     }
 
@@ -111,11 +106,8 @@ public class Hermit extends RoleImpl {
     }
 
     @EventHandler(priority = EventPriority.HIGH)
+    @RequireOwner("getPlayerUUID")
     public void onUpdate(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) {
-            return;
-        }
 
         if (!this.getPlayerWW().isState(StatePlayer.DEATH)) {
             return;
@@ -125,11 +117,8 @@ public class Hermit extends RoleImpl {
     }
 
     @EventHandler
+    @RequireOwner
     public void onDeath(AnnouncementDeathEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
-
         event.setCancelled(true);
     }
 

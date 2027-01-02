@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Angel;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -64,12 +65,7 @@ public class CommandAngelRegen implements IParameterizedCommandRole {
         RegenerationEvent event = new RegenerationEvent(playerWW, ((IAffectedPlayers) guardianAngel)
                 .getAffectedPlayers().get(0));
 
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, playerWW)) return;
 
         playerWW1.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.REGENERATION,
                 60 * 20,
