@@ -211,9 +211,17 @@ public class GameManager implements WereWolfAPI {
 
         if (!this.main.getWereWolfAPI().equals(this)) return;
 
+        // LobbyTask, GameTask et TransportationTask ne s'arrêtent que dans cet état : sinon elles tournent
+        // jusqu'à l'arrêt du serveur et gardent toute la partie en mémoire.
+        this.setState(StateGame.END);
+
         Bukkit.getPluginManager().callEvent(new StopEvent(this));
 
         this.listenersManager.delete();
+
+        // Le client garde chaque tableau qu'on ne lui dit pas de supprimer ; la partie suivante en crée un nouveau.
+        this.boards.values().forEach(FastBoard::delete);
+        this.boards.clear();
 
         this.cleanSchedules();
 
@@ -239,6 +247,8 @@ public class GameManager implements WereWolfAPI {
 
         if (this.getTimer() > 60) { //Si la game a commencé depuis moins d'une minute on ne delete pas la map
             this.mapManager.deleteMap();
+        } else {
+            this.mapManager.stopGeneration();
         }
         newGame.mapManager.createMap();
     }
