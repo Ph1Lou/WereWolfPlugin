@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import io.papermc.lib.PaperLib;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.Server;
 import org.bukkit.World;
 
@@ -62,7 +63,9 @@ public class WorldFillTask implements Runnable {
 
         this.world = world;
 
-        this.border = new BorderData(x, z, radius, radius, true, false);
+        // La partie se joue autour du point d'apparition, placé dans la forêt trouvée, et non autour de 0, 0.
+        Location center = world.getSpawnLocation();
+        this.border = new BorderData(center.getBlockX(), center.getBlockZ(), radius, radius, true, false);
 
 
         // load up a new WorldFileData for the world in question, used to scan region files for which chunks are already fully generated and such
@@ -81,6 +84,8 @@ public class WorldFillTask implements Runnable {
         this.border.setRadiusZ(border.getRadiusZ() + fillDistance);
         this.x = CoordXZ.blockToChunk((int) border.getX());
         this.z = CoordXZ.blockToChunk((int) border.getZ());
+        this.lastChunk.x = this.x;
+        this.lastChunk.z = this.z;
 
         int chunkWidthX = (int) Math.ceil((double) ((border.getRadiusX() + 16) * 2) / 16);
         int chunkWidthZ = (int) Math.ceil((double) ((border.getRadiusZ() + 16) * 2) / 16);
