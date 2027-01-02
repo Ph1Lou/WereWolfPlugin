@@ -14,7 +14,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
@@ -30,7 +30,7 @@ import java.util.Set;
                 defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.GOLDEN_APPLE),
                 @IntValue(key = IntValueBase.MASTERMIND_WRONG_PENALTY,
                         defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE)})
-public class Mastermind extends RoleNeutral implements IGuesser, IAffectedPlayers, IPower {
+public class Mastermind extends RoleNeutral implements IGuesser, IAffectedPlayersList, IPower {
 
     private final List<IPlayerWW> guessedPlayers = new ArrayList<>();
     private final List<IPlayerWW> failedPlayers = new ArrayList<>();
@@ -94,22 +94,7 @@ public class Mastermind extends RoleNeutral implements IGuesser, IAffectedPlayer
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        guessedPlayers.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        guessedPlayers.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        guessedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return guessedPlayers;
     }
 

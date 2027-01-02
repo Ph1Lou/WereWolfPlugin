@@ -13,8 +13,8 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Troublemaker;
-import org.bukkit.Bukkit;
 
 /**
  * {@code /lg switch [Pseudo1] [Pseudo2]} : échange les rôles des deux joueurs
@@ -57,14 +57,7 @@ public class CommandTroubleMaker implements IParameterizedCommandRole {
         String roleKey1 = playerWW1.getRole().getKey();
         String roleKey2 = playerWW2.getRole().getKey();
 
-        TroubleMakerSwitchEvent switchEvent =
-                new TroubleMakerSwitchEvent(playerWW, playerWW1, playerWW2);
-        Bukkit.getPluginManager().callEvent(switchEvent);
-
-        if (switchEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new TroubleMakerSwitchEvent(playerWW, playerWW1, playerWW2), playerWW)) return;
 
         // Échange croisé des rôles (modèle random_events/Swap.java, sans le bloc amoureux).
         IRole roles1 = playerWW1.getRole();

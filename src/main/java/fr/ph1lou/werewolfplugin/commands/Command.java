@@ -13,13 +13,13 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.CommandRunner;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -36,33 +36,12 @@ public class Command implements TabExecutor {
     public Command(Main main) {
         this.main = main;
         Register.get().getRoleCommandsRegister()
-                .forEach(iCommandRoleRoleCommandWrapper -> this.commandsRoles.put(iCommandRoleRoleCommandWrapper.getMetaDatas().key(),
-                        this.instantiate(iCommandRoleRoleCommandWrapper.getClazz())));
+                .forEach(iCommandRoleRoleCommandWrapper -> CommandRunner.instantiate(iCommandRoleRoleCommandWrapper.getClazz(),
+                        iCommandRoleRoleCommandWrapper.getMetaDatas().key(), this.commandsRoles));
         Register.get().getPlayerCommandsRegister()
-                .forEach(iCommandRoleRoleCommandWrapper -> this.commands.put(iCommandRoleRoleCommandWrapper.getMetaDatas().key(),
-                        this.instantiate(iCommandRoleRoleCommandWrapper.getClazz())));
+                .forEach(iCommandRoleRoleCommandWrapper -> CommandRunner.instantiate(iCommandRoleRoleCommandWrapper.getClazz(),
+                        iCommandRoleRoleCommandWrapper.getMetaDatas().key(), this.commands));
     }
-
-    public <T> T instantiate(Class<T> clazz) {
-
-        if (ICommand.class.isAssignableFrom(clazz)) {
-            try {
-                return clazz.getConstructor().newInstance();
-            } catch (InstantiationException | NoSuchMethodException | IllegalAccessException |
-                     InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        } else if (ICommandRole.class.isAssignableFrom(clazz)) {
-            try {
-                return clazz.getConstructor().newInstance();
-            } catch (InstantiationException | NoSuchMethodException | IllegalAccessException |
-                     InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        }
-        return null;
-    }
-
 
     @Override
     public boolean onCommand(@NotNull CommandSender sender, @NotNull org.bukkit.command.Command cmd, @NotNull String label, String[] args) {
@@ -188,11 +167,12 @@ public class Command implements TabExecutor {
             if (!ctx.isPresent()) {
                 return "";
             }
-            ((IParameterizedCommandRole) commandRole).execute(game, playerWW, ctx.get());
+            CommandRunner.execute(game, player, commandRole,
+                    () -> ((IParameterizedCommandRole) commandRole).execute(game, playerWW, ctx.get()));
             return "";
         }
 
-        commandRole.execute(game, playerWW, args);
+        CommandRunner.execute(game, player, commandRole, () -> commandRole.execute(game, playerWW, args));
         return "";
     }
 
@@ -231,11 +211,12 @@ public class Command implements TabExecutor {
             if (!ctx.isPresent()) {
                 return "";
             }
-            ((IParameterizedCommand) commandPlayer).execute(game, player, ctx.get());
+            CommandRunner.execute(game, player, commandPlayer,
+                    () -> ((IParameterizedCommand) commandPlayer).execute(game, player, ctx.get()));
             return "";
         }
 
-        commandPlayer.execute(game, player, args);
+        CommandRunner.execute(game, player, commandPlayer, () -> commandPlayer.execute(game, player, args));
         return "";
     }
 

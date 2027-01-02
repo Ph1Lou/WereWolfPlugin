@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -30,6 +31,7 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.RoleFactory;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
@@ -154,11 +156,8 @@ public class Interpreter extends RoleImpl implements IPower {
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
+    @RequireOwner
     public void onDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (this.getPlayerWW().getRole().equals(this)) {
             return;
@@ -222,16 +221,11 @@ public class Interpreter extends RoleImpl implements IPower {
             return null;
         }
 
-        try {
-            IRole created = (IRole) wrapper.getClazz()
-                    .getConstructor(WereWolfAPI.class, IPlayerWW.class)
-                    .newInstance(game, this.getPlayerWW());
+        IRole created = RoleFactory.create(wrapper, game, this.getPlayerWW()).orElse(null);
+        if (created != null) {
             this.playedRoles.put(roleKey, created);
-            return created;
-        } catch (ReflectiveOperationException exception) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
-            return null;
         }
+        return created;
     }
 
     public void activateRole(String roleKey) {

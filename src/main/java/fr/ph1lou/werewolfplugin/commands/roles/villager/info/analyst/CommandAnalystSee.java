@@ -22,6 +22,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Analyst;
 import org.bukkit.Bukkit;
@@ -70,12 +71,7 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
         AnalystEvent analystEvent = new AnalystEvent(playerWW, playerWW1,
                 activeEffects.stream().anyMatch(effects::contains));
 
-        Bukkit.getPluginManager().callEvent(analystEvent);
-
-        if (analystEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(analystEvent, playerWW)) return;
 
         if (analyst instanceof IAffectedPlayers) {
             ((IAffectedPlayers) analyst).addAffectedPlayer(playerWW1);

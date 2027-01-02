@@ -14,9 +14,9 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.WillOTheWisp;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.will_o_the_wisp.command_incendiary",
         roleKeys = RoleBase.WILL_O_THE_WISP,
@@ -38,14 +38,7 @@ public class CommandWillOTheWisp implements IParameterizedCommandRole {
             }
         }, game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_COOLDOWN_INCENDIARY_MADNESS) * 20L);
 
-        WillOTheWispIncendiaryMadnessEvent willOTheWispIncendiaryMadnessEvent = new WillOTheWispIncendiaryMadnessEvent(playerWW);
-
-        Bukkit.getPluginManager().callEvent(willOTheWispIncendiaryMadnessEvent);
-
-        if (willOTheWispIncendiaryMadnessEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new WillOTheWispIncendiaryMadnessEvent(playerWW), playerWW)) return;
 
         playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.will_o_the_wisp.perform_madness",
                 Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS))));

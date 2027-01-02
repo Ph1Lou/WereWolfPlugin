@@ -33,9 +33,9 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -108,12 +108,7 @@ public class Twin extends RoleImpl {
 
         TwinRevealEvent twinRevealEvent = new TwinRevealEvent(this.getPlayerWW(), new HashSet<>(this.twinList));
 
-        Bukkit.getPluginManager().callEvent(twinRevealEvent);
-
-        if (twinRevealEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinRevealEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.twin.twin_list",
                 Formatter.format("&list&", this.twinList
@@ -244,12 +239,7 @@ public class Twin extends RoleImpl {
         TwinCampEvent twinCampEvent = new TwinCampEvent(this.getPlayerWW(), targetWW,
                 camps.get(game.getRandom().nextInt(camps.size())));
 
-        Bukkit.getPluginManager().callEvent(twinCampEvent);
-
-        if (twinCampEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinCampEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.not_camp_near",
                 Formatter.number(distance),
@@ -260,12 +250,7 @@ public class Twin extends RoleImpl {
 
         TwinRoleEvent twinRoleEvent = new TwinRoleEvent(this.getPlayerWW(), targetWW);
 
-        Bukkit.getPluginManager().callEvent(twinRoleEvent);
-
-        if (twinRoleEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinRoleEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.role_near",
                 Formatter.number(distance),

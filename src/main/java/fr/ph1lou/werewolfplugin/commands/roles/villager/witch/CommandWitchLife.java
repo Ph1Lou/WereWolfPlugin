@@ -13,8 +13,8 @@ import fr.ph1lou.werewolfapi.events.roles.witch.WitchResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Witch;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.witch.command_life",
         roleKeys = RoleBase.WITCH,
@@ -50,13 +50,7 @@ public class CommandWitchLife implements IParameterizedCommandRole {
             return;
         }
 
-        WitchResurrectionEvent witchResurrectionEvent = new WitchResurrectionEvent(playerWW, target);
-        Bukkit.getPluginManager().callEvent(witchResurrectionEvent);
-
-        if (witchResurrectionEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new WitchResurrectionEvent(playerWW, target), playerWW)) return;
 
         witch.usePower(Witch.POWER_LIFE);
         if (!self) {

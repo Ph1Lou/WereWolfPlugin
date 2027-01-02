@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -33,6 +34,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -64,7 +66,7 @@ import java.util.List;
                 onZero = AutoAngelEvent.class),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.SWEET_ANGEL))
 )
-public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse {
+public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimitedUse {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private int use = 0;
@@ -82,21 +84,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     @Override
     public void setUse(int use) {
         this.use = use;
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -307,9 +294,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     }
 
     @EventHandler
+    @RequireOwner
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         StringBuilder sb = event.getEndMessage();
         if (isKey(RoleBase.ANGEL) && !isChoice(AngelForm.ANGEL)) {
@@ -362,9 +348,8 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     }
 
     @EventHandler
+    @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
-
-        if (!getPlayerUUID().equals(event.getPlayerUUID())) return;
 
         StringBuilder stringBuilder = event.getActionBar();
 
