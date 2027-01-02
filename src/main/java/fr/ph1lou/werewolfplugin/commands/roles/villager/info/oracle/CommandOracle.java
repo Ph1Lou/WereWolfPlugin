@@ -16,7 +16,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.oracle.command",
         roleKeys = RoleBase.ORACLE,
@@ -37,12 +37,7 @@ public class CommandOracle implements IParameterizedCommandRole {
 
         OracleEvent oracleEvent = new OracleEvent(playerWW, playerWW1, aura);
         ((IPower) oracle).setPower(false);
-        Bukkit.getPluginManager().callEvent(oracleEvent);
-
-        if (oracleEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(oracleEvent, playerWW)) return;
 
         ((IAffectedPlayers) oracle).addAffectedPlayer(playerWW1);
 

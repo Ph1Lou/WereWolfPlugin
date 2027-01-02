@@ -20,7 +20,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -42,7 +42,7 @@ import java.util.UUID;
         configValues = @IntValue(key = IntValueBase.PROTECTOR_FALL_REDUCTION,
                 defaultValue = 50, meetUpValue = 50, step = 5, item = UniversalMaterial.SHIELD),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.PROTECTOR_EVERY_OTHER_DAY, defaultValue = true)))
-public class Protector extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Protector extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.PROTECTOR_EVERY_OTHER_DAY);
 
@@ -58,16 +58,6 @@ public class Protector extends RoleWithLimitedSelectionDuration implements IAffe
     public void addAffectedPlayer(IPlayerWW playerWW) {
         this.affectedPlayer.add(playerWW);
         this.last = playerWW;
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

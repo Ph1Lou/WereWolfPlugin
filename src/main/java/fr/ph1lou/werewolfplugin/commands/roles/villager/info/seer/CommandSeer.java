@@ -21,6 +21,7 @@ import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import org.bukkit.Bukkit;
 
@@ -53,12 +54,7 @@ public class CommandSeer implements IParameterizedCommandRole {
 
         SeerEvent seerEvent = new SeerEvent(playerWW, playerWW1, camp);
         ((IPower) seer).setPower(false);
-        Bukkit.getPluginManager().callEvent(seerEvent);
-
-        if (seerEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(seerEvent, playerWW)) return;
 
         ((IAffectedPlayers) seer).addAffectedPlayer(playerWW1);
 

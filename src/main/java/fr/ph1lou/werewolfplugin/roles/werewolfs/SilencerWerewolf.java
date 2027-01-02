@@ -26,9 +26,9 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -174,12 +174,7 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
         this.clearAffectedPlayer();
 
         SilencerMuzzleEvent event = new SilencerMuzzleEvent(this.getPlayerWW(), player);
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, this.getPlayerWW())) return;
 
         this.muzzled = player;
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.silencer_werewolf.success",

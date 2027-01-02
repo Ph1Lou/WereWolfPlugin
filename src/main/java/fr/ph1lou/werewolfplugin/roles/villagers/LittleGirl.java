@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -61,11 +62,8 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     }
 
     @EventHandler
+    @RequireOwner("getTargetWW")
     public void onWerewolfHowling(WereWolfHowlingEvent event) {
-
-        if (!event.getTargetWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         compteur++;
 
@@ -232,9 +230,8 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     }
 
     @EventHandler
+    @RequireOwner("getTargetWW")
     public void onWWChatLittleGirl(WereWolfChatEvent event) {
-
-        if (!this.getPlayerWW().equals(event.getTargetWW())) return;
 
         event.setCancelled(false);
     }

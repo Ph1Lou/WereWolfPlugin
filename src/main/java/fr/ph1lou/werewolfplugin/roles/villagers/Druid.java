@@ -23,8 +23,8 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -123,12 +123,7 @@ public class Druid extends RoleImpl implements IPower {
 
         DruidUsePowerEvent druidUsePowerEvent = new DruidUsePowerEvent(this.getPlayerWW(), playerWWS.size(), playerWWS);
 
-        Bukkit.getPluginManager().callEvent(druidUsePowerEvent);
-
-        if (druidUsePowerEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(druidUsePowerEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.druid.perform",
                 Formatter.number(druidUsePowerEvent.getDarkAura()),

@@ -24,6 +24,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
@@ -90,12 +91,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
         IllusionistAddPlayerOnWerewolfListEvent illusionistAddPlayerOnWerewolfListEvent =
                 new IllusionistAddPlayerOnWerewolfListEvent(this.getPlayerWW(), playerWW);
 
-        Bukkit.getPluginManager().callEvent(illusionistAddPlayerOnWerewolfListEvent);
-
-        if (illusionistAddPlayerOnWerewolfListEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(illusionistAddPlayerOnWerewolfListEvent, this.getPlayerWW())) return;
 
         this.addAffectedPlayer(playerWW);
 
@@ -136,12 +132,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
             IllusionistGetNamesEvent illusionistGetNamesEvent =
                     new IllusionistGetNamesEvent(this.getPlayerWW(), new HashSet<>(finalPlayersWW));
 
-            Bukkit.getPluginManager().callEvent(illusionistGetNamesEvent);
-
-            if (illusionistGetNamesEvent.isCancelled()) {
-                this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                return;
-            }
+            if (!EventUtils.callCancellable(illusionistGetNamesEvent, this.getPlayerWW())) return;
 
             this.getPlayerWW().sendMessageWithKey(Prefix.GREEN,
                     "werewolf.roles.illusionist.reveal_pseudos",

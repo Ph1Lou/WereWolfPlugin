@@ -15,8 +15,8 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.lovers.FakeLoverCharmer;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,13 +37,7 @@ public class CommandCharmer implements IParameterizedCommandRole {
 
         ((IPower) charmer).setPower(false);
 
-        CharmerEvent charmerEvent = new CharmerEvent(playerWW, playerWW1);
-        Bukkit.getPluginManager().callEvent(charmerEvent);
-
-        if (charmerEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new CharmerEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) charmer).clearAffectedPlayer();
         ((IAffectedPlayers) charmer).addAffectedPlayer(playerWW1);

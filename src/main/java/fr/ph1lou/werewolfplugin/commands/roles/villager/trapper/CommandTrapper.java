@@ -15,7 +15,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.trapper.command",
         roleKeys = RoleBase.TRAPPER,
@@ -33,12 +33,7 @@ public class CommandTrapper implements IParameterizedCommandRole {
 
         TrackEvent trackEvent = new TrackEvent(playerWW, playerWW1);
         ((IPower) trapper).setPower(false);
-        Bukkit.getPluginManager().callEvent(trackEvent);
-
-        if (trackEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(trackEvent, playerWW)) return;
 
         ((IAffectedPlayers) trapper).clearAffectedPlayer();
         ((IAffectedPlayers) trapper).addAffectedPlayer(playerWW1);

@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -17,7 +18,7 @@ import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
@@ -34,7 +35,7 @@ import java.util.concurrent.atomic.AtomicInteger;
         defaultAura = Aura.NEUTRAL,
         category = Category.VILLAGER,
         attribute = RoleAttribute.VILLAGER)
-public class Troublemaker extends RoleImpl implements IAffectedPlayers, IPowers {
+public class Troublemaker extends RoleImpl implements IAffectedPlayersList, IPowers {
 
     // Clés des pouvoirs nommés (servent aussi de clés de traduction du nom affiché
     // dans la commande admin role). Toujours garder en minuscules (cf. LanguageLoader).
@@ -57,9 +58,8 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayers, IPowers 
 
     @EventHandler
     @RequireAbility
+    @RequireOwner
     public void onFinalDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         Bukkit.getPluginManager().callEvent(new TroubleMakerDeathEvent(getPlayerWW()));
 
@@ -126,21 +126,6 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayers, IPowers 
                 : game.getConfig().getLimitSharpnessIron();
 
         event.getFinalEnchants().put(UniversalEnchantment.SHARPNESS, Math.min(rolled, limit + 1));
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
