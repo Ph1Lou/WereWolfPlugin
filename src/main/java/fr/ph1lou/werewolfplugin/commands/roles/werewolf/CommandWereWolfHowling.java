@@ -10,9 +10,9 @@ import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanHowlingEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Location;
 
 @RoleCommand(key = "werewolf.configurations.werewolf_howling.command",
         roleKeys = {},
@@ -34,7 +34,7 @@ public class CommandWereWolfHowling implements IParameterizedCommandRole {
         }
 
 
-        Location location = playerWW.getLocation();
+        Position location = playerWW.getPosition();
 
         game.getAlivePlayersWW()
                 .stream().filter(playerWW1 -> !playerWW1.equals(playerWW))

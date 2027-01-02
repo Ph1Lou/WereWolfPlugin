@@ -8,10 +8,10 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerArrivalEvent;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerJoinEvent;
 
 @Scenario(key = ScenarioBase.COMPASS_MIDDLE, defaultValue = true, meetUpValue = true,
         incompatibleScenarios = ScenarioBase.COMPASS_TARGET_LAST_DEATH)
@@ -26,19 +26,19 @@ public class CompassMiddle extends ListenerWerewolf {
 
         if (event.getNumber() != 1) return;
 
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .forEach(player -> player.setCompassTarget(player
                         .getWorld()
-                        .getSpawnLocation()));
+                        .getSpawn()));
     }
 
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST)
-    public void onPlayerJoin(PlayerJoinEvent event) {
-        Player player = event.getPlayer();
+    public void onPlayerJoin(PlayerArrivalEvent event) {
+        OnlinePlayer player = event.getPlayer();
         player.setCompassTarget(player
                 .getWorld()
-                .getSpawnLocation());
+                .getSpawn());
     }
 
     @Override
@@ -49,19 +49,19 @@ public class CompassMiddle extends ListenerWerewolf {
         if (isActive) {
             if (!isRegister()) {
                 BukkitUtils.registerListener(this);
-                Bukkit.getOnlinePlayers()
+                GameServer.getOnlinePlayers()
                         .forEach(player -> player.setCompassTarget(player
                                 .getWorld()
-                                .getSpawnLocation()));
+                                .getSpawn()));
                 register = true;
             }
         } else if (isRegister()) {
 
             register = false;
             GameEvents.unregister(this);
-            Bukkit.getOnlinePlayers()
+            GameServer.getOnlinePlayers()
                     .forEach(player -> game.getPlayerWW(player.getUniqueId())
-                            .ifPresent(playerWW -> player.setCompassTarget(playerWW.getSpawn())));
+                            .ifPresent(playerWW -> player.setCompassTarget(playerWW.getSpawnPosition())));
 
         }
     }

@@ -13,11 +13,11 @@ import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.ICamp;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -106,7 +106,7 @@ public class Discord extends ListenerWerewolf {
 
                 register(false);
 
-                Bukkit.broadcastMessage(game.translate("werewolf.random_events.discord.message"));
+                GameServer.broadcast(game.translate("werewolf.random_events.discord.message"));
             }
         }, (long) (20L * game.getConfig().getTimerValue(TIMER_START) + game.getRandom().nextDouble() * 20 * game.getConfig().getTimerValue(PERIOD)));
     }

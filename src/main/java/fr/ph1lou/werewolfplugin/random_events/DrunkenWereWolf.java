@@ -11,8 +11,8 @@ import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -63,7 +63,7 @@ public class DrunkenWereWolf extends ListenerWerewolf {
 
         if (fakeListPool.size() < playerWWS.size()) {
             this.temp = null;
-            Bukkit.getLogger().warning("[WereWolfPlugin] Failure in FakeList Creation For Drunken Werewolf");
+            GameServer.getLogger().warning("[WereWolfPlugin] Failure in FakeList Creation For Drunken Werewolf");
             return;
         }
 

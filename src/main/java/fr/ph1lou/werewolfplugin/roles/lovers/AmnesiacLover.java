@@ -23,11 +23,11 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 
 import java.util.ArrayList;
@@ -96,11 +96,11 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
 
         game.getModerationManager().getModerators().stream()
                 .filter(uuid -> !game.getPlayerWW(uuid).isPresent())
-                .map(Bukkit::getPlayer)
+                .map(GameServer::getPlayer)
                 .filter(Objects::nonNull)
                 .forEach(player1 -> player1.sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()))));
 
-        Bukkit.getConsoleSender().sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
+        GameServer.sendConsoleMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
 
         GameEvents.call(
                 new AmnesiacLoverDeathEvent(event.getPlayerWW(), playerWW1));
@@ -148,7 +148,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
     }
 
 
-    private void buildActionbarLover(Player player, StringBuilder sb, List<IPlayerWW> list) {
+    private void buildActionbarLover(OnlinePlayer player, StringBuilder sb, List<IPlayerWW> list) {
 
         list
                 .stream()
@@ -159,7 +159,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
                         .append(" "))
                 .forEach(playerWW -> sb
                         .append(Utils.updateArrow(player,
-                                playerWW.getLocation())));
+                                playerWW.getPosition())));
     }
 
     @GameEventHandler
@@ -177,7 +177,7 @@ public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
         if (!getLovers().contains(playerWW)) return;
 
         StringBuilder sb = event.getActionBar();
-        Player player = Bukkit.getPlayer(uuid);
+        OnlinePlayer player = GameServer.getPlayer(uuid);
 
         if (player == null) return;
 

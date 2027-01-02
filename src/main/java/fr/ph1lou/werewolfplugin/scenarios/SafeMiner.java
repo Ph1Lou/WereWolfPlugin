@@ -6,8 +6,9 @@ import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 
 @Scenario(key = ScenarioBase.SAFE_MINER)
 public class SafeMiner extends ListenerWerewolf {
@@ -17,20 +18,18 @@ public class SafeMiner extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    public void onDamage(EntityDamageEvent event) {
+    public void onDamage(PlayerDamageEvent event) {
 
         if (getGame().getConfig().getTimerValue(TimerBase.DIGGING) <= 0) {
             return;
         }
-        if (event.getCause().equals(EntityDamageEvent.DamageCause.ENTITY_ATTACK)) {
+        if (event.getCause() == DamageCause.ENTITY_ATTACK) {
             return;
         }
 
-        if (event.getEntity() instanceof Player) {
-            int y = event.getEntity().getLocation().getBlockY();
-            if (y > 0 && y < 30) {
-                event.setCancelled(true);
-            }
+        int y = event.getPlayer().getPosition().getBlockY();
+        if (y > 0 && y < 30) {
+            event.setCancelled(true);
         }
     }
 }

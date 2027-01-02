@@ -14,7 +14,10 @@ import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.ICamp;
@@ -25,7 +28,6 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.statistiks.StatsHoverText;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -170,7 +172,7 @@ public class End {
 
             String revealMessage = sb.toString();
             String hover = StatsHoverText.build(game, playerWW1, review, reviewNames);
-            Bukkit.getConsoleSender().sendMessage(revealMessage);
+            GameServer.sendConsoleMessage(revealMessage);
             Bukkit.getOnlinePlayers().forEach(p ->
                     VersionUtils.getVersionUtils().sendEndMessage(p, revealMessage, playerName, hover));
         }
@@ -182,7 +184,7 @@ public class End {
                 .collect(Collectors.toList());
 
         if (!triggeredEvents.isEmpty()) {
-            Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.end.random_events",
+            GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.end.random_events",
                     Formatter.format("&events&", String.join("§f, ", triggeredEvents))));
         }
 
@@ -190,12 +192,12 @@ public class End {
             p.sendMessage(game.translate(Prefix.ORANGE, "werewolf.end.message",
                     Formatter.format("&winner&", subtitlesVictory)));
             VersionUtils.getVersionUtils().sendTitle(p, game.translate("werewolf.end.victory"), subtitlesVictory, 20, 60, 20);
-            TextComponent msg = Utils.getDiscord(game);
-            p.spigot().sendMessage(msg);
+            ChatMessage msg = Utils.getDiscordMessage(game);
+            BukkitAdapter.player(p).sendMessage(msg);
         }
 
         Bukkit.getScheduler().scheduleSyncDelayedTask(JavaPlugin.getPlugin(Main.class), game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.announcement.restart",
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.restart",
                 Formatter.timer(game, TimerBase.AUTO_RESTART_DURATION)));
     }
 

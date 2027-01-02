@@ -3,11 +3,10 @@ package fr.ph1lou.werewolfplugin.statistiks;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
@@ -128,21 +127,20 @@ public class GamePublisher {
             return;
         }
         Bukkit.getScheduler().runTask(main, () -> {
-            TextComponent message = VersionUtils.getVersionUtils().createClickableText(
+            ChatMessage message = ChatMessage.openUrl(
                     main.getWereWolfAPI().translate(Prefix.ORANGE, "werewolf.statistics.message"),
-                    url,
-                    ClickEvent.Action.OPEN_URL);
-            Bukkit.getOnlinePlayers().forEach(player -> player.spigot().sendMessage(message));
+                    url);
+            GameServer.broadcast(message);
         });
     }
 
     private static void notPublished(GameReview gameReview, String problem) {
-        Bukkit.getLogger().warning("[WereWolfPlugin] Game not published: " + problem
+        GameServer.getLogger().warning("[WereWolfPlugin] Game not published: " + problem
                 + ". It is kept in statistics/" + gameReview.getGameUUID() + ".json");
     }
 
     private static void info(String message) {
-        Bukkit.getLogger().info("[WereWolfPlugin] " + message);
+        GameServer.getLogger().info("[WereWolfPlugin] " + message);
     }
 
     // Noms des champs de plugin/publication.json, dans le dépôt du site.

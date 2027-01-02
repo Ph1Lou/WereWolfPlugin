@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.buildings;
 
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -16,7 +17,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.vote.IUrnVoteManager;
 import fr.ph1lou.werewolfplugin.utils.ExposedHelper;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
 import java.util.ArrayList;
@@ -265,7 +265,7 @@ public class UrnVoteManager implements IUrnVoteManager {
         }
 
         if (winner == null || max < MIN_VOTES) {
-            Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_no_result",
+            GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_no_result",
                     Formatter.number(sessionNumber)));
             return;
         }
@@ -322,7 +322,7 @@ public class UrnVoteManager implements IUrnVoteManager {
                                 .map(IPlayerWW::getName)
                                 .collect(Collectors.joining(", "))));
             }
-            Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result",
+            GameServer.broadcast(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result",
                     Formatter.player(target.getName()),
                     Formatter.number(votes)));
             return;
@@ -344,12 +344,12 @@ public class UrnVoteManager implements IUrnVoteManager {
                 silencedRoles.add(target.getRole());
                 target.getRole().disableAbilities();
             }
-            Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result_role",
+            GameServer.broadcast(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result_role",
                     Formatter.player(target.getName()),
                     Formatter.number(votes),
                     Formatter.role(game.translate(target.getRole().getKey()))));
         } else {
-            Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result",
+            GameServer.broadcast(game.translate(Prefix.RED, "werewolf.configurations.buildings.urn_vote_result",
                     Formatter.player(target.getName()),
                     Formatter.number(votes)));
         }

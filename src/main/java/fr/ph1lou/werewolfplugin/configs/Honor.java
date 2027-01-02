@@ -3,6 +3,10 @@ package fr.ph1lou.werewolfplugin.configs;
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerKilledEvent;
 import fr.ph1lou.werewolfplugin.utils.GroupUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -34,9 +38,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -450,11 +451,10 @@ public class Honor extends ListenerWerewolf {
     }
 
     @GameEventHandler(ignoreCancelled = true)
-    private void onPlayerDamage(EntityDamageEvent event) {
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = getGame().getPlayerWW(uuid).orElse(null);
 
@@ -462,7 +462,7 @@ public class Honor extends ListenerWerewolf {
 
         if (playerWW.getRole().isCamp(Camp.VILLAGER)) return;
 
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) return;
+        if (event.getCause() != DamageCause.FALL) return;
 
         if (playerWW.getHonor() != -3) {
             return;
@@ -472,11 +472,11 @@ public class Honor extends ListenerWerewolf {
     }
 
     @GameEventHandler(ignoreCancelled = true)
-    public void onPlayerDeathBySolo(PlayerDeathEvent event) {
+    public void onPlayerDeathBySolo(PlayerKilledEvent event) {
 
-        if (event.getEntity().getKiller() == null) return;
+        if (event.getKiller() == null) return;
 
-        Player killer = event.getEntity().getKiller();
+        OnlinePlayer killer = event.getKiller();
 
         IPlayerWW playerWW = getGame().getPlayerWW(killer.getUniqueId()).orElse(null);
 

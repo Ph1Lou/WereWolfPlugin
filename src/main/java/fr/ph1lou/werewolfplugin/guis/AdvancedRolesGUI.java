@@ -10,14 +10,14 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.guis.utils.Filter;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -131,13 +131,12 @@ public class AdvancedRolesGUI implements InventoryProvider {
         for (ItemStack item : game.getStuffs().getStuffRole(this.register.key())) {
             player.getInventory().addItem(item);
         }
-        TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_role.valid",
+        ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_role.valid",
                         Formatter.role(game.translate(register.key()))),
                 String.format("/a %s %s",
-                        game.translate("werewolf.commands.admin.loot_role.command"), this.register.key()),
-                ClickEvent.Action.RUN_COMMAND
+                        game.translate("werewolf.commands.admin.loot_role.command"), this.register.key())
         );
-        player.spigot().sendMessage(msg);
+        BukkitAdapter.player(player).sendMessage(msg);
         player.closeInventory();
     }
 }

@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.roles.SelectionEndEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
@@ -41,7 +42,7 @@ public class CycleListener implements Listener {
 
         game.getMapManager().getWorld().setTime(23500);
 
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.announcement.day",
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.day",
                 Formatter.number(event.getNumber())));
         groupSizeChange();
 
@@ -71,14 +72,14 @@ public class CycleListener implements Listener {
             BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                 String message = StatistiksUtils.getMessage();
                 if (!message.isEmpty()) {
-                    Bukkit.broadcastMessage(message);
+                    GameServer.broadcast(message);
                 }
             }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 10L);
         }
 
         game.getMapManager().getWorld().setTime(12000);
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.announcement.night",
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.announcement.night",
                 Formatter.number(event.getNumber())));
         groupSizeChange();
 

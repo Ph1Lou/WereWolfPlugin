@@ -9,12 +9,12 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -94,11 +94,10 @@ public class StuffsGUI implements InventoryProvider {
 
             game.getStuffs().getStartLoot().forEach(inventory::addItem);
 
-            TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.stuff_start.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.stuff_start.command")),
-                    ClickEvent.Action.RUN_COMMAND);
+            ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.stuff_start.valid"),
+                    String.format("/a %s", game.translate("werewolf.commands.admin.stuff_start.command")));
 
-            player.spigot().sendMessage(msg);
+            BukkitAdapter.player(player).sendMessage(msg);
             player.closeInventory();
         }));
         contents.set(1, 7, ClickableItem.of((new ItemBuilder(Material.ENDER_CHEST).setDisplayName(game.translate("werewolf.menus.stuff.death"))).build(), e -> {
@@ -129,10 +128,9 @@ public class StuffsGUI implements InventoryProvider {
 
             stuffManager.getDeathLoot().forEach(inventory::addItem);
 
-            TextComponent msg = VersionUtils.getVersionUtils().createClickableText(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_death.valid"),
-                    String.format("/a %s", game.translate("werewolf.commands.admin.loot_death.command")),
-                    ClickEvent.Action.RUN_COMMAND);
-            player.spigot().sendMessage(msg);
+            ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_death.valid"),
+                    String.format("/a %s", game.translate("werewolf.commands.admin.loot_death.command")));
+            BukkitAdapter.player(player).sendMessage(msg);
             player.closeInventory();
         }));
 

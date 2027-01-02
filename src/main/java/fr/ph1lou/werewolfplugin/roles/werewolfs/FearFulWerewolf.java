@@ -2,6 +2,8 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -30,8 +32,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.HalfSpeed;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -154,9 +154,9 @@ public class FearFulWerewolf extends RoleWereWolf {
             return;
         }
 
-        long number = Bukkit.getOnlinePlayers()
+        long number = GameServer.getOnlinePlayers()
                 .stream()
-                .map(Entity::getUniqueId)
+                .map(OnlinePlayer::getUniqueId)
                 .filter(uuid -> !this.getPlayerUUID().equals(uuid))
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)

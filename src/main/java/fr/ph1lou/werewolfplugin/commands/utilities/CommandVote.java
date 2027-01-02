@@ -7,18 +7,19 @@ import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
-import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
+import fr.ph1lou.werewolfapi.commands.IParameterizedPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.guis.VoteGui;
 import fr.ph1lou.werewolfplugin.roles.villagers.Raven;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -29,10 +30,10 @@ import java.util.UUID;
         argNumbers = {0, 1},
         args = @Params(players = @PlayerArg(index = 0,
                 states = {StatePlayer.ALIVE, StatePlayer.JUDGEMENT}, excludeSelf = true, required = false)))
-public class CommandVote implements IParameterizedCommand {
+public class CommandVote implements IParameterizedPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, CommandContext ctx) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, CommandContext ctx) {
 
         UUID uuid = player.getUniqueId();
 
@@ -103,7 +104,7 @@ public class CommandVote implements IParameterizedCommand {
         }
 
         if (!ctx.has(0)) {
-            VoteGui.getInventory(player).open(player);
+            VoteGui.getInventory(BukkitAdapter.player(player)).open(BukkitAdapter.player(player));
             return;
         }
 

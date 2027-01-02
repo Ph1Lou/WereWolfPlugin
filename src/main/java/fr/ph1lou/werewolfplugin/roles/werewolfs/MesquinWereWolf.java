@@ -8,11 +8,11 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -27,7 +27,7 @@ public class MesquinWereWolf extends RoleWereWolf implements ILimitedUse {
     public static final int MAX_USES = 3;
 
     private int use = 0;
-    private final Set<Location> riggedUrns = new HashSet<>();
+    private final Set<Position> riggedUrns = new HashSet<>();
 
     public MesquinWereWolf(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
@@ -43,7 +43,7 @@ public class MesquinWereWolf extends RoleWereWolf implements ILimitedUse {
         this.use = use;
     }
 
-    public boolean rigUrn(Location urnLocation) {
+    public boolean rigUrn(Position urnLocation) {
         if (urnLocation == null) {
             return false;
         }
@@ -59,11 +59,11 @@ public class MesquinWereWolf extends RoleWereWolf implements ILimitedUse {
         return true;
     }
 
-    public boolean isUrnRigged(Location urnLocation) {
+    public boolean isUrnRigged(Position urnLocation) {
         return urnLocation != null && riggedUrns.contains(urnLocation);
     }
 
-    public static boolean isAnyUrnRiggedAt(WereWolfAPI game, Location urnLocation) {
+    public static boolean isAnyUrnRiggedAt(WereWolfAPI game, Position urnLocation) {
         if (urnLocation == null) {
             return false;
         }

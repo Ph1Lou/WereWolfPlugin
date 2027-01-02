@@ -4,10 +4,10 @@ import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.events.random_events.ExposedEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -74,7 +74,7 @@ public final class ExposedHelper {
         roles.add(playerWW.getRole().getDisplayRole());
         Collections.shuffle(roles, game.getRandom());
 
-        Bukkit.broadcastMessage(game.translate("werewolf.random_events.exposed.message",
+        GameServer.broadcast(game.translate("werewolf.random_events.exposed.message",
                 Formatter.player(playerWW.getName()),
                 Formatter.format("&roles&", roles.stream()
                         .map(key -> game.translate(key))

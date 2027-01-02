@@ -14,13 +14,11 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -69,11 +67,10 @@ public class Shaman extends RoleImpl implements IAffectedPlayers {
             return;
         }
 
-        TextComponent textComponent = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage textComponent = ChatMessage.runCommand(
                 game.translate(Prefix.YELLOW, "werewolf.roles.shaman.choice_message"),
                 String.format("/ww %s %s",
-                        game.translate("werewolf.roles.shaman.command"), playerWW.getUUID()),
-                ClickEvent.Action.RUN_COMMAND
+                        game.translate("werewolf.roles.shaman.command"), playerWW.getUUID())
         );
 
         this.getPlayerWW().sendMessage(textComponent);

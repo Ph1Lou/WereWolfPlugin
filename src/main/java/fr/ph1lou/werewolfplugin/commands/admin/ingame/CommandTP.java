@@ -2,13 +2,13 @@ package fr.ph1lou.werewolfplugin.commands.admin.ingame;
 
 import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import io.papermc.lib.PaperLib;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import fr.ph1lou.werewolfplugin.utils.AsyncTeleport;
 
 import java.util.UUID;
 
@@ -16,13 +16,13 @@ import java.util.UUID;
         descriptionKey = "werewolf.commands.admin.teleportation.description",
         argNumbers = {1, 2},
         moderatorAccess = true)
-public class CommandTP implements ICommand {
+public class CommandTP implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         UUID uuid = player.getUniqueId();
-        Player playerArg1 = Bukkit.getPlayer(args[0]);
+        OnlinePlayer playerArg1 = GameServer.getPlayer(args[0]);
         IModerationManager moderationManager = game.getModerationManager();
 
 
@@ -30,9 +30,9 @@ public class CommandTP implements ICommand {
 
             if (args[0].equals("@a")) {
 
-                Bukkit.getOnlinePlayers()
+                GameServer.getOnlinePlayers()
                         .forEach(player1 ->
-                                Bukkit.dispatchCommand(player, "a tp " + player1.getName()));
+                                player.performCommand("a tp " + player1.getName()));
                 return;
             }
 
@@ -40,7 +40,7 @@ public class CommandTP implements ICommand {
                 player.sendMessage(game.translate(Prefix.RED, "werewolf.check.offline_player"));
                 return;
             }
-            PaperLib.teleportAsync(player, playerArg1.getLocation());
+            AsyncTeleport.teleport(player, playerArg1.getPosition());
 
             String message = game.translate(Prefix.YELLOW, "werewolf.commands.admin.teleportation.send",
                     Formatter.format("&player1&", player.getName()),
@@ -54,25 +54,25 @@ public class CommandTP implements ICommand {
 
         if (args[0].equals("@a")) {
 
-            Bukkit.getOnlinePlayers()
-                    .forEach(player1 -> Bukkit.dispatchCommand(player, "a tp " + player1.getName() + " " + args[1]));
+            GameServer.getOnlinePlayers()
+                    .forEach(player1 -> player.performCommand("a tp " + player1.getName() + " " + args[1]));
             return;
         }
 
         if (args[1].equals("@a")) {
 
-            Bukkit.getOnlinePlayers()
-                    .forEach(player1 -> Bukkit.dispatchCommand(player, "a tp " + args[0] + " " + player1.getName()));
+            GameServer.getOnlinePlayers()
+                    .forEach(player1 -> player.performCommand("a tp " + args[0] + " " + player1.getName()));
             return;
         }
 
-        Player playerArg2 = Bukkit.getPlayer(args[1]);
+        OnlinePlayer playerArg2 = GameServer.getPlayer(args[1]);
 
         if (playerArg2 == null || playerArg1 == null) {
             player.sendMessage(game.translate(Prefix.RED, "werewolf.check.offline_player"));
             return;
         }
-        PaperLib.teleportAsync(playerArg1, playerArg2.getLocation());
+        AsyncTeleport.teleport(playerArg1, playerArg2.getPosition());
 
         String message = game.translate(Prefix.YELLOW, "werewolf.commands.admin.teleportation.send",
                 Formatter.format("&player1&", playerArg1.getName()),

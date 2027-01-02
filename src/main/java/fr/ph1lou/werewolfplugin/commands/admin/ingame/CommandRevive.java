@@ -5,17 +5,17 @@ import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
-import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
+import fr.ph1lou.werewolfapi.commands.IParameterizedPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -25,16 +25,16 @@ import java.util.UUID;
         argNumbers = 1,
         args = @Params(players = @PlayerArg(index = 0, states = { StatePlayer.DEATH },
                 stateMessageKey = "werewolf.commands.admin.revive.not_death")))
-public class CommandRevive implements IParameterizedCommand {
+public class CommandRevive implements IParameterizedPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, CommandContext ctx) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, CommandContext ctx) {
 
         IPlayerWW playerWW1 = ctx.player(0);
         UUID uuid = playerWW1.getUUID();
 
         if (game.getModerationManager().getModerators().contains(uuid)) {
-            Bukkit.dispatchCommand(player, "a moderator " + playerWW1.getName());
+            player.performCommand("a moderator " + playerWW1.getName());
         }
 
         IRole role = playerWW1.getRole();
@@ -42,7 +42,7 @@ public class CommandRevive implements IParameterizedCommand {
         ((GameManager) game).setPlayerSize(game.getPlayersCount() + 1);
         game.resurrection(playerWW1);
 
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        for (OnlinePlayer p : GameServer.getOnlinePlayers()) {
             p.sendMessage(game.translate(Prefix.YELLOW, "werewolf.commands.admin.revive.perform",
                     Formatter.player(playerWW1.getName()),
                     Formatter.format("&admin&", player.getName())));

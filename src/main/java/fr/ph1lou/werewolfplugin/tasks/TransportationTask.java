@@ -8,6 +8,7 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -196,7 +197,7 @@ public class TransportationTask implements Listener {
     }
 
     private void kill(int step) {
-        Bukkit.getScheduler().cancelTask(taskStep.get(step));
+        GameScheduler.cancel(taskStep.get(step));
     }
 
     private void initStructure(World world, int i) {

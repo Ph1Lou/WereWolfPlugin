@@ -17,13 +17,13 @@ import fr.ph1lou.werewolfapi.events.game.utils.EnchantmentEvent;
 import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
 
@@ -67,7 +67,7 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayers, IPowers 
         // Dispersion automatique à la mort uniquement si le /lg tpall n'a pas été utilisé.
         if (!hasPower(POWER_TPALL)) return;
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.troublemaker.troublemaker_death"));
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.troublemaker.troublemaker_death"));
 
         AtomicInteger i = new AtomicInteger();
 

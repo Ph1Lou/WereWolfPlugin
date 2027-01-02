@@ -1,6 +1,6 @@
 package fr.ph1lou.werewolfplugin.utils;
 
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import org.bukkit.plugin.Plugin;
 
 import java.io.File;
@@ -40,7 +40,7 @@ public class ReflectionUtils {
                 try {
                     classes.add(Class.forName(className, false, plugin.getClass().getClassLoader()));
                 } catch (ClassNotFoundException | LinkageError exception) {
-                    Bukkit.getLogger().log(Level.WARNING,
+                    GameServer.getLogger().log(Level.WARNING,
                             String.format("[WereWolfPlugin] Can't load class %s from %s", className, plugin.getName()), exception);
                 }
             }

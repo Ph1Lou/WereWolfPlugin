@@ -30,6 +30,10 @@ import fr.ph1lou.werewolfapi.events.roles.twin.TwinRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -37,13 +41,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -144,29 +141,25 @@ public class Twin extends RoleImpl {
         this.rageActive = true;
         this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED * 1.1f);
 
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                Twin.this.rageActive = false;
-                Twin.this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED);
-            }
-        }.runTaskLater(JavaPlugin.getPlugin(Main.class), 6000);
+        GameScheduler.runLater(() -> {
+            this.rageActive = false;
+            this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED);
+        }, 6000);
     }
 
     @GameEventHandler
     @RequireAbility
     @RequireAlive
-    public void onTwinRageDamage(EntityDamageByEntityEvent event) {
+    public void onTwinRageDamage(PlayerHitEvent event) {
 
         if (!this.rageActive) return;
 
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         if (!damager.getUniqueId().equals(this.getPlayerUUID())) return;
 
-        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) return;
+        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH)) return;
 
         event.setDamage(event.getDamage() * (1 + game.getConfig().getStrengthRate() / 200f));
     }
@@ -275,15 +268,14 @@ public class Twin extends RoleImpl {
     @GameEventHandler
     @RequireAbility
     @RequireAlive
-    public void onGoldenAppleEat(PlayerItemConsumeEvent event) {
+    public void onGoldenAppleEat(PlayerConsumeEvent event) {
 
         if (this.twinList == null) return;
 
-        if (!event.getPlayer().getUniqueId().equals(this.getPlayerUUID())) return;
+        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) return;
 
-        ItemStack item = event.getItem();
-        if (UniversalMaterial.ENCHANTED_GOLDEN_APPLE.getStack(item.getAmount()).equals(item)) return;
-        if (!item.getType().equals(Material.GOLDEN_APPLE)) return;
+        if (event.isExactly(UniversalMaterial.ENCHANTED_GOLDEN_APPLE)) return;
+        if (!event.isItem(UniversalMaterial.GOLDEN_APPLE)) return;
 
         this.twinList.stream()
                 .filter(twin -> twin.isState(StatePlayer.ALIVE))

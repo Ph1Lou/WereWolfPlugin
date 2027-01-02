@@ -19,6 +19,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -27,9 +28,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -141,32 +139,30 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
         IPlayerWW sisterWW = event.getSister();
         IPlayerWW killerWW = event.getKiller();
-        TextComponent textComponent = new TextComponent(game.translate(Prefix.YELLOW, "werewolf.roles.sister.choice"));
+        ChatMessage textComponent = ChatMessage.text(game.translate(Prefix.YELLOW, "werewolf.roles.sister.choice"));
 
-        TextComponent name = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage name = ChatMessage.runCommand(
                 game.translate("werewolf.roles.sister.name"),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.sister.command_name"),
                         killerWW == null ? "pve" : killerWW.getUUID().toString()),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.sister.see_name")
         );
 
-        textComponent.addExtra(name);
+        textComponent.append(name);
 
-        textComponent.addExtra(game.translate("werewolf.roles.sister.or"));
+        textComponent.append(game.translate("werewolf.roles.sister.or"));
 
-        TextComponent role = VersionUtils.getVersionUtils().createClickableText(game.translate("werewolf.roles.sister.role"),
+        ChatMessage role = ChatMessage.runCommand(game.translate("werewolf.roles.sister.role"),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.sister.command_role"),
                         killerWW == null ? "pve" : killerWW.getUUID().toString()),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.sister.see_role")
         );
 
-        textComponent.addExtra(role);
+        textComponent.append(role);
 
-        textComponent.addExtra(new TextComponent(game.translate("werewolf.roles.sister.end_message",
+        textComponent.append(ChatMessage.text(game.translate("werewolf.roles.sister.end_message",
                 Formatter.player(sisterWW.getName()))));
 
         this.getPlayerWW().sendMessage(textComponent);

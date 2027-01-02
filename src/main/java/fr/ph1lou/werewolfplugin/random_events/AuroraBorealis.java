@@ -9,10 +9,10 @@ import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -77,8 +77,8 @@ public class AuroraBorealis extends ListenerWerewolf {
             return;
         }
 
-        Bukkit.broadcastMessage(game.translate(Prefix.LIGHT_BLUE, "werewolf.random_events.aurora_borealis.message"));
-        pairs.stream().limit(PAIRS).forEach(pair -> Bukkit.broadcastMessage(
+        GameServer.broadcast(game.translate(Prefix.LIGHT_BLUE, "werewolf.random_events.aurora_borealis.message"));
+        pairs.stream().limit(PAIRS).forEach(pair -> GameServer.broadcast(
                 game.translate("werewolf.random_events.aurora_borealis.pair",
                         Formatter.format("&player1&", pair[0].getName()),
                         Formatter.format("&player2&", pair[1].getName()))));

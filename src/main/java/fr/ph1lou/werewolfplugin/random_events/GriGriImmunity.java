@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.buildings.UrnVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GriGriSpawnEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
@@ -127,7 +128,7 @@ public class GriGriImmunity extends ListenerWerewolf {
         chest.getInventory().addItem(createGriGri());
         placed = true;
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.random_events.gri_gri_immunity.appeared"));
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.random_events.gri_gri_immunity.appeared"));
     }
 
     @GameEventHandler(priority = HandlerPriority.LOW)
@@ -151,7 +152,7 @@ public class GriGriImmunity extends ListenerWerewolf {
         }
 
         if (nextWinner != null) {
-            Bukkit.broadcastMessage(getGame().translate(Prefix.YELLOW,
+            GameServer.broadcast(getGame().translate(Prefix.YELLOW,
                     "werewolf.random_events.gri_gri_immunity.consumed",
                     Formatter.player(winner.getName())));
             event.setPlayerWW(nextWinner);

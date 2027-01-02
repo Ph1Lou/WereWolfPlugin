@@ -15,6 +15,9 @@ import fr.ph1lou.werewolfapi.events.roles.gravedigger.CreateGravediggerClueEvent
 import fr.ph1lou.werewolfapi.events.roles.gravedigger.TriggerGravediggerClueEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -22,9 +25,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -150,7 +150,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
         if (dead.equals(this.getPlayerWW())) return;
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Location deathLocation = dead.getDeathLocation();
+        Position deathLocation = dead.getDeathPosition();
         if (deathLocation == null || deathLocation.getWorld() == null) return;
 
         List<IPlayerWW> lastCrossed = this.crossed.getOrDefault(dead.getUUID(), new LinkedList<>())
@@ -161,12 +161,12 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
                 .collect(Collectors.toList());
 
         CreateGravediggerClueEvent clueEvent = new CreateGravediggerClueEvent(this.getPlayerWW(), dead,
-                deathLocation.clone(), new LinkedHashSet<>(lastCrossed), dead.getRole().getKey());
+                deathLocation, new LinkedHashSet<>(lastCrossed), dead.getRole().getKey());
         GameEvents.call(clueEvent);
 
         if (clueEvent.isCancelled()) return;
 
-        Corpse corpse = new Corpse(clueEvent.getPlayerWW(), clueEvent.getDeathLocation(),
+        Corpse corpse = new Corpse(clueEvent.getPlayerWW(), clueEvent.getDeathPosition(),
                 game.getTimer(), new ArrayList<>(clueEvent.getNearbyPlayers()), clueEvent.getRoleKey());
 
         if (this.pendingTracking) {
@@ -189,12 +189,12 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
         if (!this.isAbilityEnabled()) return;
 
         this.seconds++;
-        Location location = this.getPlayerWW().getLocation();
+        Position location = this.getPlayerWW().getPosition();
         int now = game.getTimer();
 
         for (Corpse corpse : new ArrayList<>(this.corpses)) {
 
-            boolean sameWorld = corpse.location.getWorld() == location.getWorld();
+            boolean sameWorld = corpse.location.isSameWorld(location);
 
             if (corpse.tracked && sameWorld && this.seconds % TRACKING_PERIOD == 0) {
                 this.showTracking(corpse, location, now);
@@ -239,13 +239,13 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
         return Math.min(LAST_STATE, Math.max(0, (now - corpse.deathTime) / DECOMPOSITION_STEP));
     }
 
-    private void showTracking(Corpse corpse, Location location, int now) {
-        Player player = Bukkit.getPlayer(this.getPlayerUUID());
+    private void showTracking(Corpse corpse, Position location, int now) {
+        OnlinePlayer player = GameServer.getPlayer(this.getPlayerUUID());
         if (player == null) return;
         double error = Math.toRadians(TRACKING_ERROR[this.getState(corpse, now)]);
         double angle = Utils.getAngle(location, corpse.location)
                        + (game.getRandom().nextDouble() * 2 - 1) * error;
-        Utils.sendParticleArrow(player.getLocation(), player, angle, 20);
+        Utils.sendParticleArrow(player.getPosition(), player, angle, 20);
     }
 
     private void investigate(Corpse corpse, int now) {
@@ -299,14 +299,14 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
     private static final class Corpse {
 
         private final IPlayerWW dead;
-        private final Location location;
+        private final Position location;
         private final int deathTime;
         private final List<IPlayerWW> lastCrossed;
         private final String roleKey;
         private boolean tracked = false;
         private int stay = 0;
 
-        private Corpse(IPlayerWW dead, Location location, int deathTime, List<IPlayerWW> lastCrossed, String roleKey) {
+        private Corpse(IPlayerWW dead, Position location, int deathTime, List<IPlayerWW> lastCrossed, String roleKey) {
             this.dead = dead;
             this.location = location;
             this.deathTime = deathTime;

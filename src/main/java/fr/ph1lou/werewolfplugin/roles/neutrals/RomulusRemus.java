@@ -28,6 +28,9 @@ import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -37,9 +40,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -307,7 +307,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
 
         StringBuilder stringBuilder = event.getActionBar();
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) return;
 
@@ -322,7 +322,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         stringBuilder.append("§b ")
                 .append(brother.getName())
                 .append(" ")
-                .append(Utils.updateArrow(player, brother.getLocation()));
+                .append(Utils.updateArrow(player, brother.getPosition()));
     }
 
     @GameEventHandler
@@ -380,10 +380,10 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         IPlayerWW brother = getBrother().orElse(null);
         IPlayerWW mother = getMother().orElse(null);
 
-        Location location = this.getPlayerWW().getLocation();
+        Position location = this.getPlayerWW().getPosition();
 
         if (brother != null && brother.isState(StatePlayer.ALIVE) && isAbilityEnabled()) {
-            boolean recoverResistance = brother.getLocation().distance(location) > game.getConfig().getValue(IntValueBase.ROMULUS_REMUS_DISTANCE_BROTHER);
+            boolean recoverResistance = brother.getPosition().distance(location) > game.getConfig().getValue(IntValueBase.ROMULUS_REMUS_DISTANCE_BROTHER);
 
             if (recoverResistance) {
                 this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.RESISTANCE, 120, 0, getKey()));
@@ -396,7 +396,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
             return;
         }
 
-        if (mother.getLocation().distance(location) < 20) {
+        if (mother.getPosition().distance(location) < 20) {
             BukkitUtils.scheduleSyncDelayedTask(game, () -> mother.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.romulus_remus.mother_message"), 20 * 60 * 2);
             metMother = true;
         }

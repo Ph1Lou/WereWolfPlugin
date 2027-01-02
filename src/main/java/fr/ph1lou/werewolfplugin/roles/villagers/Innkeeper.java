@@ -24,6 +24,8 @@ import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperHostEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperInfoMeetEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.events.PlayerClickPlayerEvent;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -32,9 +34,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.event.player.PlayerInteractAtEntityEvent;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -157,38 +156,35 @@ public class Innkeeper extends RoleImpl implements IPower {
             return;
         }
 
-        clientDatas.forEach(clientData -> new BukkitRunnable() {
-            @Override
-            public void run() {
-                if (game.isDay(Day.DAY) || !clientData.watching || game.isState(StateGame.END)) {
-                    cancel();
-                } else {
-                    game.getAlivePlayersWW()
-                            .stream()
-                            .filter(iPlayerWW -> !iPlayerWW.equals(getPlayerWW()))
-                            .filter(iPlayerWW -> !iPlayerWW.equals(clientData.playerWW))
-                            .filter(iPlayerWW -> iPlayerWW
-                                                         .distance(clientData.playerWW) <= game.getConfig()
-                                                         .getValue(IntValueBase.INNKEEPER_DETECTION_RADIUS))
-                            .forEach(clientData.seenPlayers::add);
-                }
+        clientDatas.forEach(clientData -> GameScheduler.repeat(task -> {
+            if (game.isDay(Day.DAY) || !clientData.watching || game.isState(StateGame.END)) {
+                task.cancel();
+            } else {
+                game.getAlivePlayersWW()
+                        .stream()
+                        .filter(iPlayerWW -> !iPlayerWW.equals(getPlayerWW()))
+                        .filter(iPlayerWW -> !iPlayerWW.equals(clientData.playerWW))
+                        .filter(iPlayerWW -> iPlayerWW
+                                                     .distance(clientData.playerWW) <= game.getConfig()
+                                                     .getValue(IntValueBase.INNKEEPER_DETECTION_RADIUS))
+                        .forEach(clientData.seenPlayers::add);
             }
-        }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 0, 20 * 5)); // thread principal : lit les positions et modifie seenPlayers
+        }, 0, 20 * 5)); // thread principal : lit les positions et modifie seenPlayers
     }
 
     @GameEventHandler
-    public void onRightClick(PlayerInteractAtEntityEvent event) {
+    public void onRightClick(PlayerClickPlayerEvent event) {
 
         if (!this.isAbilityEnabled()) {
             return;
         }
 
-        if (HandUtils.isOffHand(event)) {
+        if (event.isOffHand()) {
             return; // l'événement arrive une fois par main depuis la 1.9
         }
 
         // equals : après une reconnexion, l'UUID est une autre instance.
-        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID()) || !this.getPlayerWW()
+        if (!event.getPlayerUUID().equals(getPlayerUUID()) || !this.getPlayerWW()
                 .isState(StatePlayer.ALIVE)) {
             return;
         }
@@ -206,8 +202,7 @@ public class Innkeeper extends RoleImpl implements IPower {
             return;
         }
 
-        IPlayerWW playerWW = game.getPlayerWW(event.getRightClicked()
-                        .getUniqueId())
+        IPlayerWW playerWW = game.getPlayerWW(event.getTarget().getUniqueId())
                 .orElse(null);
         if (playerWW == null)
             return;

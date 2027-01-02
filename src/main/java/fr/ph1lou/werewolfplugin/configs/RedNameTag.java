@@ -7,7 +7,7 @@ import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.RED_NAME_TAG, defaultValue = true, meetUpValue = true))
 public class RedNameTag extends ListenerWerewolf {
@@ -19,7 +19,7 @@ public class RedNameTag extends ListenerWerewolf {
     @Override
     public void register(boolean isActive) {
         super.register(isActive);
-        Bukkit.getOnlinePlayers().forEach(player -> GameEvents.call(
+        GameServer.getOnlinePlayers().forEach(player -> GameEvents.call(
                 new UpdateNameTagEvent(player)));
     }
 }

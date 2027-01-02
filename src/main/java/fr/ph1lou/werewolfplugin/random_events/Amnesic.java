@@ -15,12 +15,12 @@ import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -72,7 +72,7 @@ public class Amnesic extends ListenerWerewolf {
 
 
     @GameEventHandler
-    public void onDamageByWereWolf(EntityDamageByEntityEvent event) {
+    public void onDamageByWereWolf(PlayerHitEvent event) {
 
         if (temp == null) return;
 
@@ -82,19 +82,16 @@ public class Amnesic extends ListenerWerewolf {
 
         WereWolfAPI game = this.getGame();
 
-        if (!(event.getEntity() instanceof Player)) {
+
+        if (event.getMeleeAttacker() == null) {
             return;
         }
 
-        if (!(event.getDamager() instanceof Player)) {
+        if (!temp.getUUID().equals(event.getPlayerUUID())) {
             return;
         }
 
-        if (!temp.getUUID().equals(event.getEntity().getUniqueId())) {
-            return;
-        }
-
-        IPlayerWW playerWW = game.getPlayerWW(event.getDamager().getUniqueId()).orElse(null);
+        IPlayerWW playerWW = game.getPlayerWW(event.getMeleeAttacker().getUniqueId()).orElse(null);
 
         if (playerWW == null || !appearsAsWereWolf(playerWW)) {
             return;
@@ -112,7 +109,7 @@ public class Amnesic extends ListenerWerewolf {
         this.temp.sendMessageWithKey("werewolf.random_events.amnesic.message",
                 Formatter.timer(game, TIMER));
 
-        GameEvents.call(new UpdateNameTagEvent((Player) event.getEntity()));
+        GameEvents.call(new UpdateNameTagEvent(event.getPlayer()));
 
         BukkitUtils.scheduleSyncDelayedTask(game, this::revealWereWolf, 20L * game.getConfig().getTimerValue(TIMER));
     }
@@ -137,7 +134,7 @@ public class Amnesic extends ListenerWerewolf {
 
         this.list.add(playerWW);
 
-        Player player = Bukkit.getPlayer(this.temp.getUUID());
+        OnlinePlayer player = GameServer.getPlayer(this.temp.getUUID());
 
         if (player == null) return;
 

@@ -18,16 +18,14 @@ import fr.ph1lou.werewolfapi.events.roles.mire.MireNearbyPlayerUnderThreeHeartEv
 import fr.ph1lou.werewolfapi.events.roles.mire.MireUnderThreeHeartsEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Comparator;
@@ -63,11 +61,10 @@ public class Mire extends RoleImpl {
     }
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
-    public void playerDamage(EntityDamageEvent event) {
+    public void playerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
 
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
@@ -113,14 +110,14 @@ public class Mire extends RoleImpl {
     }
 
     @GameEventHandler
-    public void eatGoldenApple(PlayerItemConsumeEvent event) {
-        if (!event.getItem().getType().equals(Material.GOLDEN_APPLE)) return;
+    public void eatGoldenApple(PlayerConsumeEvent event) {
+        if (!event.isItem(UniversalMaterial.GOLDEN_APPLE)) return;
 
-        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID())) return;
+        if (!event.getPlayerUUID().equals(getPlayerUUID())) return;
 
-        List<IPlayerWW> playerWWS = Bukkit.getOnlinePlayers()
+        List<IPlayerWW> playerWWS = GameServer.getOnlinePlayers()
                 .stream()
-                .map(Entity::getUniqueId)
+                .map(OnlinePlayer::getUniqueId)
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)
                 .map(Optional::get)

@@ -4,9 +4,9 @@ import com.eclipsesource.json.Json;
 import com.eclipsesource.json.JsonObject;
 import com.eclipsesource.json.JsonValue;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -55,7 +55,7 @@ public class LanguageLoader {
             for (JsonObject.Member member : jsonValue.asObject()) {
 
                 if (currentPath.isEmpty() && !plugin.equals(main) && member.getName().equals("werewolf")) { //Nom de domaine réservé au plugin lg
-                    Bukkit.getLogger().warning(String.format("Plugin %s try to load text file with werewolf.* key", plugin.getName()));
+                    GameServer.getLogger().warning(String.format("Plugin %s try to load text file with werewolf.* key", plugin.getName()));
                     continue;
                 }
                 String newPath = String.format("%s%s%s", currentPath, currentPath.isEmpty() ? "" : ".", member.getName());

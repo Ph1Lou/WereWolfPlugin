@@ -16,16 +16,15 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.roles.bonesetter.BonesetterHealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.NotNull;
 
@@ -68,10 +67,9 @@ public class Bonesetter extends RoleImpl implements IAffectedPlayers, ILimitedUs
 
     @GameEventHandler(ignoreCancelled = true)
     @RequireAbility
-    public void onDamage(EntityDamageEvent event) {
-        if (!(event.getEntity() instanceof Player)) return;
+    public void onDamage(PlayerDamageEvent event) {
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
 
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
@@ -98,10 +96,10 @@ public class Bonesetter extends RoleImpl implements IAffectedPlayers, ILimitedUs
     }
 
     @GameEventHandler
-    public void onConsume(PlayerItemConsumeEvent event) {
-        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID())) return;
+    public void onConsume(PlayerConsumeEvent event) {
+        if (!event.getPlayerUUID().equals(getPlayerUUID())) return;
 
-        if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
+        if (event.isItem(UniversalMaterial.GOLDEN_APPLE)) {
             getPlayerWW().addPlayerHealth(game.getConfig().getValue(IntValueBase.BONESETTER_BONUS_HEALTH));
         }
     }

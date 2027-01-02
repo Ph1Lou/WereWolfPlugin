@@ -6,14 +6,14 @@ import fr.ph1lou.werewolfapi.annotations.TellableStoryEvent;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
 import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 
 import java.util.ArrayList;
@@ -24,10 +24,10 @@ import java.util.Map;
 @PlayerCommand(key = "werewolf.commands.player.tellable_story.command",
         descriptionKey = "werewolf.commands.player.tellable_story.description",
         argNumbers = 0)
-public class CommandTellableStory implements ICommand {
+public class CommandTellableStory implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         boolean hidden = game.getConfig().isConfigActive(ConfigBase.HIDE_COMPOSITION);
 

@@ -5,8 +5,9 @@ import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 
 @Scenario(key = ScenarioBase.NO_FALL)
 public class NoFall extends ListenerWerewolf {
@@ -16,11 +17,10 @@ public class NoFall extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onPlayerFall(EntityDamageEvent event) {
+    private void onPlayerFall(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) {
+        if (event.getCause() == DamageCause.FALL) {
             event.setCancelled(true);
         }
     }

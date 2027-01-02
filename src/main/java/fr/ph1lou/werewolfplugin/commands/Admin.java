@@ -7,6 +7,7 @@ import fr.ph1lou.werewolfapi.commands.ICommand;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Main;
@@ -98,7 +99,7 @@ public class Admin implements TabExecutor {
                     if (cmd instanceof IParameterizedCommand) {
                         Optional<CommandContext> ctx = argumentResolver.resolve(
                                 game, game.getPlayerWW(player.getUniqueId()).orElse(null),
-                                MessageSender.forPlayer(game, player),
+                                MessageSender.forPlayer(game, BukkitAdapter.player(player)),
                                 iCommandAdminCommandWrapper.getMetaDatas().args(), args);
                         if (ctx.isPresent()) {
                             ((IParameterizedCommand) cmd).execute(game, player, ctx.get());

@@ -20,14 +20,14 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfKillEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -103,23 +103,22 @@ public class Hunter extends RoleImpl implements IPower {
     }
 
     @GameEventHandler
-    public void onPlayerdamage(EntityDamageByEntityEvent event) {
+    public void onPlayerdamage(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
         if (!isAbilityEnabled()) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
 
         //also handles case damagerWW == null
         if (!getPlayerWW().equals(damagerWW)) return;
 
-        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) return;
+        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH)) return;
 
-        Player target = (Player) event.getEntity();
+        OnlinePlayer target = event.getPlayer();
         IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
         if (targetWW == null || !targetWW.getRole().isWereWolf()) return;
 

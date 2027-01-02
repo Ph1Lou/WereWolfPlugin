@@ -13,11 +13,11 @@ import fr.ph1lou.werewolfapi.events.buildings.UrnVote2StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.URN_VOTE,
         defaultValue = true, meetUpValue = true,
@@ -67,8 +67,8 @@ public class UrnVote extends ListenerWerewolf {
         ((GameManager) game).getBuildingsManager().getUrnVoteManager().startSession(n);
 
         int duration = game.getConfig().getTimerValue(TimerBase.URN_VOTE_DURATION);
-        Bukkit.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_time",
+        GameServer.getOnlinePlayers().forEach(Sound.CHICKEN_HURT::play);
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.buildings.urn_vote_time",
                 Formatter.number(n),
                 Formatter.timer(Utils.conversion(duration))));
 

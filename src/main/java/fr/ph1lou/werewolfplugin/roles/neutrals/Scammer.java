@@ -18,6 +18,9 @@ import fr.ph1lou.werewolfapi.events.roles.scammer.ScamEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -28,9 +31,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Villager;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.WereWolf;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -92,11 +92,11 @@ public class Scammer extends RoleNeutral implements IAffectedPlayers, IPower {
 
         if (!hasPower()) return;
 
-        Location location = getPlayerWW().getLocation();
+        Position location = getPlayerWW().getPosition();
 
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .stream()
-                .map(Entity::getUniqueId)
+                .map(OnlinePlayer::getUniqueId)
                 .filter(uniqueId -> !getPlayerUUID().equals(uniqueId))
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)

@@ -21,13 +21,13 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.village_idiot.VillageIdiotEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -127,14 +127,14 @@ public class VillageIdiot extends RoleImpl implements IPower {
             return;
         }
         this.game.resurrection(getPlayerWW());
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
         if (player != null) {
             GameEvents.call(
                     new UpdateNameTagEvent(player));
         }
         this.getPlayerWW().removePlayerMaxHealth(this.game.getConfig().getValue(IntValueBase.VILLAGE_IDIOT_HEALTH_PENALTY));
         event.setCancelled(true);
-        Bukkit.broadcastMessage(this.game.translate(Prefix.YELLOW, "werewolf.roles.village_idiot.announce",
+        GameServer.broadcast(this.game.translate(Prefix.YELLOW, "werewolf.roles.village_idiot.announce",
                 Formatter.player(this.getPlayerWW().getName())));
     }
 }

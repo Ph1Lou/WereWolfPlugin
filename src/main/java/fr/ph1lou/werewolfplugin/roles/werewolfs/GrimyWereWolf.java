@@ -22,17 +22,15 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.grim_werewolf.GrimEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -116,13 +114,12 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        TextComponent grimeMessage = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage grimeMessage = ChatMessage.runCommand(
                 game.translate(Prefix.YELLOW, "werewolf.roles.grimy_werewolf.grime_message",
                         Formatter.player(victim.getName())),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.grimy_werewolf.command"),
-                        victim.getUUID()),
-                ClickEvent.Action.RUN_COMMAND);
+                        victim.getUUID()));
 
         this.getPlayerWW().sendMessage(grimeMessage);
     }
@@ -168,7 +165,7 @@ public class GrimyWereWolf extends RoleWereWolf implements IAffectedPlayers, IPo
             this.power = false;
         } else if (!this.affectedPlayer.isEmpty()) {
             game.getConfig().removeOneRole(this.affectedPlayer.get(0).getRole().getKey());
-            Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.roles.grimy_werewolf.actualize",
+            GameServer.broadcast(game.translate(Prefix.GREEN, "werewolf.roles.grimy_werewolf.actualize",
                     Formatter.role(game.translate(this.affectedPlayer.get(0).getRole().getKey()))));
         }
 

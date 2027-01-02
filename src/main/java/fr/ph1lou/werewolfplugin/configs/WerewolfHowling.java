@@ -12,12 +12,12 @@ import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanHowlingEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,7 +31,7 @@ import java.util.UUID;
 public class WerewolfHowling extends ListenerWerewolf {
 
     private final Set<IPlayerWW> playerWhoHaveHowling = new HashSet<>();
-    private final Map<UUID, List<Location>> howlingLocation = new HashMap<>();
+    private final Map<UUID, List<Position>> howlingLocation = new HashMap<>();
 
 
     public WerewolfHowling(WereWolfAPI game) {
@@ -82,23 +82,23 @@ public class WerewolfHowling extends ListenerWerewolf {
         event.getTargetWW().sendSound(Sound.WOLF_HOWL);
         event.getTargetWW().sendMessageWithKey(Prefix.RED, "werewolf.configurations.werewolf_howling.warn");
 
-        List<Location> locationList = howlingLocation.getOrDefault(targetUUID, new ArrayList<>());
-        locationList.add(event.getLocation());
+        List<Position> locationList = howlingLocation.getOrDefault(targetUUID, new ArrayList<>());
+        locationList.add(event.getPosition());
         howlingLocation.put(targetUUID, locationList);
         BukkitUtils.scheduleSyncDelayedTask(getGame(),
-                () -> howlingLocation.get(targetUUID).remove(event.getLocation()),
+                () -> howlingLocation.get(targetUUID).remove(event.getPosition()),
                 event.getDuration());
     }
 
     @GameEventHandler
     public void onActionBarEvent(ActionBarEvent event) {
 
-        List<Location> locationList = howlingLocation.get(event.getPlayerUUID());
+        List<Position> locationList = howlingLocation.get(event.getPlayerUUID());
         if (locationList == null || locationList.isEmpty()) {
             return;
         }
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) {
             return;

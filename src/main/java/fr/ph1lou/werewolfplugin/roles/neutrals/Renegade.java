@@ -28,6 +28,9 @@ import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeSwapEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -35,9 +38,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -104,15 +104,15 @@ public class Renegade extends RoleNeutral implements IPower {
         if (this.joined) return;
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Location renegadeLoc = this.getPlayerWW().getLocation();
+        Position renegadeLoc = this.getPlayerWW().getPosition();
         IPlayerWW nearest = null;
         double nearestDist = Double.MAX_VALUE;
 
         for (IPlayerWW p : game.getAlivePlayersWW()) {
             if (p.equals(this.getPlayerWW())) continue;
             if (p.getRole() instanceof IInvisible && ((IInvisible) p.getRole()).isInvisible()) continue;
-            Location loc = p.getLocation();
-            if (loc.getWorld() != renegadeLoc.getWorld()) continue;
+            Position loc = p.getPosition();
+            if (!loc.isSameWorld(renegadeLoc)) continue;
             double dist = renegadeLoc.distance(loc);
             if (dist < nearestDist) {
                 nearestDist = dist;
@@ -276,12 +276,11 @@ public class Renegade extends RoleNeutral implements IPower {
     }
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST)
-    public void onDamage(EntityDamageByEntityEvent event) {
+    public void onDamage(PlayerHitEvent event) {
         if (!this.joined) return;
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         if (!player.getUniqueId().equals(this.getPlayerWW().getUUID())) return;
 
         boolean isNight = game.isDay(Day.NIGHT);

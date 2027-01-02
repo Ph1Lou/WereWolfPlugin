@@ -5,7 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.event.player.PlayerTeleportEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerTeleportationEvent;
 
 @Scenario(key = ScenarioBase.NO_END, defaultValue = true, meetUpValue = true)
 public class NoEnd extends ListenerWerewolf {
@@ -15,9 +15,9 @@ public class NoEnd extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onPlayerTeleport(PlayerTeleportEvent event) {
+    private void onPlayerTeleport(PlayerTeleportationEvent event) {
 
-        if (event.getCause().equals(PlayerTeleportEvent.TeleportCause.END_PORTAL)) {
+        if (event.isEndPortal()) {
             event.setCancelled(true);
         }
     }

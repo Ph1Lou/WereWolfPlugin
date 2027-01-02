@@ -7,7 +7,7 @@ import fr.ph1lou.werewolfapi.annotations.PlayerCommand;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
-import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
+import fr.ph1lou.werewolfapi.commands.IParameterizedPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -15,11 +15,11 @@ import fr.ph1lou.werewolfapi.events.lovers.DonEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.lovers.AmnesiacLover;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,10 +35,10 @@ import java.util.stream.Collectors;
                 integers = @IntArg(index = 0),
                 players = @PlayerArg(index = 1, states = { StatePlayer.ALIVE },
                         excludeSelf = true, required = false)))
-public class CommandLovers implements IParameterizedCommand {
+public class CommandLovers implements IParameterizedPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, CommandContext ctx) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, CommandContext ctx) {
 
         String playerName = player.getName();
         UUID uuid = player.getUniqueId();
@@ -91,7 +91,7 @@ public class CommandLovers implements IParameterizedCommand {
                     return;
                 }
                 lovers2.forEach(playerWW1 -> {
-                    Player playerCouple = Bukkit.getPlayer(playerWW1.getUUID());
+                    OnlinePlayer playerCouple = GameServer.getPlayer(playerWW1.getUUID());
 
                     if (playerCouple != null) {
 
@@ -123,7 +123,7 @@ public class CommandLovers implements IParameterizedCommand {
             });
         } else {
             IPlayerWW playerWW1 = ctx.player(1);
-            Player playerCouple = Bukkit.getPlayer(playerWW1.getUUID());
+            OnlinePlayer playerCouple = GameServer.getPlayer(playerWW1.getUUID());
 
             if (playerCouple == null) {
                 playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.offline_player");

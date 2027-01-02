@@ -5,8 +5,9 @@ import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageEvent;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 
 @Scenario(key = ScenarioBase.FIRE_LESS, defaultValue = true, meetUpValue = true)
 public class FireLess extends ListenerWerewolf {
@@ -16,13 +17,12 @@ public class FireLess extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onPlayerDamage(EntityDamageEvent event) {
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (event.getCause().equals(EntityDamageEvent.DamageCause.LAVA) ||
-                event.getCause().equals(EntityDamageEvent.DamageCause.FIRE) ||
-                event.getCause().equals(EntityDamageEvent.DamageCause.FIRE_TICK)) {
+        if (event.getCause() == DamageCause.LAVA ||
+                event.getCause() == DamageCause.FIRE ||
+                event.getCause() == DamageCause.FIRE_TICK) {
             event.setCancelled(true);
         }
 

@@ -9,8 +9,8 @@ import fr.ph1lou.werewolfapi.events.random_events.GodMiracleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
 
 @RandomEvent(key = EventBase.GOD_MIRACLE, loreKey = "werewolf.random_events.god_miracle.description")
 public class GodMiracle extends ListenerWerewolf {
@@ -37,7 +37,7 @@ public class GodMiracle extends ListenerWerewolf {
             event.setCancelled(true);
             register(false);
             game.resurrection(playerWW);
-            Bukkit.broadcastMessage(game.translate("werewolf.random_events.god_miracle.message"));
+            GameServer.broadcast(game.translate("werewolf.random_events.god_miracle.message"));
         }
     }
 

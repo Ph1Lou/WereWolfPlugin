@@ -9,6 +9,9 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -16,9 +19,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,9 +35,9 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private boolean power = true;
     @Nullable
-    private Location targetLocation;
+    private Position targetLocation;
     @Nullable
-    private Location playerLocation;
+    private Position playerLocation;
 
     public Astronomer(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
@@ -56,8 +56,8 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
     @Override
     public void addAffectedPlayer(IPlayerWW playerWW) {
         this.affectedPlayer.add(playerWW);
-        this.targetLocation = playerWW.getLocation();
-        this.playerLocation = this.getPlayerWW().getLocation();
+        this.targetLocation = playerWW.getPosition();
+        this.playerLocation = this.getPlayerWW().getPosition();
     }
 
     @Override
@@ -104,7 +104,7 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
             return;
         }
 
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
 
         if (player == null) {
             return;

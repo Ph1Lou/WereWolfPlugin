@@ -2,7 +2,7 @@ package fr.ph1lou.werewolfplugin.save;
 
 import com.eclipsesource.json.JsonObject;
 import com.eclipsesource.json.WriterConfig;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -23,10 +23,10 @@ public class FileUtils_ {
 
         if (!file.exists()) {
             if (file.getParentFile().mkdirs()) {
-                Bukkit.getLogger().info("[WereWolfPlugin] Create Parent Directory for " + file.getName());
+                GameServer.getLogger().info("[WereWolfPlugin] Create Parent Directory for " + file.getName());
             }
             if (file.createNewFile()) {
-                Bukkit.getLogger().info("[WereWolfPlugin] Create " + file.getName());
+                GameServer.getLogger().info("[WereWolfPlugin] Create " + file.getName());
             }
         }
     }
@@ -73,7 +73,7 @@ public class FileUtils_ {
 
         if (source == null) return;
 
-        Bukkit.getLogger().info("[WereWolfPlugin] Copying default file to " + destination);
+        GameServer.getLogger().info("[WereWolfPlugin] Copying default file to " + destination);
         File file = new File(destination);
 
         try {

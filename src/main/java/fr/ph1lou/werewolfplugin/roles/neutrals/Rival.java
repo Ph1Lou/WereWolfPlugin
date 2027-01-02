@@ -33,6 +33,10 @@ import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -44,11 +48,8 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.lovers.LoverImpl;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -243,7 +244,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 () -> this.getPlayerWW().addPlayerMaxHealth(game.getConfig().getValue(IntValueBase.RIVAL_REGEN_HEALTH)),
                 regenIntervalTicks, regenIntervalTicks);
         BukkitUtils.scheduleSyncDelayedTask(game,
-                () -> Bukkit.getScheduler().cancelTask(task),
+                () -> GameScheduler.cancel(task),
                 (long) game.getConfig().getValue(IntValueBase.RIVAL_REGEN_COUNT) * regenIntervalTicks + 100L);
 
         this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.rival.penalty");
@@ -422,14 +423,13 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
 
     @GameEventHandler
     @RequireAbility
-    public void onDamage(EntityDamageByEntityEvent event) {
+    public void onDamage(PlayerHitEvent event) {
 
         if (!guessed) return;
-        if (!(event.getEntity() instanceof Player)) return;
-        if (!event.getEntity().getUniqueId().equals(this.getPlayerUUID())) return;
-        if (!(event.getDamager() instanceof Player)) return;
+        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        IPlayerWW damagerWW = game.getPlayerWW(event.getDamager().getUniqueId()).orElse(null);
+        IPlayerWW damagerWW = game.getPlayerWW(event.getMeleeAttacker().getUniqueId()).orElse(null);
         if (damagerWW == null || lover == null) return;
         if (lover.getLovers().contains(damagerWW)) {
             event.setDamage(event.getDamage() * (1 - game.getConfig().getValue(IntValueBase.RIVAL_DAMAGE_REDUCTION) / 100.0));
@@ -450,7 +450,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
 
         if (!getPlayerUUID().equals(event.getPlayerUUID())) return;
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
         if (player == null) return;
 
         StringBuilder stringBuilder = event.getActionBar();
@@ -465,14 +465,14 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                             .append(ChatColor.LIGHT_PURPLE)
                             .append(game.translate("werewolf.roles.rival.lover_arrow"))
                             .append(" ")
-                            .append(Utils.updateArrow(player, l.getLocation())));
+                            .append(Utils.updateArrow(player, l.getPosition())));
         } else if (cupidWW != null && cupidWW.isState(StatePlayer.ALIVE)) {
             stringBuilder
                     .append(" ")
                     .append(ChatColor.WHITE)
                     .append(game.translate(RoleBase.CUPID))
                     .append(" ")
-                    .append(Utils.updateArrow(player, cupidWW.getLocation()));
+                    .append(Utils.updateArrow(player, cupidWW.getPosition()));
         }
     }
 

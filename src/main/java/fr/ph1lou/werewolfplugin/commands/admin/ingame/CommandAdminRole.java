@@ -4,12 +4,13 @@ import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
@@ -18,11 +19,9 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.statistics.interfaces.IGameReview;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Angel;
 import fr.ph1lou.werewolfplugin.statistiks.StatsHoverText;
-import org.bukkit.entity.Player;
 
 import java.util.Map;
 import java.util.Optional;
@@ -33,10 +32,10 @@ import java.util.UUID;
         statesGame = { StateGame.GAME, StateGame.END },
         argNumbers = { 0, 1 },
         moderatorAccess = true)
-public class CommandAdminRole implements ICommand {
+public class CommandAdminRole implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = game.getPlayerWW(uuid).orElse(null);
@@ -62,7 +61,7 @@ public class CommandAdminRole implements ICommand {
                         if (hover.isEmpty()) {
                             player.sendMessage(message);
                         } else {
-                            VersionUtils.getVersionUtils().sendEndMessage(player, message, name, hover);
+                            player.sendMessage(message, name, hover);
                         }
                     });
             return;
@@ -90,7 +89,7 @@ public class CommandAdminRole implements ICommand {
         if (hover.isEmpty()) {
             player.sendMessage(roleMessage);
         } else {
-            VersionUtils.getVersionUtils().sendEndMessage(player, roleMessage, args[0], hover);
+            player.sendMessage(roleMessage, args[0], hover);
         }
 
         if (role instanceof Angel && role.isKey(RoleBase.ANGEL) &&

@@ -13,10 +13,10 @@ import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.events.lovers.LoverDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import org.bukkit.Bukkit;
 
 import java.util.List;
 import java.util.Objects;
@@ -56,11 +56,11 @@ public class LoverImpl extends AbstractLover {
 
                     game.getModerationManager().getModerators().stream()
                             .filter(uuid -> !game.getPlayerWW(uuid).isPresent())
-                            .map(Bukkit::getPlayer)
+                            .map(GameServer::getPlayer)
                             .filter(Objects::nonNull)
                             .forEach(player1 -> player1.sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName()))));
 
-                    Bukkit.getConsoleSender().sendMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
+                    GameServer.sendConsoleMessage(game.translate("werewolf.lovers.lover.lover_death", Formatter.player(playerWW1.getName())));
                     this.game.death(playerWW1);
                 });
         GameEvents.call(new LoverDeathEvent(this));

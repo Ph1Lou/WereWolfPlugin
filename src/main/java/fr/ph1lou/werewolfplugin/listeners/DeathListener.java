@@ -2,7 +2,10 @@ package fr.ph1lou.werewolfplugin.listeners;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -33,7 +36,6 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -213,7 +215,7 @@ public class DeathListener implements Listener {
                     Sound.AMBIENCE_THUNDER.play(player1);
                 });
 
-        Bukkit.getConsoleSender().sendMessage(this.sendOriginalDeathMessage(playerWW));
+        GameServer.sendConsoleMessage(this.sendOriginalDeathMessage(playerWW));
 
         UpdateCompositionEvent updateCompositionReason = new UpdateCompositionEvent(playerWW, playerWW.getDeathRole(), UpdateCompositionReason.DEATH, -1);
         GameEvents.call(updateCompositionReason);
@@ -239,8 +241,8 @@ public class DeathListener implements Listener {
         if (player != null) {
 
             player.setGameMode(GameMode.SPECTATOR);
-            TextComponent msg = Utils.getDiscord(game);
-            player.spigot().sendMessage(msg);
+            ChatMessage msg = Utils.getDiscordMessage(game);
+            BukkitAdapter.player(player).sendMessage(msg);
             if (game.getConfig().getSpectatorMode() == 0 &&
                     !player.isOp() &&
                     !game.getModerationManager().isStaff(player.getUniqueId())) {

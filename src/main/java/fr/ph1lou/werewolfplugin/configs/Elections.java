@@ -11,6 +11,7 @@ import fr.ph1lou.werewolfapi.enums.ElectionState;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.MayorState;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.events.elections.MayorDeathEvent;
@@ -28,15 +29,15 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerCraftEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.inventory.ItemStack;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.Nullable;
@@ -169,7 +170,7 @@ public class Elections extends ListenerWerewolf {
             mayor.get().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.SATURATION, MAYOR));
         }
 
-        Bukkit.broadcastMessage(getGame().translate(Prefix.BLUE, "werewolf.elections.election.result",
+        GameServer.broadcast(getGame().translate(Prefix.BLUE, "werewolf.elections.election.result",
                 Formatter.format("&name&", mayor.get().getName()),
                 Formatter.format("&votes&", max.get()),
                 Formatter.format("&forme&", getGame().translate(this.getMayorState().getKey()))));
@@ -203,12 +204,12 @@ public class Elections extends ListenerWerewolf {
         this.getMayor().ifPresent(playerWW -> {
             if (event.getPlayerWW().equals(playerWW)) {
                 this.setMayor(null);
-                Bukkit.broadcastMessage(this.getGame().translate(Prefix.RED, "werewolf.elections.election.death"));
+                GameServer.broadcast(this.getGame().translate(Prefix.RED, "werewolf.elections.election.death"));
                 GameEvents.call(new MayorDeathEvent(event.getPlayerWW()));
             } else if (playerWW.isState(StatePlayer.ALIVE) && this.getMayorState() == MayorState.UNDERTAKER) {
 
                 if (event.getPlayerWW().getRole().getCamp().equals(playerWW.getRole().getCamp())) {
-                    playerWW.addItem(new ItemStack(Material.GOLDEN_APPLE));
+                    playerWW.addItem(UniversalMaterial.GOLDEN_APPLE.getStack());
                     playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.elections.election.regime.undertaker.message");
                     GameEvents.call(new MayorGoldenAppleEvent(playerWW, event.getPlayerWW()));
 
@@ -219,16 +220,16 @@ public class Elections extends ListenerWerewolf {
 
 
     @GameEventHandler
-    public void onGoldenAppleCraft(CraftItemEvent event) {
+    public void onGoldenAppleCraft(PlayerCraftEvent event) {
         this.getMayor().ifPresent(playerWW -> {
 
             if (this.getMayorState() != MayorState.FARMER) {
                 return;
             }
 
-            if (event.getWhoClicked().getUniqueId().equals(playerWW.getUUID())) {
+            if (event.getPlayerUUID().equals(playerWW.getUUID())) {
 
-                if (!event.getRecipe().getResult().getType().equals(Material.GOLDEN_APPLE)) {
+                if (!event.isResult(UniversalMaterial.GOLDEN_APPLE)) {
                     return;
                 }
 
@@ -250,7 +251,7 @@ public class Elections extends ListenerWerewolf {
 
         WereWolfAPI game = this.getGame();
 
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.elections.election.begin", Formatter.format("&timer&",
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.elections.election.begin", Formatter.format("&timer&",
                 Utils.conversion(game.getConfig().getTimerValue(TimerBase.ELECTIONS_DURATION_APPLICATION)))));
         this.setState(ElectionState.MESSAGE);
     }
@@ -261,7 +262,7 @@ public class Elections extends ListenerWerewolf {
         WereWolfAPI game = this.getGame();
 
         this.setState(ElectionState.ELECTION);
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.elections.election.vote",
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.elections.election.vote",
                 Formatter.format("&timer&",
                         Utils.conversion(game.getConfig().getTimerValue(TimerBase.ELECTIONS_DURATION_CHOICE)))));
     }
@@ -297,12 +298,11 @@ public class Elections extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onMayorBlackSmith(EntityDamageByEntityEvent event) {
-
-        if (!(event.getEntity() instanceof Player)) return;
+    private void onMayorBlackSmith(PlayerHitEvent event) {
 
 
-        Player player = (Player) event.getEntity();
+
+        OnlinePlayer player = event.getPlayer();
 
         this.getMayor().ifPresent(playerWW -> {
 

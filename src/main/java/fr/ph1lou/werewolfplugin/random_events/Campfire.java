@@ -10,13 +10,13 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
 import fr.ph1lou.werewolfplugin.buildings.VoteOffice;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -94,7 +94,7 @@ public class Campfire extends ListenerWerewolf {
         voteOffices.clear();
         voteOffices.addAll(offices);
 
-        Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.random_events.campfire.message",
+        GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.random_events.campfire.message",
                 Formatter.format("&x&", fire.getBlockX()),
                 Formatter.format("&z&", fire.getBlockZ())));
 

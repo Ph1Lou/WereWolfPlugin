@@ -2,8 +2,8 @@ package fr.ph1lou.werewolfplugin;
 
 import com.pieterdebot.biomemapping.Biome;
 import com.pieterdebot.biomemapping.BiomeMappingAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 
 
 public class Replacer {
@@ -21,7 +21,7 @@ public class Replacer {
         try {
             biome = new BiomeMappingAPI();
         } catch (RuntimeException | LinkageError e) {
-            Bukkit.getLogger().info("[WereWolfPlugin] Biome replacement is not available on this server version");
+            GameServer.getLogger().info("[WereWolfPlugin] Biome replacement is not available on this server version");
             return;
         }
         replaceBiome(biome, Biome.BEACH, Biome.FOREST);

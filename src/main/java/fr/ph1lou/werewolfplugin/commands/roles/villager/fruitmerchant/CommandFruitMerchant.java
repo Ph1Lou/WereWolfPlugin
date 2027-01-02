@@ -13,13 +13,13 @@ import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantRecoverInfo
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.villagers.FruitMerchant;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Entity;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,9 +38,9 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
 
         FruitMerchant fruitMerchant = (FruitMerchant) playerWW.getRole();
 
-        Set<IPlayerWW> players = Bukkit.getOnlinePlayers()
+        Set<IPlayerWW> players = GameServer.getOnlinePlayers()
                 .stream()
-                .map(Entity::getUniqueId)
+                .map(OnlinePlayer::getUniqueId)
                 .filter(uuid1 -> !uuid1.equals(playerWW.getUUID()))
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)

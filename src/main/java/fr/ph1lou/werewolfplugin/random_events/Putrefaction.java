@@ -10,9 +10,9 @@ import fr.ph1lou.werewolfapi.events.random_events.PutrefactionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerMovementEvent;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.player.PlayerMoveEvent;
 
 import java.util.Objects;
 
@@ -44,13 +44,13 @@ public class Putrefaction extends ListenerWerewolf {
 
                 active = true;
 
-                Bukkit.broadcastMessage(game.translate("werewolf.random_events.putrefaction.message"));
+                GameServer.broadcast(game.translate("werewolf.random_events.putrefaction.message"));
 
                 BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                     if (isRegister()) {
                         active = false;
                         register(false);
-                        Bukkit.broadcastMessage(game.translate("werewolf.random_events.putrefaction.end"));
+                        GameServer.broadcast(game.translate("werewolf.random_events.putrefaction.end"));
                     }
                 }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 40L);
             }
@@ -59,7 +59,7 @@ public class Putrefaction extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    public void onPlayerMove(PlayerMoveEvent event) {
+    public void onPlayerMove(PlayerMovementEvent event) {
 
         if (!active) return;
 

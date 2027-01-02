@@ -19,6 +19,7 @@ import fr.ph1lou.werewolfapi.events.game.game_cycle.WinEvent;
 import fr.ph1lou.werewolfapi.events.game.spy.SpyInfoEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfapi.statistics.impl.RegisteredAction;
@@ -125,7 +126,7 @@ public class StatisticsEvents implements Listener {
                                     }
                                 }, main, true);
                     } catch (Exception exception) {
-                        Bukkit.getLogger().log(Level.SEVERE, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
+                        GameServer.getLogger().log(Level.SEVERE, String.format("Error when register event %s", eventClass.getMetaDatas().key()), exception);
                     }
                 });
     }
@@ -175,7 +176,7 @@ public class StatisticsEvents implements Listener {
                         if (objectClass.isAssignableFrom(returnedClazz)) {
                             return (T) object;
                         }
-                        Bukkit.getLogger()
+                        GameServer.getLogger()
                                 .warning(String
                                         .format("%s class has method %s annotated with %s but not returned %s",
                                                 eventClass.getName(),
@@ -185,7 +186,7 @@ public class StatisticsEvents implements Listener {
                         return null;
                     } catch (IllegalAccessException |
                              InvocationTargetException e) {
-                        Bukkit.getLogger()
+                        GameServer.getLogger()
                                 .warning(String
                                         .format("%s class has method %s annotated with %s but not callable with no arg",
                                                 eventClass.getName(),

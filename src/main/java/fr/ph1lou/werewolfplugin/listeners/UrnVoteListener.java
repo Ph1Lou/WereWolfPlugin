@@ -75,7 +75,7 @@ public class UrnVoteListener implements Listener {
         if (playerWW.getRole() instanceof MesquinWereWolf) {
             MesquinWereWolf mesquin = (MesquinWereWolf) playerWW.getRole();
             if (mesquin.getUse() < MesquinWereWolf.MAX_USES) {
-                if (mesquin.rigUrn(office.getUrnLocation())) {
+                if (mesquin.rigUrn(office.getUrnPosition())) {
                     playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.mesquin_werewolf.rig_perform");
                 } else {
                     playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.mesquin_werewolf.rig_already");

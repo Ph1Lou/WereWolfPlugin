@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.buildings.SanctuaryVisitEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -156,7 +157,7 @@ public class BuildingsManager implements IBuildingsManager {
 
             List<BuildingDefinition> definitions = loader.getDefinitions(BuildingType.SANCTUARY);
             if (definitions.isEmpty()) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] No structure definition found for sanctuary");
+                GameServer.getLogger().warning("[WereWolfPlugin] No structure definition found for sanctuary");
                 continue;
             }
             BuildingDefinition definition = definitions.get(random.nextInt(definitions.size()));
@@ -174,12 +175,12 @@ public class BuildingsManager implements IBuildingsManager {
                 sanctuaries.add(sanctuary);
                 placedCenters.add(new Location(world, x, 0, z));
             } catch (Throwable t) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Failed to paste sanctuary: " + t.getMessage());
+                GameServer.getLogger().warning("[WereWolfPlugin] Failed to paste sanctuary: " + t.getMessage());
             }
         }
 
         startSanctuaryTask();
-        Bukkit.broadcastMessage(game.translate(fr.ph1lou.werewolfapi.basekeys.Prefix.ORANGE,
+        GameServer.broadcast(game.translate(fr.ph1lou.werewolfapi.basekeys.Prefix.ORANGE,
                 "werewolf.configurations.buildings.sanctuary_spawn",
                 Formatter.number(sanctuaries.size())));
     }
@@ -423,7 +424,7 @@ public class BuildingsManager implements IBuildingsManager {
                               BuildingType type, int count, DyeColor bannerColor, int urnCapacity) {
         List<BuildingDefinition> definitions = loader.getDefinitions(type);
         if (definitions.isEmpty()) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] No structure definition found for building type " + type);
+            GameServer.getLogger().warning("[WereWolfPlugin] No structure definition found for building type " + type);
             return;
         }
 
@@ -474,7 +475,7 @@ public class BuildingsManager implements IBuildingsManager {
             registerBuilding(definition, world, x, y, z, bannerColor, urnCapacity);
             return true;
         } catch (Throwable t) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] Failed to paste building: " + t.getMessage());
+            GameServer.getLogger().warning("[WereWolfPlugin] Failed to paste building: " + t.getMessage());
             return false;
         }
     }
@@ -553,7 +554,7 @@ public class BuildingsManager implements IBuildingsManager {
                         pb.z + pb.definition.getLength() - 1});
                 registerBuilding(pb.definition, pb.world, pb.x, pb.y, pb.z, pb.bannerColor, pb.urnCapacity);
             } catch (Throwable t) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Failed to reveal building: " + t.getMessage());
+                GameServer.getLogger().warning("[WereWolfPlugin] Failed to reveal building: " + t.getMessage());
             }
         }
     }

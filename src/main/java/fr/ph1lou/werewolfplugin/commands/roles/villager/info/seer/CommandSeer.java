@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.seer.SeerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
@@ -79,7 +80,7 @@ public class CommandSeer implements IParameterizedCommandRole {
                 Formatter.format("&role2&", game.translate(secondRole)));
 
         if (game.getConfig().isConfigActive(ConfigBase.CHATTY_SEER)) {
-            Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.roles.chatty_seer.see_perform",
+            GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.roles.chatty_seer.see_perform",
                     Formatter.format("&role1&", game.translate(firstRole)),
                     Formatter.format("&role2&", game.translate(secondRole))));
         }

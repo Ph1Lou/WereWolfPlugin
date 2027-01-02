@@ -20,6 +20,8 @@ import fr.ph1lou.werewolfapi.events.roles.auramancer.AuramancerChangeAuraEvent;
 import fr.ph1lou.werewolfapi.events.roles.auramancer.AuramancerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IAuraModifier;
@@ -28,8 +30,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.listeners.DeathListener;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -189,7 +189,7 @@ public class Auramancer extends RoleImpl {
                         Formatter.format("&aura_new&", game.translate(this.getAura().getKey())));
 
             } else if (this.getAura() == Aura.NEUTRAL &&
-                       killerWW.getLocation().distance(this.getPlayerWW().getLocation()) <
+                       killerWW.getPosition().distance(this.getPlayerWW().getPosition()) <
                        game.getConfig().getValue(IntValueBase.AURAMANCER_DISTANCE)) {
 
                 //Compute the Aura the killer had before the kill
@@ -215,20 +215,19 @@ public class Auramancer extends RoleImpl {
     }
 
     @GameEventHandler
-    public void onPlayerDamage(EntityDamageByEntityEvent event) {
+    public void onPlayerDamage(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        if (!(event.getDamager() instanceof Player)) return;
+        if (event.getMeleeAttacker() == null) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
 
         if (this.getAura() == Aura.DARK) {
 
             if (damagerWW == null || !damagerWW.equals(getPlayerWW())) return;
 
-            Player target = (Player) event.getEntity();
+            OnlinePlayer target = event.getPlayer();
             IPlayerWW targetWW = game.getPlayerWW(target.getUniqueId()).orElse(null);
             if (targetWW == null) return;
 
@@ -243,7 +242,7 @@ public class Auramancer extends RoleImpl {
                     .stream()
                     .filter(playerWW2 -> !playerWW2.equals(getPlayerWW()))
                     .filter(playerWW2 -> playerWW2.getRole().getAura().equals(Aura.LIGHT))
-                    .filter(playerWW2 -> playerWW2.getLocation().distance(getPlayerWW().getLocation()) < game.getConfig().getValue(IntValueBase.AURAMANCER_DISTANCE))
+                    .filter(playerWW2 -> playerWW2.getPosition().distance(getPlayerWW().getPosition()) < game.getConfig().getValue(IntValueBase.AURAMANCER_DISTANCE))
                     .collect(Collectors.toSet());
 
             if (nearbyPlayers.contains(damagerWW)) {

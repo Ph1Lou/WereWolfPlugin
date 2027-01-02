@@ -2,11 +2,11 @@ package fr.ph1lou.werewolfplugin.commands.utilities;
 
 import fr.ph1lou.werewolfapi.annotations.PlayerCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.entity.Player;
 
 import java.util.Comparator;
 import java.util.stream.Collectors;
@@ -14,10 +14,10 @@ import java.util.stream.Collectors;
 @PlayerCommand(key = "werewolf.commands.player.timers.command",
         descriptionKey = "werewolf.commands.player.timers.description",
         argNumbers = 0)
-public class CommandTimers implements ICommand {
+public class CommandTimers implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         player.sendMessage(game.translate(Prefix.BLUE, "werewolf.commands.player.timers.list"));
 

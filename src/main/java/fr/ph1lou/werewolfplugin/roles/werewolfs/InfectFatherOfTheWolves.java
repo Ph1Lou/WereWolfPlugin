@@ -18,17 +18,15 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.infect_father_of_the_wolves.CorruptionCompleteEvent;
 import fr.ph1lou.werewolfapi.events.roles.infect_father_of_the_wolves.InfectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -108,7 +106,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
         }
 
         IPlayerWW self = this.getPlayerWW();
-        Location selfLoc = self.getLocation();
+        Position selfLoc = self.getPosition();
 
         int corruptionTime = Math.max(1, game.getConfig().getValue(IntValueBase.INFECT_CORRUPTION_TIME));
         double corruptionDistance = game.getConfig().getValue(IntValueBase.INFECT_CORRUPTION_DISTANCE);
@@ -126,16 +124,16 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
             }
 
             double rate = 0;
-            Location pLoc = p.getLocation();
+            Position pLoc = p.getPosition();
 
-            if (pLoc.getWorld() == selfLoc.getWorld() && pLoc.distance(selfLoc) < corruptionDistance) {
+            if (pLoc.isSameWorld(selfLoc) && pLoc.distance(selfLoc) < corruptionDistance) {
                 rate += infectRate;
             }
 
             for (IPlayerWW wolf : wolves) {
                 if (wolf.equals(p)) continue;
-                Location wolfLoc = wolf.getLocation();
-                if (pLoc.getWorld() == wolfLoc.getWorld() && pLoc.distance(wolfLoc) < corruptionDistance) {
+                Position wolfLoc = wolf.getPosition();
+                if (pLoc.isSameWorld(wolfLoc) && pLoc.distance(wolfLoc) < corruptionDistance) {
                     rate += wolfRate;
                 }
             }
@@ -251,14 +249,13 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
             return;
         }
 
-        TextComponent infectMessage = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage infectMessage = ChatMessage.runCommand(
                 game.translate(
                         Prefix.YELLOW, "werewolf.roles.infect_father_of_the_wolves.infection_message",
                         Formatter.player(playerWW.getName())),
                 String.format("/ww %s %s",
                         game.translate("werewolf.roles.infect_father_of_the_wolves.command"),
-                        playerWW.getUUID()),
-                ClickEvent.Action.RUN_COMMAND
+                        playerWW.getUUID())
         );
 
         getPlayerWW().sendMessage(infectMessage);

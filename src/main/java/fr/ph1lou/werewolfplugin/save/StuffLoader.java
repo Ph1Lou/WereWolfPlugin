@@ -2,12 +2,12 @@ package fr.ph1lou.werewolfplugin.save;
 
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -90,7 +90,7 @@ public class StuffLoader {
         FileConfiguration config = getOrCreateCustomConfig(main, configName);
 
         if (config == null) {
-            Bukkit.getLogger().warning("[pluginLG] backup error");
+            GameServer.getLogger().warning("[pluginLG] backup error");
             return;
         }
 
@@ -126,7 +126,7 @@ public class StuffLoader {
         int pos = 0;
         FileConfiguration config = getOrCreateCustomConfig(plugin, configName);
         if (config == null) {
-            Bukkit.getLogger().warning("[pluginLG] backup error");
+            GameServer.getLogger().warning("[pluginLG] backup error");
             return;
         }
 

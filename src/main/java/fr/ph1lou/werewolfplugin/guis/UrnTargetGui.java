@@ -98,7 +98,7 @@ public class UrnTargetGui implements InventoryProvider {
         }
 
         if (result == UrnVoteManager.CastResult.COUNTED
-                && !MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation())) {
+                && !MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnPosition())) {
             playerWW.modifyHonor(1);
         }
 

@@ -5,13 +5,13 @@ import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerBukkitArg;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
-import fr.ph1lou.werewolfapi.commands.IParameterizedCommand;
+import fr.ph1lou.werewolfapi.commands.IParameterizedPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.UUID;
 
@@ -21,12 +21,12 @@ import java.util.UUID;
         argNumbers = 1,
         moderatorAccess = true,
         args = @Params(bukkitPlayers = @PlayerBukkitArg(index = 0)))
-public class CommandLate implements IParameterizedCommand {
+public class CommandLate implements IParameterizedPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, CommandContext ctx) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, CommandContext ctx) {
 
-        Player player1 = ctx.bukkitPlayer(0);
+        OnlinePlayer player1 = ctx.onlinePlayer(0);
 
         UUID uuid = player1.getUniqueId();
 
@@ -44,7 +44,7 @@ public class CommandLate implements IParameterizedCommand {
             return;
         }
 
-        Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.commands.admin.late.launch",
+        GameServer.broadcast(game.translate(Prefix.GREEN, "werewolf.commands.admin.late.launch",
                 Formatter.player(player1.getName())));
 
         ((GameManager) game).addLatePlayer(player1);

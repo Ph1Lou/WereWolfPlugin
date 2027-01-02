@@ -8,7 +8,7 @@ import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.events.game.timers.BorderStartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 
 @Timer(key = TimerBase.BORDER_BEGIN,
         defaultValue = 60 * 60,
@@ -23,7 +23,7 @@ public class BorderBegin extends ListenerWerewolf {
 
     @GameEventHandler
     public void onBorderStart(BorderStartEvent event) {
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .forEach(player -> {
                     player.sendMessage(this.getGame().translate(Prefix.ORANGE, "werewolf.announcement.border"));
                     Sound.FIREWORK_LAUNCH.play(player);

@@ -15,6 +15,10 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.ResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.*;
 import fr.ph1lou.werewolfapi.lovers.ILoverManager;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -113,6 +117,10 @@ public class GameManager implements WereWolfAPI {
         }
     }
 
+    public void finalJoin(OnlinePlayer player) {
+        this.finalJoin(BukkitAdapter.player(player));
+    }
+
     public void finalJoin(Player player) {
 
         UUID uuid = player.getUniqueId();
@@ -121,7 +129,7 @@ public class GameManager implements WereWolfAPI {
 
         this.moderationManager.getQueue().remove(uuid);
         this.playerSize++;
-        Bukkit.broadcastMessage(translate("werewolf.announcement.join",
+        GameServer.broadcast(translate("werewolf.announcement.join",
                 Formatter.number(this.getPlayersCount()),
                 Formatter.format("&sum&", this.getTotalRoles()),
                 Formatter.player(player.getName())));
@@ -149,6 +157,10 @@ public class GameManager implements WereWolfAPI {
 
     }
 
+
+    public void addLatePlayer(OnlinePlayer player) {
+        this.addLatePlayer(BukkitAdapter.player(player));
+    }
 
     public void addLatePlayer(Player player) {
 
@@ -245,7 +257,7 @@ public class GameManager implements WereWolfAPI {
     }
 
     public void cleanSchedules() {
-        this.scheduleId.forEach(integer -> Bukkit.getScheduler().cancelTask(integer));
+        this.scheduleId.forEach(integer -> GameScheduler.cancel(integer));
         this.scheduleId.clear();
     }
 

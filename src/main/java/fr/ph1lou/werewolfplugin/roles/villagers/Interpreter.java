@@ -21,7 +21,9 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -31,11 +33,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRoleExtended;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Register;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -229,7 +227,7 @@ public class Interpreter extends RoleImpl implements IPower {
             this.playedRoles.put(roleKey, created);
             return created;
         } catch (ReflectiveOperationException exception) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
+            GameServer.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
             return null;
         }
     }
@@ -310,13 +308,12 @@ public class Interpreter extends RoleImpl implements IPower {
 
     }
 
-    private TextComponent changeRole(String roleKey) {
-        return VersionUtils.getVersionUtils().createClickableText(
+    private ChatMessage changeRole(String roleKey) {
+        return ChatMessage.runCommand(
                 this.game.translate(Prefix.GREEN, "werewolf.roles.interpreter.click",
                 Formatter.role(game.translate(roleKey))),
                 String.format("/ww %s %s",
                         this.game.translate("werewolf.roles.interpreter.command"), roleKey),
-                ClickEvent.Action.RUN_COMMAND,
                 this.game.translate(roleKey)
                 );
     }

@@ -18,6 +18,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.roles.falsifier_werewolf.NewDisplayRole;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -27,7 +28,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -36,7 +36,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import net.md_5.bungee.api.chat.ClickEvent;
 
 @Role(key = RoleBase.FALSIFIER_WEREWOLF,
         auraDescriptionSpecialUseCase = "werewolf.roles.falsifier_werewolf.aura",
@@ -96,11 +95,10 @@ public class FalsifierWereWolf extends RoleWereWolf implements IPower {
 
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.falsifier_werewolf.choose");
         this.proposedRoles.forEach(key -> this.getPlayerWW().sendMessage(
-                VersionUtils.getVersionUtils().createClickableText(
+                ChatMessage.runCommand(
                         game.translate(Prefix.GREEN, "werewolf.roles.falsifier_werewolf.click",
                                 Formatter.role(game.translate(key))),
                         String.format("/ww %s %s", game.translate("werewolf.roles.falsifier_werewolf.command"), key),
-                        ClickEvent.Action.RUN_COMMAND,
                         game.translate(key))));
     }
 

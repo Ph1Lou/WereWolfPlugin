@@ -15,11 +15,11 @@ import fr.ph1lou.werewolfapi.events.random_events.WolfFleasEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -74,12 +74,8 @@ public class WolfFleas extends ListenerWerewolf {
         new HashSet<>(this.fleas.keySet()).stream()
                 .filter(this::hasFleas)
                 .filter(p -> {
-                    Player player = Bukkit.getPlayer(p.getUUID());
-                    return player != null &&
-                           player.getInventory().getHelmet() == null
-                           && player.getInventory().getChestplate() == null
-                           && player.getInventory().getLeggings() == null
-                           && player.getInventory().getBoots() == null;
+                    OnlinePlayer player = GameServer.getPlayer(p.getUUID());
+                    return player != null && !player.isWearingArmor();
                 })
                 .filter(p -> UniversalMaterial.isWater(p.getEyeLocation().getBlock().getType()))
                 .forEach(p -> {

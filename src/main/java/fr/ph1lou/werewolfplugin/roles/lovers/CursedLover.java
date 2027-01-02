@@ -17,11 +17,12 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.DamageCause;
+import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -100,15 +101,14 @@ public class CursedLover extends LoverBaseImpl implements ILover, Listener {
     }
 
     @GameEventHandler
-    private void onPlayerDamage(EntityDamageEvent event) {
+    private void onPlayerDamage(PlayerDamageEvent event) {
 
         if (this.death) return;
 
-        if (!event.getCause().equals(EntityDamageEvent.DamageCause.FALL)) return;
+        if (event.getCause() != DamageCause.FALL) return;
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         IPlayerWW playerWW = game.getPlayerWW(uuid).orElse(null);
 

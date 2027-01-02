@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.game.IMapManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -46,7 +47,7 @@ public class MapManager implements IMapManager {
                 File.separator + "maps");
         if (!mapFolder.exists()) {
             if (!mapFolder.mkdirs()) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Folder Map Creation Failed");
+                GameServer.getLogger().warning("[WereWolfPlugin] Folder Map Creation Failed");
             }
         }
     }
@@ -79,7 +80,7 @@ public class MapManager implements IMapManager {
 
 
     public void createMap(boolean roofed) {
-        Bukkit.broadcastMessage(game.translate(Prefix.RED, "werewolf.commands.admin.preview.create"));
+        GameServer.broadcast(game.translate(Prefix.RED, "werewolf.commands.admin.preview.create"));
         WorldCreator wc = new WorldCreator("werewolf_map");
         wc.environment(World.Environment.NORMAL);
         wc.type(WorldType.NORMAL);
@@ -103,7 +104,7 @@ public class MapManager implements IMapManager {
                 FileUtils.copyDirectory(map, werewolfWorld);
                 createMap(false);
             } catch (IOException e) {
-                Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to copy map " + map.getName(), e);
+                GameServer.getLogger().log(Level.WARNING, "[WereWolfPlugin] Failed to copy map " + map.getName(), e);
                 this.createMap();
             }
         } else {
@@ -133,7 +134,7 @@ public class MapManager implements IMapManager {
 
         try {
             if (!Bukkit.unloadWorld(world, false)) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Failed to unload world " + world.getName());
+                GameServer.getLogger().warning("[WereWolfPlugin] Failed to unload world " + world.getName());
                 return;
             }
             File worldFolder = world.getWorldFolder();

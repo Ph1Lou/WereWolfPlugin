@@ -2,18 +2,16 @@ package fr.ph1lou.werewolfplugin.commands.admin.ingame;
 
 import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
-import fr.ph1lou.werewolfapi.commands.ICommand;
+import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.save.ConfigurationLoader;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
-import org.bukkit.World;
-import org.bukkit.WorldBorder;
-import org.bukkit.entity.Player;
 
 import java.text.DecimalFormat;
 
@@ -21,10 +19,10 @@ import java.text.DecimalFormat;
         descriptionKey = "werewolf.commands.admin.start.description",
         statesGame = StateGame.LOBBY,
         argNumbers = 0)
-public class CommandStart implements ICommand {
+public class CommandStart implements IPlayerCommand {
 
     @Override
-    public void execute(WereWolfAPI game, Player player, String[] args) {
+    public void execute(WereWolfAPI game, OnlinePlayer player, String[] args) {
 
         if (game.getTotalRoles() - game.getPlayersCount() > 0) {
             player.sendMessage(
@@ -40,11 +38,8 @@ public class CommandStart implements ICommand {
             return;
         }
 
-        World world = game.getMapManager().getWorld();
-        WorldBorder wb = world.getWorldBorder();
-        wb.setCenter(world.getSpawnLocation().getX(), world.getSpawnLocation().getZ());
-        wb.setSize(game.getConfig().getBorderMax());
-        wb.setWarningDistance((int) (wb.getSize() / 7));
+        int borderMax = game.getConfig().getBorderMax();
+        game.getMapManager().getGameWorld().setBorder(borderMax, borderMax / 7);
         ((GameManager) game).setState(StateGame.TRANSPORTATION);
         ConfigurationLoader.saveConfig(game, "saveCurrent");
         StuffLoader.saveStuff(game, "saveCurrent");

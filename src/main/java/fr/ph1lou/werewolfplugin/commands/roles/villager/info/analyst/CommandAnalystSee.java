@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.info.analyst;
 
-import org.bukkit.entity.Player;
 import java.util.stream.Collectors;
 import java.util.Set;
 import fr.ph1lou.werewolfapi.annotations.Params;
@@ -16,6 +15,8 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.analyst.AnalystEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -25,7 +26,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Analyst;
-import org.bukkit.Bukkit;
 
 import java.util.Arrays;
 import java.util.List;
@@ -102,8 +102,8 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
                 .collect(Collectors.toSet());
 
         // L'Absorption d'une pomme d'or est un effet de Minecraft, que le plugin ne suit pas.
-        Player player = Bukkit.getPlayer(playerWW.getUUID());
-        if (player != null && player.hasPotionEffect(UniversalPotionEffectType.ABSORPTION.getPotionEffectType())) {
+        OnlinePlayer player = GameServer.getPlayer(playerWW.getUUID());
+        if (player != null && player.hasPotionEffect(UniversalPotionEffectType.ABSORPTION)) {
             activeEffects.add(UniversalPotionEffectType.ABSORPTION);
         }
         return activeEffects;

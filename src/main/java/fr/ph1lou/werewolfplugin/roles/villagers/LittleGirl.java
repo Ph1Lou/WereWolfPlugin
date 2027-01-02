@@ -11,6 +11,7 @@ import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
@@ -21,6 +22,10 @@ import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerCloseInventoryEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -28,13 +33,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Effect;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.inventory.InventoryCloseEvent;
-import org.bukkit.inventory.Inventory;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -77,11 +75,11 @@ public class LittleGirl extends RoleImpl implements IInvisible {
         event.setDuration(20 * (5 + 3 * compteur));
         event.setCancelled(false);
 
-        Player pfPlayer = Bukkit.getPlayer(this.getPlayerUUID());
-        if (pfPlayer != null && event.getLocation() != null) {
-            Location pfLoc = pfPlayer.getLocation();
+        OnlinePlayer pfPlayer = GameServer.getPlayer(this.getPlayerUUID());
+        if (pfPlayer != null && event.getPosition() != null) {
+            Position pfLoc = pfPlayer.getPosition();
             Utils.sendParticleArrow(pfLoc, pfPlayer,
-                    Utils.getAngle(pfLoc, event.getLocation()), 800);
+                    Utils.getAngle(pfLoc, event.getPosition()), 800);
         }
     }
 
@@ -116,7 +114,7 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     @Override
     public void second() {
 
-        Player player = Bukkit.getPlayer(getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
 
         if (player == null) {
             return;
@@ -143,18 +141,17 @@ public class LittleGirl extends RoleImpl implements IInvisible {
                 .filter(IInvisible::isInvisible)
                 .map(IInvisible -> {
                     if (((IRole) IInvisible).isWereWolf()) {
-                        return new Pair<>(Material.REDSTONE_BLOCK,
+                        return new Pair<>(UniversalMaterial.REDSTONE_BLOCK,
                                 ((IRole) IInvisible).getPlayerUUID());
-                    } else return new Pair<>(Material.LAPIS_BLOCK,
+                    } else return new Pair<>(UniversalMaterial.LAPIS_BLOCK,
                             ((IRole) IInvisible).getPlayerUUID());
                 })
                 .map(objects -> new Pair<>(objects.getValue0(),
-                        Bukkit.getPlayer(objects.getValue1())))
+                        GameServer.getPlayer(objects.getValue1())))
                 .filter(objects -> objects.getValue1() != null)
                 .map(objects -> new Pair<>(objects.getValue0(),
-                        objects.getValue1().getLocation()))
-                .forEach(objects -> player.playEffect(objects.getValue1(),
-                        Effect.STEP_SOUND, objects.getValue0()));
+                        objects.getValue1().getPosition()))
+                .forEach(objects -> player.showBlockBreak(objects.getValue1(), objects.getValue0()));
 
     }
 
@@ -183,24 +180,19 @@ public class LittleGirl extends RoleImpl implements IInvisible {
     }
 
     @GameEventHandler
-    private void onCloseInvent(InventoryCloseEvent event) {
+    private void onCloseInvent(PlayerCloseInventoryEvent event) {
 
-        Player player = (Player) event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         UUID uuid = player.getUniqueId();
 
         if (!uuid.equals(this.getPlayerUUID())) return;
-
-        Inventory inventory = player.getInventory();
 
         if (!this.game.isState(StateGame.GAME)) return;
         if (!this.game.isDay(Day.NIGHT)) return;
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        if (inventory.getItem(36) == null &&
-            inventory.getItem(37) == null &&
-            inventory.getItem(38) == null &&
-            inventory.getItem(39) == null) {
+        if (!player.isWearingArmor()) {
             if (!this.isInvisible()) {
                 if (!isAbilityEnabled()) {
                     getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.ability_disabled");

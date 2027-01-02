@@ -8,7 +8,7 @@ import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 
 @Scenario(key = ScenarioBase.NO_NAME_TAG)
 public class NoNameTag extends ListenerWerewolf {
@@ -26,7 +26,7 @@ public class NoNameTag extends ListenerWerewolf {
     public void register(boolean isActive) {
 
         super.register(isActive);
-        Bukkit.getOnlinePlayers().forEach(player -> GameEvents.call(
+        GameServer.getOnlinePlayers().forEach(player -> GameEvents.call(
                 new UpdateNameTagEvent(player)));
     }
 }

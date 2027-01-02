@@ -13,8 +13,8 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.SHOW_ROLE_TO_DEATH, defaultValue = true,
         meetUpValue = true,
@@ -58,7 +58,7 @@ public class ShowDeathRole extends ListenerWerewolf {
     @Override
     public void register(boolean isActive) {
         super.register(isActive);
-        Bukkit.getOnlinePlayers().forEach(player -> GameEvents.call(
+        GameServer.getOnlinePlayers().forEach(player -> GameEvents.call(
                 new UpdateNameTagEvent(player)));
     }
 

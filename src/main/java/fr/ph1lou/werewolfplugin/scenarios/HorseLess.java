@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Horse;
@@ -43,7 +44,7 @@ public class HorseLess extends ListenerWerewolf {
         Class<? extends Event> mountEvent = findMountEvent();
 
         if (mountEvent == null) {
-            Bukkit.getLogger().warning("[WereWolfPlugin] HorseLess: no mount event on this server version");
+            GameServer.getLogger().warning("[WereWolfPlugin] HorseLess: no mount event on this server version");
             return;
         }
 

@@ -19,15 +19,15 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.wise_elder.WiseElderRevealAuraAmountEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -119,9 +119,9 @@ public class WiseElder extends RoleImpl {
 
         if (!getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Location location = getPlayerWW().getLocation();
-        Bukkit.getOnlinePlayers().stream()
-                .map(Entity::getUniqueId)
+        Position location = getPlayerWW().getPosition();
+        GameServer.getOnlinePlayers().stream()
+                .map(OnlinePlayer::getUniqueId)
                 .filter(uniqueId -> !getPlayerUUID().equals(uniqueId))
                 .map(game::getPlayerWW)
                 .filter(Optional::isPresent)

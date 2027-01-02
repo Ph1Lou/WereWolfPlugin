@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.random_events.LootBoxEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -160,7 +161,7 @@ public class LootBox extends ListenerWerewolf {
             chestHasBeenOpen.put(location, false);
         }
 
-        Bukkit.broadcastMessage(game.translate("werewolf.random_events.loot_box.villager_death",
+        GameServer.broadcast(game.translate("werewolf.random_events.loot_box.villager_death",
                 Formatter.player(deathName),
                 Formatter.number(nbTarget)));
     }
@@ -203,7 +204,7 @@ public class LootBox extends ListenerWerewolf {
         chestLocation.clear();
         chestHasBeenOpen.clear();
         register(false);
-        Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.random_events.loot_box.all_chest_find"));
+        GameServer.broadcast(game.translate(Prefix.GREEN, "werewolf.random_events.loot_box.all_chest_find"));
 
         GameEvents.call(new FindAllLootBoxEvent());
     }

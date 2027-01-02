@@ -10,14 +10,13 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
-import net.md_5.bungee.api.chat.ClickEvent;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
@@ -59,14 +58,13 @@ public class Imitation implements Listener {
 
         if (!this.canImitate(victimWW) || !playerWW.isState(StatePlayer.ALIVE) || !this.role.isAbilityEnabled()) return;
 
-        playerWW.sendMessage(VersionUtils.getVersionUtils().createClickableText(
+        playerWW.sendMessage(ChatMessage.runCommand(
                 this.game.translate(Prefix.YELLOW, "werewolf.roles.imitator.offer",
                         Formatter.player(victimWW.getName()),
                         Formatter.number(DeathTimings.FINAL)),
                 String.format("/ww %s %s",
                         this.game.translate("werewolf.roles.imitator.command"),
-                        victimWW.getUUID()),
-                ClickEvent.Action.RUN_COMMAND));
+                        victimWW.getUUID())));
     }
 
     /**

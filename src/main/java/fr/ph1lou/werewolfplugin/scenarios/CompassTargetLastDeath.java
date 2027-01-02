@@ -5,8 +5,8 @@ import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.Bukkit;
-import org.bukkit.event.entity.PlayerDeathEvent;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerKilledEvent;
 
 
 @Scenario(key = ScenarioBase.COMPASS_TARGET_LAST_DEATH,
@@ -18,14 +18,14 @@ public class CompassTargetLastDeath extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onPlayerDeath(PlayerDeathEvent event) {
+    private void onPlayerDeath(PlayerKilledEvent event) {
 
         WereWolfAPI game = this.getGame();
 
-        if (!game.getPlayerWW(event.getEntity().getUniqueId()).isPresent()) return;
+        if (!game.getPlayerWW(event.getPlayerUUID()).isPresent()) return;
 
-        Bukkit.getOnlinePlayers()
-                .forEach(player -> player.setCompassTarget(event.getEntity().getLocation()));
+        GameServer.getOnlinePlayers()
+                .forEach(player -> player.setCompassTarget(event.getPlayer().getPosition()));
     }
 
 }

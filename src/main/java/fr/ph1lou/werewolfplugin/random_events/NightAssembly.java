@@ -15,15 +15,14 @@ import fr.ph1lou.werewolfapi.events.random_events.NightAssemblyEndEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -39,7 +38,7 @@ public class NightAssembly extends ListenerWerewolf {
     private boolean triggered = false;
     private boolean assemblyActive = false;
     @Nullable
-    private BukkitTask assemblyTask = null;
+    private GameScheduler.Task assemblyTask = null;
     private final Map<UUID, UUID> votes = new HashMap<>();
     private final Set<UUID> voters = new HashSet<>();
     @Nullable
@@ -80,7 +79,7 @@ public class NightAssembly extends ListenerWerewolf {
         }
 
         cancelAssemblyTask();
-        assemblyTask = Bukkit.getScheduler().runTaskLater(JavaPlugin.getPlugin(Main.class), () -> {
+        assemblyTask = GameScheduler.runLater(() -> {
             if (game.isState(StateGame.END) || !assemblyActive) return;
             Set<IPlayerWW> voterWWs = new HashSet<>();
             voters.forEach(uuid -> game.getPlayerWW(uuid).ifPresent(voterWWs::add));
@@ -143,11 +142,11 @@ public class NightAssembly extends ListenerWerewolf {
     }
 
     private void showParticleLine(IPlayerWW wolf) {
-        Player player = Bukkit.getPlayer(wolf.getUUID());
+        OnlinePlayer player = GameServer.getPlayer(wolf.getUUID());
         if (player == null || mostTargeted == null) return;
-        Location location = player.getLocation();
-        Location target = mostTargeted.getLocation();
-        if (location.getWorld() != target.getWorld()) return;
+        Position location = player.getPosition();
+        Position target = mostTargeted.getPosition();
+        if (!location.isSameWorld(target)) return;
         Utils.sendParticleArrow(location, player, Utils.getAngle(location, target),
                 (int) Math.min(800, location.distance(target)));
     }
@@ -189,10 +188,10 @@ public class NightAssembly extends ListenerWerewolf {
         if (!viewer.getRole().isWereWolf()) return;
         if (!voters.contains(viewer.getUUID())) return;
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
         if (player == null) return;
 
-        event.getActionBar().append(" ").append(Utils.updateArrow(player, mostTargeted.getLocation()));
+        event.getActionBar().append(" ").append(Utils.updateArrow(player, mostTargeted.getPosition()));
     }
 
     public boolean isAssemblyActive() {

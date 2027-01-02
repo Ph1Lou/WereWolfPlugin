@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.worldloader;
 
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -42,7 +43,7 @@ public class ForestTerrain {
             terrain.apply();
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             terrain.restore();
-            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Oceans and mountains can't be removed on this server version", e);
+            GameServer.getLogger().log(Level.WARNING, "[WereWolfPlugin] Oceans and mountains can't be removed on this server version", e);
         }
         try {
             return creator.createWorld();
@@ -70,7 +71,7 @@ public class ForestTerrain {
             removeRivers(getRegistry(registries, "worldgen/density_function"));
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             // Sans gravité : océans et montagnes sont déjà retirés.
-            Bukkit.getLogger().log(Level.WARNING, "[WereWolfPlugin] Rivers can't be removed on this server version", e);
+            GameServer.getLogger().log(Level.WARNING, "[WereWolfPlugin] Rivers can't be removed on this server version", e);
         }
     }
 

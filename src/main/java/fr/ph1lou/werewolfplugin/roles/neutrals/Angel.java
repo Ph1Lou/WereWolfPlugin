@@ -29,7 +29,10 @@ import fr.ph1lou.werewolfapi.events.roles.angel.AngelTargetEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.AutoAngelEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.FallenAngelTargetDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -38,12 +41,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -158,11 +156,11 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
      * @return nb de coeur en plus qu'a l'ange plus le texte
      */
 
-    private Pair<Integer, TextComponent> heartAndMessageTargetManagement() {
+    private Pair<Integer, ChatMessage> heartAndMessageTargetManagement() {
 
         int extraHearts = 4;
 
-        TextComponent textComponent = new TextComponent(" ");
+        ChatMessage textComponent = ChatMessage.text(" ");
 
         if (isChoice(AngelForm.ANGEL)) {
             textComponent = choiceAngel();
@@ -212,40 +210,38 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                 }
             }
 
-            textComponent = new TextComponent(sb.toString());
+            textComponent = ChatMessage.text(sb.toString());
         }
 
         return new Pair<>(extraHearts, textComponent);
     }
 
-    public TextComponent choiceAngel() {
+    public ChatMessage choiceAngel() {
 
-        TextComponent guardian = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage guardian = ChatMessage.runCommand(
                 ChatColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_1")),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate(
                         game.getConfig().isConfigActive(ConfigBase.SWEET_ANGEL)
                                 ? "werewolf.roles.angel.guardian_choice" :
                                 "werewolf.roles.angel.guardian_choice_patch"));
 
-        TextComponent fallen = VersionUtils.getVersionUtils().createClickableText(
+        ChatMessage fallen = ChatMessage.runCommand(
                 ChatColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_2")),
-                ClickEvent.Action.RUN_COMMAND,
                 game.translate("werewolf.roles.angel.fallen_choice")
         );
 
-        TextComponent choice = new TextComponent(
+        ChatMessage choice = ChatMessage.text(
                 game.translate(Prefix.YELLOW, "werewolf.roles.angel.angel_choice"));
 
-        choice.addExtra(guardian);
-        choice.addExtra(new TextComponent(
+        choice.append(guardian);
+        choice.append(ChatMessage.text(
                 game.translate("werewolf.roles.angel.or")));
-        choice.addExtra(fallen);
-        choice.addExtra(new TextComponent(
+        choice.append(fallen);
+        choice.append(ChatMessage.text(
                 game.translate("werewolf.roles.angel.time",
                         Formatter.timer(game, TimerBase.ANGEL_DURATION
                         ))));
@@ -257,7 +253,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     @Override
     public void recoverPower() {
 
-        Pair<Integer, TextComponent> pair = heartAndMessageTargetManagement();
+        Pair<Integer, ChatMessage> pair = heartAndMessageTargetManagement();
 
         this.getPlayerWW().addPlayerMaxHealth(pair.getValue0());
 
@@ -369,7 +365,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         StringBuilder stringBuilder = event.getActionBar();
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) return;
 
@@ -387,7 +383,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                         .append(playerWW.getName())
                         .append(" ")
                         .append(Utils.updateArrow(player,
-                                playerWW.getLocation()));
+                                playerWW.getPosition()));
             }
         }
     }

@@ -17,14 +17,14 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
 
@@ -65,7 +65,7 @@ public class Rabbit extends RoleImpl {
 
         if (!this.isAbilityEnabled()) return;
 
-        Player player = Bukkit.getPlayer(this.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(this.getPlayerUUID());
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE) || player == null) return;
 
@@ -89,11 +89,10 @@ public class Rabbit extends RoleImpl {
     @GameEventHandler
     @RequireAbility
     @RequireAlive
-    protected void onCheckReduceDamage(EntityDamageByEntityEvent event) {
+    protected void onCheckReduceDamage(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        IPlayerWW victimWW = this.game.getPlayerWW(event.getEntity().getUniqueId()).orElse(null);
+        IPlayerWW victimWW = this.game.getPlayerWW(event.getPlayerUUID()).orElse(null);
 
         if (victimWW == null || !victimWW.isState(StatePlayer.ALIVE)) {
             return;

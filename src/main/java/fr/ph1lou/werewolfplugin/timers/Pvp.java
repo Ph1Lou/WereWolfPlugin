@@ -8,7 +8,7 @@ import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.events.game.timers.PVPEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 
 @Timer(key = TimerBase.PVP,
         defaultValue = 25 * 60,
@@ -25,7 +25,7 @@ public class Pvp extends ListenerWerewolf {
     @GameEventHandler
     public void onPvp(PVPEvent event) {
         this.getGame().getMapManager().getWorld().setPVP(true);
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .forEach(player -> {
                     player.sendMessage(this.getGame()
                             .translate(Prefix.ORANGE, "werewolf.announcement.pvp"));

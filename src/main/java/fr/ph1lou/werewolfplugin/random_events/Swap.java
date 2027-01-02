@@ -11,10 +11,10 @@ import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +70,7 @@ public class Swap extends ListenerWerewolf {
                 IRole roles2 = playerWW2.getRole();
                 playerWW1.setRole(roles2);
                 playerWW2.setRole(roles1);
-                Bukkit.broadcastMessage(game.translate("werewolf.random_events.swap.message"));
+                GameServer.broadcast(game.translate("werewolf.random_events.swap.message"));
                 register(false);
                 playerWW1.addPlayerMaxHealth(20 - playerWW1.getMaxHealth());
                 playerWW2.addPlayerMaxHealth(20 - playerWW2.getMaxHealth());

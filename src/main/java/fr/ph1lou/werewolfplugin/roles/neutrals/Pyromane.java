@@ -26,6 +26,11 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneIgniteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.GameWorld;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -34,12 +39,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.Building;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.entity.Player;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,7 +90,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
     private int lastCoverTimer = 0;
 
     @Nullable private Building burnedBuilding;
-    @Nullable private Location fireLocation;
+    @Nullable private Position fireLocation;
     /** Fin du piège, et de l'incendie s'il s'est déclenché. */
     private int trapEndTimer = 0;
     private boolean burnActive = false;
@@ -181,7 +181,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
     @Nullable
     public Building findCurrentBuilding() {
 
-        Location location = this.getPlayerWW().getLocation();
+        Position location = this.getPlayerWW().getPosition();
         List<IBuilding> buildings = new ArrayList<>(game.getBuildingsManager().getVoteOffices());
         buildings.addAll(game.getBuildingsManager().getCouncilChambers());
         buildings.addAll(game.getBuildingsManager().getSanctuaries());
@@ -212,7 +212,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
     private void checkTrap() {
         game.getAlivePlayersWW().stream()
                 .filter(p -> !p.equals(this.getPlayerWW()))
-                .filter(p -> this.burnedBuilding != null && this.burnedBuilding.isInside(p.getLocation()))
+                .filter(p -> this.burnedBuilding != null && this.burnedBuilding.isInside(p.getPosition()))
                 .findFirst()
                 .ifPresent(p -> startFire());
     }
@@ -220,7 +220,7 @@ public class Pyromane extends RoleNeutral implements IPowers {
     private void startFire() {
         if (this.burnedBuilding == null) return;
         this.burnActive = true;
-        this.fireLocation = this.burnedBuilding.getMiddle();
+        this.fireLocation = this.burnedBuilding.getMiddlePosition();
 
         ((fr.ph1lou.werewolfplugin.buildings.BuildingsManager) game.getBuildingsManager())
                 .setDisabled(this.burnedBuilding, true);
@@ -244,25 +244,24 @@ public class Pyromane extends RoleNeutral implements IPowers {
 
     private void spawnFireParticles() {
         if (this.fireLocation == null) return;
-        org.bukkit.World w = this.fireLocation.getWorld();
+        GameWorld w = this.fireLocation.getWorld();
         if (w == null) return;
         double cx = this.fireLocation.getX();
         double cy = this.fireLocation.getY();
         double cz = this.fireLocation.getZ();
-        Location base = new Location(w, cx, cy, cz);
+        Position base = new Position(w, cx, cy, cz);
         double t = game.getTimer();
-        VersionUtils versionUtils = VersionUtils.getVersionUtils();
 
-        for (Player online : Bukkit.getOnlinePlayers()) {
-            if (online.getLocation().getWorld() != w) continue;
+        for (OnlinePlayer online : GameServer.getOnlinePlayers()) {
+            if (!online.getWorld().equals(w)) continue;
             try {
-                if (online.getLocation().distance(this.fireLocation) > 48) continue;
+                if (online.getPosition().distance(this.fireLocation) > 48) continue;
             } catch (Throwable ignored) {
                 continue;
             }
 
-            versionUtils.spawnParticle(online, UniversalParticle.FLAME, base.clone().add(0, 1.5, 0), 60, 5.0, 3.0, 5.0, 0.02);
-            versionUtils.spawnParticle(online, UniversalParticle.FLAME, base.clone().add(0, 3.0, 0), 40, 3.5, 2.0, 3.5, 0.01);
+            online.showParticle(UniversalParticle.FLAME, base.add(0, 1.5, 0), 60, 5.0, 3.0, 5.0, 0.02);
+            online.showParticle(UniversalParticle.FLAME, base.add(0, 3.0, 0), 40, 3.5, 2.0, 3.5, 0.01);
 
             double[] radii = {2.0, 4.0, 6.0};
             for (int r = 0; r < radii.length; r++) {
@@ -270,13 +269,13 @@ public class Pyromane extends RoleNeutral implements IPowers {
                 int count = 20;
                 for (int i = 0; i < count; i++) {
                     double angle = (Math.PI * 2 * i) / count + t * 0.15 * (r + 1);
-                    Location loc = new Location(w, cx + Math.cos(angle) * radius, cy + 0.8 + r * 0.6, cz + Math.sin(angle) * radius);
-                    versionUtils.spawnParticle(online, UniversalParticle.FLAME, loc, 2, 0.15, 0.15, 0.15, 0.01);
+                    Position loc = new Position(w, cx + Math.cos(angle) * radius, cy + 0.8 + r * 0.6, cz + Math.sin(angle) * radius);
+                    online.showParticle(UniversalParticle.FLAME, loc, 2, 0.15, 0.15, 0.15, 0.01);
                 }
             }
 
-            versionUtils.spawnParticle(online, UniversalParticle.LAVA, base, 8, 4.0, 0.8, 4.0, 1.0);
-            versionUtils.spawnParticle(online, UniversalParticle.LAVA, base.clone().add(0, 1.5, 0), 5, 2.5, 0.5, 2.5, 1.0);
+            online.showParticle(UniversalParticle.LAVA, base, 8, 4.0, 0.8, 4.0, 1.0);
+            online.showParticle(UniversalParticle.LAVA, base.add(0, 1.5, 0), 5, 2.5, 0.5, 2.5, 1.0);
         }
     }
 
@@ -305,8 +304,8 @@ public class Pyromane extends RoleNeutral implements IPowers {
             for (IPlayerWW p : game.getAlivePlayersWW()) {
                 if (p.equals(this.getPlayerWW())) continue;
                 if (this.coveredPlayers.contains(p.getUUID())) continue;
-                Location pl = p.getLocation();
-                if (pl.getWorld() != this.fireLocation.getWorld()) continue;
+                Position pl = p.getPosition();
+                if (!pl.isSameWorld(this.fireLocation)) continue;
                 if (pl.distance(this.fireLocation) <= game.getConfig().getValue(IntValueBase.PYROMANE_FIRE_PROXIMITY)) {
                     this.coveredPlayers.add(p.getUUID());
                     p.sendMessageWithKey(Prefix.RED, "werewolf.roles.pyromane.covered_by_fire");
@@ -332,15 +331,14 @@ public class Pyromane extends RoleNeutral implements IPowers {
     }
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST)
-    public void onDamage(EntityDamageByEntityEvent event) {
-        if (!(event.getDamager() instanceof Player)) return;
-        if (!(event.getEntity() instanceof Player)) return;
+    public void onDamage(PlayerHitEvent event) {
+        if (event.getMeleeAttacker() == null) return;
 
-        Player damager = (Player) event.getDamager();
+        OnlinePlayer damager = event.getMeleeAttacker();
         if (!damager.getUniqueId().equals(this.getPlayerWW().getUUID())) return;
         if (!isAbilityEnabled()) return;
 
-        Player entity = (Player) event.getEntity();
+        OnlinePlayer entity = event.getPlayer();
         float res = this.burnResistance.getOrDefault(entity.getUniqueId(), 0f);
         if (res != 0f) {
             event.setDamage(event.getDamage() * (1 - res * game.getConfig().getValue(IntValueBase.PYROMANE_BURN_DAMAGE_FACTOR) / 100.0));

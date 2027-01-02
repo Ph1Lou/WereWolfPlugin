@@ -18,6 +18,8 @@ import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -25,9 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -136,9 +135,9 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
-    public void onAppleEat(PlayerItemConsumeEvent event) {
+    public void onAppleEat(PlayerConsumeEvent event) {
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
         if (playerWW == null) return;
@@ -147,7 +146,7 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
             return;
         }
 
-        if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
+        if (event.isItem(UniversalMaterial.GOLDEN_APPLE)) {
             if (game.getRandom().nextInt(4) == 0) {
                 playerWW.addPlayerHealth(2);
             }
@@ -155,14 +154,14 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
     }
 
     @GameEventHandler
-    public void onEat(PlayerItemConsumeEvent event) {
+    public void onEat(PlayerConsumeEvent event) {
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 
         if (playerWW == null) return;
 
-        if (!event.getItem().getType().isEdible()) {
+        if (!event.isEdible()) {
             return;
         }
 

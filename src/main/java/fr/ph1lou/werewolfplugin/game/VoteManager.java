@@ -17,12 +17,12 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.Bukkit;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
@@ -193,13 +193,13 @@ public class VoteManager implements Listener, IVoteManager {
 
 
         if (playerWW == null) {
-            Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.no_result_more_one"));
+            GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.configurations.vote.no_result_more_one"));
             return;
         }
         int vote = getVotes(playerWW);
 
         playerWW.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.POISON, POISON_SECONDS * 20, 1, "werewolf.vote"));
-        Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.configurations.vote.vote_result",
+        GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.configurations.vote.vote_result",
                 Formatter.player(playerWW.getName()),
                 Formatter.number(vote == 0 ? MIN_VOTE : vote)));
 

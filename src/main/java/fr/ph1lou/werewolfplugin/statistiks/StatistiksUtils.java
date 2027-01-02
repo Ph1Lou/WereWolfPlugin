@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.save.FileUtils_;
@@ -85,7 +86,7 @@ public class StatistiksUtils {
             try {
                 result = new Gson().fromJson(WebClient.get(ONLINE_FOLDER + file), type);
             } catch (IOException | JsonParseException exception) {
-                Bukkit.getLogger().warning("[WereWolfPlugin] Unable to read " + file + " online: " + exception);
+                GameServer.getLogger().warning("[WereWolfPlugin] Unable to read " + file + " online: " + exception);
                 return;
             }
             if (result != null && main.isEnabled()) {

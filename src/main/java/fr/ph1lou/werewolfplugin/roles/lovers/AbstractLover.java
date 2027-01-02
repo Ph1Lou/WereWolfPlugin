@@ -9,11 +9,11 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +69,7 @@ public abstract class AbstractLover extends LoverBaseImpl implements ILover {
         if (!lovers.contains(playerWW)) return;
 
         StringBuilder sb = event.getActionBar();
-        Player player = Bukkit.getPlayer(uuid);
+        OnlinePlayer player = GameServer.getPlayer(uuid);
 
         if (player == null) return;
 
@@ -80,7 +80,7 @@ public abstract class AbstractLover extends LoverBaseImpl implements ILover {
         buildActionbarLover(player, sb, lovers);
     }
 
-    private void buildActionbarLover(Player player, StringBuilder sb, List<IPlayerWW> list) {
+    private void buildActionbarLover(OnlinePlayer player, StringBuilder sb, List<IPlayerWW> list) {
 
         list
                 .stream()
@@ -91,7 +91,7 @@ public abstract class AbstractLover extends LoverBaseImpl implements ILover {
                         .append(" "))
                 .forEach(playerWW -> sb
                         .append(Utils.updateArrow(player,
-                                playerWW.getLocation())));
+                                playerWW.getPosition())));
     }
 
     @Override
