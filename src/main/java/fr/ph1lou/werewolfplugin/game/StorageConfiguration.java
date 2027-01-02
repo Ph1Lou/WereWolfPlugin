@@ -8,6 +8,8 @@ import fr.ph1lou.werewolfplugin.Register;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.stream.Stream;
 
 public class StorageConfiguration implements IStorageConfiguration {
@@ -19,6 +21,11 @@ public class StorageConfiguration implements IStorageConfiguration {
     private final Map<String, Integer> values;
     private final Map<String, Boolean> scenarioValues;
     private final Map<String, Integer> randomEventsValues;
+    private final transient Defaults<Integer> timerDefaults = new Defaults<>();
+    private final transient Defaults<Boolean> configDefaults = new Defaults<>();
+    private final transient Defaults<Integer> valueDefaults = new Defaults<>();
+    private final transient Defaults<Boolean> scenarioDefaults = new Defaults<>();
+    private final transient Defaults<Integer> probabilityDefaults = new Defaults<>();
     private transient String addonKey;
     private transient WereWolfAPI game;
 
@@ -136,21 +143,27 @@ public class StorageConfiguration implements IStorageConfiguration {
 
     @Override
     public boolean isScenarioActive(String key) {
-        return scenarioValues
-                .getOrDefault(key, Register.get().getScenariosRegister()
+        return getOrSearch(this.scenarioValues, this.scenarioDefaults, key, this::searchScenarioDefault);
+    }
+
+    private boolean searchScenarioDefault(String key) {
+        return Register.get().getScenariosRegister()
                         .stream()
                         .filter(timerWrapper -> timerWrapper.getAddonKey().equals(this.addonKey))
                         .filter(scenarioRegister -> scenarioRegister.getMetaDatas().key().equals(key))
                         .findFirst()
                         .map(ListenerWerewolfScenarioWrapper -> this.getDefaultValue(ListenerWerewolfScenarioWrapper.getMetaDatas().defaultValue(),
                                 ListenerWerewolfScenarioWrapper.getMetaDatas().meetUpValue()))
-                        .orElse(false));
+                        .orElse(false);
     }
 
     @Override
     public int getTimerValue(String key) {
+        return getOrSearch(this.timerValues, this.timerDefaults, key, this::searchTimerDefault);
+    }
 
-        return timerValues.getOrDefault(key, Register.get().getTimersRegister()
+    private int searchTimerDefault(String key) {
+        return Register.get().getTimersRegister()
                 .stream()
                 .filter(timerWrapper -> timerWrapper.getAddonKey().equals(this.addonKey))
                 .filter(timerRegister -> timerRegister.getMetaDatas().key().equals(key))
@@ -191,12 +204,16 @@ public class StorageConfiguration implements IStorageConfiguration {
                                                         .filter(timer -> timer.key().equals(key))
                                                         .map(timer -> this.getDefaultValue(timer.defaultValue(), timer.meetUpValue()))
                                                         .findFirst()
-                                                        .orElse(0)))))));
+                                                        .orElse(0))))));
     }
 
     @Override
     public boolean isConfigActive(String key) {
-        return configValues.getOrDefault(key, Register.get().getConfigsRegister()
+        return getOrSearch(this.configValues, this.configDefaults, key, this::searchConfigDefault);
+    }
+
+    private boolean searchConfigDefault(String key) {
+        return Register.get().getConfigsRegister()
                 .stream()
                 .filter(timerWrapper -> timerWrapper.getAddonKey().equals(this.addonKey))
                 .map(Wrapper::getMetaDatas)
@@ -248,23 +265,31 @@ public class StorageConfiguration implements IStorageConfiguration {
                                                         .filter(configuration -> configuration.key().equals(key))
                                                         .map(configuration -> this.getDefaultValue(configuration.defaultValue(), configuration.meetUpValue()))
                                                         .findFirst()
-                                                        .orElse(false)))))));
+                                                        .orElse(false))))));
     }
 
     @Override
     public int getProbability(String key) {
-        return randomEventsValues.getOrDefault(key, Register.get().getRandomEventsRegister().stream()
+        return getOrSearch(this.randomEventsValues, this.probabilityDefaults, key, this::searchProbabilityDefault);
+    }
+
+    private int searchProbabilityDefault(String key) {
+        return Register.get().getRandomEventsRegister().stream()
                 .filter(timerWrapper -> timerWrapper.getAddonKey().equals(this.addonKey))
                 .filter(randomEventRegister -> randomEventRegister.getMetaDatas().key().equals(key))
                 .findFirst()
                 .map(ListenerWerewolfEventWrapper -> this.getDefaultValue(ListenerWerewolfEventWrapper.getMetaDatas().defaultValue(),
                         ListenerWerewolfEventWrapper.getMetaDatas().meetUpValue()))
-                .orElse(0));
+                .orElse(0);
     }
 
     @Override
     public int getValue(String key) {
-        return this.values.getOrDefault(key, Register.get().getRolesRegister()
+        return getOrSearch(this.values, this.valueDefaults, key, this::searchValueDefault);
+    }
+
+    private int searchValueDefault(String key) {
+        return Register.get().getRolesRegister()
                 .stream()
                 .filter(timerWrapper -> timerWrapper.getAddonKey().equals(this.addonKey))
                 .flatMap(timerWrapper -> Stream.of(timerWrapper.getMetaDatas().configValues()))
@@ -306,8 +331,16 @@ public class StorageConfiguration implements IStorageConfiguration {
                                                         .filter(intValue -> intValue.key().equals(key))
                                                         .map(intValue -> this.getDefaultValue(intValue.defaultValue(), intValue.meetUpValue()))
                                                         .findFirst()
-                                                        .orElse(0))))))
-        );
+                                                        .orElse(0))))));
+    }
+
+    /**
+     * Valeur choisie dans la configuration, sinon valeur par défaut. Ces lectures ont lieu des centaines de fois par
+     * seconde : la valeur par défaut, qui demande de parcourir les annotations, n'est cherchée qu'une fois.
+     */
+    private <T> T getOrSearch(Map<String, T> values, Defaults<T> defaults, String key, Function<String, T> search) {
+        T value = values.get(key);
+        return value != null ? value : defaults.get(key, game.getConfig().isMeetUp(), search);
     }
 
     public String getAddonKey() {
@@ -319,5 +352,24 @@ public class StorageConfiguration implements IStorageConfiguration {
             return meetupValue;
         }
         return value;
+    }
+
+    /**
+     * Valeurs par défaut déjà cherchées ; elles ne changent pas en cours d'exécution, mais diffèrent en mode MeetUp.
+     * ConcurrentHashMap : le chat lit aussi la configuration, hors du fil du serveur.
+     */
+    private static class Defaults<T> {
+        private final Map<String, T> normal = new ConcurrentHashMap<>();
+        private final Map<String, T> meetUp = new ConcurrentHashMap<>();
+
+        private T get(String key, boolean isMeetUp, Function<String, T> search) {
+            Map<String, T> known = isMeetUp ? this.meetUp : this.normal;
+            T value = known.get(key);
+            if (value == null) {
+                value = search.apply(key);
+                known.put(key, value);
+            }
+            return value;
+        }
     }
 }
