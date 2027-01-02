@@ -23,7 +23,6 @@ import org.bukkit.WorldBorder;
 import org.bukkit.WorldCreator;
 import org.bukkit.WorldType;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,7 +41,7 @@ public class MapManager implements IMapManager {
 
     public MapManager(WereWolfAPI game) {
         this.game = game;
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         File mapFolder = new File(main.getDataFolder() +
                 File.separator + "maps");
         if (!mapFolder.exists()) {
@@ -222,7 +221,7 @@ public class MapManager implements IMapManager {
 
     public void setWorld(boolean roofed) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         world.setAutoSave(false);
         world.setWeatherDuration(0);
@@ -257,7 +256,7 @@ public class MapManager implements IMapManager {
 
     public void setLobbyWorld() {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         World world = Bukkit.getWorlds().get(0);
         world.setWeatherDuration(0);

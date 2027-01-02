@@ -39,7 +39,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

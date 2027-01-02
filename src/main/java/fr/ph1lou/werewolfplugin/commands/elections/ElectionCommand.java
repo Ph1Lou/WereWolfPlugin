@@ -9,7 +9,6 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfplugin.configs.Elections;
 import fr.ph1lou.werewolfplugin.guis.elections.ElectionGUI;
@@ -62,7 +61,7 @@ public class ElectionCommand implements IPlayerCommand {
                     }
 
                     if (electionManager.isState(ElectionState.ELECTION)) {
-                        ElectionGUI.getInventory(BukkitAdapter.player(player)).open(BukkitAdapter.player(player));
+                        ElectionGUI.getInventory(player).open(player);
                         return;
                     }
 

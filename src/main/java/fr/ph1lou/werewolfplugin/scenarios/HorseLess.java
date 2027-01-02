@@ -14,7 +14,6 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventException;
 import org.bukkit.event.EventPriority;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
 
 @Scenario(key = ScenarioBase.HORSE_LESS, defaultValue = true, meetUpValue = true)
@@ -60,7 +59,7 @@ public class HorseLess extends ListenerWerewolf {
             } catch (ReflectiveOperationException e) {
                 throw new EventException(e);
             }
-        }, JavaPlugin.getPlugin(Main.class));
+        }, Main.get());
     }
 
     /**

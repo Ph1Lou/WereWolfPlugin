@@ -24,7 +24,6 @@ import org.bukkit.WorldBorder;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,7 +41,7 @@ public class TransportationTask implements Listener {
 
     public TransportationTask(GameManager game) {
         this.game = game;
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         step0(main);
     }
 
@@ -165,7 +164,7 @@ public class TransportationTask implements Listener {
         this.game.getModerationManager().getQueue().clear();
         this.game.setState(StateGame.START);
         GameTask start = new GameTask(this.game);
-        start.runTaskTimer(JavaPlugin.getPlugin(Main.class), 0, 20);
+        start.runTaskTimer(Main.get(), 0, 20);
         BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new DayEvent(1)), 20);
     }
 

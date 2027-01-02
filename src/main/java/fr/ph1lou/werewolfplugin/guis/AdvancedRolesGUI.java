@@ -1,34 +1,26 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
-import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.guis.utils.Filter;
+import fr.ph1lou.werewolfplugin.guis.utils.LootEditor;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.GameMode;
-import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class AdvancedRolesGUI implements InventoryProvider {
+public class AdvancedRolesGUI implements MenuProvider {
 
     private final Role register;
     private final int page;
@@ -38,44 +30,40 @@ public class AdvancedRolesGUI implements InventoryProvider {
         this.page = page;
     }
 
-    public static SmartInventory getInventory(Role register, int page) {
+    public static Menu getInventory(Role register, int page) {
 
-        Main api = JavaPlugin.getPlugin(Main.class);
+        Main api = Main.get();
 
         WereWolfAPI game = api.getWereWolfAPI();
-        return SmartInventory.builder()
-                .id("advanced" + register.key())
-                .manager(api.getInvManager())
-                .provider(new AdvancedRolesGUI(register, page))
-                .size(InventoryUtils.getRowNumbers(
+        return Menu.builder("advanced" + register.key(), new AdvancedRolesGUI(register, page))
+                .rows(InventoryUtils.getRowNumbers(
                         (register.configurations().length
                                 + register.timers().length +
-                                register.configValues().length + 1) * 2, true), 9)
-                .title(VersionUtils.getVersionUtils().limitInventoryTitle(game.translate("werewolf.menus.advanced_tool_role.menu",
-                        Formatter.role(game.translate(register.key())))))
-                .closeable(true)
+                                register.configValues().length + 1) * 2, true))
+                .title(game.translate("werewolf.menus.advanced_tool_role.menu",
+                        Formatter.role(game.translate(register.key()))))
                 .build();
     }
 
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of(new ItemBuilder(UniversalMaterial.COMPASS.getType())
+        contents.set(0, 0, MenuItem.of(new ItemBuilder(UniversalMaterial.COMPASS)
                         .setDisplayName(game.translate("werewolf.menus.return")).build(),
                 e -> RolesGUI.getInventory(player, Filter.getCategoryFilter(register.category())).open(player, page)));
 
-        contents.set(0, 2, ClickableItem.of(new ItemBuilder(UniversalMaterial.CHEST.getType()).setDisplayName(game.translate("werewolf.menus.advanced_tool_role.config",
+        contents.set(0, 2, MenuItem.of(new ItemBuilder(UniversalMaterial.CHEST).setDisplayName(game.translate("werewolf.menus.advanced_tool_role.config",
                         Formatter.role(game.translate(register.key())))).build(),
                 event -> manageStuff(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
 
@@ -98,13 +86,11 @@ public class AdvancedRolesGUI implements InventoryProvider {
     }
 
 
-    private void manageStuff(Player player) {
+    private void manageStuff(OnlinePlayer player) {
 
-        Main api = JavaPlugin.getPlugin(Main.class);
+        Main api = Main.get();
 
         WereWolfAPI game = api.getWereWolfAPI();
-
-        UUID uuid = player.getUniqueId();
 
         if (!game.getModerationManager()
                 .checkAccessAdminCommand("werewolf.commands.admin.loot_role.command",
@@ -112,31 +98,13 @@ public class AdvancedRolesGUI implements InventoryProvider {
             return;
         }
 
-        IStuffManager stuffManager = game.getStuffs();
-        PlayerInventory inventory = player.getInventory();
-        player.setGameMode(GameMode.CREATIVE);
-
-        if (!stuffManager.isInTempStuff(uuid)) {
-            ItemStack[] items = new ItemStack[40];
-            for (int i = 0; i < 40; i++) {
-                items[i] = inventory.getItem(i);
-            }
-            stuffManager.putTempStuff(uuid, items);
-        }
-
-        inventory.clear();
-        ItemStack itemStack = new ItemStack(Material.BARRIER);
-        inventory.setArmorContents(new ItemStack[]{itemStack, itemStack, itemStack, itemStack});
-
-        for (ItemStack item : game.getStuffs().getStuffRole(this.register.key())) {
-            player.getInventory().addItem(item);
-        }
+        LootEditor.open(player, game.getStuffs(), game.getStuffs().getStuffRole(this.register.key()));
         ChatMessage msg = ChatMessage.runCommand(game.translate(Prefix.YELLOW, "werewolf.commands.admin.loot_role.valid",
                         Formatter.role(game.translate(register.key()))),
                 String.format("/a %s %s",
                         game.translate("werewolf.commands.admin.loot_role.command"), this.register.key())
         );
-        BukkitAdapter.player(player).sendMessage(msg);
+        player.sendMessage(msg);
         player.closeInventory();
     }
 }

@@ -7,7 +7,6 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfplugin.guis.ChoiceGui;
 import fr.ph1lou.werewolfplugin.guis.ColorsGUI;
 
@@ -31,9 +30,9 @@ public class CommandColor implements IPlayerCommand {
                     .map(OnlinePlayer::getUniqueId)
                     .map(game::getPlayerWW)
                     .filter(Optional::isPresent)
-                    .map(Optional::get).collect(Collectors.toList()), BukkitAdapter.player(player)).open(BukkitAdapter.player(player));
+                    .map(Optional::get).collect(Collectors.toList()), player).open(player);
             return;
         }
-        ChoiceGui.getInventory(BukkitAdapter.player(player)).open(BukkitAdapter.player(player));
+        ChoiceGui.getInventory(player).open(player);
     }
 }

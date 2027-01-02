@@ -13,7 +13,6 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
@@ -104,7 +103,7 @@ public class CommandVote implements IParameterizedPlayerCommand {
         }
 
         if (!ctx.has(0)) {
-            VoteGui.getInventory(BukkitAdapter.player(player)).open(BukkitAdapter.player(player));
+            VoteGui.getInventory(player).open(player);
             return;
         }
 

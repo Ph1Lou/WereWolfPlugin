@@ -1,24 +1,21 @@
 package fr.ph1lou.werewolfplugin.guis;
 
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
-import fr.minuskube.inv.content.Pagination;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -26,32 +23,27 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-public class ConfigurationsGUI implements InventoryProvider {
+public class ConfigurationsGUI implements MenuProvider {
 
 
-    public static SmartInventory getInventory() {
-        return SmartInventory.builder()
-                .id("global")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new ConfigurationsGUI())
-                .size(InventoryUtils
-                                .getRowNumbers(JavaPlugin.getPlugin(Main.class)
+    public static Menu getInventory() {
+        return Menu.builder("global", new ConfigurationsGUI())
+                .rows(InventoryUtils
+                                .getRowNumbers(Main.get()
                                         .getRegisterManager()
                                         .getConfigsRegister()
                                         .stream()
                                         .mapToInt(value -> 1)
-                                        .sum(), false),
-                        9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.menus.configurations.name"))
-                .closeable(true)
+                                        .sum(), false))
+                .title(Main.get().getWereWolfAPI().translate("werewolf.menus.configurations.name"))
                 .build();
     }
 
-    public static ClickableItem getClickableItem(WereWolfAPI game, Configuration configuration, Supplier<SmartInventory> inventory) {
+    public static MenuItem getClickableItem(WereWolfAPI game, Configuration configuration, Supplier<Menu> inventory) {
         IConfiguration config = game.getConfig();
         List<String> lore = new ArrayList<>();
         String key = configuration.config().key();
-        ItemStack itemStack;
+        UniversalMaterial material;
 
         if (game.getConfig().isConfigActive(key)) {
             lore.addAll(AdvancedConfigurationUtils.getLore(game,
@@ -64,10 +56,10 @@ public class ConfigurationsGUI implements InventoryProvider {
                 lore.add(game.translate("werewolf.menus.lore.shift"));
             }
             lore.add(0, game.translate("werewolf.utils.enable"));
-            itemStack = UniversalMaterial.GREEN_TERRACOTTA.getStack();
+            material = UniversalMaterial.GREEN_TERRACOTTA;
         } else {
             lore.add(0, game.translate("werewolf.utils.disable"));
-            itemStack = UniversalMaterial.RED_TERRACOTTA.getStack();
+            material = UniversalMaterial.RED_TERRACOTTA;
         }
 
         Optional<String> incompatible = Arrays.stream(configuration
@@ -80,13 +72,13 @@ public class ConfigurationsGUI implements InventoryProvider {
                 .ifPresent(configuration1 -> lore.add(game.translate("werewolf.menus.configurations.incompatible",
                         Formatter.format("&configuration&", configuration1))));
 
-        return ClickableItem.of(new ItemBuilder(itemStack)
+        return MenuItem.of(new ItemBuilder(material.getStack())
                 .setDisplayName(game.translate(key))
                 .setLore(lore)
                 .build(), e -> {
 
             if (e.isShiftClick()) {
-                inventory.get().open((Player) e.getWhoClicked());
+                inventory.get().open(e.getPlayer());
             } else if (!incompatible.isPresent() || config.isConfigActive(key)) {
                 config.switchConfigValue(key);
             }
@@ -96,20 +88,19 @@ public class ConfigurationsGUI implements InventoryProvider {
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        Main main = JavaPlugin.getPlugin(Main.class);
+    public void init(OnlinePlayer player, MenuContents contents) {
+        Main main = Main.get();
         WereWolfAPI game = main.getWereWolfAPI();
 
-        contents.set(0, 0, ClickableItem.of((new ItemBuilder(UniversalMaterial.COMPASS.getType()).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
+        contents.set(0, 0, MenuItem.of((new ItemBuilder(UniversalMaterial.COMPASS).setDisplayName(game.translate("werewolf.menus.return")).build()), e -> MainGUI.getInventory().open(player)));
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         GameManager game = (GameManager) main.getWereWolfAPI();
-        Pagination pagination = contents.pagination();
-        List<ClickableItem> items = new ArrayList<>();
+        List<MenuItem> items = new ArrayList<>();
 
         main.getRegisterManager().getConfigsRegister()
                 .stream()
@@ -120,9 +111,9 @@ public class ConfigurationsGUI implements InventoryProvider {
                         || game.isDebug())
                 .forEach(configRegister -> items.add(getClickableItem(game, configRegister,
                         () -> AdvancedConfigurationsGUI.getInventory(configRegister,
-                                pagination.getPage()))));
+                                contents.getPage()))));
 
-        InventoryUtils.fillInventory(game, items, pagination, contents, ConfigurationsGUI::getInventory, 45);
+        InventoryUtils.fillInventory(game, items, contents, ConfigurationsGUI::getInventory, 45);
     }
 }
 

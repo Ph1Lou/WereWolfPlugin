@@ -1,7 +1,5 @@
 package fr.ph1lou.werewolfplugin.guis.utils;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.content.InventoryContents;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
@@ -9,13 +7,13 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 
@@ -61,13 +59,13 @@ public abstract class Filter<T>{
             }
 
             @Override
-            public void setColumnFilterOverride(InventoryContents contents, WereWolfAPI game) {
+            public void setColumnFilterOverride(MenuContents contents, WereWolfAPI game) {
 
                 contents.set(5, 1, getItemBuilder(Category.WEREWOLF, game.translate(Camp.WEREWOLF.getKey()), game));
                 contents.set(5, 3, getItemBuilder(Category.VILLAGER, game.translate(Camp.VILLAGER.getKey()), game));
                 contents.set(5, 5, getItemBuilder(Category.NEUTRAL, game.translate(Camp.NEUTRAL.getKey()), game));
-                contents.set(5, 7, ClickableItem.of(new ItemBuilder(this.initializer == null ?
-                        new ItemStack(Material.STICK) :
+                contents.set(5, 7, MenuItem.of(new ItemBuilder(this.initializer == null ?
+                        UniversalMaterial.STICK.getStack() :
                         UniversalMaterial.ORANGE_STAINED_GLASS_PANE.getStack())
                         .setDisplayName(game.translate("werewolf.categories.addons"))
                         .build(), (e) -> this.initializer = null));
@@ -98,7 +96,7 @@ public abstract class Filter<T>{
             }
 
             @Override
-            public void setColumnFilterOverride(InventoryContents contents, WereWolfAPI game) {
+            public void setColumnFilterOverride(MenuContents contents, WereWolfAPI game) {
 
                 contents.set(5, 2, getItemBuilder(Aura.LIGHT, game.translate(Aura.LIGHT.getKey()), game));
                 contents.set(5, 4, getItemBuilder(Aura.DARK, game.translate(Aura.DARK.getKey()), game));
@@ -130,7 +128,7 @@ public abstract class Filter<T>{
             }
 
             @Override
-            public void setColumnFilterOverride(InventoryContents contents, WereWolfAPI game) {
+            public void setColumnFilterOverride(MenuContents contents, WereWolfAPI game) {
 
                 contents.set(5, 1, getItemBuilder(RoleAttribute.HYBRID, game.translate(RoleAttribute.HYBRID.getKey()), game));
                 contents.set(5, 2, getItemBuilder(RoleAttribute.INFORMATION, game.translate(RoleAttribute.INFORMATION.getKey()), game));
@@ -169,7 +167,7 @@ public abstract class Filter<T>{
     public abstract int count(WereWolfAPI game, T t);
 
 
-    public final void setColumnFilter(InventoryContents inventoryContents, WereWolfAPI game){
+    public final void setColumnFilter(MenuContents inventoryContents, WereWolfAPI game){
         inventoryContents.set(5, 0, null);
         inventoryContents.set(5, 1, null);
         inventoryContents.set(5, 2, null);
@@ -182,15 +180,15 @@ public abstract class Filter<T>{
         this.setColumnFilterOverride(inventoryContents, game);
     }
 
-    public abstract void setColumnFilterOverride(InventoryContents inventoryContents, WereWolfAPI game);
+    public abstract void setColumnFilterOverride(MenuContents inventoryContents, WereWolfAPI game);
 
-    public ClickableItem getItemBuilder(T selector, String name, WereWolfAPI game){
+    public MenuItem getItemBuilder(T selector, String name, WereWolfAPI game){
 
         ItemBuilder itemBuilder;
         int number = count(game, selector);
 
         if(selector == this.initializer){
-            itemBuilder = new ItemBuilder(Material.STICK);
+            itemBuilder = new ItemBuilder(UniversalMaterial.STICK);
         }
         else if(number > 0){
             itemBuilder = new ItemBuilder(UniversalMaterial.GREEN_STAINED_GLASS_PANE.getStack());
@@ -199,7 +197,7 @@ public abstract class Filter<T>{
             itemBuilder = new ItemBuilder(UniversalMaterial.RED_STAINED_GLASS_PANE.getStack());
         }
 
-        return ClickableItem.of(itemBuilder.setDisplayName(name)
+        return MenuItem.of(itemBuilder.setDisplayName(name)
                 .setAmount(Math.max(1, number))
                 .build(), e -> this.initializer = selector);
 

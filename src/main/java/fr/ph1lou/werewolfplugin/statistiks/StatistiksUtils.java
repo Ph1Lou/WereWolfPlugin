@@ -11,7 +11,6 @@ import fr.ph1lou.werewolfplugin.save.FileUtils_;
 import fr.ph1lou.werewolfplugin.save.Serializer;
 import fr.ph1lou.werewolfplugin.utils.Contributor;
 import org.bukkit.Bukkit;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -54,7 +53,7 @@ public class StatistiksUtils {
 
     public static void loadMessages() {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         String language = main.getConfig().getString("lang", "");
         // Traduction calculée sur le thread principal, avant de partir en asynchrone.
         String prefix = main.getWereWolfAPI().translate(Prefix.LIGHT_BLUE);
@@ -70,7 +69,7 @@ public class StatistiksUtils {
     }
 
     public static void loadContributors() {
-        StatistiksUtils.<Contributor[]>load(JavaPlugin.getPlugin(Main.class), "contributeurs.json", Contributor[].class,
+        StatistiksUtils.<Contributor[]>load(Main.get(), "contributeurs.json", Contributor[].class,
                 result -> contributors.addAll(Arrays.stream(result)
                         .filter(contributor -> contributor != null && contributor.getUuid() != null)
                         .filter(contributor -> !contributor.getUuid().equals(AUTHOR))

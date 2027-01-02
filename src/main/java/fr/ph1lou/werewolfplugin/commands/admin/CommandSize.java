@@ -8,7 +8,6 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameWorld;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
-import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 
 @AdminCommand(key = "werewolf.commands.admin.size.command",

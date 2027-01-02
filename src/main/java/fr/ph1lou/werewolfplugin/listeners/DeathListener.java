@@ -45,7 +45,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.ArrayList;
@@ -71,7 +70,7 @@ public class DeathListener implements Listener {
 
         Player player = event.getEntity();
         UUID uuid = player.getUniqueId();
-        Bukkit.getScheduler().scheduleSyncDelayedTask(JavaPlugin.getPlugin(Main.class), () -> player.spigot().respawn(), 10L);
+        Bukkit.getScheduler().scheduleSyncDelayedTask(Main.get(), () -> player.spigot().respawn(), 10L);
         event.setKeepInventory(true);
 
         if (game.getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) return;

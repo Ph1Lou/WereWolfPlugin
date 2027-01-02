@@ -8,7 +8,6 @@ import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.util.HashMap;
@@ -18,7 +17,7 @@ public class LanguageLoader {
 
     public static void loadLanguage(WereWolfAPI game, String language) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
         main.getRegisterManager().getModulesRegister().forEach(addon -> {
             String defaultLanguages = addon.getMetaDatas().defaultLanguage();
             main.getRegisterManager().getAddon(addon.getAddonKey())
@@ -46,7 +45,7 @@ public class LanguageLoader {
 
     private static Map<String, JsonValue> loadTranslationsRec(Plugin plugin, String currentPath, JsonValue jsonValue, Map<String, JsonValue> keys) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         // This value is an object - it means she contains sub-section that should be analyzed
         if (jsonValue.isObject()) {

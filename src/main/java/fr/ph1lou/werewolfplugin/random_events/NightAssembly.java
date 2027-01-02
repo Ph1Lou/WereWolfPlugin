@@ -22,7 +22,6 @@ import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfplugin.Main;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;

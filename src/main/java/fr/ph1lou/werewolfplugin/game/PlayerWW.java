@@ -29,7 +29,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -104,7 +103,7 @@ public class PlayerWW implements IPlayerWW {
             this.mojangUUID = this.uuid;
         } else {
             // Never perform HTTP requests on Bukkit's main thread during player joins.
-            final Main plugin = JavaPlugin.getPlugin(Main.class);
+            final Main plugin = Main.get();
             Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                 final UUID resolved;
                 try {

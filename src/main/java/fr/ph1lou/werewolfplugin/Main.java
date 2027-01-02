@@ -41,6 +41,10 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     private Register registerManager;
     private StatisticsEvents statisticsEvents;
 
+    public static Main get() {
+        return getPlugin(Main.class);
+    }
+
     @Override
     public InventoryManager getInvManager() {
         return invManager;

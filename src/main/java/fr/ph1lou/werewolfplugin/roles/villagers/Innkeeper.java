@@ -32,8 +32,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.utils.HandUtils;
-import fr.ph1lou.werewolfplugin.Main;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;

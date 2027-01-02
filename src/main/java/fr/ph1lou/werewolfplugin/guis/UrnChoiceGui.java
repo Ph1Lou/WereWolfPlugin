@@ -1,24 +1,23 @@
 package fr.ph1lou.werewolfplugin.guis;
 
-import fr.minuskube.inv.ClickableItem;
-import fr.minuskube.inv.SmartInventory;
-import fr.minuskube.inv.content.InventoryContents;
-import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.menu.Menu;
+import fr.ph1lou.werewolfapi.platform.menu.MenuContents;
+import fr.ph1lou.werewolfapi.platform.menu.MenuItem;
+import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Optional;
 import java.util.UUID;
 
-public class UrnChoiceGui implements InventoryProvider {
+public class UrnChoiceGui implements MenuProvider {
 
     private final IVoteOffice office;
 
@@ -26,20 +25,16 @@ public class UrnChoiceGui implements InventoryProvider {
         this.office = office;
     }
 
-    public static SmartInventory getInventory(IVoteOffice office) {
-        return SmartInventory.builder()
-                .id("urn-choice")
-                .manager(JavaPlugin.getPlugin(Main.class).getInvManager())
-                .provider(new UrnChoiceGui(office))
-                .size(3, 9)
-                .title(JavaPlugin.getPlugin(Main.class).getWereWolfAPI().translate("werewolf.configurations.buildings.urn_menu"))
-                .closeable(true)
+    public static Menu getInventory(IVoteOffice office) {
+        return Menu.builder("urn-choice", new UrnChoiceGui(office))
+                .rows(3)
+                .title(Main.get().getWereWolfAPI().translate("werewolf.configurations.buildings.urn_menu"))
                 .build();
     }
 
     @Override
-    public void init(Player player, InventoryContents contents) {
-        GameManager game = (GameManager) JavaPlugin.getPlugin(Main.class).getWereWolfAPI();
+    public void init(OnlinePlayer player, MenuContents contents) {
+        GameManager game = (GameManager) Main.get().getWereWolfAPI();
         UrnVoteManager urn = game.getBuildingsManager().getUrnVoteManager();
         UUID uuid = player.getUniqueId();
 
@@ -50,27 +45,27 @@ public class UrnChoiceGui implements InventoryProvider {
         }
 
         if (office.isFull()) {
-            contents.set(1, 4, ClickableItem.empty(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+            contents.set(1, 4, MenuItem.display(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
                     .setDisplayName(game.translate("werewolf.configurations.buildings.urn_full"))
                     .build()));
             return;
         }
 
         if (urn.hasVotedAgainst(playerWW.get())) {
-            contents.set(1, 4, ClickableItem.empty(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+            contents.set(1, 4, MenuItem.display(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
                     .setDisplayName(game.translate("werewolf.configurations.buildings.urn_already_voted_against"))
                     .build()));
             return;
         }
 
         if (urn.hasVotedBlankOnce(playerWW.get())) {
-            contents.set(1, 2, ClickableItem.of(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+            contents.set(1, 2, MenuItem.of(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
                             .setDisplayName(game.translate("werewolf.configurations.buildings.urn_nothing"))
                             .build(),
                     e -> player.closeInventory()));
 
             if (!urn.hasBlankVotedUrn(playerWW.get(), office.getUrnLocation())) {
-                contents.set(1, 6, ClickableItem.of(new ItemBuilder(UniversalMaterial.WHITE_WOOL.getStack())
+                contents.set(1, 6, MenuItem.of(new ItemBuilder(UniversalMaterial.WHITE_WOOL.getStack())
                                 .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_blank_again"))
                                 .build(),
                         e -> {
@@ -82,17 +77,17 @@ public class UrnChoiceGui implements InventoryProvider {
         }
 
         if (urn.canVoteAgainst(playerWW.get())) {
-            contents.set(1, 2, ClickableItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
+            contents.set(1, 2, MenuItem.of(new ItemBuilder(UniversalMaterial.PLAYER_HEAD.getStack())
                             .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_against"))
                             .build(),
                     e -> UrnTargetGui.getInventory(office).open(player)));
         } else {
-            contents.set(1, 2, ClickableItem.empty(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
+            contents.set(1, 2, MenuItem.display(new ItemBuilder(UniversalMaterial.BARRIER.getStack())
                     .setDisplayName(game.translate("werewolf.configurations.buildings.urn_blank_only"))
                     .build()));
         }
 
-        contents.set(1, 6, ClickableItem.of(new ItemBuilder(UniversalMaterial.WHITE_WOOL.getStack())
+        contents.set(1, 6, MenuItem.of(new ItemBuilder(UniversalMaterial.WHITE_WOOL.getStack())
                         .setDisplayName(game.translate("werewolf.configurations.buildings.urn_vote_blank"))
                         .build(),
                 e -> {
@@ -102,7 +97,7 @@ public class UrnChoiceGui implements InventoryProvider {
     }
 
     @Override
-    public void update(Player player, InventoryContents contents) {
+    public void update(OnlinePlayer player, MenuContents contents) {
     }
 
     private void recordBlank(GameManager game, IPlayerWW playerWW, IVoteOffice office, boolean additional) {

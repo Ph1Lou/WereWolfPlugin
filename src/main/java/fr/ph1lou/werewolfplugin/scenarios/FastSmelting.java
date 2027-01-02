@@ -14,7 +14,6 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.Furnace;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.inventory.FurnaceBurnEvent;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.HashSet;
@@ -80,6 +79,6 @@ public class FastSmelting extends ListenerWerewolf {
                 activeFurnaces.remove(block.getLocation());
                 this.cancel();
             }
-        }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 1L, 1L);
+        }.runTaskTimer(Main.get(), 1L, 1L);
     }
 }

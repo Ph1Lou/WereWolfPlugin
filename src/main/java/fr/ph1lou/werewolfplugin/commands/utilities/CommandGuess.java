@@ -11,7 +11,6 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
 import fr.ph1lou.werewolfplugin.guis.GuessInventory;
@@ -50,7 +49,7 @@ public class CommandGuess implements IParameterizedCommandRole {
         OnlinePlayer player = GameServer.getPlayer(playerWW.getUUID());
 
         if (player != null) {
-            GuessInventory.getInventory(targetWW, categories).open(BukkitAdapter.player(player));
+            GuessInventory.getInventory(targetWW, categories).open(player);
         }
     }
 }

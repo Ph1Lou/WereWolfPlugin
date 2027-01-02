@@ -30,7 +30,6 @@ import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.statistiks.StatsHoverText;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashSet;
 import java.util.List;
@@ -196,7 +195,7 @@ public class End {
             BukkitAdapter.player(p).sendMessage(msg);
         }
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(JavaPlugin.getPlugin(Main.class), game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
+        Bukkit.getScheduler().scheduleSyncDelayedTask(Main.get(), game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
         GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.restart",
                 Formatter.timer(game, TimerBase.AUTO_RESTART_DURATION)));
     }

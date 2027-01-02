@@ -84,7 +84,7 @@ public class StuffLoader {
 
     private static void saveStuffStartAndDeath(WereWolfAPI game, String configName) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         int pos = 0;
         FileConfiguration config = getOrCreateCustomConfig(main, configName);
@@ -177,7 +177,7 @@ public class StuffLoader {
 
     private static void loadStuffStartAndDeath(WereWolfAPI game, String configName) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         game.getStuffs().clearDeathLoot();
         game.getStuffs().clearStartLoot();
@@ -264,7 +264,7 @@ public class StuffLoader {
 
     private static void loadStuffRole(WereWolfAPI game, String configName) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
+        Main main = Main.get();
 
         game.getStuffs().clearStuffRoles();
 
