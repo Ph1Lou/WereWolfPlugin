@@ -6,10 +6,10 @@ import fr.ph1lou.werewolfapi.basekeys.LoverBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.ChatColor;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -31,9 +31,9 @@ public class CommandComposition implements IPlayerCommand {
 
         StringBuilder sb = new StringBuilder(game.translate("werewolf.commands.player.compo._"));
         sb.append('\n');
-        sb.append(ChatColor.WHITE);
+        sb.append(TextColor.WHITE);
         if (game.getConfig().getLoverCount(LoverBase.LOVER) > 0) {
-            sb.append(game.translate(LoverBase.LOVER)).append(ChatColor.WHITE);
+            sb.append(game.translate(LoverBase.LOVER)).append(TextColor.WHITE);
             if (game.getConfig().getLoverCount(LoverBase.LOVER) == 1) {
                 sb.append(", ");
             } else {
@@ -41,7 +41,7 @@ public class CommandComposition implements IPlayerCommand {
             }
         }
         if (game.getConfig().getLoverCount(LoverBase.AMNESIAC_LOVER) > 0) {
-            sb.append(game.translate(LoverBase.AMNESIAC_LOVER)).append(ChatColor.WHITE);
+            sb.append(game.translate(LoverBase.AMNESIAC_LOVER)).append(TextColor.WHITE);
             if (game.getConfig().getLoverCount(LoverBase.AMNESIAC_LOVER) == 1) {
                 sb.append(", ");
             } else {
@@ -50,7 +50,7 @@ public class CommandComposition implements IPlayerCommand {
         }
 
         if (game.getConfig().getLoverCount(LoverBase.CURSED_LOVER) > 0) {
-            sb.append(game.translate(LoverBase.CURSED_LOVER)).append(ChatColor.WHITE);
+            sb.append(game.translate(LoverBase.CURSED_LOVER)).append(TextColor.WHITE);
             if (game.getConfig().getLoverCount(LoverBase.CURSED_LOVER) != 1) {
                 sb.append(" (§b").append(game.getConfig().getLoverCount(LoverBase.CURSED_LOVER)).append("§f)");
             }

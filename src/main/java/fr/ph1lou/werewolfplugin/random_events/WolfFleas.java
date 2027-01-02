@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.events.random_events.WolfFleasEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.BlockGroup;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
@@ -77,7 +78,7 @@ public class WolfFleas extends ListenerWerewolf {
                     OnlinePlayer player = GameServer.getPlayer(p.getUUID());
                     return player != null && !player.isWearingArmor();
                 })
-                .filter(p -> UniversalMaterial.isWater(p.getEyeLocation().getBlock().getType()))
+                .filter(p -> p.getPosition().add(0, 1.8, 0).getBlock().isIn(BlockGroup.WATER))
                 .forEach(p -> {
                     p.sendMessageWithKey(Prefix.GREEN, "werewolf.random_events.wolf_fleas.cleaned");
                     this.fleas.remove(p);

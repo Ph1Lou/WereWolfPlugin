@@ -210,8 +210,8 @@ public class CommandAdminRole implements IPlayerCommand {
      * ou {@code null} si les statistiques sont indisponibles.
      */
     private IGameReview getReview() {
-        return Main.getPlugin(Main.class).getStatisticsEvents() != null
-                ? Main.getPlugin(Main.class).getStatisticsEvents().getGameReview()
+        return Main.get().getStatisticsEvents() != null
+                ? Main.get().getStatisticsEvents().getGameReview()
                 : null;
     }
 }

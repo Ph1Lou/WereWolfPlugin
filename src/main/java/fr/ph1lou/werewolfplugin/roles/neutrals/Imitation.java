@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -17,7 +18,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
-import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -27,7 +27,7 @@ import java.util.WeakHashMap;
  * Le pouvoir de l'Imitateur. Il survit à ses changements de rôle : à chaque meurtre,
  * l'Imitateur peut abandonner le rôle qu'il imite pour celui de sa victime.
  */
-public class Imitation implements Listener {
+public class Imitation extends ListenerWerewolf {
 
     /** Retrouve le pouvoir à partir du rôle imité, tant que ce rôle existe. */
     private static final Map<IRole, Imitation> IMITATIONS = new WeakHashMap<>();
@@ -40,6 +40,7 @@ public class Imitation implements Listener {
     private double bonusHealth = 0;
 
     Imitation(WereWolfAPI game, IRole imitator) {
+        super(game);
         this.game = game;
         this.role = imitator;
         IMITATIONS.put(imitator, this);
@@ -152,7 +153,7 @@ public class Imitation implements Listener {
 
         IPlayerWW playerWW = oldRole.getPlayerWW();
 
-        GameEvents.unregister((Listener) oldRole);
+        GameEvents.unregister(oldRole);
         oldRole.disableAbilities();
         playerWW.clearPotionEffects(oldRole.getKey());
         playerWW.clearPotionEffects(RoleBase.WEREWOLF);

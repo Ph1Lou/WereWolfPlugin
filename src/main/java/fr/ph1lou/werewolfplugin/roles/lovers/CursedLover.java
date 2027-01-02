@@ -22,7 +22,6 @@ import fr.ph1lou.werewolfapi.platform.events.DamageCause;
 import fr.ph1lou.werewolfapi.platform.events.PlayerDamageEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.event.Listener;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,7 +33,7 @@ import java.util.UUID;
                 defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.CURSED_LOVER_HEALTH_PENALTY,
                         defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.SKELETON_SKULL)})
-public class CursedLover extends LoverBaseImpl implements ILover, Listener {
+public class CursedLover extends LoverBaseImpl implements ILover {
     public static final String COLOR = "werewolf.lovers.cursed_lover.color";
 
     private final WereWolfAPI game;

@@ -11,22 +11,21 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayWillComeEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.roles.SelectionEndEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.Listener;
 
 
-public class CycleListener implements Listener {
+public class CycleListener extends ListenerWerewolf {
 
     private final GameManager game;
 
     public CycleListener(WereWolfAPI game) {
+        super(game);
         this.game = (GameManager) game;
     }
 
@@ -40,7 +39,7 @@ public class CycleListener implements Listener {
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new NightEvent(event.getNumber())), game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 20L);
 
-        game.getMapManager().getWorld().setTime(23500);
+        game.getMapManager().getGameWorld().setTime(23500);
 
         GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.day",
                 Formatter.number(event.getNumber())));
@@ -77,7 +76,7 @@ public class CycleListener implements Listener {
             }, game.getConfig().getTimerValue(TimerBase.DAY_DURATION) * 10L);
         }
 
-        game.getMapManager().getWorld().setTime(12000);
+        game.getMapManager().getGameWorld().setTime(12000);
 
         GameServer.broadcast(game.translate(Prefix.YELLOW, "werewolf.announcement.night",
                 Formatter.number(event.getNumber())));
@@ -111,14 +110,13 @@ public class CycleListener implements Listener {
         if (game.getGroup() > 3 && game.getPlayersCount() <= getGroupLimit(game.getGroup())) {
             game.setGroup(game.getGroup() - 1);
 
-            Bukkit.getOnlinePlayers()
+            GameServer.getOnlinePlayers()
                     .forEach(player -> {
                         player.sendMessage(
                                 game.translate(
                                         Prefix.ORANGE, "werewolf.commands.admin.group.group_change",
                                         Formatter.number(game.getGroup())));
-                        VersionUtils.getVersionUtils().sendTitle(
-                                player,
+                        player.sendTitle(
                                 game.translate("werewolf.commands.admin.group.top_title"),
                                 game.translate("werewolf.commands.admin.group.bot_title",
                                         Formatter.number(game.getGroup())),

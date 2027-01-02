@@ -10,21 +10,22 @@ import fr.ph1lou.werewolfapi.events.game.utils.GoldenAppleParticleEvent;
 import fr.ph1lou.werewolfapi.events.roles.InvisibleEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 
-public class InvisibleListener implements Listener {
+public class InvisibleListener extends ListenerWerewolf {
 
 
     private final WereWolfAPI game;
 
     public InvisibleListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 

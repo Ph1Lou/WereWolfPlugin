@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
@@ -48,9 +49,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.lovers.LoverImpl;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -381,7 +379,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
 
         switch (choice) {
             case 1:
-                this.getPlayerWW().addItem(new ItemStack(Material.GOLDEN_APPLE, game.getConfig().getValue(IntValueBase.RIVAL_KILL_GOLDEN_APPLES)));
+                this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack(game.getConfig().getValue(IntValueBase.RIVAL_KILL_GOLDEN_APPLES)));
                 break;
             case 2:
                 this.getPlayerWW().addPotionModifier(
@@ -462,14 +460,14 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                     .findFirst()
                     .ifPresent(l -> stringBuilder
                             .append(" ")
-                            .append(ChatColor.LIGHT_PURPLE)
+                            .append(TextColor.LIGHT_PURPLE)
                             .append(game.translate("werewolf.roles.rival.lover_arrow"))
                             .append(" ")
                             .append(Utils.updateArrow(player, l.getPosition())));
         } else if (cupidWW != null && cupidWW.isState(StatePlayer.ALIVE)) {
             stringBuilder
                     .append(" ")
-                    .append(ChatColor.WHITE)
+                    .append(TextColor.WHITE)
                     .append(game.translate(RoleBase.CUPID))
                     .append(" ")
                     .append(Utils.updateArrow(player, cupidWW.getPosition()));

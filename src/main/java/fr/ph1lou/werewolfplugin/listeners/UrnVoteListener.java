@@ -8,54 +8,49 @@ import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameBlock;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerClickEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.guis.UrnChoiceGui;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
-import org.bukkit.event.player.PlayerInteractEvent;
 
-public class UrnVoteListener implements Listener {
+public class UrnVoteListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
     private final IBuildingsManager manager;
 
     public UrnVoteListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
         this.manager = game.getBuildingsManager();
     }
 
     @GameEventHandler
-    public void onJukeboxInteract(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
-            return;
-        }
-        Block block = event.getClickedBlock();
-        if (block == null || block.getType() != Material.JUKEBOX) {
+    public void onJukeboxInteract(PlayerClickEvent event) {
+        GameBlock block = event.getRightClickedBlock();
+        if (block == null || !block.is(UniversalMaterial.JUKEBOX)) {
             return;
         }
         if (game.getState() != StateGame.GAME) {
             return;
         }
-        IVoteOffice office = manager.getVoteOffice(block.getLocation());
+        IVoteOffice office = manager.getVoteOffice(block.getPosition());
         if (office == null) {
             return;
         }
 
-        if (HandUtils.isOffHand(event)) {
+        if (event.isOffHand()) {
             // Même clic, déjà traité avec la main principale : bloquer sans rejouer les effets.
             event.setCancelled(true);
             return;
         }
 
-        Player player = event.getPlayer();
+        OnlinePlayer player = event.getPlayer();
         IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
         if (playerWW == null || !playerWW.isState(StatePlayer.ALIVE)) {
             return;
@@ -90,7 +85,7 @@ public class UrnVoteListener implements Listener {
             return;
         }
 
-        UrnChoiceGui.getInventory(office).open(BukkitAdapter.player(player));
+        UrnChoiceGui.getInventory(office).open(player);
     }
 
 

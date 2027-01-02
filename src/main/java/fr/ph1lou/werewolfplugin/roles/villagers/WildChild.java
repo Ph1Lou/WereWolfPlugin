@@ -192,8 +192,8 @@ public class WildChild extends RoleImpl implements IAffectedPlayers, ITransforme
 
         if (model.getHonor() > 0) {
             IPlayerWW self = this.getPlayerWW();
-            if (self.getLocation().getWorld() == event.getLocation().getWorld()) {
-                int distance = (int) self.getLocation().distance(event.getLocation());
+            if (self.getPosition().isSameWorld(event.getPosition())) {
+                int distance = (int) self.getPosition().distance(event.getPosition());
                 this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.wild_child.howl_distance",
                         Formatter.number(distance));
             }
@@ -202,7 +202,7 @@ public class WildChild extends RoleImpl implements IAffectedPlayers, ITransforme
             long count = game.getAlivePlayersWW().stream()
                     .filter(p -> !p.equals(howler))
                     .filter(p -> p.getRole().isWereWolf())
-                    .filter(p -> p.getLocation().getWorld() == howler.getLocation().getWorld())
+                    .filter(p -> p.getPosition().isSameWorld(howler.getPosition()))
                     .filter(p -> p.distance(howler) < 50)
                     .count();
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.wild_child.howl_count",

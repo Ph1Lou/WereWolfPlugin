@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.events.game.vote.MultiVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
@@ -23,7 +24,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
-import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -36,7 +36,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class VoteManager implements Listener, IVoteManager {
+public class VoteManager extends ListenerWerewolf implements IVoteManager {
     private static final Integer MIN_VOTE = 3;
     private static final int POISON_SECONDS = 15;
     private final WereWolfAPI game;
@@ -46,6 +46,7 @@ public class VoteManager implements Listener, IVoteManager {
     private VoteStatus currentStatus = VoteStatus.NOT_BEGIN;
 
     public VoteManager(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
@@ -206,9 +207,9 @@ public class VoteManager implements Listener, IVoteManager {
         game.getAlivePlayersWW()
                 .stream()
                 // distance() lève une exception entre deux mondes, ce qui bloquerait les votes suivants.
-                .filter(playerWW1 -> playerWW1.getLocation().getWorld() == playerWW.getLocation().getWorld())
+                .filter(playerWW1 -> playerWW1.getPosition().isSameWorld(playerWW.getPosition()))
                 .forEach(playerWW1 -> playerWW1.sendMessageWithKey(Prefix.YELLOW,
                         "werewolf.configurations.vote.distance_voted",
-                        Formatter.number(((int) playerWW1.getLocation().distance(playerWW.getLocation())) / 100 * 100 + 100)));
+                        Formatter.number(((int) playerWW1.getPosition().distance(playerWW.getPosition())) / 100 * 100 + 100)));
     }
 }

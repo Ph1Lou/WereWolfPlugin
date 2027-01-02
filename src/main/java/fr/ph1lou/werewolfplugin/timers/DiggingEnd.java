@@ -10,12 +10,10 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.timers.DiggingEndEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.ExperienceOrb;
-import org.bukkit.event.block.BlockBreakEvent;
+import fr.ph1lou.werewolfapi.platform.BlockGroup;
+import fr.ph1lou.werewolfapi.platform.GameBlock;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerBreakBlockEvent;
 
 @Timer(key = TimerBase.DIGGING,
         defaultValue = 70 * 60,
@@ -30,7 +28,7 @@ public class DiggingEnd extends ListenerWerewolf {
 
     @GameEventHandler
     public void onDiggingEnd(DiggingEndEvent event) {
-        Bukkit.getOnlinePlayers()
+        GameServer.getOnlinePlayers()
                 .forEach(player -> {
                     player.sendMessage(this.getGame().translate(Prefix.ORANGE, "werewolf.announcement.mining"));
                     Sound.ANVIL_BREAK.play(player);
@@ -38,32 +36,24 @@ public class DiggingEnd extends ListenerWerewolf {
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
-    private void onBlockBreak(BlockBreakEvent event) {
+    private void onBlockBreak(PlayerBreakBlockEvent event) {
 
         if (this.getGame().getConfig().getTimerValue(TimerBase.DIGGING) >= 0) {
             return;
         }
 
-        Block block = event.getBlock();
+        GameBlock block = event.getBlock();
 
+        if (block.isIn(BlockGroup.DIAMOND_ORE) ||
+            block.isIn(BlockGroup.GOLD_ORE) ||
+            block.isIn(BlockGroup.IRON_ORE) ||
+            block.isIn(BlockGroup.REDSTONE_ORE) ||
+            block.isIn(BlockGroup.EMERALD_ORE) ||
+            block.isIn(BlockGroup.LAPIS_ORE) ||
+            block.isIn(BlockGroup.COAL_ORE)) {
 
-        Location loc = new Location(block.getWorld(),
-                block.getLocation().getBlockX() + 0.5,
-                block.getLocation().getBlockY() + 0.5,
-                block.getLocation().getBlockZ() + 0.5);
-
-        Material blockType = block.getType();
-
-        if (UniversalMaterial.isDiamondOre(blockType) ||
-            UniversalMaterial.isGoldOre(blockType) ||
-            UniversalMaterial.isIronOre(blockType) ||
-            UniversalMaterial.isRedstoneOre(blockType) ||
-            UniversalMaterial.isEmeraldOre(blockType) ||
-            UniversalMaterial.isLapisOre(blockType) ||
-            UniversalMaterial.isCoalOre(blockType)) {
-
-            block.getWorld().spawn(loc, ExperienceOrb.class).setExperience(event.getExpToDrop());
-            block.setType(Material.AIR);
+            block.getWorld().dropExperience(block.getCenter(), event.getExperience());
+            block.setType(UniversalMaterial.AIR);
         }
     }
 }

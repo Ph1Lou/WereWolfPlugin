@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.listeners;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
@@ -41,7 +42,6 @@ import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
@@ -55,13 +55,14 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-public class DeathListener implements Listener {
+public class DeathListener extends ListenerWerewolf {
 
     public static final String KILLER = "killer";
     private static final String RESURRECTION = "resurrection";
     private final WereWolfAPI game;
 
     public DeathListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 

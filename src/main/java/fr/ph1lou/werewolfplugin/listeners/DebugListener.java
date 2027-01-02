@@ -5,15 +5,16 @@ import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.event.Listener;
 
-public class DebugListener implements Listener {
+public class DebugListener extends ListenerWerewolf {
 
     private final GameManager gameManager;
 
     public DebugListener(WereWolfAPI gameManager) {
+        super(gameManager);
         this.gameManager = (GameManager) gameManager;
     }
 

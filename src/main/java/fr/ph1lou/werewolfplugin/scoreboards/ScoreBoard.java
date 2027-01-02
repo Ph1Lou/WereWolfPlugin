@@ -10,6 +10,8 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.IScoreboard;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.GameWorld;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -19,9 +21,6 @@ import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.lovers.AmnesiacLover;
 import fr.ph1lou.werewolfplugin.roles.lovers.CursedLover;
 import fr.ph1lou.werewolfplugin.roles.lovers.LoverImpl;
-import org.bukkit.Bukkit;
-import org.bukkit.World;
-import org.bukkit.WorldBorder;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -64,16 +63,16 @@ public class ScoreBoard implements IScoreboard {
 
         this.formatters.add(Formatter.format("&border_size&", (wereWolfAPI) -> {
 
-            World world = wereWolfAPI.getMapManager().getWorld();
+            GameWorld world = wereWolfAPI.getMapManager().getGameWorld();
 
             if (world == null) {
                 return String.valueOf(wereWolfAPI.getConfig().getBorderMin());
             }
-            WorldBorder wb = world.getWorldBorder();
-            String borderSize = String.valueOf(Math.round(wb.getSize()));
+            double size = world.getBorderSize();
+            String borderSize = String.valueOf(Math.round(size));
 
             if (wereWolfAPI.getConfig().getTimerValue(TimerBase.BORDER_BEGIN) <= 0) {
-                if (wb.getSize() != wereWolfAPI.getConfig().getBorderMin()) {
+                if (size != wereWolfAPI.getConfig().getBorderMin()) {
                     return borderSize + " > " + wereWolfAPI.getConfig().getBorderMin();
                 }
             }
@@ -250,7 +249,7 @@ public class ScoreBoard implements IScoreboard {
             this.getFinalScore();
         }
 
-        if (Bukkit.getOnlinePlayers().size() == 0) return;
+        if (GameServer.getOnlinePlayers().isEmpty()) return;
 
         if (!game.getConfig().isConfigActive(ConfigBase.HIDE_COMPOSITION)) {
             updateScoreBoardRole();

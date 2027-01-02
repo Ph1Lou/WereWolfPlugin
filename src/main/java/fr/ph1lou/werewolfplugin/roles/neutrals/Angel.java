@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
@@ -41,7 +42,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.ChatColor;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -219,7 +219,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     public ChatMessage choiceAngel() {
 
         ChatMessage guardian = ChatMessage.runCommand(
-                ChatColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
+                TextColor.AQUA + game.translate(RoleBase.GUARDIAN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_1")),
                 game.translate(
@@ -228,7 +228,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                                 "werewolf.roles.angel.guardian_choice_patch"));
 
         ChatMessage fallen = ChatMessage.runCommand(
-                ChatColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
+                TextColor.AQUA + game.translate(RoleBase.FALLEN_ANGEL),
                 String.format("/ww %s",
                         game.translate("werewolf.roles.angel.command_2")),
                 game.translate("werewolf.roles.angel.fallen_choice")

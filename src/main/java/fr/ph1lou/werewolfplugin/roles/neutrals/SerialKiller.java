@@ -21,8 +21,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 @Role(key = RoleBase.SERIAL_KILLER,
@@ -106,7 +104,7 @@ public class SerialKiller extends RoleNeutral implements IPower {
         int healthPerKill = game.getConfig().getValue(IntValueBase.SERIAL_KILLER_HEALTH_PER_KILL);
         this.getPlayerWW().addPlayerMaxHealth(healthPerKill);
         extraHeart += healthPerKill;
-        this.getPlayerWW().addItem(new ItemStack(Material.GOLDEN_APPLE,
+        this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack(
                 Math.max(1, game.getConfig().getValue(IntValueBase.SERIAL_KILLER_GOLDEN_APPLES))));
     }
 

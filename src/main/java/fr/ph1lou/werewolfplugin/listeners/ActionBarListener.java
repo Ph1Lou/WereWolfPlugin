@@ -5,19 +5,20 @@ import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameServer;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
 
 import java.text.DecimalFormat;
 
-public class ActionBarListener implements Listener {
+public class ActionBarListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
 
     public ActionBarListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
@@ -29,7 +30,7 @@ public class ActionBarListener implements Listener {
 
         if (game.isState(StateGame.TRANSPORTATION)) return;
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) return;
 
@@ -37,7 +38,7 @@ public class ActionBarListener implements Listener {
         event.getActionBar().append(game.translate("werewolf.action_bar.in_game",
                 Formatter.format("&min&", d),
                 Formatter.format("&max&", d + 300),
-                Formatter.format("&height&", (int) Math.floor(player.getLocation().getY()))));
+                Formatter.format("&height&", (int) Math.floor(player.getPosition().getY()))));
     }
 
     @GameEventHandler
@@ -45,7 +46,7 @@ public class ActionBarListener implements Listener {
 
         if (!game.isState(StateGame.LOBBY)) return;
 
-        Player player = Bukkit.getPlayer(event.getPlayerUUID());
+        OnlinePlayer player = GameServer.getPlayer(event.getPlayerUUID());
 
         if (player == null) return;
 

@@ -24,7 +24,7 @@ public class Pvp extends ListenerWerewolf {
 
     @GameEventHandler
     public void onPvp(PVPEvent event) {
-        this.getGame().getMapManager().getWorld().setPVP(true);
+        this.getGame().getMapManager().getGameWorld().setPvp(true);
         GameServer.getOnlinePlayers()
                 .forEach(player -> {
                     player.sendMessage(this.getGame()

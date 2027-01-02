@@ -3,48 +3,34 @@ package fr.ph1lou.werewolfplugin.listeners;
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.projectiles.ProjectileSource;
 
-public class DamagesListener implements Listener {
+public class DamagesListener extends ListenerWerewolf {
 
     private final WereWolfAPI game;
 
     public DamagesListener(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
     @GameEventHandler
-    private void onPlayerDamageByPlayer(EntityDamageByEntityEvent event) {
+    private void onPlayerDamageByPlayer(PlayerHitEvent event) {
 
         if (!game.isState(StateGame.GAME)) {
             return;
         }
 
-        if (!(event.getEntity() instanceof Player)) return;
 
-        Player player = (Player) event.getEntity();
+        OnlinePlayer player = event.getPlayer();
 
-        Player striker;
+        OnlinePlayer striker = event.getAttacker();
 
-
-        if (!(event.getDamager() instanceof Player)) {
-
-            if (!(event.getDamager() instanceof Arrow)) return;
-
-            ProjectileSource shooter = ((Arrow) event.getDamager()).getShooter();
-
-            if (!(shooter instanceof Player)) return;
-
-            striker = (Player) shooter;
-        } else {
-            striker = (Player) event.getDamager();
-        }
+        if (striker == null) return;
 
         game.getPlayerWW(player.getUniqueId())
                 .ifPresent(playerWW -> game.getPlayerWW(striker.getUniqueId())

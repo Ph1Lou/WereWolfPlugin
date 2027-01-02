@@ -206,7 +206,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
                 Formatter.format("&number1&", this.probability),
                 Formatter.number(thugRecoverGoldenAppleEvent.getGoldenApple()),
                 Formatter.player(event.getPlayerWW().getName()));
-        this.getPlayerWW().addItem(new ItemStack(Material.GOLDEN_APPLE, thugRecoverGoldenAppleEvent.getGoldenApple()));
+        this.getPlayerWW().addItem(UniversalMaterial.GOLDEN_APPLE.getStack(thugRecoverGoldenAppleEvent.getGoldenApple()));
     }
 
     @Override

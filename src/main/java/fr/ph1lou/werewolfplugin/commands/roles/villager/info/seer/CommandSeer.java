@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.info.seer;
 
-import fr.ph1lou.werewolfapi.GetWereWolfAPI;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -24,7 +23,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -88,11 +86,7 @@ public class CommandSeer implements IParameterizedCommandRole {
 
     private String pickDecoy(WereWolfAPI game, String targetRole) {
 
-        GetWereWolfAPI api = Bukkit.getServer().getServicesManager().load(GetWereWolfAPI.class);
-        if (api == null) {
-            return RoleBase.VILLAGER;
-        }
-        IRegisterManager register = api.getRegisterManager();
+        IRegisterManager register = GameServer.getWereWolfAPI().getRegisterManager();
 
         Optional<Category> targetCategory = register.getCategory(targetRole);
         boolean needVillage = !targetCategory.isPresent() || targetCategory.get() != Category.VILLAGER;

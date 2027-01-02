@@ -16,20 +16,18 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.platform.GameServer;
-import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.ICamp;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.statistics.interfaces.IGameReview;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.statistiks.StatsHoverText;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.List;
@@ -133,8 +131,8 @@ public class End {
 
         game.cleanSchedules();
 
-        IGameReview review = Main.getPlugin(Main.class).getStatisticsEvents() != null
-                ? Main.getPlugin(Main.class).getStatisticsEvents().getGameReview() : null;
+        IGameReview review = Main.get().getStatisticsEvents() != null
+                ? Main.get().getStatisticsEvents().getGameReview() : null;
 
         Map<UUID, String> reviewNames = StatsHoverText.buildReviewNames(game);
 
@@ -172,8 +170,7 @@ public class End {
             String revealMessage = sb.toString();
             String hover = StatsHoverText.build(game, playerWW1, review, reviewNames);
             GameServer.sendConsoleMessage(revealMessage);
-            Bukkit.getOnlinePlayers().forEach(p ->
-                    VersionUtils.getVersionUtils().sendEndMessage(p, revealMessage, playerName, hover));
+            GameServer.getOnlinePlayers().forEach(p -> p.sendMessage(revealMessage, playerName, hover));
         }
 
         List<String> triggeredEvents = Register.get().getRandomEventsRegister().stream()
@@ -187,15 +184,15 @@ public class End {
                     Formatter.format("&events&", String.join("§f, ", triggeredEvents))));
         }
 
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        for (OnlinePlayer p : GameServer.getOnlinePlayers()) {
             p.sendMessage(game.translate(Prefix.ORANGE, "werewolf.end.message",
                     Formatter.format("&winner&", subtitlesVictory)));
-            VersionUtils.getVersionUtils().sendTitle(p, game.translate("werewolf.end.victory"), subtitlesVictory, 20, 60, 20);
+            p.sendTitle(game.translate("werewolf.end.victory"), subtitlesVictory, 20, 60, 20);
             ChatMessage msg = Utils.getDiscordMessage(game);
-            BukkitAdapter.player(p).sendMessage(msg);
+            p.sendMessage(msg);
         }
 
-        Bukkit.getScheduler().scheduleSyncDelayedTask(Main.get(), game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
+        GameScheduler.runLater(game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
         GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.restart",
                 Formatter.timer(game, TimerBase.AUTO_RESTART_DURATION)));
     }

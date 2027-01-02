@@ -32,7 +32,7 @@ public class CommandDisloyalNuire implements IParameterizedCommandRole {
         Set<IPlayerWW> targets = new HashSet<>();
         for (IPlayerWW p : game.getAlivePlayersWW()) {
             if (p.equals(self)) continue;
-            if (p.getLocation().getWorld() != self.getLocation().getWorld()) continue;
+            if (!p.getPosition().isSameWorld(self.getPosition())) continue;
             if (p.distance(self) < HARM_DISTANCE) {
                 targets.add(p);
             }

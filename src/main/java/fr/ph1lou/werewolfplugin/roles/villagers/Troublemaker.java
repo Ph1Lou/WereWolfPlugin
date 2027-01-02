@@ -11,6 +11,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
+import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.game.utils.EnchantmentEvent;
@@ -24,7 +25,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
-import org.bukkit.Material;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -121,8 +121,7 @@ public class Troublemaker extends RoleImpl implements IAffectedPlayers, IPowers 
         if (!event.getEnchants().containsKey(UniversalEnchantment.SHARPNESS)) return;
 
         int rolled = event.getEnchants().get(UniversalEnchantment.SHARPNESS);
-        Material type = event.getItem().getType();
-        int limit = type.equals(Material.DIAMOND_SWORD)
+        int limit = event.getItem().getType() == UniversalMaterial.DIAMOND_SWORD.getType()
                 ? game.getConfig().getLimitSharpnessDiamond()
                 : game.getConfig().getLimitSharpnessIron();
 

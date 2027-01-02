@@ -8,16 +8,11 @@ import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.entity.EntityType;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.LeavesDecayEvent;
-import org.bukkit.event.entity.EntityDeathEvent;
-import org.bukkit.inventory.ItemStack;
+import fr.ph1lou.werewolfapi.platform.GameBlock;
+import fr.ph1lou.werewolfapi.platform.events.EntityDropsEvent;
+import fr.ph1lou.werewolfapi.platform.events.LeavesDecayingEvent;
+import fr.ph1lou.werewolfapi.platform.events.PlayerBreakBlockEvent;
 
-import java.util.List;
 
 @Scenario(key = ScenarioBase.VANILLA_PLUS, defaultValue = true,
         configValues = {
@@ -34,48 +29,41 @@ public class VanillaPlus extends ListenerWerewolf {
     }
 
     @GameEventHandler
-    private void onGravelBreak(BlockBreakEvent event) {
+    private void onGravelBreak(PlayerBreakBlockEvent event) {
 
-        WereWolfAPI game = this.getGame();
+        GameBlock block = event.getBlock();
 
-        Block block = event.getBlock();
-        Location loc = new Location(block.getWorld(),
-                block.getLocation().getBlockX() + 0.5,
-                block.getLocation().getBlockY() + 0.5,
-                block.getLocation().getBlockZ() + 0.5);
+        if (!block.is(UniversalMaterial.GRAVEL)) return;
 
-        if (block.getType().equals(Material.GRAVEL)) {
-            block.setType(Material.AIR);
-            if (Math.random() * 100 < game.getConfig().getValue(IntValueBase.FLINT_RATE)) {
-                block.getWorld().dropItem(loc, new ItemStack(Material.FLINT, 1));
-            } else
-                event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation(),
-                        new ItemStack(Material.GRAVEL));
+        block.setType(UniversalMaterial.AIR);
+
+        if (Math.random() * 100 < this.getGame().getConfig().getValue(IntValueBase.FLINT_RATE)) {
+            block.getWorld().dropItem(block.getCenter(), UniversalMaterial.FLINT.getStack());
+        } else {
+            block.getWorld().dropItemNaturally(block.getPosition(), UniversalMaterial.GRAVEL.getStack());
         }
     }
 
     @GameEventHandler
-    public void onLeaveDecay(LeavesDecayEvent event) {
+    public void onLeaveDecay(LeavesDecayingEvent event) {
 
-        WereWolfAPI game = this.getGame();
+        GameBlock block = event.getBlock();
+        block.setType(UniversalMaterial.AIR);
 
-        event.getBlock().setType(Material.AIR);
-        if (Math.random() * 100 < game.getConfig().getValue(IntValueBase.APPLE_RATE)) {
-            event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation(),
-                    new ItemStack(Material.APPLE));
+        if (Math.random() * 100 < this.getGame().getConfig().getValue(IntValueBase.APPLE_RATE)) {
+            block.getWorld().dropItemNaturally(block.getPosition(), UniversalMaterial.APPLE.getStack());
         }
     }
 
     @GameEventHandler
-    public void onEnderManDeath(EntityDeathEvent event) {
+    public void onEnderManDeath(EntityDropsEvent event) {
 
-        if (!event.getEntity().getType().equals(EntityType.ENDERMAN)) return;
+        if (!event.getEntityName().equals("ENDERMAN")) return;
 
-        List<ItemStack> loots = event.getDrops();
+        event.clearDrops();
 
-        loots.clear();
         if (Math.random() * 100 < this.getGame().getConfig().getValue(IntValueBase.PEARL_RATE)) {
-            loots.add(new ItemStack(Material.ENDER_PEARL));
+            event.addDrop(UniversalMaterial.ENDER_PEARL.getStack());
         }
     }
 }

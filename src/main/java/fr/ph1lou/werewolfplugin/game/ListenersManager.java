@@ -8,7 +8,6 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.configs.Honor;
 import fr.ph1lou.werewolfplugin.listeners.*;
-import org.bukkit.event.Listener;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.*;
@@ -16,7 +15,7 @@ import java.util.*;
 
 public class ListenersManager implements IListenersManager {
 
-    private final List<Listener> listeners = new ArrayList<>();
+    private final List<ListenerWerewolf> listeners = new ArrayList<>();
     private final Map<String, ListenerWerewolf> listenersScenarios = new HashMap<>();
     private final Map<String, ListenerWerewolf> listenersConfigurations = new HashMap<>();
     private final Map<String, ListenerWerewolf> listenersTimers = new HashMap<>();

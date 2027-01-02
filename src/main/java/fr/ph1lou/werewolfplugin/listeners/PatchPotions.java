@@ -7,15 +7,16 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
+import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
@@ -24,22 +25,21 @@ import org.bukkit.potion.PotionEffect;
 import java.util.Collection;
 import java.util.Optional;
 
-public class PatchPotions implements Listener {
+public class PatchPotions extends ListenerWerewolf {
 
     private final WereWolfAPI game;
 
     public PatchPotions(WereWolfAPI game) {
+        super(game);
         this.game = game;
     }
 
     @GameEventHandler
-    private void onPatchPotion(EntityDamageByEntityEvent event) {
+    private void onPatchPotion(PlayerHitEvent event) {
 
-        if (!(event.getEntity() instanceof Player)) return;
-
-        if (!(event.getDamager() instanceof Player)) return;
-        Player damager = (Player) event.getDamager();
-        Player player = (Player) event.getEntity();
+        OnlinePlayer damager = event.getMeleeAttacker();
+        if (damager == null) return;
+        OnlinePlayer player = event.getPlayer();
 
         IPlayerWW damagerWW = game.getPlayerWW(damager.getUniqueId()).orElse(null);
 
@@ -47,20 +47,19 @@ public class PatchPotions implements Listener {
             return;
         }
 
-        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH.getPotionEffectType())) {
+        if (damager.hasPotionEffect(UniversalPotionEffectType.STRENGTH)) {
 
             RequestStrengthRateEvent requestStrengthRateEvent = new RequestStrengthRateEvent(damagerWW,
                     game.getConfig().getStrengthRate());
             GameEvents.call(requestStrengthRateEvent);
 
-            if (damager.getActivePotionEffects().stream()
-                        .filter(potionEffect -> potionEffect.getType().equals(UniversalPotionEffectType.STRENGTH.getPotionEffectType())).map(PotionEffect::getAmplifier).findFirst().orElse(-1) == 0) {
+            if (damager.getPotionAmplifier(UniversalPotionEffectType.STRENGTH) == 0) {
                 event.setDamage(event.getDamage() / 2.3f *
                                 (1 + requestStrengthRateEvent.getStrengthRate() / 100f));
             } else event.setDamage(event.getDamage() *
                                    (1 + requestStrengthRateEvent.getStrengthRate() / 100f));
         }
-        if (player.hasPotionEffect(UniversalPotionEffectType.RESISTANCE.getPotionEffectType())) {
+        if (player.hasPotionEffect(UniversalPotionEffectType.RESISTANCE)) {
             int resistanceRate = game.getConfig().getResistanceRate();
             IPlayerWW playerWW = game.getPlayerWW(player.getUniqueId()).orElse(null);
 

@@ -28,7 +28,6 @@ import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.event.Listener;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,7 +43,7 @@ import java.util.UUID;
         step = 2,
         item = UniversalMaterial.PINK_WOOL
 ))
-public class AmnesiacLover extends LoverBaseImpl implements ILover, Listener {
+public class AmnesiacLover extends LoverBaseImpl implements ILover {
 
     public static final String COLOR = "werewolf.lovers.amnesiac_lover.color";
 

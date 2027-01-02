@@ -3,11 +3,11 @@ package fr.ph1lou.werewolfplugin.commands.admin.ingame;
 import fr.ph1lou.werewolfapi.annotations.AdminCommand;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
+import fr.ph1lou.werewolfapi.enums.TextColor;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.ChatColor;
 
 @AdminCommand(key = "werewolf.commands.admin.info.command",
         descriptionKey = "werewolf.commands.admin.info.description",
@@ -28,6 +28,6 @@ public class CommandInfo implements IPlayerCommand {
             sb.append(w).append(" ");
         }
         GameServer.broadcast(game.translate("werewolf.commands.admin.info.send",
-                Formatter.format("&message&", ChatColor.translateAlternateColorCodes('&', sb.toString()))));
+                Formatter.format("&message&", TextColor.translateCodes('&', sb.toString()))));
     }
 }

@@ -96,8 +96,7 @@ public class GameManager implements WereWolfAPI {
         this.gameName = this.translate("werewolf.score_board.default_game_name");
         ConfigurationLoader.loadConfig(this, "saveCurrent");
         GameEvents.call(new LoadEvent(this));
-        LobbyTask start = new LobbyTask(this);
-        start.runTaskTimer(main, 0, 20);
+        new LobbyTask(this).start();
     }
 
     public void join(Player player) {
@@ -142,7 +141,7 @@ public class GameManager implements WereWolfAPI {
         player.addPotionEffect(new PotionEffect(UniversalPotionEffectType.SATURATION.getPotionEffectType(), Integer.MAX_VALUE, 0, false, false));
         player.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());
 
-        new UpdateChecker(main, 73113).getVersion(version -> {
+        new UpdateChecker(73113).getVersion(version -> {
             DefaultArtifactVersion siteVersion = new DefaultArtifactVersion(version);
             DefaultArtifactVersion loadVersion = new DefaultArtifactVersion(main.getDescription().getVersion());
 
