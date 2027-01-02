@@ -204,9 +204,9 @@ Un giocatore ridotto al silenzio non può più usare il suo ruolo: i suoi poteri
 il suo obiettivo e la vita già guadagnata.
 
 Il silenzio del terzo voto dura fino alla fine, tranne visitando i 4 santuari. Quello del Lupo Mannaro Imbavagliatore o del Ronin è
-temporaneo.
+temporaneo: finisce anche se il suo autore muore prima.
 
 ## Azioni raccontabili { #raccontabili }
 
-Sono le azioni che vedono il Cantastorie e la Spia: uccidere un giocatore, resuscitare, o usare certi poteri, come osservare, infettare,
+Sono le azioni che vedono il Cantastorie e la Spia: uccidere un giocatore, resuscitare, o usare certi poteri, come spiare, infettare,
 maledire o proteggere. `/ww raccontabili` dà la lista per i ruoli della partita.

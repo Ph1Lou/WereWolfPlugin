@@ -7,6 +7,7 @@ import fr.minuskube.inv.content.InventoryProvider;
 import fr.minuskube.inv.content.Pagination;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -15,6 +16,7 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.GameManager;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
 import org.bukkit.Bukkit;
@@ -98,8 +100,9 @@ public class UrnTargetGui implements InventoryProvider {
         }
 
         if (result == UrnVoteManager.CastResult.COUNTED
-                && !MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation())) {
-            playerWW.modifyHonor(1);
+                && !(playerWW.getRole().isCamp(Camp.VILLAGER)
+                && MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation()))) {
+            Ronin.changeHonor(playerWW, 1);
         }
 
         if (result == UrnVoteManager.CastResult.DISCARDED) {

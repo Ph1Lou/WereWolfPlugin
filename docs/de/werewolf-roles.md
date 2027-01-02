@@ -129,7 +129,7 @@ Nachts hat er Stärke 0,5 statt Stärke I, und Schnelligkeit 0,5.
 
 *Dunkle Aura*
 
-Dreimal pro Partie kann er eine Urne per Rechtsklick manipulieren, auch außerhalb der Abstimmungen. In dieser Urne gegen einen Spieler zu stimmen gibt keine Ehre mehr.
+Im Menü einer Urne kann er sie auch manipulieren, jederzeit, selbst wenn sie voll ist, und insgesamt dreimal: Dorfbewohner, die dort gegen einen Spieler stimmen, erhalten dann keine Ehre mehr.
 
 ## Knebel-Werwolf
 

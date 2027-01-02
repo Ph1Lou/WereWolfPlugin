@@ -333,7 +333,7 @@ If their master kills them, they resurrect, once only. They then keep this maste
 
 When a player is killed, they can give up 1 permanent ♥ within 30 seconds to receive 4 names, including the killer's. Their aura then becomes Dark.
 
-They always see the true role of the dead, unless the death is hidden.
+They always see the true role of the dead, unless the death is hidden: they then only know that someone has died, and cannot look for the killer.
 
 ## Siamese Twin
 
@@ -345,7 +345,7 @@ There are two of them, each with 2 extra permanent ♥, and they discover each o
 
 *Light aura*
 
-Within 20 blocks of another Sister, they have Resistance I. The Sisters discover each other with the Werewolf list. When one dies, each survivor chooses to learn either the killer's name or their role.
+Within 20 blocks of another Sister, they have Resistance I. The Sisters discover each other after 50 minutes of play. When one dies, each survivor chooses to learn either the killer's name or their role.
 
 ## Spy
 

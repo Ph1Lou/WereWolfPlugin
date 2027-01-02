@@ -59,6 +59,10 @@ public class MesquinWereWolf extends RoleWereWolf implements ILimitedUse {
         return true;
     }
 
+    public boolean canRig(Location urnLocation) {
+        return this.isAbilityEnabled() && use < MAX_USES && !riggedUrns.contains(urnLocation);
+    }
+
     public boolean isUrnRigged(Location urnLocation) {
         return urnLocation != null && riggedUrns.contains(urnLocation);
     }

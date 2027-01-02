@@ -206,9 +206,9 @@ A silenced player can no longer use their role: their powers and effects are cut
 they have already gained.
 
 The silence of the third vote lasts until the end, unless they visit the 4 sanctuaries. That of the Silencer Werewolf or the Ronin is
-temporary.
+temporary: it ends even if the player who caused it dies first.
 
 ## Tellable actions { #tellable }
 
-These are the actions seen by the Storyteller and the Spy: killing a player, resurrecting, or using certain powers, such as observing,
+These are the actions seen by the Storyteller and the Spy: killing a player, resurrecting, or using certain powers, such as spying,
 infecting, cursing or protecting. `/ww tellable` lists them for the roles of the game.

@@ -19,7 +19,6 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
-import fr.ph1lou.werewolfapi.events.game.actionablestory.ActionableStoryEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AmnesiacLoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.lovers.DonEvent;
@@ -349,8 +348,6 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         isolatedLover = nearest;
         isolationEnd = game.getTimer() + game.getConfig().getTimerValue(TimerBase.RIVAL_ISOLATE_DURATION);
         isolateUse++;
-
-        Bukkit.getPluginManager().callEvent(new ActionableStoryEvent(this.getPlayerWW(), "werewolf.roles.rival.isoler"));
 
         if (inRange >= 2) {
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.rival.isolate_both",

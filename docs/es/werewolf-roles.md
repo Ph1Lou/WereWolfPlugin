@@ -129,7 +129,7 @@ De noche, tiene Fuerza 0,5 en lugar de Fuerza I, y Velocidad 0,5.
 
 *Aura oscura*
 
-Tres veces por partida, puede amañar una urna con un clic derecho, incluso fuera de las votaciones. Votar contra un jugador en esa urna ya no da Honor.
+El menú de una urna también le permite amañarla, en cualquier momento, incluso llena, y tres veces en total: los aldeanos que voten en ella contra un jugador ya no ganan Honor.
 
 ## Hombre Lobo Silenciador
 

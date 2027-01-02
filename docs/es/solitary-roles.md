@@ -145,7 +145,7 @@ Tiene su propio Honor, de -4 a 4, y empieza en -4. Sus ganancias son mayores, y 
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | Recibe un 10 % más de daño |
 
-Gana 2 al matar a un Hombre Lobo o a un solitario y al visitar los 4 santuarios. Pierde 1 al matar a un aldeano o al permanecer en un grupo demasiado grande.
+Gana 2 al matar a un Hombre Lobo o a un solitario, al votar contra un jugador y al visitar los 4 santuarios. Pierde 1 al matar a un aldeano, al votar en blanco en otra urna más o al permanecer en un grupo demasiado grande, y 2 cuando la votación lo designa. No votar no le cuesta nada.
 
 Sobre los jugadores ve partículas blancas (Honor positivo) o rojas (negativo). Una vez por episodio, `/ww duel [Player]` desafía a un jugador, durante más tiempo si su propio nivel es alto:
 

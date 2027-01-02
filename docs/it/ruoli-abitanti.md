@@ -367,7 +367,7 @@ Una volta per episodio, `/ww dig` segue il prossimo morto: delle particelle most
 
 Quando un giocatore viene ucciso, può sacrificare 1 ♥ permanente entro 30 secondi per ricevere 4 nomi, tra cui quello dell'assassino. La sua aura diventa allora Oscura.
 
-Vede sempre il vero ruolo dei morti, tranne se la morte è nascosta.
+Vede sempre il vero ruolo dei morti, tranne se la morte è nascosta: allora sa solo che qualcuno è morto e non può cercare l'assassino.
 
 ## Serva dedicata
 
@@ -387,7 +387,7 @@ Se il suo padrone lo uccide, resuscita, una sola volta. Poi mantiene questo padr
 
 *Aura Luminosa*
 
-A meno di 20 blocchi da un'altra Sorella, ha Resistenza I. Le Sorelle si scoprono con la lista dei Lupi. Quando una muore, ogni sopravvissuta sceglie di conoscere il nome oppure il ruolo dell'assassino.
+A meno di 20 blocchi da un'altra Sorella, ha Resistenza I. Le Sorelle si scoprono dopo 50 minuti di gioco. Quando una muore, ogni sopravvissuta sceglie di conoscere il nome oppure il ruolo dell'assassino.
 
 ## Spia
 

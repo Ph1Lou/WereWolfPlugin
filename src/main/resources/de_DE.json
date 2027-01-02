@@ -191,6 +191,10 @@
         "end_message": "des Mörders von §b&player&§f",
         "reveal_killer_name": "Deine Schwester wurde von §b&player&§f getötet",
         "reveal_killer_role": "Der Mörder deiner Schwester hat die Rolle §b&role&§f",
+        "timer": "In &timer& erfährst du die Namen deiner Schwestern.",
+        "timers": {
+          "sister_list": "Enthüllung der Schwestern (§b&timer&§f)"
+        },
         "sisters_list": "Liste deiner Schwestern: §b&list&§f\n",
         "sisters": "Schwestern: §b&list&§f",
         "configurations": {
@@ -1533,6 +1537,7 @@
       "mesquin_werewolf": {
         "display": "Gemeiner Werwolf",
         "description": "Nachts hast du §bStärke I§f (der %-Wert hängt von deiner Ehre ab). §bDreimal pro Partie§f kannst du §beine Urne manipulieren§f (Rechtsklick), auch außerhalb der Abstimmungen. Dorfbewohner, die dort abstimmen, §berhalten keine Ehre§f. Einmal pro Partie kannst du heulen mit §b/ww howl§f. Tötest du einen Spieler, erhältst du 1 Minute §bSchnelligkeit I§f und §b2♥§f Absorption.",
+        "rig": "Diese Urne manipulieren",
         "rig_perform": "Du hast diese Urne manipuliert. Dorfbewohner, die hier abstimmen, erhalten keine Ehre.",
         "rig_no_use": "Du kannst keine Urne mehr manipulieren.",
         "rig_already": "Diese Urne ist bereits manipuliert.",

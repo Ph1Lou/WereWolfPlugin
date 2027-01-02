@@ -92,7 +92,7 @@ Gli altri Lupi conoscono il suo bersaglio. Se questo non è del Villaggio, scopr
 
 *Aura Oscura*
 
-Tre volte a partita, può truccare un'urna di voto con un clic destro, anche fuori dai voti. Votare contro un giocatore in questa urna non fa più guadagnare Onore.
+Il menu di un'urna gli permette anche di truccarla, in qualsiasi momento, anche piena, e tre volte in totale: gli abitanti che vi votano contro un giocatore non guadagnano più Onore.
 
 ## Lupo Mannaro Mistico
 

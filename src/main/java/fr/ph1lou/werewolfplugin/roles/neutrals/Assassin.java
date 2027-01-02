@@ -108,6 +108,16 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
         this.getPlayerWW().sendMessage(assassinateMessage);
     }
 
+    /**
+     * @return vrai si un Assassin a effacé la mort de ce joueur
+     */
+    public static boolean isAssassinated(WereWolfAPI game, IPlayerWW victim) {
+        return game.getPlayersWW().stream()
+                .map(IPlayerWW::getRole)
+                .filter(Assassin.class::isInstance)
+                .anyMatch(role -> ((Assassin) role).assassinated.contains(victim.getUUID()));
+    }
+
     public void assassinate(IPlayerWW victim) {
 
         if (!EventUtils.callCancellable(new AssassinEvent(this.getPlayerWW(), victim), this.getPlayerWW())) return;

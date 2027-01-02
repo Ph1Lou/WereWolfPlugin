@@ -263,7 +263,7 @@ public class BuildingsManager implements IBuildingsManager {
     }
 
     private void applySanctuaryReward(IPlayerWW playerWW) {
-        playerWW.getRole().enableAbilities();
+        urnVoteManager.restoreSpeech(playerWW.getRole());
 
         int oldHonor = playerWW.getHonor();
 

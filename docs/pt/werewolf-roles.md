@@ -129,7 +129,7 @@ Cada vez que um Lobisomem morre, ele descobre o nome e o papel de um jogador for
 
 *Aura sombria*
 
-Três vezes por partida, ele pode fraudar uma urna com um clique direito, mesmo fora das votações. Votar contra um jogador nessa urna não dá mais Honra.
+O menu de uma urna também permite que ele a fraude, a qualquer momento, mesmo cheia, e três vezes no total: os aldeões que votam nela contra um jogador não ganham mais Honra.
 
 ## Lobisomem Silenciador
 

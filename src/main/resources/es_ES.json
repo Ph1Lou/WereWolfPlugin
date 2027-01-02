@@ -191,6 +191,10 @@
         "end_message": "del asesino de §b&player&§f",
         "reveal_killer_name": "Tu hermana ha muerto a manos de §b&player&§f",
         "reveal_killer_role": "El asesino de tu hermana tiene el rol §b&role&§f",
+        "timer": "En &timer& obtendrás el nombre de tus hermanas.",
+        "timers": {
+          "sister_list": "Revelación de las Hermanas (§b&timer&§f)"
+        },
         "sisters_list": "Lista de tus hermanas: §b&list&§f\n",
         "sisters": "Hermanas: §b&list&§f",
         "configurations": {
@@ -1533,6 +1537,7 @@
       "mesquin_werewolf": {
         "display": "Hombre Lobo Mezquino",
         "description": "De noche, tienes §bFuerza I§f (su % depende de tu Honor). §bTres veces por partida§f, puedes §bamañar una urna§f con un clic derecho, incluso fuera de las votaciones. Los aldeanos que votan en una urna amañada §bno ganan Honor§f. Una vez por partida, puedes aullar con §b/ww howl§f. Ganas §bVelocidad I§f y §b2♥§f de Absorción durante 1 minuto si matas a un jugador.",
+        "rig": "Amañar esta urna",
         "rig_perform": "Has amañado esta urna. Los aldeanos que voten en ella no ganarán Honor.",
         "rig_no_use": "Ya no puedes amañar más urnas.",
         "rig_already": "Esta urna ya está amañada.",

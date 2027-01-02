@@ -191,6 +191,10 @@
         "end_message": "of §b&player&§f's killer",
         "reveal_killer_name": "Your sister has been slain by §b&player&",
         "reveal_killer_role": "Your sister was slain by a §b&role&",
+        "timer": "In &timer& you get the nickname of your Sisters.",
+        "timers": {
+          "sister_list": "Sisters revelation time (§b&timer&§r)"
+        },
         "sisters_list": "List of your sisters : §b&list&\n",
         "sisters": "Sisters : §b&list&",
         "configurations": {
@@ -1533,6 +1537,7 @@
       "mesquin_werewolf": {
         "display": "Petty Werewolf",
         "description": "You possess the §bStrength I§f effect at night (its % depends on your Honor). §bThree times per game§f, you can §brig a ballot box§f by interacting with it (right-click on the jukebox), even outside of voting sessions. Villagers who vote in a rigged ballot box §bdo not gain any Honor§f. Once per game, you can let out a howl via §b/ww hurler§r. You gain §bSpeed I§f and §b2♥§f of Absorption for 1 minute if you kill a player.",
+        "rig": "Rig this ballot box",
         "rig_perform": "You have rigged this ballot box. Villagers who vote in it will not gain any Honor.",
         "rig_no_use": "You have no more rigging available.",
         "rig_already": "This ballot box is already rigged.",

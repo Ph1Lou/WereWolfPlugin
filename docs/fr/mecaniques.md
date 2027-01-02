@@ -208,9 +208,9 @@ Un joueur réduit au silence ne peut plus utiliser son rôle : ses pouvoirs et s
 objectif et la vie déjà gagnée.
 
 Le silence du troisième vote dure jusqu'à la fin, sauf en visitant les 4 sanctuaires. Celui du Loup-Garou Museleur ou du Ronin est
-temporaire.
+temporaire : il se termine même si son auteur meurt avant.
 
 ## Actions racontables { #actions-racontables }
 
 Ce sont les actions que voient la Conteuse et l'Espion : tuer un joueur, ressusciter, ou utiliser certains pouvoirs, comme
-observer, infecter, ensorceler ou protéger. `/ww racontables` donne la liste pour les rôles de la partie.
+espionner, infecter, ensorceler ou protéger. `/ww racontables` donne la liste pour les rôles de la partie.

@@ -22,7 +22,17 @@ import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
 import fr.ph1lou.werewolftestkit.Reglage;
 import fr.ph1lou.werewolftestkit.WereWolfTest;
+import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryAction;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.player.PlayerInteractEvent;
 
 import java.util.List;
 
@@ -168,6 +178,23 @@ public class LoupsTest {
         });
         verifier(partie.recus(MesquinRigUrnEvent.class).size() == 3, "Chaque urne truquée doit être racontable");
         verifier(truquees == 3, "Urnes truquées : " + truquees + " au lieu de 3");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = ConfigBase.URN_VOTE, valeur = 1)
+    @Reglage(cle = ConfigBase.BUILDINGS, valeur = 1)
+    public void leMesquinTrafiqueDepuisLeMenuDeLUrne(PartieTest partie, @Joue(MESQUIN_WEREWOLF) JoueurTest mesquin) {
+        partie.declencher(new UrnVote1StartEvent()); // les bureaux de vote sont cachés avant le premier vote
+        partie.faire(() -> {
+            Block urne = partie.jeu().getBuildingsManager().getVoteOffices().get(0).getUrnLocation().getBlock();
+            Bukkit.getPluginManager().callEvent(new PlayerInteractEvent(Bukkit.getPlayer(mesquin.nom()),
+                    Action.RIGHT_CLICK_BLOCK, null, urne, BlockFace.UP));
+        });
+        verifier(partie.recus(MesquinRigUrnEvent.class).isEmpty(), "Ouvrir l'urne suffit à la trafiquer : il ne peut pas voter");
+        partie.faire(() -> Bukkit.getPluginManager().callEvent(new InventoryClickEvent(
+                Bukkit.getPlayer(mesquin.nom()).getOpenInventory(), InventoryType.SlotType.CONTAINER,
+                2 * 9 + 4, ClickType.LEFT, InventoryAction.PICKUP_ALL)));
+        partie.attendre(MesquinRigUrnEvent.class);
     }
 
     @WereWolfTest(joueurs = 24)

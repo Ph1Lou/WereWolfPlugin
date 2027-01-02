@@ -21,7 +21,6 @@ import fr.ph1lou.werewolfapi.events.buildings.SanctuaryVisitEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
-import fr.ph1lou.werewolfapi.events.game.vote.AbsentionistListVoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
@@ -35,6 +34,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -70,7 +70,7 @@ public class Ronin extends RoleNeutral implements IPower {
 
     private enum HonorSource {
         KILL_WEREWOLF, KILL_NEUTRAL, KILL_VILLAGER,
-        VOTED, VOTING, ABSTENTION,
+        VOTED, VOTING,
         GROUP_NON_COMPLIANCE, SANCTUARIES
     }
 
@@ -94,10 +94,6 @@ public class Ronin extends RoleNeutral implements IPower {
     private float hemorrhageResistanceDebuff = 0f;
     @Nullable
     private Float originalWalkSpeed;
-
-    @Nullable
-    private IPlayerWW silenceTarget;
-    private int silenceEndTimer = 0;
 
     private int particleTick = 0;
     private boolean honorZeroToggle = false;
@@ -163,11 +159,7 @@ public class Ronin extends RoleNeutral implements IPower {
     public void onFinalDeath(FinalDeathEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             endHemorrhage();
-            endSilence(true);
             return;
-        }
-        if (event.getPlayerWW().equals(this.silenceTarget)) {
-            this.silenceTarget = null;
         }
         if (event.getPlayerWW().equals(this.hemorrhageTarget)) {
             endHemorrhage();
@@ -200,13 +192,6 @@ public class Ronin extends RoleNeutral implements IPower {
     public void onVote(VoteEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             applyHonorChange(HonorSource.VOTING);
-        }
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onAbstention(AbsentionistListVoteEvent event) {
-        if (event.getAbstentionistList().contains(this.getPlayerWW())) {
-            applyHonorChange(HonorSource.ABSTENTION);
         }
     }
 
@@ -249,12 +234,6 @@ public class Ronin extends RoleNeutral implements IPower {
             if (!this.hemorrhageTarget.isState(StatePlayer.ALIVE)
                     || game.getTimer() >= this.hemorrhageEndTimer) {
                 endHemorrhage();
-            }
-        }
-        if (this.silenceTarget != null) {
-            if (!this.silenceTarget.isState(StatePlayer.ALIVE)
-                    || game.getTimer() >= this.silenceEndTimer) {
-                endSilence(false);
             }
         }
 
@@ -314,12 +293,24 @@ public class Ronin extends RoleNeutral implements IPower {
             case VOTED:
                 actual = -2;
                 break;
-            case ABSTENTION:
-                actual = -1;
-                break;
             default:
                 actual = 0;
         }
+        moveHonor(actual);
+    }
+
+    /**
+     * Change l'Honneur d'un joueur. Le Ronin a le sien : ses gains sont doublés, ses pertes inchangées.
+     */
+    public static void changeHonor(IPlayerWW playerWW, int amount) {
+        if (playerWW.getRole() instanceof Ronin) {
+            ((Ronin) playerWW.getRole()).moveHonor(amount > 0 ? amount * 2 : amount);
+        } else {
+            playerWW.modifyHonor(amount);
+        }
+    }
+
+    private void moveHonor(int actual) {
         int newHonor = Math.max(game.getConfig().getValue(IntValueBase.RONIN_HONOR_MIN), Math.min(game.getConfig().getValue(IntValueBase.RONIN_HONOR_MAX), this.roninHonor + actual));
         if (newHonor == this.roninHonor) return;
         this.roninHonor = newHonor;
@@ -404,15 +395,19 @@ public class Ronin extends RoleNeutral implements IPower {
     }
 
     private void startSilence(IPlayerWW target) {
-        endSilence(true);
-        if (isImmuneToSilence(target.getRole())) {
+        IRole role = target.getRole();
+        if (isImmuneToSilence(role)) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.ronin.silence_immune",
                     Formatter.player(target.getName()));
             return;
         }
-        this.silenceTarget = target;
-        this.silenceEndTimer = game.getTimer() + getSilenceDuration(this.highestHonor);
-        target.getRole().disableAbilities();
+        // Déjà réduit au silence par autre chose : ce n'est pas au Ronin de lui rendre la parole
+        if (role.isAbilityEnabled()) {
+            role.disableAbilities();
+            // Tâche indépendante du Ronin : sa mort ou son propre silence ne prolonge pas celui de sa cible
+            BukkitUtils.scheduleSyncDelayedTask(game, () -> endSilence(target, role),
+                    getSilenceDuration(this.highestHonor) * 20L);
+        }
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.ronin.silence_start",
                 Formatter.player(target.getName()));
         target.sendMessageWithKey(Prefix.RED, "werewolf.roles.ronin.silence_target",
@@ -429,14 +424,12 @@ public class Ronin extends RoleNeutral implements IPower {
         this.hemorrhageResistanceDebuff = 0f;
     }
 
-    private void endSilence(boolean roninDied) {
-        if (this.silenceTarget == null) return;
-        IPlayerWW target = this.silenceTarget;
-        this.silenceTarget = null;
-        if (!roninDied && target.isState(StatePlayer.ALIVE)) {
-            target.getRole().enableAbilities();
-            target.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.ronin.silence_end");
-        }
+    private void endSilence(IPlayerWW target, IRole role) {
+        if (!target.isState(StatePlayer.ALIVE) || role.isAbilityEnabled()) return;
+        // Le silence du troisième vote est permanent
+        if (((UrnVoteManager) game.getBuildingsManager().getUrnVoteManager()).isSilencedByVote(role)) return;
+        role.enableAbilities();
+        target.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.ronin.silence_end");
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

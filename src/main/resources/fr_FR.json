@@ -191,6 +191,10 @@
         "end_message": "de l'assassin de §b&player&§f",
         "reveal_killer_name": "Votre soeur a été tué par §b&player&",
         "reveal_killer_role": "Votre soeur a été tué par un §b&role&",
+        "timer": "Dans &timer&, vous obtenez le pseudo de vos Soeurs.",
+        "timers": {
+          "sister_list": "Durée pour la révélation des Soeurs (§b&timer&§r)"
+        },
         "sisters_list": "Liste de vos Soeurs : §b&list&\n",
         "sisters": "Soeurs : §b&list&",
         "configurations": {
@@ -1421,6 +1425,7 @@
       "mesquin_werewolf": {
         "display": "Loup-Garou Mesquin",
         "description": "Vous possédez l'effet §bForce I§f la nuit (dont le % dépend de votre Honneur). §bTrois fois par partie§f, vous pouvez §btrafiquer une urne de vote§f en interagissant avec elle (clic droit sur le jukebox), même en dehors des sessions de vote. Les Villageois qui votent dans une urne trafiquée §bne gagnent pas d'Honneur§f. Une fois par partie, vous pouvez pousser un hurlement via §b/ww hurler§r. Vous gagnez §bSpeed I§f et §b2♥§f d'Absorption pendant 1 minute si vous tuez un joueur.",
+        "rig": "Trafiquer cette urne",
         "rig_perform": "Vous avez trafiqué cette urne. Les Villageois qui y voteront ne gagneront pas d'Honneur.",
         "rig_no_use": "Vous n'avez plus de traficage disponible.",
         "rig_already": "Cette urne est déjà trafiquée.",

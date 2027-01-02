@@ -14,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.Location;
 import org.bukkit.Bukkit;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
@@ -30,6 +31,7 @@ import fr.ph1lou.werewolfapi.events.roles.ronin.RoninDuelEvent;
 import fr.ph1lou.werewolfapi.events.roles.succubus.CharmEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispRecoverRoleEvent;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
@@ -334,6 +336,27 @@ public class SolitairesTest {
         verifier(!voyou.aEffet(RESISTANCE), "Il a déjà Résistance");
         voyou.tue(masque);
         voyou.recoit(RESISTANCE);
+    }
+
+    @WereWolfTest(joueurs = 7)
+    public void roninEtLesUrnes(PartieTest partie, @Joue(RONIN) JoueurTest ronin, @Joue(value = WEREWOLF, nombre = 3) List<JoueurTest> loups,
+                                @Joue(value = VILLAGER, nombre = 3) List<JoueurTest> electeurs) {
+        ronin.tue(loups.get(0));
+        ronin.tue(loups.get(1));
+        ronin.attendreVieMax(20); // palier 0
+        int honneur = partie.surServeur(() -> {
+            // Les votes ne sont pas dans l'API : c'est l'interface de l'urne qui les enregistre.
+            Object urnes = partie.jeu().getBuildingsManager().getUrnVoteManager();
+            urnes.getClass().getMethod("startSession", int.class).invoke(urnes, 1);
+            for (JoueurTest electeur : electeurs) {
+                urnes.getClass().getMethod("castVoteAgainst", IPlayerWW.class, IPlayerWW.class, IVoteOffice.class)
+                        .invoke(urnes, electeur.joueurWW(), ronin.joueurWW(), null);
+            }
+            urnes.getClass().getMethod("endSession", int.class).invoke(urnes, 1);
+            IRole role = ronin.joueurWW().getRole();
+            return (int) role.getClass().getMethod("getRoninHonor").invoke(role);
+        });
+        verifier(honneur == -2, "Désigné sans avoir voté, le Ronin devrait passer de 0 à -2, et non à " + honneur);
     }
 
     /** Avec cette graine, un duel contre un joueur à 0 d'Honneur est un silence. */

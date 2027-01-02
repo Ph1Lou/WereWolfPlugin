@@ -145,7 +145,7 @@ Ele tem sua própria Honra, de -4 a 4, e começa em -4. Seus ganhos são maiores
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | 10% mais dano sofrido |
 
-Ele ganha 2 ao matar um Lobisomem ou um solitário e ao visitar os 4 santuários. Perde 1 ao matar um aldeão ou ao ficar em um grupo grande demais.
+Ele ganha 2 ao matar um Lobisomem ou um solitário, ao votar contra um jogador e ao visitar os 4 santuários. Perde 1 ao matar um aldeão, ao votar em branco em mais uma urna ou ao ficar em um grupo grande demais, e 2 quando a votação o designa. Não votar não lhe custa nada.
 
 Acima dos jogadores, ele vê partículas brancas (Honra positiva) ou vermelhas (negativa). Uma vez por episódio, `/ww duel [Player]` desafia um jogador, por mais tempo se seu próprio nível for alto:
 
