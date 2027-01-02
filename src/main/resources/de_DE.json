@@ -2629,6 +2629,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "Das Addon §b&addon&§f verursacht wiederholt Fehler: §b&element&§f ist ausgesetzt. Details in der Konsole",
+      "command_error": "Beim Ausführen dieses Befehls ist ein Fehler aufgetreten"
+    },
     "check": {
       "death": "Dafür musst du am Leben sein",
       "distance": "Du musst weniger als §b&number&§f Blöcke vom Spieler entfernt sein",

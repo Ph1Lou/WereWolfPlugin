@@ -2629,6 +2629,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "The addon §b&addon&§r keeps failing: §b&element&§r is suspended. Details in the console",
+      "command_error": "An error occurred while running this command"
+    },
     "check": {
       "death": "You must be alive to do this",
       "distance": "You must be less than §b&number&§r blocks away from the player",
