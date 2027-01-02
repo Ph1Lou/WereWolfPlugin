@@ -25,16 +25,16 @@ public class CommandGamemode implements IParameterizedPlayerCommand {
 
         UUID uuid = player.getUniqueId();
         int gamemode = ctx.intValue(0);
-        int j = 2;
+        PlayerMode mode = PlayerMode.ADVENTURE;
         if (gamemode == 0) {
-            j = 1;
+            mode = PlayerMode.SURVIVAL;
         } else if (gamemode == 1) {
-            j = 0;
+            mode = PlayerMode.CREATIVE;
         } else if (gamemode == 3) {
-            j = 3;
+            mode = PlayerMode.SPECTATOR;
         }
 
-        player.setMode(PlayerMode.values()[j]);
+        player.setMode(mode);
         String message = game.translate(Prefix.YELLOW, "werewolf.commands.admin.gamemode.send",
                 Formatter.player(player.getName()),
                 Formatter.number(gamemode));
