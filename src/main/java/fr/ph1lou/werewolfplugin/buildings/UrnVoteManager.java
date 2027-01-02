@@ -175,6 +175,14 @@ public class UrnVoteManager implements IUrnVoteManager {
         return silencedRoles.contains(role);
     }
 
+    /**
+     * Les sanctuaires rendent la parole : un silence temporaire subi ensuite doit pouvoir prendre fin.
+     */
+    public void restoreSpeech(IRole role) {
+        silencedRoles.remove(role);
+        role.enableAbilities();
+    }
+
     public void markBallotDiscarded(IPlayerWW player, int session) {
         ballotDiscardedForSession.put(player, session);
     }
