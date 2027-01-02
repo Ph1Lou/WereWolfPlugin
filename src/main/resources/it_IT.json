@@ -1555,6 +1555,7 @@
       "mesquin_werewolf": {
         "display": "Lupo Mannaro Meschino",
         "description": "Possedete l'effetto §bForza I§f di notte (la cui % dipende dal vostro Onore). §bTre volte per partita§f potete §btruccare un'urna di voto§f interagendoci (clic destro sul jukebox), anche al di fuori delle sessioni di voto. I Villani che votano in un'urna truccata §bnon ottengono Onore§f. Una volta per partita potete lanciare un urlo via §b/ww hurler§r. Ottenete §bSpeed I§f e §b2♥§f di Assorbimento per 1 minuto se uccidete un giocatore.",
+        "rig": "Truccare questa urna",
         "rig_perform": "Avete truccato questa urna. I Villani che vi voteranno non otterranno Onore.",
         "rig_no_use": "Non avete più trucchi d'urna disponibili.",
         "rig_already": "Questa urna è già truccata.",

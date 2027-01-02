@@ -117,7 +117,7 @@ Il a droit à 3 hurlements au lieu d'un. Quand un autre Loup hurle, il reçoit R
 
 *Aura Obscure*
 
-Un clic droit sur une urne lui permet de la saboter, à n'importe quel moment et trois fois au total : les votes contre un joueur n'y rapportent alors plus d'Honneur.
+Le menu d'une urne lui propose aussi de la saboter, à n'importe quel moment, même pleine, et trois fois au total : les villageois qui y votent contre un joueur ne gagnent alors plus d'Honneur.
 
 ## Loup-Garou Museleur
 

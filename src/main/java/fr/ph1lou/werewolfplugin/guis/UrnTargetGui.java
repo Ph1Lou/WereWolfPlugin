@@ -7,6 +7,7 @@ import fr.minuskube.inv.content.InventoryProvider;
 import fr.minuskube.inv.content.Pagination;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -99,7 +100,8 @@ public class UrnTargetGui implements InventoryProvider {
         }
 
         if (result == UrnVoteManager.CastResult.COUNTED
-                && !MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation())) {
+                && !(playerWW.getRole().isCamp(Camp.VILLAGER)
+                && MesquinWereWolf.isAnyUrnRiggedAt(game, office.getUrnLocation()))) {
             Ronin.changeHonor(playerWW, 1);
         }
 

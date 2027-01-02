@@ -1533,6 +1533,7 @@
       "mesquin_werewolf": {
         "display": "Lobisomem Mesquinho",
         "description": "À noite, você tem §bForça I§f (a % depende da sua Honra). §bTrês vezes por partida§f, pode §bfraudar uma urna§f com um clique direito, mesmo fora das votações. Os aldeões que votam em uma urna fraudada §bnão ganham Honra§f. Uma vez por partida, pode uivar com §b/ww howl§f. Ganha §bVelocidade I§f e §b2♥§f de Absorção por 1 minuto se matar um jogador.",
+        "rig": "Fraudar esta urna",
         "rig_perform": "Você fraudou esta urna. Os aldeões que votarem nela não ganharão Honra.",
         "rig_no_use": "Você não pode mais fraudar urnas.",
         "rig_already": "Esta urna já está fraudada.",

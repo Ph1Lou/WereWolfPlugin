@@ -1320,8 +1320,9 @@ Loup natif, aura DARK. Aucun effet de potion passif supplémentaire. Aucune comm
 Pouvoir passif/actif via `ILimitedUse` : `MAX_USES = 3`, compteur `use`. Méthode `rigUrn(Location)` (MesquinWereWolf.java:44) : piège une urne (location) si `use < 3`, location non null et non déjà piégée ; incrémente `use`. `isUrnRigged(Location)` vérifie l'appartenance. `isAnyUrnRiggedAt(game, location)` (statique, ligne 63) parcourt tous les joueurs ayant un rôle `MesquinWereWolf` et teste si l'un a piégé cette location.
 
 Activation concrète (hors classe) :
-- `BuildingListener.onJukeboxInteract` (BuildingListener.java:60) : quand un Mesquin (ALIVE, en GAME, config `URN_VOTE` active) fait clic-droit sur un jukebox = bureau de vote : si `use < MAX_USES`, appelle `rigUrn(office.getUrnLocation())` au lieu d'ouvrir le menu de vote. L'urne est piégée et le Mesquin ne peut pas voter à ce bureau (return early). Messages `rig_perform` / `rig_already`.
-- `UrnVoteGuiHelper.recordVoteAgainst` (UrnVoteGuiHelper.java:39) : lorsqu'un joueur vote contre une cible à une urne, si `HONOR` actif et l'urne est **non** piégée, +1 honneur. Si l'urne est piégée par un Mesquin, le votant ne gagne pas d'honneur (le vote compte quand même). Le vote blanc (`recordBlank`) inflige toujours -1 honneur quelle que soit l'urne.
+- `UrnVoteListener.onJukeboxInteract` : un clic droit sur une urne ouvre son menu. Pour un Mesquin qui peut encore la trafiquer (`canRig`), il s'ouvre même hors période de vote.
+- `UrnChoiceGui` : le menu lui propose alors de trafiquer l'urne, même pleine, en plus de ses choix de vote. Messages `rig_perform` / `rig_already`.
+- `UrnTargetGui.recordVoteAgainst` : un villageois qui vote dans une urne trafiquée ne gagne pas d'Honneur (le vote compte quand même). Les autres camps gagnent toujours le leur.
 
 `recoverPower()` vide. Pas de timer/config/IntValue imbriqué.
 
