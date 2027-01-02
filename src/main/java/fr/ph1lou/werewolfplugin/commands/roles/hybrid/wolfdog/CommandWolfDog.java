@@ -13,6 +13,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.wolf_dog.command",
         roleKeys = RoleBase.WOLF_DOG,
@@ -25,13 +26,7 @@ public class CommandWolfDog implements IParameterizedCommandRole {
 
         IRole wolfDog = playerWW.getRole();
         ((IPower) wolfDog).setPower(false);
-        WolfDogChooseWereWolfForm event = new WolfDogChooseWereWolfForm(playerWW);
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new WolfDogChooseWereWolfForm(playerWW), playerWW)) return;
 
         ((ITransformed) wolfDog).setTransformed(true);
 

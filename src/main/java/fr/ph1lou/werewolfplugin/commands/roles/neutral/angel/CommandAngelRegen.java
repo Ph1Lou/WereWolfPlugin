@@ -9,7 +9,6 @@ import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.angel.RegenerationEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
@@ -17,6 +16,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Angel;
 
 @RoleCommand(key = "werewolf.roles.guardian_angel.command",
@@ -65,12 +65,7 @@ public class CommandAngelRegen implements IParameterizedCommandRole {
         RegenerationEvent event = new RegenerationEvent(playerWW, ((IAffectedPlayers) guardianAngel)
                 .getAffectedPlayers().get(0));
 
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, playerWW)) return;
 
         playerWW1.addPotionModifier(PotionModifier.add(UniversalPotionEffectType.REGENERATION,
                 60 * 20,

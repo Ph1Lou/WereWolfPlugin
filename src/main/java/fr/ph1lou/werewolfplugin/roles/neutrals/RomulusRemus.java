@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -35,7 +36,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -53,7 +54,7 @@ import java.util.stream.Collectors;
         attribute = RoleAttribute.HYBRID,
         requireDouble = true,
         configValues = @IntValue(key = IntValueBase.ROMULUS_REMUS_DISTANCE_BROTHER, defaultValue = 50, meetUpValue = 40, step = 5, item = UniversalMaterial.BOOK))
-public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransformed {
+public class RomulusRemus extends RoleImpl implements IAffectedPlayersList, ITransformed {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private boolean transformed;
@@ -114,27 +115,12 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        affectedPlayers.clear();
-    }
-
-    @Override
     public boolean isWereWolf() {
         return super.isWereWolf() || (this.transformed && !romulus);
     }
 
     @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return affectedPlayers;
     }
 
@@ -291,11 +277,8 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
 
     @GameEventHandler
     @RequireAbility
+    @RequireOwner("getPlayerUUID")
     public void onActionBarRequest(ActionBarEvent event) {
-
-        if (!getPlayerUUID().equals(event.getPlayerUUID())) {
-            return;
-        }
 
         if (this.transformed) {
             return;

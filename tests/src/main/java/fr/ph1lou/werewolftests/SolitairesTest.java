@@ -1,5 +1,8 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
+import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneTrapEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import java.util.Optional;
 import org.bukkit.inventory.ItemStack;
@@ -14,6 +17,7 @@ import org.bukkit.Material;
 import org.bukkit.Location;
 import org.bukkit.Bukkit;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
@@ -30,6 +34,7 @@ import fr.ph1lou.werewolfapi.events.roles.ronin.RoninDuelEvent;
 import fr.ph1lou.werewolfapi.events.roles.succubus.CharmEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispRecoverRoleEvent;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
 import fr.ph1lou.werewolftestkit.PartieTest;
@@ -285,6 +290,23 @@ public class SolitairesTest {
     }
 
     @WereWolfTest
+    @Reglage(cle = ConfigBase.URN_VOTE, valeur = 1)
+    @Reglage(cle = ConfigBase.BUILDINGS, valeur = 1)
+    public void pyromanePiegeUnBatiment(PartieTest partie, @Joue(PYROMANE) JoueurTest pyromane, @Joue(WEREWOLF) JoueurTest loup) {
+        partie.jour(3);
+        pyromane.commande("burn_command");
+        pyromane.attendreMessage("not_in_building");
+
+        partie.declencher(new UrnVote1StartEvent()); // les bureaux de vote sont cachés avant le premier vote
+        IVoteOffice bureau = partie.surServeur(() -> partie.jeu().getBuildingsManager().getVoteOffices().get(0));
+        partie.faire(() -> pyromane.joueurWW().teleport(bureau.getUrnLocation().clone().add(0.5, 1, 0.5)));
+        partie.attendre("l'arrivée du Pyromane", () -> pyromane.joueurWW().getLocation().distance(bureau.getUrnLocation()) < 3);
+        pyromane.commande("burn_command");
+        pyromane.attendreMessage("burn_pending");
+        verifier(partie.attendre(PyromaneTrapEvent.class).getBuilding().equals(bureau), "Mauvais bâtiment piégé");
+    }
+
+    @WereWolfTest
     @Reglage(cle = TimerBase.LOVER_DURATION, valeur = 10)
     public void rival(PartieTest partie, @Joue(RIVAL) JoueurTest rival, @Joue(CUPID) JoueurTest cupidon, @Joue(WEREWOLF) JoueurTest loup,
                       @Joue(VILLAGER) JoueurTest premier, @Joue(VILLAGER) JoueurTest second) {
@@ -334,6 +356,27 @@ public class SolitairesTest {
         verifier(!voyou.aEffet(RESISTANCE), "Il a déjà Résistance");
         voyou.tue(masque);
         voyou.recoit(RESISTANCE);
+    }
+
+    @WereWolfTest(joueurs = 7)
+    public void roninEtLesUrnes(PartieTest partie, @Joue(RONIN) JoueurTest ronin, @Joue(value = WEREWOLF, nombre = 3) List<JoueurTest> loups,
+                                @Joue(value = VILLAGER, nombre = 3) List<JoueurTest> electeurs) {
+        ronin.tue(loups.get(0));
+        ronin.tue(loups.get(1));
+        ronin.attendreVieMax(20); // palier 0
+        int honneur = partie.surServeur(() -> {
+            // Les votes ne sont pas dans l'API : c'est l'interface de l'urne qui les enregistre.
+            Object urnes = partie.jeu().getBuildingsManager().getUrnVoteManager();
+            urnes.getClass().getMethod("startSession", int.class).invoke(urnes, 1);
+            for (JoueurTest electeur : electeurs) {
+                urnes.getClass().getMethod("castVoteAgainst", IPlayerWW.class, IPlayerWW.class, IVoteOffice.class)
+                        .invoke(urnes, electeur.joueurWW(), ronin.joueurWW(), null);
+            }
+            urnes.getClass().getMethod("endSession", int.class).invoke(urnes, 1);
+            IRole role = ronin.joueurWW().getRole();
+            return (int) role.getClass().getMethod("getRoninHonor").invoke(role);
+        });
+        verifier(honneur == -2, "Désigné sans avoir voté, le Ronin devrait passer de 0 à -2, et non à " + honneur);
     }
 
     /** Avec cette graine, un duel contre un joueur à 0 d'Honneur est un silence. */

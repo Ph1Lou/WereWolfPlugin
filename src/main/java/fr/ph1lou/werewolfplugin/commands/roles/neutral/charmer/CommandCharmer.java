@@ -10,12 +10,12 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.charmer.CharmerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.lovers.FakeLoverCharmer;
 
 import java.util.ArrayList;
@@ -37,13 +37,7 @@ public class CommandCharmer implements IParameterizedCommandRole {
 
         ((IPower) charmer).setPower(false);
 
-        CharmerEvent charmerEvent = new CharmerEvent(playerWW, playerWW1);
-        GameEvents.call(charmerEvent);
-
-        if (charmerEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new CharmerEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) charmer).clearAffectedPlayer();
         ((IAffectedPlayers) charmer).addAffectedPlayer(playerWW1);

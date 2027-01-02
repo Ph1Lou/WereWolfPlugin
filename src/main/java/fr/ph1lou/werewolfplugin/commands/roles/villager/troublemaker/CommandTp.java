@@ -10,9 +10,9 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Troublemaker;
 
 /**
@@ -38,13 +38,7 @@ public class CommandTp implements IParameterizedCommandRole {
 
         IPlayerWW playerWW1 = ctx.player(0);
 
-        TroubleMakerEvent troubleMakerEvent = new TroubleMakerEvent(playerWW, playerWW1);
-        GameEvents.call(troubleMakerEvent);
-
-        if (troubleMakerEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new TroubleMakerEvent(playerWW, playerWW1), playerWW)) return;
 
         troublemaker.usePower(Troublemaker.POWER_TP);
         troublemaker.addAffectedPlayer(playerWW1);

@@ -17,7 +17,6 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -26,6 +25,7 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.jetbrains.annotations.NotNull;
 
@@ -119,12 +119,7 @@ public class FruitMerchant extends RoleImpl implements IAffectedPlayers, IPower 
                 event.getPlayerWW(), new GoldenCount(this.goldenAppleNumber.get(event.getPlayerWW()),
                 Utils.countGoldenApple(event.getPlayerWW())));
 
-        GameEvents.call(fruitMerchantDeathEvent);
-
-        if (fruitMerchantDeathEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(fruitMerchantDeathEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fruit_merchant.info",
                 Formatter.player(event.getPlayerWW().getName()),

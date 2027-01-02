@@ -8,9 +8,9 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenSeeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Citizen;
 
 @RoleCommand(key = "werewolf.roles.citizen.command_1",
@@ -29,12 +29,7 @@ public class CommandCitizenSeeVote implements IParameterizedCommandRole {
             return;
         }
         citizen.usePower(Citizen.POWER_SEE_VOTE);
-        CitizenSeeVoteEvent seeVoteEvent = new CitizenSeeVoteEvent(playerWW);
-        GameEvents.call(seeVoteEvent);
-        if (seeVoteEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new CitizenSeeVoteEvent(playerWW), playerWW)) return;
         playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.citizen.count_votes");
 
         game.getVoteManager().getVoters()

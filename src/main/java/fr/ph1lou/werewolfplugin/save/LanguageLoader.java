@@ -6,6 +6,7 @@ import com.eclipsesource.json.JsonValue;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import org.bukkit.plugin.Plugin;
 
@@ -21,9 +22,11 @@ public class LanguageLoader {
         main.getRegisterManager().getModulesRegister().forEach(addon -> {
             String defaultLanguages = addon.getMetaDatas().defaultLanguage();
             main.getRegisterManager().getAddon(addon.getAddonKey())
-                    .ifPresent(javaPlugin -> game.getLanguageManager().loadTranslations(addon.getMetaDatas().key().split("\\.")[0],
-                            loadTranslations(javaPlugin,
-                                    FileUtils_.loadContent(buildLanguageFile(javaPlugin, defaultLanguages, language)))));
+                    // Un addon sans fichier de langue ne doit pas empêcher la création de la partie.
+                    .ifPresent(javaPlugin -> AddonGuard.get().run(javaPlugin.getClass(), "language files",
+                            () -> game.getLanguageManager().loadTranslations(addon.getMetaDatas().key().split("\\.")[0],
+                                    loadTranslations(javaPlugin,
+                                            FileUtils_.loadContent(buildLanguageFile(javaPlugin, defaultLanguages, language))))));
         });
         StatistiksUtils.loadMessages();
 

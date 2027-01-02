@@ -15,10 +15,12 @@ import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
+import fr.ph1lou.werewolfapi.events.random_events.NotAllVillagersEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.Register;
 
 import java.util.List;
@@ -40,6 +42,11 @@ public class NotAllVillagers extends ListenerWerewolf {
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onRoles(RepartitionEvent event) {
+
+        if (!EventUtils.callCancellable(new NotAllVillagersEvent())) {
+            this.register(false);
+            return;
+        }
 
         List<IRole> defaultVillagers = this.getGame().getPlayersWW().stream()
                 .filter(this::isDefaultVillager)

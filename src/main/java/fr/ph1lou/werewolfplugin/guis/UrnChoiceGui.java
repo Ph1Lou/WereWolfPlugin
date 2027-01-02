@@ -13,6 +13,8 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.game.GameManager;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
+import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -41,6 +43,26 @@ public class UrnChoiceGui implements MenuProvider {
         Optional<IPlayerWW> playerWW = game.getPlayerWW(uuid);
 
         if (!playerWW.isPresent()) {
+            return;
+        }
+
+        if (playerWW.get().getRole() instanceof MesquinWereWolf) {
+            MesquinWereWolf mesquin = (MesquinWereWolf) playerWW.get().getRole();
+            if (mesquin.canRig(office.getUrnPosition())) {
+                contents.set(2, 4, MenuItem.of(new ItemBuilder(UniversalMaterial.REDSTONE.getStack())
+                                .setDisplayName(game.translate("werewolf.roles.mesquin_werewolf.rig"))
+                                .build(),
+                        e -> {
+                            if (mesquin.canRig(office.getUrnPosition()) && mesquin.rigUrn(office.getUrnPosition())) {
+                                playerWW.get().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.mesquin_werewolf.rig_perform");
+                            } else {
+                                playerWW.get().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.mesquin_werewolf.rig_already");
+                            }
+                            player.closeInventory();
+                        }));
+            }
+        }
+        if (!urn.isActive()) {
             return;
         }
 
@@ -120,7 +142,7 @@ public class UrnChoiceGui implements MenuProvider {
         }
 
         if (additional) {
-            playerWW.modifyHonor(-1);
+            Ronin.changeHonor(playerWW, -1);
         }
 
         urn.fireCastEvent(playerWW, null, true, office);

@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -52,17 +53,16 @@ public class Occultist extends Villager {
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
+    @RequireOwner("getTargetPlayer")
     public void onAnnouncementOriginal(AnnouncementDeathEvent event) {
-        if (!event.getTargetPlayer().equals(this.getPlayerWW())) return;
         if (!this.isAbilityEnabled()) return;
         this.originalRoles.put(event.getPlayerWW().getUUID(), event.getRole());
     }
 
     @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     @RequireAbility
+    @RequireOwner("getTargetPlayer")
     public void onAnnouncement(AnnouncementDeathEvent event) {
-
-        if (!event.getTargetPlayer().equals(this.getPlayerWW())) return;
 
         IPlayerWW dead = event.getPlayerWW();
         String original = this.originalRoles.remove(dead.getUUID());

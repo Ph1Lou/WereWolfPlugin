@@ -4,6 +4,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -69,11 +70,8 @@ public class Poacher extends RoleImpl {
     }
 
     @GameEventHandler(priority = HandlerPriority.HIGHEST)
+    @RequireOwner("getTargetPlayer")
     public void onAnnouncementDeath(AnnouncementDeathEvent event) {
-
-        if (!event.getTargetPlayer().equals(this.getPlayerWW())) {
-            return;
-        }
 
         IPlayerWW deadPlayer = event.getPlayerWW();
         UUID deadUUID = deadPlayer.getUUID();

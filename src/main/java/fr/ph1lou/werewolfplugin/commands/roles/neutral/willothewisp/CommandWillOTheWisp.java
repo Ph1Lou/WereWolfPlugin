@@ -10,11 +10,11 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispIncendiaryMadnessEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.WillOTheWisp;
 
@@ -38,14 +38,7 @@ public class CommandWillOTheWisp implements IParameterizedCommandRole {
             }
         }, game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_COOLDOWN_INCENDIARY_MADNESS) * 20L);
 
-        WillOTheWispIncendiaryMadnessEvent willOTheWispIncendiaryMadnessEvent = new WillOTheWispIncendiaryMadnessEvent(playerWW);
-
-        GameEvents.call(willOTheWispIncendiaryMadnessEvent);
-
-        if (willOTheWispIncendiaryMadnessEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new WillOTheWispIncendiaryMadnessEvent(playerWW), playerWW)) return;
 
         playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.will_o_the_wisp.perform_madness",
                 Formatter.timer(Utils.conversion(game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_DURATION_INCENDIARY_MADNESS))));

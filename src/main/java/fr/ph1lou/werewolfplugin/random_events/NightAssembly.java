@@ -21,6 +21,7 @@ import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,7 +38,7 @@ public class NightAssembly extends ListenerWerewolf {
     private boolean triggered = false;
     private boolean assemblyActive = false;
     @Nullable
-    private GameScheduler.Task assemblyTask = null;
+    private Integer assemblyTask = null;
     private final Map<UUID, UUID> votes = new HashMap<>();
     private final Set<UUID> voters = new HashSet<>();
     @Nullable
@@ -78,7 +79,7 @@ public class NightAssembly extends ListenerWerewolf {
         }
 
         cancelAssemblyTask();
-        assemblyTask = GameScheduler.runLater(() -> {
+        assemblyTask = BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             if (game.isState(StateGame.END) || !assemblyActive) return;
             Set<IPlayerWW> voterWWs = new HashSet<>();
             voters.forEach(uuid -> game.getPlayerWW(uuid).ifPresent(voterWWs::add));
@@ -97,7 +98,7 @@ public class NightAssembly extends ListenerWerewolf {
 
     private void cancelAssemblyTask() {
         if (assemblyTask != null) {
-            assemblyTask.cancel();
+            GameScheduler.cancel(assemblyTask);
             assemblyTask = null;
         }
     }

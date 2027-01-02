@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.AutoTwinEvent;
@@ -36,6 +37,7 @@ import fr.ph1lou.werewolfapi.events.roles.oracle.OracleEvent;
 import fr.ph1lou.werewolfapi.events.roles.priestess.PriestessEvent;
 import fr.ph1lou.werewolfapi.events.roles.scape_goat.ScapeGoatEvent;
 import fr.ph1lou.werewolfapi.events.roles.shaman.ShamanEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.SisterRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterSeeNameEvent;
 import fr.ph1lou.werewolfapi.events.roles.spy.SpyResultEvent;
 import fr.ph1lou.werewolfapi.events.roles.storyteller.StoryTellerEvent;
@@ -141,6 +143,15 @@ public class VillageInformationTest {
         chaman.commande("command", victime.uuid());
         partie.attendre(ShamanEvent.class);
         chaman.attendreVieMax(18);
+    }
+
+    @WereWolfTest
+    public void leChamanNInterrogePasUneMortCachee(PartieTest partie, @Joue(SHAMAN) JoueurTest chaman, @Joue(WEREWOLF) JoueurTest loup,
+                                                   @Joue(VILLAGER) JoueurTest victime) {
+        victime.changerHonneur(-3);
+        loup.tue(victime);
+        chaman.attendreMessage("hidden_death");
+        verifier(!chaman.aRecuMessage("choice_message"), "Il peut interroger un mort dont la mort est cachée");
     }
 
     @WereWolfTest
@@ -253,10 +264,10 @@ public class VillageInformationTest {
     public void mire(PartieTest partie, @Joue(MIRE) JoueurTest mire, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest blesse) {
         blesse.placerPresDe(mire, 10);
         blesse.fixerVie(6);
-        loup.blesser(blesse, 2);
+        loup.blesser(blesse, 4); // assez fort pour passer sous 3 cœurs même s'il s'est un peu régénéré
         verifier(blesse.est(partie.attendre(MireNearbyPlayerUnderThreeHeartEvent.class).getTargetWW()), "Mauvais blessé");
         mire.fixerVie(6);
-        loup.blesser(mire, 2);
+        loup.blesser(mire, 4);
         partie.attendre(MireUnderThreeHeartsEvent.class);
     }
 
@@ -343,6 +354,16 @@ public class VillageInformationTest {
         loup.tue(victime);
         soeur.commande("command_name", loup.uuid());
         verifier(loup.est(partie.attendre(SisterSeeNameEvent.class).getTargetWW()), "Mauvais assassin");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = "werewolf.roles.sister.timers.sister_list", valeur = 8)
+    public void lesSoeursSeDecouvrentApresLaListeDesLoups(PartieTest partie, @Joue(SISTER) JoueurTest premiere, @Joue(SISTER) JoueurTest seconde,
+                                                          @Joue(WEREWOLF) JoueurTest loup) {
+        verifier(premiere.attendreMessage("sisters_list").contains(seconde.nom()), "Elle n'apprend pas qui est sa Soeur");
+        verifier(!partie.recus(WereWolfListEvent.class).isEmpty(), "Les Soeurs se découvrent avant la liste des Loups");
+        verifier(partie.attendre(SisterRevealEvent.class, e -> e.getPlayerWW().equals(premiere.joueurWW())).getSisters()
+                .equals(Collections.singleton(seconde.joueurWW())), "La découverte n'est pas enregistrée avec l'autre Soeur");
     }
 
     @WereWolfTest

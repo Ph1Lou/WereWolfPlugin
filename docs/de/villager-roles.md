@@ -333,7 +333,7 @@ Tötet ihn sein Herr, steht er wieder auf, nur einmal. Er behält dann diesen He
 
 Wird ein Spieler getötet, kann er binnen 30 Sekunden auf 1 dauerhaftes ♥ verzichten, um 4 Namen zu erhalten, darunter den des Mörders. Seine Aura wird dann dunkel.
 
-Er sieht immer die wahre Rolle der Toten, außer der Tod ist verborgen.
+Er sieht immer die wahre Rolle der Toten, außer der Tod ist verborgen: Dann weiß er nur, dass jemand gestorben ist, und kann den Mörder nicht suchen.
 
 ## Siamesischer Zwilling
 
@@ -345,7 +345,7 @@ Es gibt zwei, jeder mit 2 zusätzlichen dauerhaften ♥, und sie entdecken einan
 
 *Leuchtende Aura*
 
-Im Umkreis von 20 Blöcken um eine andere Schwester hat sie Resistenz I. Die Schwestern entdecken einander mit der Werwolfliste. Stirbt eine, wählt jede Überlebende, ob sie den Namen des Mörders oder seine Rolle erfährt.
+Im Umkreis von 20 Blöcken um eine andere Schwester hat sie Resistenz I. Die Schwestern entdecken einander nach 50 Minuten Spielzeit. Stirbt eine, wählt jede Überlebende, ob sie den Namen des Mörders oder seine Rolle erfährt.
 
 ## Spion
 

@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -17,14 +18,14 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.guard.GuardResurrectionEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.jetbrains.annotations.NotNull;
 
@@ -35,7 +36,7 @@ import java.util.List;
         defaultAura = Aura.NEUTRAL,
         auraDescriptionSpecialUseCase = "werewolf.roles.guard.aura",
         attribute = RoleAttribute.VILLAGER)
-public class Guard extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Guard extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private IPlayerWW last;
@@ -71,12 +72,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
 
         GuardResurrectionEvent guardResurrectionEvent = new GuardResurrectionEvent(this.getPlayerWW(), this.last);
 
-        GameEvents.call(guardResurrectionEvent);
-
-        if (guardResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(guardResurrectionEvent, this.getPlayerWW())) return;
 
         this.game.resurrection(this.last);
 
@@ -93,16 +89,6 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         event.setCancelled(true);
 
         this.powerFinal = false;
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -159,8 +145,8 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
 
     /** Spec : Resistance 0.5 après avoir sauvé son protégé. */
     @GameEventHandler
+    @RequireOwner
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;
         event.setResistanceRate(event.getResistanceRate() / 2);
     }

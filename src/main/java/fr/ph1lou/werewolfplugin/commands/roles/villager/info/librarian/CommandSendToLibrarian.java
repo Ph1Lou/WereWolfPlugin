@@ -6,11 +6,11 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.IPlayerCommand;
 import fr.ph1lou.werewolfapi.events.roles.librarian.LibrarianGiveBackEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Librarian;
 
 import java.util.UUID;
@@ -56,12 +56,7 @@ public class CommandSendToLibrarian implements IPlayerCommand {
                                     roles.getPlayerWW(),
                                     sb2.toString());
 
-                    GameEvents.call(librarianGiveBackEvent);
-
-                    if (librarianGiveBackEvent.isCancelled()) {
-                        playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                        return;
-                    }
+                    if (!EventUtils.callCancellable(librarianGiveBackEvent, playerWW)) return;
 
                     ((Librarian) roles).addStorage(sb2.toString());
 

@@ -17,7 +17,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -33,7 +33,7 @@ import java.util.List;
         timers = {@Timer(key = TimerBase.WEREWOLF_TENEBROUS_DURATION, defaultValue = 15, meetUpValue = 15)},
         configValues = {@IntValue(key = IntValueBase.TENEBROUS_WEREWOLF_DISTANCE,
                 defaultValue = 100, meetUpValue = 100, step = 5, item = UniversalMaterial.BLACK_WOOL)})
-public class TenebrousWerewolf extends RoleWereWolf implements IPower, IAffectedPlayers {
+public class TenebrousWerewolf extends RoleWereWolf implements IPower, IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private boolean power = true;
@@ -70,22 +70,7 @@ public class TenebrousWerewolf extends RoleWereWolf implements IPower, IAffected
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        affectedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return affectedPlayers;
     }
 

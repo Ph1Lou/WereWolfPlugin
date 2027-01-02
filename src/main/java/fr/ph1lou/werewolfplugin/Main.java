@@ -2,17 +2,21 @@ package fr.ph1lou.werewolfplugin;
 
 import fr.minuskube.inv.InventoryManager;
 import fr.ph1lou.werewolfapi.GetWereWolfAPI;
+import fr.ph1lou.werewolfapi.addons.IAddonGuard;
 import fr.ph1lou.werewolfapi.annotations.Author;
 import fr.ph1lou.werewolfapi.annotations.ModuleWerewolf;
+import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StopEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
+import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.commands.Admin;
 import fr.ph1lou.werewolfplugin.commands.Command;
 import fr.ph1lou.werewolfplugin.game.GameManager;
@@ -24,8 +28,11 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 @ModuleWerewolf(key = Main.KEY,
         loreKeys = "werewolf.description_plugin",
@@ -40,6 +47,7 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     private WereWolfAPI currentGame;
     private Register registerManager;
     private StatisticsEvents statisticsEvents;
+    private AddonGuard addonGuard;
 
     public static Main get() {
         return getPlugin(Main.class);
@@ -58,6 +66,9 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        this.addonGuard = this.createAddonGuard();
+        // BukkitUtils s'en sert pour isoler les écouteurs et les tâches des addons.
+        Bukkit.getServicesManager().register(IAddonGuard.class, this.addonGuard, this, ServicePriority.Normal);
         Bukkit.getServicesManager()
                 .register(GetWereWolfAPI.class,
                         this,
@@ -103,6 +114,28 @@ public class Main extends JavaPlugin implements GetWereWolfAPI {
     @Override
     public IRegisterManager getRegisterManager() {
         return this.registerManager;
+    }
+
+    private AddonGuard createAddonGuard() {
+        Set<ClassLoader> trusted = new HashSet<>(Arrays.asList(Main.class.getClassLoader(), Bukkit.class.getClassLoader()));
+        return new AddonGuard(Bukkit.getLogger(), trusted,
+                getConfig().getInt("addons.errors_before_suspension"),
+                getConfig().getInt("addons.suspension_seconds"),
+                getConfig().getInt("addons.slow_call_ms"),
+                getConfig().getInt("addons.slow_second_ms"),
+                // Au tick suivant : un événement peut être asynchrone.
+                (addon, element) -> {
+                    if (isEnabled()) {
+                        Bukkit.getScheduler().scheduleSyncDelayedTask(this, () -> this.alertSuspension(addon, element));
+                    }
+                });
+    }
+
+    private void alertSuspension(String addon, String element) {
+        this.currentGame.getModerationManager()
+                .alertHostsAndModerators(this.currentGame.translate(Prefix.ORANGE, "werewolf.addons.suspended",
+                        Formatter.format("&addon&", addon),
+                        Formatter.format("&element&", element)));
     }
 
     public void createGame() {

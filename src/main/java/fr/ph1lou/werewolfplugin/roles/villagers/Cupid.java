@@ -20,7 +20,7 @@ import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.jetbrains.annotations.NotNull;
@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
                 @Configuration(config = @ConfigurationBasic(key = ConfigBase.RANDOM_CUPID)),
                 @Configuration(config = @ConfigurationBasic(key = ConfigBase.AMNESIAC_LOVERS))
         })
-public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
+public class Cupid extends RoleImpl implements IAffectedPlayersList, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private boolean power = true;
@@ -55,21 +55,6 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

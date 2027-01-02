@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -24,7 +25,7 @@ import fr.ph1lou.werewolfapi.platform.Position;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.jetbrains.annotations.NotNull;
@@ -46,7 +47,7 @@ import java.util.stream.Collectors;
                         meetUpValue = 20,
                         step = 5,
                         item = UniversalMaterial.COMPASS)})
-public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPlayers, IPower {
+public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPlayersList, IPower {
 
     private static final double CORRUPTION_THRESHOLD = 100.0;
 
@@ -68,21 +69,6 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -167,9 +153,8 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @GameEventHandler(priority = HandlerPriority.LOW)
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getTargetUUID")
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getTargetUUID().equals(this.getPlayerUUID())) return;
 
         IPlayerWW viewed = game.getPlayerWW(event.getPlayerUUID()).orElse(null);
         if (viewed == null || viewed.equals(this.getPlayerWW())) return;
@@ -185,9 +170,9 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireAbility
     @RequireAlive
+    @RequireOwner
     public void onCorruptionComplete(CorruptionCompleteEvent event) {
 
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (event.isCancelled()) return;
 
         getPlayerWW().sendMessageWithKey(Prefix.YELLOW,

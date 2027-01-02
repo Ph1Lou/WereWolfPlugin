@@ -30,6 +30,7 @@ import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 
@@ -103,12 +104,7 @@ public class CounterfeiterWereWolf extends RoleWereWolf implements IAffectedPlay
 
         CounterfeiterFalsifyEvent event = new CounterfeiterFalsifyEvent(
                 this.getPlayerWW(), target, facadeRole, facadeCamp, facadeAura);
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, this.getPlayerWW())) return;
 
         if (this.falsifiedTarget != null) {
             restoreFacade(this.falsifiedTarget);

@@ -16,7 +16,6 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
-import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -25,6 +24,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.ICamp;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.statistics.interfaces.IGameReview;
 import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.statistiks.StatsHoverText;
@@ -192,7 +192,7 @@ public class End {
             p.sendMessage(msg);
         }
 
-        GameScheduler.runLater(game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
+        BukkitUtils.scheduleSyncDelayedTask(game, game::stopGame, 20L * game.getConfig().getTimerValue(TimerBase.AUTO_RESTART_DURATION));
         GameServer.broadcast(game.translate(Prefix.ORANGE, "werewolf.announcement.restart",
                 Formatter.timer(game, TimerBase.AUTO_RESTART_DURATION)));
     }

@@ -23,7 +23,7 @@ Total : **99 rôles** répartis en 3 camps.
 
 Rôle à deux commandes distinctes. Timer imbriqué `ANALYSE_DURATION` (défaut 1800s, meetUp 360s, `decrementAfterRole=true`) — bloque le premier pouvoir tant qu'il n'a pas atteint 0 (CommandAnalystSee.java:43).
 
-Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY, ABSORPTION} et déclenche `AnalystEvent(hasEffect)` (TellableStoryEvent). Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
+Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY, ABSORPTION} et déclenche `AnalystEvent(hasEffect)`. Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
 
 Pouvoir "analyser" (`/ww command_analyse <joueur>`, `requiredPower=true`) : la cible doit déjà avoir été "vue" (présente dans affectedPlayers, CommandAnalystAnalyse.java:39). Consomme le power (`setPower(false)`). Déclenche `AnalystExtraDetailsEvent` contenant les types d'effets qu'avait la cible au moment de l'observation, envoyés nom par nom à l'analyste (CommandAnalystAnalyse.java:46-64). La cible est notifiée (message `call_back` / `call_back_no_villager` selon son camp). L'analyste reçoit une aura DARK temporaire (`addAuraModifier`, CommandAnalystAnalyse.java:73).
 
@@ -205,7 +205,7 @@ Rôle de traque/passif. `defaultAura=NEUTRAL`, `attribute=VILLAGER`. Timer `Time
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
 
 `defaultAura=NEUTRAL`, `attribute=MINOR_INFORMATION`.
-`onFirstDeathEvent` (FinalDeathEvent, Shaman.java:53) : si vivant et ability enabled : si le mort est `HERMIT` ou `FEARFUL_WEREWOLF`, envoie `hidden_death` et retour. Si pas de `lastKiller`, retour. Sinon envoie un texte cliquable `/ww <command> <uuid du mort>`.
+`onFirstDeathEvent` (FinalDeathEvent, Shaman.java:53) : si vivant et ability enabled : si la mort est cachée (`HERMIT`, `FEARFUL_WEREWOLF`, villageois à -3 d'Honneur, mort effacée par l'Assassin), envoie `hidden_death` et retour. Si pas de `lastKiller`, retour. Sinon envoie un texte cliquable `/ww <command> <uuid du mort>`.
 `onAnnounceDeath` (HIGHEST ignoreCancelled, Shaman.java:84) : à sa propre mort, révèle son vrai rôle dans l'annonce.
 Commande `CommandShaman` (CommandShaman.java:32, `autoCompletion=false`, `byUuid`, `rejectIfAlreadyAffected`) : nécessite `health >= 2` et `game.getTimer() - 14 - target.deathTime <= 30` (mort récente, ≤30s après l'annonce +14). Récupère le `lastKiller` de la cible, `addAffectedPlayer`, déclenche `ShamanEvent`. **`removePlayerMaxHealth(2)`** (coûte 1 cœur de vie max), ajoute un `AuraModifier` DARK (1, false). Construit une liste de 4 noms mélangés : le tueur + 3 joueurs vivants aléatoires (non-tueur). Envoie la liste au Shaman qui doit deviner le tueur parmi eux.
 
@@ -817,7 +817,7 @@ Réglage `servitor_every_other_day` (actif par défaut) : le rôle agit un jour 
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
 `attribute=VILLAGER`, `requireDouble=true`. IntValue `IntValueBase.SISTER_DISTANCE` (défaut 20, meetUp 20, pas 2). `IAffectedPlayers` = `killerWWS` (tueurs mémorisés).
-`onWerewolfList` (Sister.java:85) : à la liste des loups, envoie la liste des sœurs (`getSister`).
+Timer `SISTER_LIST` (défaut 1800s après les rôles, meetUp 300s) → `AutoSisterEvent` → `onSisterList` déclenche `SisterRevealEvent` et envoie la liste des sœurs (`getSister`).
 `second()` (Sister.java:104) : si vivante et qu'une autre `SISTER` vivante est à < `SISTER_DISTANCE`, ajoute RESISTANCE (durée 100, niveau 0). Effet de proximité entre sœurs.
 `onSisterDeath` (FinalDeathEvent, Sister.java:181) : à sa propre mort, déclenche `SisterDeathEvent` (avec son `lastKiller` ou null).
 `onSisterDeathReveal` (SisterDeathEvent, Sister.java:132) : si non annulé et vivante, s'ajoute à `allSisters`, envoie un choix cliquable : voir le **nom** du tueur (`/ww <command_name> <uuid|pve>`) OU voir le **rôle** du tueur (`/ww <command_role> <uuid|pve>`). Ajoute le `lastKiller` de la sœur morte à `killerWWS`.
@@ -1320,8 +1320,9 @@ Loup natif, aura DARK. Aucun effet de potion passif supplémentaire. Aucune comm
 Pouvoir passif/actif via `ILimitedUse` : `MAX_USES = 3`, compteur `use`. Méthode `rigUrn(Location)` (MesquinWereWolf.java:44) : piège une urne (location) si `use < 3`, location non null et non déjà piégée ; incrémente `use`. `isUrnRigged(Location)` vérifie l'appartenance. `isAnyUrnRiggedAt(game, location)` (statique, ligne 63) parcourt tous les joueurs ayant un rôle `MesquinWereWolf` et teste si l'un a piégé cette location.
 
 Activation concrète (hors classe) :
-- `BuildingListener.onJukeboxInteract` (BuildingListener.java:60) : quand un Mesquin (ALIVE, en GAME, config `URN_VOTE` active) fait clic-droit sur un jukebox = bureau de vote : si `use < MAX_USES`, appelle `rigUrn(office.getUrnLocation())` au lieu d'ouvrir le menu de vote. L'urne est piégée et le Mesquin ne peut pas voter à ce bureau (return early). Messages `rig_perform` / `rig_already`.
-- `UrnVoteGuiHelper.recordVoteAgainst` (UrnVoteGuiHelper.java:39) : lorsqu'un joueur vote contre une cible à une urne, si `HONOR` actif et l'urne est **non** piégée, +1 honneur. Si l'urne est piégée par un Mesquin, le votant ne gagne pas d'honneur (le vote compte quand même). Le vote blanc (`recordBlank`) inflige toujours -1 honneur quelle que soit l'urne.
+- `UrnVoteListener.onJukeboxInteract` : un clic droit sur une urne ouvre son menu. Pour un Mesquin qui peut encore la trafiquer (`canRig`), il s'ouvre même hors période de vote.
+- `UrnChoiceGui` : le menu lui propose alors de trafiquer l'urne, même pleine, en plus de ses choix de vote. Messages `rig_perform` / `rig_already`.
+- `UrnTargetGui.recordVoteAgainst` : un villageois qui vote dans une urne trafiquée ne gagne pas d'Honneur (le vote compte quand même). Les autres camps gagnent toujours le leur.
 
 `recoverPower()` vide. Pas de timer/config/IntValue imbriqué.
 
@@ -1640,10 +1641,10 @@ Pouvoir principal — tuer un membre du couple : `onLoverKilled` (FinalDeathEven
 `onLoverDeath`/`onAmnesiacLoverDeath` (Rival.java:180,189) : si le couple meurt naturellement (pas par le Rival), `applyPenalty()` (Rival.java:194) : `power=false`, `-10 PV max` (`PENALTY_HEALTH`), puis régénération de `+2 PV max` toutes les `REGEN_INTERVAL_TICKS=5min` pendant 5 intervalles. `RivalLoverDeathEvent`.
 
 Commandes (4) :
-- `/ww <p1> <p2> <p3>` analyser (CommandAnalyser, cooldown `ANALYSE_COOLDOWN=15min`, Rival.java:62) : compte combien des 3 sont dans le couple.
-- `/ww <p1> <p2>` deviner (CommandDeviner, cooldown `DEVINER_COOLDOWN=30min`, one-shot) : si les deux sont exactement les membres du couple → `guessed=true`.
-- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé. `ActionableStoryEvent`.
-- `/ww <1-4>` bonus (CommandBonus, Rival.java:328) : requiert `killed`. Choix unique parmi : (1) 25 pommes dorées, (2) Speed II permanent, (3) Strength permanent, (4) Regeneration I permanent.
+- `/ww <p1> <p2> <p3>` analyser (CommandAnalyser, cooldown `ANALYSE_COOLDOWN=15min`, Rival.java:62) : compte combien des 3 sont dans le couple. `RivalAnalyseEvent`.
+- `/ww <p1> <p2>` deviner (CommandDeviner, cooldown `DEVINER_COOLDOWN=30min`, one-shot) : si les deux sont exactement les membres du couple → `guessed=true`. `RivalGuessEvent`.
+- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé. `RivalIsolateEvent`.
+- `/ww <1-4>` bonus (CommandBonus, Rival.java:328) : requiert `killed`. Choix unique parmi : (1) 25 pommes dorées, (2) Speed II permanent, (3) Strength permanent, (4) Regeneration I permanent. `RivalBonusEvent`.
 
 `onDamage` (Rival.java:387) : si `guessed`, réduit de 30 % (`DAMAGE_REDUCTION`) les dégâts reçus d'un membre du couple.
 
@@ -1690,7 +1691,7 @@ Rôle `requireDouble=true`, `attribute=HYBRID`, `@IntValue ROMULUS_REMUS_DISTANC
 
 Rôle `defaultAura=DARK` basé sur un système d'honneur. `recoverPower()` (Ronin.java:86) : `roninHonor=-4`, `highestHonor=-4`, `power=false`, `applyHonorEffects()`.
 
-Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, NEUTRE +2, VILLAGER -1 ; être voté -2 ; voter +2 ; abstention -1 ; groupe trop important -1 ; visiter tous les sanctuaires +2. Borné [-4, +4]. **Les effets sont basés sur `highestHonor` (pic atteint), pas sur l'honneur courant** — on garde son meilleur bonus même en cas de chute.
+Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, NEUTRE +2, VILLAGER -1 ; être désigné par le vote -2 ; voter contre un joueur +2 ; vote blanc dans une urne de plus -1 ; abstention 0 ; être visé par `/ww nuire` -1 ; groupe trop important -1 ; visiter tous les sanctuaires +2. Borné [-4, +4]. **Les effets sont basés sur `highestHonor` (pic atteint), pas sur l'honneur courant** — on garde son meilleur bonus même en cas de chute.
 
 `applyHonorEffects()` (Ronin.java:303) selon `highestHonor` :
 - PV max : h4→+6, h3→+4, h2→+2, h1/h0→0, h-1/h-2→-2, h-3/h-4→-4.
@@ -1702,11 +1703,11 @@ Gains/pertes d'honneur (`applyHonorChange`, Ronin.java:266) : tuer un LOUP +2, N
 
 Pouvoir — commande `/ww <cible>` (CommandRonin, `requiredPower`) → `startDuel(target)` (Ronin.java:340) : `setPower(false)`, puis selon l'honneur de la cible : >0 → hémorragie, <0 → silence, ==0 → aléatoire.
 - Hémorragie (Ronin.java:358) : durée selon `highestHonor` (120s à h4 → 30s). Malus de walk speed (jusqu'à -75 %). Malus de resistance. `onDamage` (Ronin.java:410) : si le Ronin frappe la cible hémorragique → +1 dégât différé (5 ticks). La cible subit aussi le malus de resistance.
-- Silence (Ronin.java:378) : `target.getRole().disableAbilities()` pour une durée selon `highestHonor` (20min à h4 → 4min). À la fin, `enableAbilities()`.
+- Silence (Ronin.java:378) : `target.getRole().disableAbilities()` pour une durée selon `highestHonor` (20min à h4 → 4min). À la fin, `enableAbilities()` par une tâche différée, même si le Ronin est mort entre-temps, sauf si le troisième vote a rendu le silence permanent.
 
 `onDay` (Ronin.java:203) : `setPower(true)`, vérifie `isInOversizedGroup()` (≥ `game.getGroup()` joueurs vivants dans un rayon de 30 blocs) → -1 honneur.
 
-`onFinalDeath` (Ronin.java:137) : si le Ronin meurt → fin hémorragie+silence. Si la cible d'hémorragie/silence meurt → nettoie. Si le Ronin est le tueur → gain d'honneur selon le camp de la victime. `onVoteResult`/`onVote`/`onAbstention` : changements d'honneur. `onSanctuaryVisit` (Ronin.java:188) : tracke les couleurs de sanctuaires visités ; tous visités → +2, reset.
+`onFinalDeath` (Ronin.java:137) : si le Ronin ou la cible d'hémorragie meurt → fin de l'hémorragie. Si le Ronin est le tueur → gain d'honneur selon le camp de la victime. `onVoteResult`/`onVote` : changements d'honneur du vote à main levée ; les urnes et le Déloyal passent par `Ronin.changeHonor`. `onSanctuaryVisit` (Ronin.java:188) : tracke les couleurs de sanctuaires visités ; tous visités → +2, reset.
 
 `sendHonorParticles` (Ronin.java:238) : toutes les 2s, particules blanches (honneur positif) ou rouges (négatif) au-dessus des joueurs vivants à moins de 60 blocs.
 

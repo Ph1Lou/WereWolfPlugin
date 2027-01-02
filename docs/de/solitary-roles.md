@@ -145,7 +145,7 @@ Er hat seine eigene Ehre von -4 bis 4 und beginnt bei -4. Seine Gewinne sind gr�
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | 10 % mehr erlittener Schaden |
 
-Er gewinnt 2, wenn er einen Werwolf oder Einzelgänger tötet und wenn er die 4 Heiligtümer besucht. Er verliert 1, wenn er einen Dorfbewohner tötet oder in einer zu großen Gruppe bleibt.
+Er gewinnt 2, wenn er einen Werwolf oder Einzelgänger tötet, wenn er gegen einen Spieler stimmt und wenn er die 4 Heiligtümer besucht. Er verliert 1, wenn er einen Dorfbewohner tötet, in einer weiteren Urne leer stimmt oder in einer zu großen Gruppe bleibt, und 2, wenn die Abstimmung ihn bestimmt. Nicht abzustimmen kostet ihn nichts.
 
 Über den Spielern sieht er weiße (positive Ehre) oder rote Partikel (negative). Einmal pro Episode fordert `/ww duel [Player]` einen Spieler heraus, länger, wenn seine eigene Stufe hoch ist:
 

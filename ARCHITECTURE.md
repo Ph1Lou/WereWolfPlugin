@@ -640,11 +640,27 @@ enregistrement**.
 |--------------------|----------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
 | `IPower`           | `hasPower()` / `setPower(boolean)`                       | Permet `@RoleCommand(requiredPower = true)` (le dispatcher refuse la commande si `hasPower()` est faux). |
 | `IAffectedPlayers` | `add/remove/clearAffectedPlayer`, `getAffectedPlayers()` | Active `@PlayerArg(rejectIfAlreadyAffected = true)` (§10.4) et expose les cibles mémorisées.             |
+| `IAffectedPlayersList` | `getAffectedPlayers()` seule (renvoie la liste du rôle) | `IAffectedPlayers` dont l'ajout, le retrait et la remise à zéro sont fournis.                             |
 | `ILimitedUse`      | `getUse()` / `setUse(int)`                               | Compteur d'utilisations ; `@RoleCommand(requiredLimitedUse = N)` couvre les limites fixes.               |
 | `IProgress`        | `getProgress()` / `setProgress(float)`                   | Progression 0..1 (ex. Braconnier).                                                                       |
 | `ITransformed`     | `isTransformed()` / `setTransformed(boolean)`            | Ajoute la ligne « Transformé : oui/non » dans la description (`DescriptionBuilder`).                     |
 | `IInvisible`       | `isInvisible()` / `setInvisible(boolean)`                | Masque le joueur des rôles à infos (BearTrainer, Fox, …).                                                |
 | `IGuesser`         | `canGuess`, `resolveGuess`, `getAvailableCategories`     | Rôle « devineur » (Corbeau/Sœur).                                                                        |
+
+#### Gardes des `@EventHandler` d'un rôle
+
+Lues au même endroit, `BukkitUtils.registerListener` (API), et appliquées par `GuardedEventExecutor`, dans cet ordre :
+
+| Annotation                | Remplace                                                                              |
+|---------------------------|---------------------------------------------------------------------------------------|
+| `@RequireAbility`         | `if (!isAbilityEnabled()) return;`                                                    |
+| `@RequireAlive`           | `if (!getPlayerWW().isState(StatePlayer.ALIVE)) return;`                              |
+| `@RequirePower`           | `if (!hasPower()) return;`                                                            |
+| `@RequireOwner("getXxx")` | `if (!event.getXxx().equals(getPlayerWW())) return;` (`getPlayerWW` par défaut)       |
+
+Un `@RequireOwner` invalide (méthode absente de l'événement, écouteur qui n'est pas un rôle) est signalé dans la console
+et la méthode n'est pas enregistrée. Ne pas appeler directement une méthode gardée : la garde n'agit que sur l'appel
+fait par Bukkit.
 
 #### Cycle de vie d'un rôle
 
@@ -1637,6 +1653,26 @@ Le taux initial = la valeur globale de config `strengthRate` (défaut **30** = +
 > (binaire, amp -1) ; `RequestStrengthRateEvent` **ajuste le %** de cet effet pour
 > une attaque donnée. Les deux sont orthogonaux.
 
+### 6.9 Isolation des addons — `AddonGuard`
+
+Paquet `addons/`. Une classe vient d'un addon si son chargeur de classes n'est ni celui du plugin ni celui de Bukkit.
+
+- **`AddonGuard.run(classe, méthode, action)`** exécute une action sans jamais lever d'exception. Code officiel : chaque
+  erreur est écrite, rien n'est mesuré ni suspendu. Code d'addon : erreur écrite une fois puis comptée, temps mesuré,
+  suspension de la méthode après `errors_before_suspension` échecs d'affilée. Les compteurs (`EntryPoint`) sont remis à
+  zéro par `GameManager.stopGame()`.
+- **Événements et tâches** : `Main` enregistre `AddonGuard` comme service Bukkit `IAddonGuard` (API). `BukkitUtils` le
+  charge, puis enveloppe avec `guard(...)` chaque méthode et chaque tâche d'un addon. On enveloppe l'`EventExecutor` **à
+  l'enregistrement** : priorité, `ignoreCancelled`, ordre et `HandlerList.unregisterAll(listener)` sont inchangés. Les
+  écouteurs officiels gardent `registerEvents`.
+- **`AddonValidator`** : `refuse(classe)` pendant le scan (classe impossible à créer, clé en double), puis
+  `check(registre, module)` quand tous les modules sont connus (simples avertissements). Le plugin officiel n'y passe pas.
+- **Fin de partie** : `ListenersManager.delete()` retire aussi les écouteurs d'addon liés à cette partie
+  (`ListenerWerewolf`, `IRole`, `ILover`), jamais un `Listener` ordinaire.
+
+Toute nouvelle méthode redéfinissable par un addon et appelée pour plusieurs joueurs à la suite doit passer par
+`AddonGuard.run`.
+
 ---
 
 ## 7. Imbrication des annotations
@@ -1695,7 +1731,7 @@ Cette imbrication est **entièrement résolue à l'exécution** par
 - Villageois avec pouvoir unique à durée de sélection → `RoleWithLimitedSelectionDuration` (gère déjà `IPower` +
   `SelectionEndEvent`).
 - Villageois « pur » → `RoleImpl` direct ; implémenter `IPower` si pouvoir unique.
-- Mémoriser des cibles → implémenter `IAffectedPlayers` (active aussi `rejectIfAlreadyAffected` côté commande, §10.4).
+- Mémoriser des cibles → implémenter `IAffectedPlayersList`, ou `IAffectedPlayers` si ce n'est pas une liste (active aussi `rejectIfAlreadyAffected` côté commande, §10.4).
 - Limite d'utilisations → `ILimitedUse` (+ `@RoleCommand(requiredLimitedUse = N)` pour les limites fixes).
 
 **Pattern événementiel (recommandé)**
@@ -1709,8 +1745,8 @@ Pour un pouvoir non-trivial, déclarer **vos propres events** dans
   `@SpyEvent` si elle doit être visible par le Spy.
 - Rendre l'event `Cancellable` quand une autre mécanique peut le bloquer.
 
-Le rôle fire l'event (`Bukkit.getPluginManager().callEvent(...)`) **avant**
-d'appliquer l'effet, vérifie `isCancelled()`, puis applique. D'autres rôles/configs peuvent réagir ou bloquer.
+Le rôle fire l'event **avant** d'appliquer l'effet, avec `if (!EventUtils.callCancellable(event, getPlayerWW())) return;`
+(envoie `werewolf.check.cancel` en cas d'annulation), puis applique. D'autres rôles/configs peuvent réagir ou bloquer.
 
 **Côté commande**
 
@@ -1903,12 +1939,7 @@ public class CommandIllusionist implements IParameterizedCommandRole {
         Illusionist illusionist = (Illusionist) playerWW.getRole();
         illusionist.setPower(false);                          // consomme IPower
 
-        IllusionistActivatePowerEvent event = new IllusionistActivatePowerEvent(playerWW);
-        Bukkit.getPluginManager().callEvent(event);
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new IllusionistActivatePowerEvent(playerWW), playerWW)) return;
         illusionist.setWait(true);                            // armé pour la prochaine mort
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.illusionist.perform");
     }

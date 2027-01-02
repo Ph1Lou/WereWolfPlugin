@@ -168,7 +168,7 @@ Il a son propre Honneur, de -4 à 4, et commence à -4. Ses gains sont plus gran
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | 10 % de dégâts subis en plus |
 
-Il gagne 2 en tuant un Loup-Garou ou un solitaire et en visitant les 4 sanctuaires. Il perd 1 en tuant un villageois ou en restant dans un groupe trop grand.
+Il gagne 2 en tuant un Loup-Garou ou un solitaire, en votant contre un joueur et en visitant les 4 sanctuaires. Il perd 1 en tuant un villageois, en votant blanc dans une urne de plus ou en restant dans un groupe trop grand, et 2 quand le vote le désigne. Ne pas voter ne lui coûte rien.
 
 Il voit au-dessus des joueurs des particules blanches (Honneur positif) ou rouges (négatif). Une fois par épisode, `/ww duel [Pseudo]` provoque un joueur, plus longtemps si son propre niveau est haut :
 

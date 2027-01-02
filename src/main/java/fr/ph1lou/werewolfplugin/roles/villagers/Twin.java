@@ -29,8 +29,6 @@ import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
-import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfapi.platform.events.PlayerHitEvent;
@@ -39,6 +37,8 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -104,12 +104,7 @@ public class Twin extends RoleImpl {
 
         TwinRevealEvent twinRevealEvent = new TwinRevealEvent(this.getPlayerWW(), new HashSet<>(this.twinList));
 
-        GameEvents.call(twinRevealEvent);
-
-        if (twinRevealEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinRevealEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.twin.twin_list",
                 Formatter.format("&list&", this.twinList
@@ -140,7 +135,8 @@ public class Twin extends RoleImpl {
         this.rageActive = true;
         this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED * 1.1f);
 
-        GameScheduler.runLater(() -> {
+        // Liée à la partie : sinon elle change la vitesse du joueur pendant la partie suivante.
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             this.rageActive = false;
             this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED);
         }, 6000);
@@ -236,12 +232,7 @@ public class Twin extends RoleImpl {
         TwinCampEvent twinCampEvent = new TwinCampEvent(this.getPlayerWW(), targetWW,
                 camps.get(game.getRandom().nextInt(camps.size())));
 
-        GameEvents.call(twinCampEvent);
-
-        if (twinCampEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinCampEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.not_camp_near",
                 Formatter.number(distance),
@@ -252,12 +243,7 @@ public class Twin extends RoleImpl {
 
         TwinRoleEvent twinRoleEvent = new TwinRoleEvent(this.getPlayerWW(), targetWW);
 
-        GameEvents.call(twinRoleEvent);
-
-        if (twinRoleEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(twinRoleEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.twin.role_near",
                 Formatter.number(distance),

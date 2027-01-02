@@ -13,6 +13,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEndEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
+import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenCancelVoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenChangeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
@@ -23,11 +24,12 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -53,7 +55,7 @@ import java.util.stream.Collectors;
                 meetUpValue = 30,
                 step = 5),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.CITIZEN_EVERY_OTHER_DAY, defaultValue = true)))
-public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
+public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
 
     private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.CITIZEN_EVERY_OTHER_DAY);
 
@@ -87,21 +89,6 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     @Override
     public Powers getPowers() {
         return powers;
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -210,8 +197,8 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     }
 
     @GameEventHandler
+    @RequireOwner
     public void onUrnVoteCast(UrnVoteCastEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (event.getOffice() != null) {
             this.votedOffice = event.getOffice();
             this.votedSession = event.getSession();
@@ -297,6 +284,8 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     }
 
     public void cancelVotes(IVoteOffice office, int session) {
+        if (!EventUtils.callCancellable(new CitizenCancelVoteEvent(this.getPlayerWW(), session), this.getPlayerWW())) return;
+
         office.resetSession();
         this.canceledSessions.add(session);
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.citizen.urn_cancel_perform");

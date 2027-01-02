@@ -10,9 +10,9 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.mastermind.MastermindEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Mastermind;
 
 @RoleCommand(key = "werewolf.roles.mastermind.command_disable",
@@ -33,14 +33,7 @@ public class CommandMastermindDisable implements IParameterizedCommandRole {
             return;
         }
 
-        MastermindEvent mastermindEvent = new MastermindEvent(playerWW, targetWW);
-
-        GameEvents.call(mastermindEvent);
-
-        if(mastermindEvent.isCancelled()){
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new MastermindEvent(playerWW, targetWW), playerWW)) return;
 
         playerWW.removePlayerMaxHealth(2);
         targetWW.getRole().disableAbilities();

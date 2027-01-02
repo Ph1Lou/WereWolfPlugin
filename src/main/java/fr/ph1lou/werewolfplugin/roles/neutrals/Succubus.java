@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -32,9 +33,11 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -52,7 +55,7 @@ import java.util.List;
                 meetUpValue = 20,
                 step = 4,
                 item = UniversalMaterial.PURPLE_WOOL))
-public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers, IPower {
+public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayersList, IPower {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private float progress = 0;
@@ -70,21 +73,6 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -202,9 +190,8 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
 
     @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!this.getPlayerWW().equals(event.getPlayerWW())) return;
 
         if (getAffectedPlayers().isEmpty()) return;
 
@@ -218,12 +205,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         SuccubusResurrectionEvent succubusResurrectionEvent =
                 new SuccubusResurrectionEvent(this.getPlayerWW(), targetWW);
 
-        GameEvents.call(succubusResurrectionEvent);
-
-        if (succubusResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(succubusResurrectionEvent, this.getPlayerWW())) return;
 
         clearAffectedPlayer();
         event.setCancelled(true);

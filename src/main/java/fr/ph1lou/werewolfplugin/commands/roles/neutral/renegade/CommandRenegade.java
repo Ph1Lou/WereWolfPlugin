@@ -10,9 +10,9 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.renegade.RenegadeSwapEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Renegade;
 
 @RoleCommand(key = "werewolf.roles.renegade.command",
@@ -39,13 +39,7 @@ public class CommandRenegade implements IParameterizedCommandRole {
             return;
         }
 
-        RenegadeSwapEvent event = new RenegadeSwapEvent(playerWW, target);
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new RenegadeSwapEvent(playerWW, target), playerWW)) return;
 
         renegade.swap(target);
         renegade.setPower(false);

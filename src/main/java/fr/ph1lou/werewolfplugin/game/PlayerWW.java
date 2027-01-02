@@ -819,13 +819,17 @@ public class PlayerWW implements IPlayerWW {
 
     @Override
     public void second() {
-        game.getAlivePlayersWW()
-                .stream()
-                .filter(playerWW1 -> !playerWW1.equals(this))
-                .filter(playerWW1 -> !this.getPlayersMet().contains(playerWW1))
-                .filter(playerWW1 -> playerWW1.getLocation().getWorld() == this.getLocation().getWorld() &&
-                                     playerWW1.getLocation().distance(this.getLocation()) < game.getConfig().getValue(IntValueBase.VOTE_DISTANCE))
-                .forEach(this::addMetPlayer);
+        // Appelé chaque seconde pour chaque paire de joueurs : ne lire sa position et la distance qu'une fois.
+        Location location = this.getLocation();
+        int distance = game.getConfig().getValue(IntValueBase.VOTE_DISTANCE);
+
+        for (IPlayerWW playerWW1 : game.getAlivePlayersWW()) {
+            if (playerWW1.equals(this) || this.getPlayersMet().contains(playerWW1)) continue;
+            Location location1 = playerWW1.getLocation();
+            if (location1.getWorld() == location.getWorld() && location1.distance(location) < distance) {
+                this.addMetPlayer(playerWW1);
+            }
+        }
     }
 
     @Override

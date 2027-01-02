@@ -11,12 +11,11 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.guard.GuardEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Guard;
 
 @RoleCommand(key = "werewolf.roles.guard.command",
@@ -41,14 +40,7 @@ public class CommandGuard implements IParameterizedCommandRole {
 
         guard.setPower(false);
 
-        GuardEvent guardEvent = new GuardEvent(playerWW, playerWW1);
-
-        GameEvents.call(guardEvent);
-
-        if (guardEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new GuardEvent(playerWW, playerWW1), playerWW)) return;
 
         guard.addAffectedPlayer(playerWW1);
         playerWW1.getRole().addAuraModifier(new AuraModifier(playerWW.getRole().getKey(),

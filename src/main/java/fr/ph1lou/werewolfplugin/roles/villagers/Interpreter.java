@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -23,7 +24,6 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
-import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -34,6 +34,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.RoleFactory;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -152,11 +153,8 @@ public class Interpreter extends RoleImpl implements IPower {
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
+    @RequireOwner
     public void onDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (this.getPlayerWW().getRole().equals(this)) {
             return;
@@ -220,16 +218,11 @@ public class Interpreter extends RoleImpl implements IPower {
             return null;
         }
 
-        try {
-            IRole created = (IRole) wrapper.getClazz()
-                    .getConstructor(WereWolfAPI.class, IPlayerWW.class)
-                    .newInstance(game, this.getPlayerWW());
+        IRole created = RoleFactory.create(wrapper, game, this.getPlayerWW()).orElse(null);
+        if (created != null) {
             this.playedRoles.put(roleKey, created);
-            return created;
-        } catch (ReflectiveOperationException exception) {
-            GameServer.getLogger().warning("[WereWolfPlugin] Interpreter: " + roleKey + " could not be created: " + exception);
-            return null;
         }
+        return created;
     }
 
     public void activateRole(String roleKey) {

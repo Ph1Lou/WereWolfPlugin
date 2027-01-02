@@ -5,6 +5,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
+import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -16,8 +17,9 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
-import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.AutoSisterEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterDeathEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.SisterRevealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
@@ -25,14 +27,17 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfapi.utils.Utils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Role(key = RoleBase.SISTER,
         category = Category.VILLAGER,
@@ -42,8 +47,12 @@ import java.util.List;
                 meetUpValue = 20,
                 step = 2,
                 item = UniversalMaterial.GRAY_WOOL) },
+        timers = { @Timer(key = TimerBase.SISTER_LIST,
+                defaultValue = 30 * 60, meetUpValue = 5 * 60,
+                decrementAfterRole = true,
+                onZero = AutoSisterEvent.class) },
         requireDouble = true)
-public class Sister extends RoleImpl implements IAffectedPlayers {
+public class Sister extends RoleImpl implements IAffectedPlayersList {
 
     final List<IPlayerWW> killerWWS = new ArrayList<>();
 
@@ -57,11 +66,9 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
         String extraLines;
 
-        if (game.getConfig().getTimerValue(TimerBase.WEREWOLF_LIST) > 0) {
-            extraLines = game.translate("werewolf.roles.sister.sisters_list",
-                    Formatter.format("&list&",
-                            Utils.conversion(game.getConfig()
-                                    .getTimerValue(TimerBase.WEREWOLF_LIST))));
+        if (game.getConfig().getTimerValue(TimerBase.SISTER_LIST) > 0) {
+            extraLines = game.translate("werewolf.roles.sister.timer",
+                    Formatter.timer(game, TimerBase.SISTER_LIST));
         } else {
             extraLines = game.translate("werewolf.roles.sister.sisters_list",
                     Formatter.format("&list&", this.getSister()));
@@ -82,7 +89,11 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
     }
 
     @GameEventHandler
-    public void onWerewolfList(WereWolfListEvent event) {
+    @RequireAlive
+    public void onSisterList(AutoSisterEvent event) {
+
+        if (!EventUtils.callCancellable(new SisterRevealEvent(this.getPlayerWW(), this.getSisters()), this.getPlayerWW())) return;
+
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.sister.sisters_list",
                 Formatter.format("&list&", this.getSister()));
     }
@@ -91,12 +102,16 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
         StringBuilder list = new StringBuilder();
 
-        game.getAlivePlayersWW()
+        this.getSisters().forEach(playerWW -> list.append(playerWW.getName()).append(" "));
+        return list.toString();
+    }
+
+    private Set<IPlayerWW> getSisters() {
+        return game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> !playerWW.getRole().equals(this))
                 .filter(playerWW -> playerWW.getRole().isKey(RoleBase.SISTER))
-                .forEach(playerWW -> list.append(playerWW.getName()).append(" "));
-        return list.toString();
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     @Override
@@ -185,21 +200,6 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
         GameEvents.call(new SisterDeathEvent(playerWW,
                 new HashSet<>(), this.getPlayerWW().getLastKiller().isPresent() ? this.getPlayerWW().getLastKiller().get() : null));
 
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        killerWWS.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        killerWWS.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        killerWWS.clear();
     }
 
     @Override

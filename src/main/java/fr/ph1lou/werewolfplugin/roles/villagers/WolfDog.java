@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -89,11 +90,8 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
 
 
     @GameEventHandler(priority = HandlerPriority.LOW)
+    @RequireOwner("getTargetWW")
     public void onWerewolfWHat(WereWolfChatEvent event) {
-
-        if (!event.getTargetWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         // Spec (Chat des Loups) : ni lecture ni écriture, sauf s'il est infecté
         event.setCancelled(!super.isWereWolf());
@@ -121,18 +119,16 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
 
 
     @GameEventHandler
+    @RequireOwner
     public void onChatSpeak(WereWolfCanSpeakInChatEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         event.setCanSpeak(super.isWereWolf());
     }
 
 
     @GameEventHandler
+    @RequireOwner("getTargetWW")
     public void onAppearInWereWolfList(AppearInWereWolfListEvent event) {
-
-        if (!getPlayerWW().equals(event.getTargetWW())) return;
 
         if (this.getPlayerWW().isState(StatePlayer.DEATH)) return;
 
@@ -140,9 +136,8 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
     }
 
     @GameEventHandler
+    @RequireOwner
     public void onRequestSeeWereWolfListEvent(RequestSeeWereWolfListEvent event) {
-
-        if (!getPlayerWW().equals(event.getPlayerWW())) return;
 
         if (this.getPlayerWW().isState(StatePlayer.DEATH)) return;
 

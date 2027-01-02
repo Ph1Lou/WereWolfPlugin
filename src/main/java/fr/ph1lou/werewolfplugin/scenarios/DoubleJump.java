@@ -75,6 +75,9 @@ public class DoubleJump extends ListenerWerewolf {
     @GameEventHandler
     private void onMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
+        // Déjà autorisé : rien à faire, et le redire enverrait un paquet au joueur à chaque mouvement.
+        if (player.getAllowFlight()) return;
+
         Location location = player.getLocation();
         if (player.getGameMode() != GameMode.CREATIVE &&
                 location.subtract(0.0, 1.0, 0.0).getBlock().getType() != Material.AIR) {

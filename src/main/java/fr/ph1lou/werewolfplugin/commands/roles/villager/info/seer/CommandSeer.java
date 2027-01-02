@@ -14,7 +14,6 @@ import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.seer.SeerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -22,6 +21,7 @@ import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 
 import java.util.ArrayList;
@@ -53,12 +53,7 @@ public class CommandSeer implements IParameterizedCommandRole {
 
         SeerEvent seerEvent = new SeerEvent(playerWW, playerWW1, camp);
         ((IPower) seer).setPower(false);
-        GameEvents.call(seerEvent);
-
-        if (seerEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(seerEvent, playerWW)) return;
 
         ((IAffectedPlayers) seer).addAffectedPlayer(playerWW1);
 

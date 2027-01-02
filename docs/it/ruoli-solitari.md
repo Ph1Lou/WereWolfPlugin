@@ -193,7 +193,7 @@ Ha il suo proprio Onore, da -4 a 4, e inizia a -4. I suoi guadagni sono maggiori
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | 10% di danni subiti in più |
 
-Guadagna 2 uccidendo un Lupo Mannaro o un solitario e visitando i 4 santuari. Perde 1 uccidendo un abitante o restando in un gruppo troppo grande.
+Guadagna 2 uccidendo un Lupo Mannaro o un solitario, votando contro un giocatore e visitando i 4 santuari. Perde 1 uccidendo un abitante, votando in bianco in un'altra urna o restando in un gruppo troppo grande, e 2 quando il voto lo designa. Non votare non gli costa nulla.
 
 Vede sopra i giocatori delle particelle bianche (Onore positivo) o rosse (negativo). Una volta per episodio, `/ww duel [Giocatore]` sfida un giocatore, più a lungo se il proprio livello è alto:
 

@@ -18,7 +18,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.jetbrains.annotations.NotNull;
 
@@ -31,7 +31,7 @@ import java.util.List;
         attribute = RoleAttribute.INFORMATION,
         defaultAura = Aura.LIGHT,
         configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.DETECTIVE_EVERY_OTHER_DAY, defaultValue = true))})
-public class Detective extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Detective extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private static final String BLUE = "bleu";
     private static final String YELLOW = "jaune";
@@ -45,21 +45,6 @@ public class Detective extends RoleWithLimitedSelectionDuration implements IAffe
     public Detective(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
         setPower(false);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

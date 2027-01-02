@@ -11,12 +11,15 @@ import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVoteResultEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GriGriAppearEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GriGriProtectEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GriGriSpawnEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -116,6 +119,7 @@ public class GriGriImmunity extends ListenerWerewolf {
         IVoteOffice office = offices.get(game.getRandom().nextInt(offices.size()));
         Location chestLoc = office.getChestLocation();
         if (chestLoc == null) return;
+        if (!EventUtils.callCancellable(new GriGriAppearEvent(chestLoc.clone()))) return;
 
         org.bukkit.block.Block chestBlock = chestLoc.getBlock();
         if (chestBlock.getType() != Material.CHEST) {
@@ -138,6 +142,7 @@ public class GriGriImmunity extends ListenerWerewolf {
 
         IPlayerWW winner = event.getPlayerWW();
         if (!playerHasGriGri(winner)) return;
+        if (!EventUtils.callCancellable(new GriGriProtectEvent(winner))) return;
 
         consumeGriGri(winner);
 

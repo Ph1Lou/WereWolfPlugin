@@ -1,7 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
@@ -28,6 +27,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
@@ -174,12 +174,7 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
         this.clearAffectedPlayer();
 
         SilencerMuzzleEvent event = new SilencerMuzzleEvent(this.getPlayerWW(), player);
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event, this.getPlayerWW())) return;
 
         this.muzzled = player;
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.silencer_werewolf.success",

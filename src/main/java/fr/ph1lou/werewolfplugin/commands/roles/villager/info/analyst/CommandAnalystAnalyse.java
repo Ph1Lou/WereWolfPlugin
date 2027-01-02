@@ -13,10 +13,10 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.analyst.AnalystExtraDetailsEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Analyst;
 
 import java.util.stream.Collectors;
@@ -44,12 +44,7 @@ public class CommandAnalystAnalyse implements IParameterizedCommandRole {
 
         AnalystExtraDetailsEvent analystEvent = new AnalystExtraDetailsEvent(playerWW, playerWW1, analyst.getObservedEffects(playerWW1));
 
-        GameEvents.call(analystEvent);
-
-        if (analystEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(analystEvent, playerWW)) return;
 
         playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.analyst.effects",
                 Formatter.player(playerWW1.getName()),

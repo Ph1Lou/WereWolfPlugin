@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
@@ -55,9 +56,8 @@ public class Stud extends RoleImpl implements IPower {
     }
 
     @GameEventHandler
+    @RequireOwner
     public void onDeath(FinalDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         if (power) return;
 
@@ -67,9 +67,8 @@ public class Stud extends RoleImpl implements IPower {
     @GameEventHandler(priority = HandlerPriority.LOWEST, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!getPlayerWW().equals(event.getPlayerWW())) return;
 
         Optional<IPlayerWW> killerWW = getPlayerWW().getLastKiller();
 

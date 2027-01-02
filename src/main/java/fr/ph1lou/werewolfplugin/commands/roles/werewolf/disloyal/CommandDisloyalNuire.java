@@ -7,9 +7,10 @@ import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.events.roles.disloyal_werewolf.DisloyalHarmEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.DisloyalWerewolf;
 
 import java.util.HashSet;
@@ -38,17 +39,11 @@ public class CommandDisloyalNuire implements IParameterizedCommandRole {
             }
         }
 
-        DisloyalHarmEvent event = new DisloyalHarmEvent(self, targets);
-        GameEvents.call(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new DisloyalHarmEvent(self, targets), playerWW)) return;
 
         int affected = 0;
         for (IPlayerWW p : targets) {
-            p.modifyHonor(-1);
+            Ronin.changeHonor(p, -1);
             affected++;
             if (p.getRole().isWereWolf()) {
                 p.sendMessageWithKey(Prefix.RED, "werewolf.roles.disloyal_werewolf.nuire_warn",

@@ -7,18 +7,22 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
+import fr.ph1lou.werewolfapi.events.random_events.AuroraBorealisEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Spec « Aurore Boréale » : après le premier vote, trois duos de joueurs ayant la même aura
@@ -63,25 +67,27 @@ public class AuroraBorealis extends ListenerWerewolf {
                 .computeIfAbsent(playerWW.getRole().getAura(), aura -> new ArrayList<>())
                 .add(playerWW));
 
-        List<IPlayerWW[]> pairs = new ArrayList<>();
+        List<List<IPlayerWW>> pairs = new ArrayList<>();
         for (List<IPlayerWW> players : byAura.values()) {
             Collections.shuffle(players, game.getRandom());
             for (int i = 0; i + 1 < players.size(); i += 2) {
-                pairs.add(new IPlayerWW[]{players.get(i), players.get(i + 1)});
+                pairs.add(Arrays.asList(players.get(i), players.get(i + 1)));
             }
         }
         Collections.shuffle(pairs, game.getRandom());
 
-        if (pairs.isEmpty()) {
+        List<List<IPlayerWW>> announced = pairs.stream().limit(PAIRS).collect(Collectors.toList());
+
+        if (announced.isEmpty() || !EventUtils.callCancellable(new AuroraBorealisEvent(announced))) {
             this.register(false);
             return;
         }
 
         GameServer.broadcast(game.translate(Prefix.LIGHT_BLUE, "werewolf.random_events.aurora_borealis.message"));
-        pairs.stream().limit(PAIRS).forEach(pair -> GameServer.broadcast(
+        announced.forEach(pair -> GameServer.broadcast(
                 game.translate("werewolf.random_events.aurora_borealis.pair",
-                        Formatter.format("&player1&", pair[0].getName()),
-                        Formatter.format("&player2&", pair[1].getName()))));
+                        Formatter.format("&player1&", pair.get(0).getName()),
+                        Formatter.format("&player2&", pair.get(1).getName()))));
 
         this.register(false);
     }

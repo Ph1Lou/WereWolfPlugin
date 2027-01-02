@@ -32,11 +32,15 @@ import org.jetbrains.annotations.Nullable;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
 @SuppressWarnings("unchecked")
@@ -61,6 +65,9 @@ public class StatisticsEvents implements Listener {
         main.getRegisterManager().getEventsClass()
                 .forEach(eventClass -> {
 
+                    // Accesseurs annotés de cet événement, cherchés au premier appel seulement.
+                    Map<Class<? extends Annotation>, Optional<Method>> accessors = new ConcurrentHashMap<>();
+
                     try {
                         Bukkit.getPluginManager().registerEvent(eventClass.getClazz(),
                                 this,
@@ -75,26 +82,31 @@ public class StatisticsEvents implements Listener {
 
                                     @Nullable IPlayerWW playerWW = getValue(IPlayerWW.class,
                                             eventClass.getClazz(),
+                                            accessors,
                                             event,
                                             StatisticsPlayer.class);
 
                                     @Nullable String extraInfo = getValue(String.class,
                                             eventClass.getClazz(),
+                                            accessors,
                                             event,
                                             StatisticsExtraInfo.class);
 
                                     @Nullable Integer extraInt = getValue(Integer.class,
                                             eventClass.getClazz(),
+                                            accessors,
                                             event,
                                             StatisticsExtraInt.class);
 
                                     @Nullable IPlayerWW targetWW = getValue(IPlayerWW.class,
                                             eventClass.getClazz(),
+                                            accessors,
                                             event,
                                             StatisticsTarget.class);
 
                                     @Nullable Set<IPlayerWW> targetsWW = targetWW != null ? Sets.newHashSet(targetWW) : getValue(Set.class,
                                             eventClass.getClazz(),
+                                            accessors,
                                             event,
                                             StatisticsTargets.class);
 
@@ -151,10 +163,11 @@ public class StatisticsEvents implements Listener {
         return this.currentGameReview;
     }
 
-    private <T> T getValue(Class<T> returnedClazz, Class<Event> eventClass, Event event, Class<? extends Annotation> annotationClass) {
-        return Arrays.stream(eventClass.getMethods())
-                .filter(method -> method.getAnnotation(annotationClass) != null)
-                .findFirst()
+    private <T> T getValue(Class<T> returnedClazz, Class<Event> eventClass, Map<Class<? extends Annotation>, Optional<Method>> accessors,
+                           Event event, Class<? extends Annotation> annotationClass) {
+        return accessors.computeIfAbsent(annotationClass, annotation -> Arrays.stream(eventClass.getMethods())
+                        .filter(method -> method.getAnnotation(annotation) != null)
+                        .findFirst())
                 .map(method -> {
                     try {
                         Object object = method.invoke(event);

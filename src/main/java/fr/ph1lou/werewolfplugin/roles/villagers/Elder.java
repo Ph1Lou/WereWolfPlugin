@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -73,9 +74,8 @@ public class Elder extends RoleImpl implements IPower {
     }
 
     @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         Optional<IPlayerWW> killerWW = this.getPlayerWW().getLastKiller();
 
@@ -123,8 +123,8 @@ public class Elder extends RoleImpl implements IPower {
 
     /** Spec : Resistance 0.5 tant qu'il a sa seconde vie. */
     @GameEventHandler
+    @RequireOwner
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;
         event.setResistanceRate(event.getResistanceRate() / 2);
     }

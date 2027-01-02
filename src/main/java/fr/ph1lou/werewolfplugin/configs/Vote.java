@@ -68,6 +68,9 @@ public class Vote extends ListenerWerewolf {
     public void onVoteStartEvent(VoteStartEvent event) {
         this.getGame().getVoteManager().setStatus(VoteStatus.NOT_IN_PROGRESS);
         this.getGame().getConfig().setScenario(ScenarioBase.NO_POISON, false);
+        // Le réglage seul ne suffit pas : le scénario écoute déjà, et annulerait le poison du joueur voté.
+        this.getGame().getListenersManager().getScenario(ScenarioBase.NO_POISON)
+                .ifPresent(scenario -> scenario.register(false));
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)

@@ -83,7 +83,9 @@ public class MapManager implements IMapManager {
         WorldCreator wc = new WorldCreator("werewolf_map");
         wc.environment(World.Environment.NORMAL);
         wc.type(WorldType.NORMAL);
+        long start = System.currentTimeMillis();
         this.world = ForestTerrain.createWorld(wc);
+        Bukkit.getLogger().info("[WereWolfPlugin] World created in " + (System.currentTimeMillis() - start) + " ms");
         setWorld(roofed);
     }
 
@@ -131,6 +133,9 @@ public class MapManager implements IMapManager {
                 .filter(player -> player.getWorld().equals(world))
                 .forEach(player -> player.teleport(lobby.getSpawnLocation()));
 
+        // Sur les anciennes versions, la cible de la boussole retient le monde supprimé tant que le joueur reste connecté.
+        Bukkit.getOnlinePlayers().forEach(player -> player.setCompassTarget(lobby.getSpawnLocation()));
+
         try {
             if (!Bukkit.unloadWorld(world, false)) {
                 GameServer.getLogger().warning("[WereWolfPlugin] Failed to unload world " + world.getName());
@@ -141,6 +146,16 @@ public class MapManager implements IMapManager {
             FileUtils.deleteDirectory(worldFolder);
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Quand la carte est gardée pour la partie suivante : rend les chunks que cette génération retenait.
+     */
+    void stopGeneration() {
+        if (wft != null) {
+            wft.cancel();
+            wft = null;
         }
     }
 
@@ -221,8 +236,6 @@ public class MapManager implements IMapManager {
 
     public void setWorld(boolean roofed) {
 
-        Main main = Main.get();
-
         world.setAutoSave(false);
         world.setWeatherDuration(0);
         world.setThundering(false);
@@ -239,9 +252,12 @@ public class MapManager implements IMapManager {
 
         if (roofed) {
             VersionUtils.getVersionUtils().findBiome(world)
-                    .thenAccept(location -> Bukkit.getScheduler()
-                            .scheduleSyncDelayedTask(main, () -> this
-                                    .generatePlatform(world, location.getBlockX(), location.getBlockZ())));
+                    .thenAccept(location -> BukkitUtils.scheduleSyncDelayedTask(game, () -> {
+                        // La recherche peut finir après l'arrêt de la partie : ne pas relancer une génération pour elle.
+                        if (!game.isState(StateGame.END)) {
+                            this.generatePlatform(world, location.getBlockX(), location.getBlockZ());
+                        }
+                    }));
         } else {
             this.generatePlatform(world, world.getSpawnLocation().getBlockX(), world.getSpawnLocation().getBlockZ());
         }

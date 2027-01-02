@@ -2,7 +2,6 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.platform.events.PlayerConsumeEvent;
 import fr.ph1lou.werewolfplugin.game.GameManager;
@@ -28,6 +27,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.jetbrains.annotations.NotNull;
 
@@ -122,12 +122,7 @@ public class Druid extends RoleImpl implements IPower {
 
         DruidUsePowerEvent druidUsePowerEvent = new DruidUsePowerEvent(this.getPlayerWW(), playerWWS.size(), playerWWS);
 
-        GameEvents.call(druidUsePowerEvent);
-
-        if (druidUsePowerEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(druidUsePowerEvent, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.druid.perform",
                 Formatter.number(druidUsePowerEvent.getDarkAura()),

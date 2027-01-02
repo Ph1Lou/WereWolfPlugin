@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.thug.command",
         roleKeys = RoleBase.THUG,
@@ -32,14 +33,7 @@ public class CommandThug implements IParameterizedCommandRole {
         IPlayerWW playerWW1 = ctx.player(0);
 
 
-        ThugEvent thugEvent = new ThugEvent(playerWW, playerWW1);
-
-        GameEvents.call(thugEvent);
-
-        if (thugEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new ThugEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) thug).addAffectedPlayer(playerWW1);
 

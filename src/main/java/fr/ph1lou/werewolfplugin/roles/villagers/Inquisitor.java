@@ -14,7 +14,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.jetbrains.annotations.NotNull;
@@ -26,7 +26,7 @@ import java.util.List;
         category = Category.VILLAGER,
         defaultAura = Aura.NEUTRAL,
         attribute = RoleAttribute.MINOR_INFORMATION)
-public class Inquisitor extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Inquisitor extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
 
@@ -47,22 +47,7 @@ public class Inquisitor extends RoleWithLimitedSelectionDuration implements IAff
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        affectedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return affectedPlayers;
     }
 

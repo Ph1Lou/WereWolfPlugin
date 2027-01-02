@@ -6,7 +6,7 @@ fichiers listés plus bas. Les implémentations Bukkit vivent dans WereWolfAPI, 
 
 ## État mesuré
 
-Fichiers Java qui importent Bukkit, `src` et `tests` compris : **383 sur 448 avant, 63 sur 452 après**.
+Fichiers Java qui importent Bukkit, `src` et `tests` compris : **368 sur 465 avant, 77 sur 469 après**.
 
 ```bash
 git grep -lE '^import (static )?(org\.bukkit|org\.spigotmc|net\.md_5)' <commit> -- src tests | wc -l
@@ -19,29 +19,30 @@ Détail de `src/main`, fichiers concernés / fichiers du paquet, puis nombre de 
 | `Main.java` | 1 / 1 | 1 / 1 | 3 → 3 |
 | `Register.java` | 1 / 1 | 1 / 1 | 4 → 4 |
 | `Replacer.java` | 1 / 1 | 0 / 1 | 1 → 0 |
+| `addons` | 3 / 5 | 3 / 5 | 5 → 6 |
 | `buildings` | 7 / 7 | 6 / 7 | 15 → 13 |
-| `commands` | 110 / 134 | 7 / 134 | 185 → 17 |
+| `commands` | 82 / 134 | 7 / 134 | 153 → 17 |
 | `configs` | 15 / 23 | 0 / 23 | 48 → 0 |
 | `effects` | 0 / 1 | 0 / 1 | 0 → 0 |
-| `game` | 11 / 13 | 5 / 13 | 44 → 28 |
+| `game` | 11 / 13 | 6 / 13 | 45 → 31 |
 | `guis` | 32 / 32 | 5 / 33 | 104 → 5 |
 | `listeners` | 16 / 16 | 8 / 16 | 128 → 62 |
-| `random_events` | 29 / 29 | 4 / 29 | 114 → 36 |
-| `roles` | 97 / 106 | 2 / 106 | 399 → 16 |
+| `random_events` | 29 / 29 | 4 / 29 | 112 → 36 |
+| `roles` | 97 / 106 | 2 / 106 | 387 → 16 |
 | `save` | 5 / 5 | 3 / 5 | 15 → 10 |
-| `scenarios` | 29 / 29 | 6 / 30 | 140 → 35 |
+| `scenarios` | 29 / 29 | 6 / 30 | 141 → 35 |
 | `scoreboards` | 1 / 1 | 0 / 1 | 3 → 0 |
 | `statistiks` | 3 / 5 | 1 / 5 | 10 → 4 |
 | `tasks` | 3 / 3 | 2 / 3 | 18 → 13 |
 | `timers` | 7 / 10 | 0 / 10 | 25 → 0 |
 | `utils` | 5 / 11 | 2 / 13 | 8 → 2 |
-| `worldloader` | 3 / 5 | 3 / 5 | 9 → 8 |
-| **Total** | 376 / 433 | 56 / 437 | 1273 → 256 |
+| `worldloader` | 3 / 6 | 3 / 6 | 10 → 9 |
+| **Total** | 351 / 439 | 60 / 443 | 1235 → 266 |
 
 Un import ne dit pas tout : `event.getBlock().getType()` utilise Bukkit sans l'importer. En comptant, avec le
 compilateur, chaque type, méthode ou constante de Bukkit nommés dans `src/main` : **7 576 références dans 377 fichiers
 avant, 1 969 dans 67 fichiers après**. Une valeur qui ne fait que passer (un `ItemStack` rendu par
-`UniversalMaterial.getStack()` et donné à `addItem`) n'est pas comptée.
+`UniversalMaterial.getStack()` et donné à `addItem`) n'est pas comptée. (Ce second compte date d'avant la reprise de `master` du 2 janvier 2027.)
 
 ## Règles
 
@@ -62,6 +63,7 @@ avant, 1 969 dans 67 fichiers après**. Une valeur qui ne fait que passer (un `I
 | `Bukkit.getPluginManager().callEvent(e)` | `GameEvents.call(e)` |
 | `HandlerList.unregisterAll(l)` | `GameEvents.unregister(l)` |
 | `@EventHandler(priority = EventPriority.HIGH)` | `@GameEventHandler(priority = HandlerPriority.HIGH)` |
+| `HandlerList.getRegisteredListeners(plugin)` | `GameEvents.getListeners(Type.class)` |
 | `implements Listener` | `extends ListenerWerewolf` |
 | `EntityDamageByEntityEvent`, `PlayerItemConsumeEvent`, `BlockBreakEvent`… | `PlayerHitEvent`, `PlayerConsumeEvent`, `PlayerBreakBlockEvent`… (`platform.events`) |
 | `Player`, `Bukkit.getPlayer(uuid)` | `OnlinePlayer`, `GameServer.getPlayer(uuid)` (null si déconnecté, comme avant) |
@@ -80,6 +82,9 @@ avant, 1 969 dans 67 fichiers après**. Une valeur qui ne fait que passer (un `I
   envoyé : l'ordre par rapport aux autres écouteurs et aux autres plugins est conservé. Les vues lisent et modifient
   l'événement d'origine. `EventBridges.register` permet d'en ajouter.
 - **Événements de l'API.** Ils étendent toujours `org.bukkit.event.Event` : changer cela casserait tous les addons.
+- **Gardes.** `@RequireOwner`, `@RequireAbility`, `@RequireAlive` et `@RequirePower` marchent avec `@GameEventHandler`.
+  Sur un événement du serveur : `@RequireOwner("getPlayer")`.
+- **Portails.** `PlayerTeleportationEvent` ne reçoit pas le passage d'un portail : écouter aussi `PlayerPortalCrossingEvent`.
 - **`@EventHandler`** reste accepté partout. `@GameEventHandler` n'est connu que de `BukkitUtils.registerListener` ;
   un écouteur donné directement à `PluginManager.registerEvents` ne verrait pas ces méthodes.
 - **`ItemStack`** reste le type des items qui circulent (équipements, butins, menus). L'abstraire toucherait
@@ -88,7 +93,8 @@ avant, 1 969 dans 67 fichiers après**. Une valeur qui ne fait que passer (un `I
 
 ## Ce qui reste
 
-- **Irréductible** : `Main` est un `JavaPlugin` ; `Register` parcourt les plugins chargés ; `commands/Command` et
+- **Irréductible** : `Main` est un `JavaPlugin` ; `addons/` isole des écouteurs et des commandes Bukkit ;
+  `ListenersManager` lit les écouteurs des addons ; `Register` parcourt les plugins chargés ; `commands/Command` et
   `commands/Admin` sont des `TabExecutor` ; `StatisticsEvents` et `HorseLess` enregistrent des classes d'événements
   trouvées à l'exécution.
 - **Liaison avec le serveur, à garder ou à déplacer d'un bloc** : `listeners/` (connexion, chat, mort, enchantements,

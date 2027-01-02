@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
@@ -142,11 +143,8 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
     }
 
     @GameEventHandler
+    @RequireOwner
     public void onCharmerDeath(FinalDeathEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
-
         if (this.playerWW != null) {
             this.playerWW.sendMessageWithKey(Prefix.BLUE, "werewolf.roles.charmer.reveal",
                     Formatter.player(this.getPlayerWW().getName()));

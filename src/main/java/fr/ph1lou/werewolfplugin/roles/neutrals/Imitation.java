@@ -18,10 +18,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
  * Le pouvoir de l'Imitateur. Il survit à ses changements de rôle : à chaque meurtre,
@@ -29,10 +25,6 @@ import java.util.WeakHashMap;
  */
 public class Imitation extends ListenerWerewolf {
 
-    /** Retrouve le pouvoir à partir du rôle imité, tant que ce rôle existe. */
-    private static final Map<IRole, Imitation> IMITATIONS = new WeakHashMap<>();
-
-    private final WereWolfAPI game;
     /** Le rôle joué en ce moment : l'Imitateur lui-même, puis les rôles imités. */
     private IRole role;
     private boolean imitating = false;
@@ -41,14 +33,7 @@ public class Imitation extends ListenerWerewolf {
 
     Imitation(WereWolfAPI game, IRole imitator) {
         super(game);
-        this.game = game;
         this.role = imitator;
-        IMITATIONS.put(imitator, this);
-    }
-
-    @Nullable
-    public static Imitation of(IRole role) {
-        return IMITATIONS.get(role);
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
@@ -60,12 +45,16 @@ public class Imitation extends ListenerWerewolf {
         if (!this.canImitate(victimWW) || !playerWW.isState(StatePlayer.ALIVE) || !this.role.isAbilityEnabled()) return;
 
         playerWW.sendMessage(ChatMessage.runCommand(
-                this.game.translate(Prefix.YELLOW, "werewolf.roles.imitator.offer",
+                this.getGame().translate(Prefix.YELLOW, "werewolf.roles.imitator.offer",
                         Formatter.player(victimWW.getName()),
                         Formatter.number(DeathTimings.FINAL)),
                 String.format("/ww %s %s",
-                        this.game.translate("werewolf.roles.imitator.command"),
+                        this.getGame().translate("werewolf.roles.imitator.command"),
                         victimWW.getUUID())));
+    }
+
+    public boolean isPowerOf(IPlayerWW playerWW) {
+        return playerWW.getRole().equals(this.role);
     }
 
     /**
@@ -75,12 +64,12 @@ public class Imitation extends ListenerWerewolf {
 
         IPlayerWW playerWW = this.role.getPlayerWW();
 
-        return playerWW.getRole().equals(this.role)
+        return this.isPowerOf(playerWW)
                 && !victimWW.equals(playerWW)
                 && !victimWW.isState(StatePlayer.ALIVE)
                 && !victimWW.getRole().isKey(RoleBase.IMITATOR)
                 && victimWW.getLastKiller().filter(playerWW::equals).isPresent()
-                && this.game.getTimer() - victimWW.getDeathTime() <= DeathTimings.FINAL;
+                && this.getGame().getTimer() - victimWW.getDeathTime() <= DeathTimings.FINAL;
     }
 
     public void imitate(IPlayerWW victimWW) {
@@ -96,16 +85,12 @@ public class Imitation extends ListenerWerewolf {
         this.leave(oldRole);
 
         this.role = newRole;
-        IMITATIONS.remove(oldRole);
-        IMITATIONS.put(newRole, this);
         playerWW.setRole(newRole);
         BukkitUtils.registerListener(newRole);
 
         if (!this.imitating) {
             this.imitating = true;
             playerWW.addDeathRole(oldRole.getKey());
-            // L'Imitateur ne reçoit plus les événements : le pouvoir les écoute à sa place.
-            BukkitUtils.registerListener(this);
         }
 
         if (oldRole.isInfected()) {
@@ -118,7 +103,7 @@ public class Imitation extends ListenerWerewolf {
         newRole.setTransformedToNeutral(true);
 
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thief.realized_theft",
-                Formatter.role(this.game.translate(newRole.getKey())));
+                Formatter.role(this.getGame().translate(newRole.getKey())));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thief.details");
 
         GameEvents.call(new StealEvent(playerWW, victimWW, newRole.getKey()));
@@ -141,9 +126,9 @@ public class Imitation extends ListenerWerewolf {
         GameEvents.call(new UpdateNameTagEvent(playerWW));
 
         if (!victimWW.isState(StatePlayer.DEATH)) {
-            this.game.death(victimWW);
+            this.getGame().death(victimWW);
         }
-        this.game.checkVictory();
+        this.getGame().checkVictory();
     }
 
     /**

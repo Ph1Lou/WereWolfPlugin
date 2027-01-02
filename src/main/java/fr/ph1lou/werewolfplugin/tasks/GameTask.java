@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.game.Configuration;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.scoreboards.ScoreBoard;
@@ -17,7 +18,6 @@ import org.bukkit.WorldBorder;
 import org.bukkit.event.Event;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -39,27 +39,18 @@ public class GameTask extends BukkitRunnable {
             return;
         }
 
+        AddonGuard guard = AddonGuard.get();
         World world = game.getMapManager().getWorld();
-        ((ScoreBoard) game.getScoreboard()).updateBoard();
+        guard.run(ScoreBoard.class, "updateBoard", ((ScoreBoard) game.getScoreboard())::updateBoard);
 
 
         game.getPlayersWW()
                 .forEach(playerWW -> {
-            try {
-                playerWW.getRole().second();
-                playerWW.second();
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
+            guard.run(playerWW.getRole().getClass(), "second", playerWW.getRole()::second);
+            guard.run(playerWW.getClass(), "second", playerWW::second);
         });
 
-        game.getLoversManager().getLovers().forEach(lover -> {
-            try {
-                lover.second();
-            } catch (Exception exception) {
-                exception.printStackTrace();
-            }
-        });
+        game.getLoversManager().getLovers().forEach(lover -> guard.run(lover.getClass(), "second", lover::second));
 
         Register.get().getRandomEventsRegister().stream()
                 .map(e -> e.getMetaDatas().key())
@@ -67,13 +58,7 @@ public class GameTask extends BukkitRunnable {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .filter(ListenerWerewolf::isRegister)
-                .forEach(e -> {
-                    try {
-                        e.second();
-                    } catch (Exception exception) {
-                        exception.printStackTrace();
-                    }
-                });
+                .forEach(e -> guard.run(e.getClass(), "second", e::second));
 
         Register.get().getScenariosRegister().stream()
                 .map(e -> e.getMetaDatas().key())
@@ -81,13 +66,7 @@ public class GameTask extends BukkitRunnable {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .filter(ListenerWerewolf::isRegister)
-                .forEach(e -> {
-                    try {
-                        e.second();
-                    } catch (Exception exception) {
-                        exception.printStackTrace();
-                    }
-                });
+                .forEach(e -> guard.run(e.getClass(), "second", e::second));
 
         Register.get().getConfigsRegister().stream()
                 .map(e -> e.getMetaDatas().config().key())
@@ -95,13 +74,7 @@ public class GameTask extends BukkitRunnable {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .filter(ListenerWerewolf::isRegister)
-                .forEach(e -> {
-                    try {
-                        e.second();
-                    } catch (Exception exception) {
-                        exception.printStackTrace();
-                    }
-                });
+                .forEach(e -> guard.run(e.getClass(), "second", e::second));
 
         Register.get().getTimersRegister().stream()
                 .map(e -> e.getMetaDatas().key())
@@ -109,13 +82,7 @@ public class GameTask extends BukkitRunnable {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .filter(ListenerWerewolf::isRegister)
-                .forEach(e -> {
-                    try {
-                        e.second();
-                    } catch (Exception exception) {
-                        exception.printStackTrace();
-                    }
-                });
+                .forEach(e -> guard.run(e.getClass(), "second", e::second));
 
         if (game.getConfig().getTimerValue(TimerBase.BORDER_BEGIN) < 0) {
             //World Border
@@ -159,20 +126,18 @@ public class GameTask extends BukkitRunnable {
                             (!timerRegister.decrementAfterTimer().isEmpty() &&
                                     game.getConfig().getTimerValue(timerRegister.decrementAfterTimer()) < 0)) {
                         if (game.getConfig().getTimerValue(timerRegister.key()) == 0) {
-                            try {
-                                if (!timerRegister.onZero().equals(Event.class)) {
-                                    GameEvents.call(
-                                            timerRegister.onZero().getConstructor()
-                                                    .newInstance()
-                                    );
-                                }
-                            } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                                     NoSuchMethodException ignored) {
+                            if (!timerRegister.onZero().equals(Event.class)) {
+                                guard.run(timerRegister.onZero(), "constructor", () -> GameEvents.call(
+                                        timerRegister.onZero().getConstructor()
+                                                .newInstance()
+                                ));
                             }
                         }
                         ((Configuration) game.getConfig()).decreaseTimer(timerRegister.key());
                     }
                 });
+
+        guard.tick();
 
     }
 

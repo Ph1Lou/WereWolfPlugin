@@ -40,7 +40,7 @@ public class LanguageManager implements ILanguageManager {
 
     public List<String> getTranslationList(String key, Formatter... formatters) {
 
-        String keyDomain = key.split("\\.")[0];
+        String keyDomain = getDomain(key);
 
         if (this.texts.containsKey(keyDomain)) {
 
@@ -75,7 +75,7 @@ public class LanguageManager implements ILanguageManager {
 
     public String getTranslation(String key, Formatter... formatters) {
 
-        String keyDomain = key.split("\\.")[0];
+        String keyDomain = getDomain(key);
 
         if (this.texts.containsKey(keyDomain)) {
 
@@ -98,5 +98,13 @@ public class LanguageManager implements ILanguageManager {
         }
 
         return String.format("Message %s not found", key);
+    }
+
+    /**
+     * Partie de la clé avant le premier point : le module dont elle vient.
+     */
+    private static String getDomain(String key) {
+        int dot = key.indexOf('.');
+        return dot < 0 ? key : key.substring(0, dot);
     }
 }

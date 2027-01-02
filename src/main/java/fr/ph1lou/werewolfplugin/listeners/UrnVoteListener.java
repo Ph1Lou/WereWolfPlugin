@@ -68,19 +68,11 @@ public class UrnVoteListener extends ListenerWerewolf {
 
         event.setCancelled(true);
 
-        if (playerWW.getRole() instanceof MesquinWereWolf) {
-            MesquinWereWolf mesquin = (MesquinWereWolf) playerWW.getRole();
-            if (mesquin.getUse() < MesquinWereWolf.MAX_USES) {
-                if (mesquin.rigUrn(office.getUrnPosition())) {
-                    playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.mesquin_werewolf.rig_perform");
-                } else {
-                    playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.mesquin_werewolf.rig_already");
-                }
-                return;
-            }
-        }
+        // Le Mesquin trafique l'urne depuis le menu, même hors période de vote
+        boolean canRig = playerWW.getRole() instanceof MesquinWereWolf
+                && ((MesquinWereWolf) playerWW.getRole()).canRig(office.getUrnPosition());
 
-        if (!manager.getUrnVoteManager().isActive()) {
+        if (!manager.getUrnVoteManager().isActive() && !canRig) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.configurations.buildings.urn_vote_not_active");
             return;
         }

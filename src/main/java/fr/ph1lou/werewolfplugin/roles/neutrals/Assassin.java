@@ -13,13 +13,13 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.assassin.AssassinEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
@@ -104,15 +104,19 @@ public class Assassin extends RoleNeutral implements ILimitedUse {
         this.getPlayerWW().sendMessage(assassinateMessage);
     }
 
+    /**
+     * @return vrai si un Assassin a effacé la mort de ce joueur
+     */
+    public static boolean isAssassinated(WereWolfAPI game, IPlayerWW victim) {
+        return game.getPlayersWW().stream()
+                .map(IPlayerWW::getRole)
+                .filter(Assassin.class::isInstance)
+                .anyMatch(role -> ((Assassin) role).assassinated.contains(victim.getUUID()));
+    }
+
     public void assassinate(IPlayerWW victim) {
 
-        AssassinEvent assassinEvent = new AssassinEvent(this.getPlayerWW(), victim);
-        GameEvents.call(assassinEvent);
-
-        if (assassinEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new AssassinEvent(this.getPlayerWW(), victim), this.getPlayerWW())) return;
 
         this.use++;
         this.assassinated.add(victim.getUUID());

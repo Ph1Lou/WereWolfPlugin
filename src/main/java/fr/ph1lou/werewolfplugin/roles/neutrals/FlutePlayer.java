@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -35,7 +36,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -79,7 +80,7 @@ import java.util.Set;
                 defaultValue = 20, meetUpValue = 20, step = 4, item = UniversalMaterial.LIGHT_BLUE_WOOL),
         configurations = {@Configuration(config = @ConfigurationBasic(key = ConfigBase.FLUTE_PLAYER_EVERY_OTHER_DAY, defaultValue = true))})
 
-public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers {
+public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayersList {
 
     private final HalfSpeed halfSpeed = new HalfSpeed();
     private static ItemStack flute;
@@ -120,21 +121,6 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         recipe.setIngredient('O', Material.GOLD_INGOT);
         recipe.setIngredient('S', Material.STICK);
         Bukkit.addRecipe(recipe);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -428,9 +414,8 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
     @GameEventHandler
     @RequireAbility
     @RequireAlive
+    @RequireOwner
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
 
         long count = this.affectedPlayer.stream()
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))

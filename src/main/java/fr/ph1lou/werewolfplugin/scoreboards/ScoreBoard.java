@@ -172,9 +172,9 @@ public class ScoreBoard implements IScoreboard {
 
         composition.addAll(Register.get().getRolesRegister()
                 .stream()
+                .filter(iRoleRoleWrapper -> game.getConfig().getRoleCount(iRoleRoleWrapper.getMetaDatas().key()) > 0)
                 .sorted((o1, o2) -> game.translate(o1.getMetaDatas().key())
                         .compareToIgnoreCase(game.translate(o2.getMetaDatas().key())))
-                .filter(iRoleRoleWrapper -> game.getConfig().getRoleCount(iRoleRoleWrapper.getMetaDatas().key()) > 0)
                 .sorted(Comparator.comparingInt(o -> o.getMetaDatas().category().ordinal()))
                 .map(iRoleRoleWrapper -> {
                     String key = iRoleRoleWrapper.getMetaDatas().key();
@@ -273,11 +273,11 @@ public class ScoreBoard implements IScoreboard {
 
         bot += game.translate("werewolf.tab.bot", this.formatters.toArray(new Formatter[0]));
 
+        String top = game.translate("werewolf.tab.top", this.formatters.toArray(new Formatter[0]));
+
         for (FastBoard board : game.getBoards().values()) {
 
-            VersionUtils.getVersionUtils().sendTabTitle(board.getPlayer(),
-                    game.translate("werewolf.tab.top", this.formatters.toArray(new Formatter[0])),
-                    bot);
+            VersionUtils.getVersionUtils().sendTabTitle(board.getPlayer(), top, bot);
 
             if (game.isState(StateGame.END)) {
                 board.updateLines(scoreboardScore);

@@ -24,6 +24,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.save.ConfigurationLoader;
@@ -223,11 +224,21 @@ public class GameManager implements WereWolfAPI {
 
         if (!this.main.getWereWolfAPI().equals(this)) return;
 
+        // LobbyTask, GameTask et TransportationTask ne s'arrêtent que dans cet état : sinon elles tournent
+        // jusqu'à l'arrêt du serveur et gardent toute la partie en mémoire.
+        this.setState(StateGame.END);
+
         GameEvents.call(new StopEvent(this));
 
         this.listenersManager.delete();
 
+        // Le client garde chaque tableau qu'on ne lui dit pas de supprimer ; la partie suivante en crée un nouveau.
+        this.boards.values().forEach(FastBoard::delete);
+        this.boards.clear();
+
         this.cleanSchedules();
+
+        AddonGuard.get().reset();
 
         this.main.createGame();
 
@@ -251,6 +262,8 @@ public class GameManager implements WereWolfAPI {
 
         if (this.getTimer() > 60) { //Si la game a commencé depuis moins d'une minute on ne delete pas la map
             this.mapManager.deleteMap();
+        } else {
+            this.mapManager.stopGeneration();
         }
         newGame.mapManager.createMap();
     }

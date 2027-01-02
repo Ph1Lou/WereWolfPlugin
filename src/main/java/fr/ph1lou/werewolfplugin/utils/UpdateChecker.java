@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.net.URLConnection;
 import java.util.Scanner;
 import java.util.function.Consumer;
 
@@ -18,6 +19,14 @@ public class UpdateChecker {
         this.resourceId = resourceId;
     }
 
+    private InputStream open() throws IOException {
+        URLConnection connection = new URL("https://api.spigotmc.org/legacy/update.php?resource=" + this.resourceId).openConnection();
+        // Sans limite, une vérification sans réponse garderait un fil, le joueur et sa partie.
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(5000);
+        return connection.getInputStream();
+    }
+
     /**
      * @param consumer reçoit la dernière version publiée, sur le fil principal
      */
@@ -27,7 +36,7 @@ public class UpdateChecker {
 
     @Nullable
     private String fetchVersion() {
-        try (InputStream inputStream = new URL("https://api.spigotmc.org/legacy/update.php?resource=" + this.resourceId).openStream(); Scanner scanner = new Scanner(inputStream)) {
+        try (InputStream inputStream = this.open(); Scanner scanner = new Scanner(inputStream)) {
             return scanner.hasNext() ? scanner.next() : null;
         } catch (IOException exception) {
             GameServer.getLogger().info("[WereWolfPlugin] Cannot look for updates: " + exception.getMessage());

@@ -14,7 +14,6 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.ThirdDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.witch.WitchResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.platform.Position;
@@ -26,6 +25,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -179,12 +179,7 @@ public class Witch extends RoleImpl implements IPowers {
 
         WitchResurrectionEvent witchResurrectionEvent =
                 new WitchResurrectionEvent(this.getPlayerWW(), this.getPlayerWW());
-        GameEvents.call(witchResurrectionEvent);
-
-        if (witchResurrectionEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return false;
-        }
+        if (!EventUtils.callCancellable(witchResurrectionEvent, this.getPlayerWW())) return false;
 
         usePower(POWER_LIFE);
         game.resurrection(this.getPlayerWW());

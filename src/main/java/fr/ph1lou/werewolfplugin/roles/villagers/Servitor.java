@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -24,13 +25,13 @@ import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorDefinitiveMasterEvent
 import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorMasterChosenEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
@@ -90,12 +91,7 @@ public class Servitor extends RoleImpl implements IPower {
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         ServitorMasterChosenEvent event1 = new ServitorMasterChosenEvent(getPlayerWW(), Utils.autoSelect(game, getPlayerWW()));
-        GameEvents.call(event1);
-
-        if (event1.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event1, this.getPlayerWW())) return;
 
         this.master = event1.getTargetWW();
 
@@ -131,12 +127,7 @@ public class Servitor extends RoleImpl implements IPower {
         ServitorDefinitiveMasterEvent servitorDefinitiveMasterEvent = new ServitorDefinitiveMasterEvent(getPlayerWW(), master);
 
 
-        GameEvents.call(servitorDefinitiveMasterEvent);
-
-        if (servitorDefinitiveMasterEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(servitorDefinitiveMasterEvent, this.getPlayerWW())) return;
         game.resurrection(getPlayerWW());
     }
 
@@ -183,8 +174,8 @@ public class Servitor extends RoleImpl implements IPower {
 
     /** Spec : Strength 0.5 près de son maître. */
     @GameEventHandler
+    @RequireOwner
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.STRENGTH, this.getKey())) return;
         event.setStrengthRate(event.getStrengthRate() / 2);
     }

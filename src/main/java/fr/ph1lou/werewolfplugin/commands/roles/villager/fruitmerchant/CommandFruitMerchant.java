@@ -12,12 +12,12 @@ import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantCommandEven
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantRecoverInformationEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.platform.OnlinePlayer;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.roles.villagers.FruitMerchant;
 
@@ -53,12 +53,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
 
         FruitMerchantCommandEvent fruitMerchantCommandEvent = new FruitMerchantCommandEvent(playerWW, players);
 
-        GameEvents.call(fruitMerchantCommandEvent);
-
-        if (fruitMerchantCommandEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(fruitMerchantCommandEvent, playerWW)) return;
 
         fruitMerchant.clearAffectedPlayer();
 
@@ -83,12 +78,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
                 fruitMerchant.clearAffectedPlayer();
                 FruitMerchantRecoverInformationEvent fruitMerchantRecoverInformationEvent = new FruitMerchantRecoverInformationEvent(playerWW, goldenCountMap);
 
-                GameEvents.call(fruitMerchantRecoverInformationEvent);
-
-                if (fruitMerchantRecoverInformationEvent.isCancelled()) {
-                    playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-                    return;
-                }
+                if (!EventUtils.callCancellable(fruitMerchantRecoverInformationEvent, playerWW)) return;
 
                 playerWW.sendMessageWithKey(Prefix.LIGHT_BLUE, "werewolf.roles.fruit_merchant.announce_info");
                 fruitMerchantRecoverInformationEvent.getPlayerWWS().forEach(playerWW1 -> playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fruit_merchant.info",

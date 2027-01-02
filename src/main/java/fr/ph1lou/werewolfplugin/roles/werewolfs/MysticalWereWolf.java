@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -11,7 +12,6 @@ import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.mystical_werewolf.MysticalWerewolfRevelationEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanSpeakInChatEvent;
@@ -52,9 +52,8 @@ public class MysticalWereWolf extends RoleWereWolf {
     }
 
     @GameEventHandler(priority = HandlerPriority.LOWEST)
+    @RequireOwner
     public void onMessage(WereWolfCanSpeakInChatEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.mystical_werewolf.no_message");
         event.setCanSpeak(false);

@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -12,7 +13,6 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
-import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
@@ -28,6 +28,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -87,9 +88,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
     @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireAlive
+    @RequireOwner("getPlayerUUID")
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getPlayerUUID().equals(getPlayerUUID())) return;
 
         if (this.power) return;
 
@@ -100,11 +100,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
     @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         Optional<IPlayerWW> killerWW = this.getPlayerWW().getLastKiller();
 
@@ -120,12 +117,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
         VillageIdiotEvent villageIdiotEvent =
                 new VillageIdiotEvent(this.getPlayerWW(), killerWW.get());
-        GameEvents.call(villageIdiotEvent);
-
-        if (villageIdiotEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(villageIdiotEvent, this.getPlayerWW())) return;
         this.game.resurrection(getPlayerWW());
         OnlinePlayer player = GameServer.getPlayer(getPlayerUUID());
         if (player != null) {

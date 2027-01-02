@@ -10,12 +10,12 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.barbarian.BarbarianEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.barbarian.command",
         roleKeys = RoleBase.BARBARIAN,
@@ -36,14 +36,7 @@ public class CommandBarbarian implements IParameterizedCommandRole {
 
         ((IPower) barbarian).setPower(false);
 
-        BarbarianEvent barbarianEvent = new BarbarianEvent(playerWW, playerWW1);
-
-        GameEvents.call(barbarianEvent);
-
-        if (barbarianEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new BarbarianEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) barbarian).addAffectedPlayer(playerWW1);
 

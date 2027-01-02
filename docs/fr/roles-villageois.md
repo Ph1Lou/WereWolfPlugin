@@ -93,7 +93,7 @@ La première fourrure donne Résistance 0.5, chaque suivante 0.1 de plus. Dès l
 
 Quand un joueur est tué, il peut sacrifier 1 ♥ permanent dans les 30 secondes pour recevoir 4 pseudos, dont celui du tueur. Son aura devient alors Obscure.
 
-Il voit toujours le vrai rôle des morts, sauf si la mort est cachée.
+Il voit toujours le vrai rôle des morts, sauf si la mort est cachée : il sait alors seulement que quelqu'un est mort, et ne peut pas chercher le tueur.
 
 ## Chasseur
 
@@ -371,7 +371,7 @@ Si son maître le tue, il ressuscite, une seule fois. Il garde ensuite ce maîtr
 
 *Aura Lumineuse*
 
-À moins de 20 blocs d'une autre Sœur, elle a Résistance I. Les Sœurs se découvrent avec la liste des Loups. Quand l'une meurt, chaque survivante choisit de connaître soit le pseudo, soit le rôle du tueur.
+À moins de 20 blocs d'une autre Sœur, elle a Résistance I. Les Sœurs se découvrent après 50 minutes de jeu. Quand l'une meurt, chaque survivante choisit de connaître soit le pseudo, soit le rôle du tueur.
 
 ## Sorcière
 

@@ -4,6 +4,7 @@ import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -48,6 +49,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
@@ -265,9 +267,9 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     @GameEventHandler
     @RequireAbility
     @RequireAlive
+    @RequireOwner("getPlayer")
     public void onRightClickPlayer(PlayerClickPlayerEvent event) {
 
-        if (!event.getPlayerUUID().equals(this.getPlayerUUID())) return;
         if (!this.canRevealRole || !this.isInvisible() || !game.isDay(Day.NIGHT)) return;
 
         IPlayerWW target = game.getPlayerWW(event.getTarget().getUniqueId()).orElse(null);
@@ -280,12 +282,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
                 target,
                 target.getRole().getDisplayRole());
 
-        GameEvents.call(event1);
-
-        if (event1.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(event1, this.getPlayerWW())) return;
 
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.will_o_the_wisp.role_reveal",
                 Formatter.player(target.getName()),

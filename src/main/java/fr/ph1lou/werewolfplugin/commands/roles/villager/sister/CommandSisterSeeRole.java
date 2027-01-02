@@ -6,10 +6,10 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.ICommandRole;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterSeeRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 import java.util.UUID;
 
@@ -33,14 +33,7 @@ public class CommandSisterSeeRole implements ICommandRole {
 
         affectedPlayers.removeAffectedPlayer(killerWW);
 
-        SisterSeeRoleEvent sisterSeeRoleEvent = new SisterSeeRoleEvent(playerWW, killerWW);
-
-        GameEvents.call(sisterSeeRoleEvent);
-
-        if (sisterSeeRoleEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new SisterSeeRoleEvent(playerWW, killerWW), playerWW)) return;
 
 
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.sister.reveal_killer_role",

@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.CommandRunner;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
@@ -19,7 +20,6 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -41,26 +41,13 @@ public class Admin implements TabExecutor {
         this.main = main;
         instance = this;
         Register.get().getAdminCommandsRegister()
-                .forEach(iCommandAdminCommandWrapper -> commands.put(iCommandAdminCommandWrapper.getMetaDatas().key(),
-                        this.instantiate(iCommandAdminCommandWrapper.getClazz())));
+                .forEach(iCommandAdminCommandWrapper -> CommandRunner.instantiate(iCommandAdminCommandWrapper.getClazz(),
+                        iCommandAdminCommandWrapper.getMetaDatas().key(), this.commands));
 
     }
 
     public static Admin get() {
         return instance;
-    }
-
-    public <T> T instantiate(Class<T> clazz) {
-
-        if (ICommand.class.isAssignableFrom(clazz)) {
-            try {
-                return clazz.getConstructor().newInstance();
-            } catch (InstantiationException | NoSuchMethodException | IllegalAccessException |
-                     InvocationTargetException e) {
-                e.printStackTrace();
-            }
-        }
-        return null;
     }
 
     @Override
@@ -102,11 +89,12 @@ public class Admin implements TabExecutor {
                                 MessageSender.forPlayer(game, BukkitAdapter.player(player)),
                                 iCommandAdminCommandWrapper.getMetaDatas().args(), args);
                         if (ctx.isPresent()) {
-                            ((IParameterizedCommand) cmd).execute(game, player, ctx.get());
+                            CommandRunner.execute(game, player, cmd,
+                                    () -> ((IParameterizedCommand) cmd).execute(game, player, ctx.get()));
                             found.set(true);
                         }
                     } else {
-                        cmd.execute(game, player, args);
+                        CommandRunner.execute(game, player, cmd, () -> cmd.execute(game, player, args));
                         found.set(true);
                     }
                 });
