@@ -333,7 +333,7 @@ Si su amo lo mata, resucita, una sola vez. Conserva entonces ese amo y tiene Deb
 
 Cuando matan a un jugador, puede renunciar a 1 ♥ permanente en los 30 segundos siguientes para recibir 4 nombres, incluido el del asesino. Su aura se vuelve entonces Oscura.
 
-Siempre ve el verdadero rol de los muertos, salvo si la muerte está oculta.
+Siempre ve el verdadero rol de los muertos, salvo si la muerte está oculta: entonces solo sabe que alguien ha muerto y no puede buscar al asesino.
 
 ## Hermano Siamés
 
@@ -345,7 +345,7 @@ Son dos, cada uno con 2 ♥ permanentes adicionales, y se descubren con la lista
 
 *Aura luminosa*
 
-A menos de 20 bloques de otra Hermana, tiene Resistencia I. Las Hermanas se descubren con la lista de Hombres Lobo. Cuando una muere, cada superviviente elige descubrir el nombre del asesino o su rol.
+A menos de 20 bloques de otra Hermana, tiene Resistencia I. Las Hermanas se descubren tras 50 minutos de juego. Cuando una muere, cada superviviente elige descubrir el nombre del asesino o su rol.
 
 ## Espía
 

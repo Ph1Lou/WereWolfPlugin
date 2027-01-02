@@ -129,7 +129,7 @@ At night, they have Strength 0.5 instead of Strength I, and Speed 0.5.
 
 *Dark aura*
 
-Three times per game, they can rig a ballot box by right-clicking it, even outside votes. Voting against a player in this box no longer gives Honor.
+The menu of a ballot box also lets them rig it, at any time, even when it is full, and three times in total: villagers who vote against a player in it then no longer gain Honor.
 
 ## Silencer Werewolf
 

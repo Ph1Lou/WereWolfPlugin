@@ -145,7 +145,7 @@ They have their own Honor, from -4 to 4, and start at -4. Their gains are larger
 | -3 | 8 ♥ | – |
 | -4 | 8 ♥ | 10% more damage taken |
 
-They gain 2 by killing a Werewolf or a solitary and by visiting the 4 sanctuaries. They lose 1 by killing a villager or by staying in a group that is too large.
+They gain 2 by killing a Werewolf or a solitary, by voting against a player and by visiting the 4 sanctuaries. They lose 1 by killing a villager, by casting a blank vote in another box or by staying in a group that is too large, and 2 when the vote designates them. Not voting costs them nothing.
 
 Above players, they see white particles (positive Honor) or red ones (negative). Once per episode, `/ww duel [Player]` challenges a player, for longer if their own level is high:
 

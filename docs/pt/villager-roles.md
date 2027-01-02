@@ -333,7 +333,7 @@ Se seu mestre o matar, ele ressuscita, uma única vez. Ele mantém então esse m
 
 Quando um jogador é morto, ele pode abrir mão de 1 ♥ permanente em até 30 segundos para receber 4 nomes, incluindo o do assassino. Sua aura fica então Sombria.
 
-Ele sempre vê o verdadeiro papel dos mortos, salvo se a morte estiver escondida.
+Ele sempre vê o verdadeiro papel dos mortos, salvo se a morte estiver escondida: nesse caso, ele só sabe que alguém morreu e não pode procurar o assassino.
 
 ## Irmão Siamês
 
@@ -345,7 +345,7 @@ São dois, cada um com 2 ♥ permanentes extras, e se descobrem com a lista de L
 
 *Aura luminosa*
 
-A menos de 20 blocos de outra Irmã, ela tem Resistência I. As Irmãs se descobrem com a lista de Lobisomens. Quando uma morre, cada sobrevivente escolhe descobrir o nome do assassino ou o papel dele.
+A menos de 20 blocos de outra Irmã, ela tem Resistência I. As Irmãs se descobrem após 50 minutos de jogo. Quando uma morre, cada sobrevivente escolhe descobrir o nome do assassino ou o papel dele.
 
 ## Espião
 

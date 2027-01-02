@@ -185,8 +185,8 @@ Esta opción, desactivada por defecto, hace elegir un Alcalde. A los 50 minutos 
 
 Un jugador silenciado ya no puede usar su rol: pierde sus poderes y efectos. Conserva su bando, su objetivo y la vida que ya ha ganado.
 
-El silencio de la tercera votación dura hasta el final, salvo que visite los 4 santuarios. El del Hombre Lobo Silenciador o el del Ronin es temporal.
+El silencio de la tercera votación dura hasta el final, salvo que visite los 4 santuarios. El del Hombre Lobo Silenciador o el del Ronin es temporal: termina aunque su autor muera antes.
 
 ## Acciones narrables { #tellable }
 
-Son las acciones que ven la Cuentacuentos y el Espía: matar a un jugador, resucitar o usar ciertos poderes, como observar, infectar, maldecir o proteger. `/ww tellable` las enumera para los roles de la partida.
+Son las acciones que ven la Cuentacuentos y el Espía: matar a un jugador, resucitar o usar ciertos poderes, como espiar, infectar, maldecir o proteger. `/ww tellable` las enumera para los roles de la partida.

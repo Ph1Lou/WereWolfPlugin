@@ -185,8 +185,8 @@ Diese standardmäßig deaktivierte Option lässt einen Bürgermeister wählen. B
 
 Ein zum Schweigen gebrachter Spieler kann seine Rolle nicht mehr nutzen: Seine Kräfte und Effekte sind abgeschaltet. Er behält sein Lager, sein Ziel und das bereits gewonnene Leben.
 
-Das Schweigen der dritten Abstimmung dauert bis zum Ende, außer er besucht die 4 Heiligtümer. Das des Knebel-Werwolfs oder des Ronin ist vorübergehend.
+Das Schweigen der dritten Abstimmung dauert bis zum Ende, außer er besucht die 4 Heiligtümer. Das des Knebel-Werwolfs oder des Ronin ist vorübergehend: Es endet auch dann, wenn sein Verursacher vorher stirbt.
 
 ## Erzählbare Aktionen { #tellable }
 
-Das sind die Aktionen, die die Erzählerin und der Spion sehen: einen Spieler töten, auferstehen oder bestimmte Kräfte nutzen, etwa beobachten, infizieren, verfluchen oder beschützen. `/ww tellable` listet sie für die Rollen der Partie auf.
+Das sind die Aktionen, die die Erzählerin und der Spion sehen: einen Spieler töten, auferstehen oder bestimmte Kräfte nutzen, etwa ausspionieren, infizieren, verfluchen oder beschützen. `/ww tellable` listet sie für die Rollen der Partie auf.

@@ -185,8 +185,8 @@ Esta opção, desativada por padrão, elege um Prefeito. Aos 50 minutos de jogo,
 
 Um jogador silenciado não pode mais usar seu papel: seus poderes e efeitos são cortados. Ele mantém seu lado, seu objetivo e a vida que já ganhou.
 
-O silêncio da terceira votação dura até o fim, a menos que ele visite os 4 santuários. O do Lobisomem Silenciador ou do Ronin é temporário.
+O silêncio da terceira votação dura até o fim, a menos que ele visite os 4 santuários. O do Lobisomem Silenciador ou do Ronin é temporário: termina mesmo que seu autor morra antes.
 
 ## Ações narráveis { #tellable }
 
-São as ações vistas pela Contadora de Histórias e pelo Espião: matar um jogador, ressuscitar ou usar certos poderes, como observar, infectar, amaldiçoar ou proteger. `/ww tellable` as lista para os papéis da partida.
+São as ações vistas pela Contadora de Histórias e pelo Espião: matar um jogador, ressuscitar ou usar certos poderes, como espionar, infectar, amaldiçoar ou proteger. `/ww tellable` as lista para os papéis da partida.
