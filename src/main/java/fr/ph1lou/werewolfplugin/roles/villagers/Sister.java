@@ -17,6 +17,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.AutoSisterEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterDeathEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.SisterRevealEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -24,6 +25,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
@@ -34,7 +36,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Role(key = RoleBase.SISTER,
         category = Category.VILLAGER,
@@ -86,7 +91,11 @@ public class Sister extends RoleImpl implements IAffectedPlayersList {
     }
 
     @EventHandler
+    @RequireAlive
     public void onSisterList(AutoSisterEvent event) {
+
+        if (!EventUtils.callCancellable(new SisterRevealEvent(this.getPlayerWW(), this.getSisters()), this.getPlayerWW())) return;
+
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.sister.sisters_list",
                 Formatter.format("&list&", this.getSister()));
     }
@@ -95,12 +104,16 @@ public class Sister extends RoleImpl implements IAffectedPlayersList {
 
         StringBuilder list = new StringBuilder();
 
-        game.getAlivePlayersWW()
+        this.getSisters().forEach(playerWW -> list.append(playerWW.getName()).append(" "));
+        return list.toString();
+    }
+
+    private Set<IPlayerWW> getSisters() {
+        return game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> !playerWW.getRole().equals(this))
                 .filter(playerWW -> playerWW.getRole().isKey(RoleBase.SISTER))
-                .forEach(playerWW -> list.append(playerWW.getName()).append(" "));
-        return list.toString();
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     @Override

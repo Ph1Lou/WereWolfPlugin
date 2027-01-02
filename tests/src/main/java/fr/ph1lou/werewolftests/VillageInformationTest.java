@@ -37,6 +37,7 @@ import fr.ph1lou.werewolfapi.events.roles.oracle.OracleEvent;
 import fr.ph1lou.werewolfapi.events.roles.priestess.PriestessEvent;
 import fr.ph1lou.werewolfapi.events.roles.scape_goat.ScapeGoatEvent;
 import fr.ph1lou.werewolfapi.events.roles.shaman.ShamanEvent;
+import fr.ph1lou.werewolfapi.events.roles.sister.SisterRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterSeeNameEvent;
 import fr.ph1lou.werewolfapi.events.roles.spy.SpyResultEvent;
 import fr.ph1lou.werewolfapi.events.roles.storyteller.StoryTellerEvent;
@@ -361,6 +362,8 @@ public class VillageInformationTest {
                                                           @Joue(WEREWOLF) JoueurTest loup) {
         verifier(premiere.attendreMessage("sisters_list").contains(seconde.nom()), "Elle n'apprend pas qui est sa Soeur");
         verifier(!partie.recus(WereWolfListEvent.class).isEmpty(), "Les Soeurs se découvrent avant la liste des Loups");
+        verifier(partie.attendre(SisterRevealEvent.class, e -> e.getPlayerWW().equals(premiere.joueurWW())).getSisters()
+                .equals(Collections.singleton(seconde.joueurWW())), "La découverte n'est pas enregistrée avec l'autre Soeur");
     }
 
     @WereWolfTest
