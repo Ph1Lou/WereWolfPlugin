@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
@@ -18,7 +18,8 @@ public class ReflectionUtils {
     private static final String CLASS_SUFFIX = ".class";
 
     public static Set<Class<?>> findAllClasses(Plugin plugin, String packageName) throws IOException {
-        Set<Class<?>> classes = new HashSet<>();
+        // Dans l'ordre du jar : si deux classes ont la même clé, c'est toujours la même qui est gardée.
+        Set<Class<?>> classes = new LinkedHashSet<>();
         // "/" final : le paquet "fr.x.foo" ne doit pas capter "fr.x.foobar".
         String path = packageName.replace('.', '/') + "/";
 
