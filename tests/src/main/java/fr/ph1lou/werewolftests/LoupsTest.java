@@ -16,6 +16,8 @@ import fr.ph1lou.werewolfapi.events.roles.mystical_werewolf.MysticalWerewolfReve
 import fr.ph1lou.werewolfapi.events.roles.silencer_werewolf.SilencerMuzzleEvent;
 import fr.ph1lou.werewolfapi.events.roles.tenebrous_werewolf.TenebrousEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
+import fr.ph1lou.werewolfapi.platform.Position;
+import fr.ph1lou.werewolfapi.platform.bukkit.BukkitAdapter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
@@ -160,7 +162,7 @@ public class LoupsTest {
             for (int x = 0; x < 5; x++) {
                 Location urne = new Location(partie.jeu().getMapManager().getWorld(), x, 100, 0);
                 // rigUrn n'est pas dans l'API : c'est l'interface de vote qui l'appelle.
-                if ((boolean) role.getClass().getMethod("rigUrn", Location.class).invoke(role, urne)) {
+                if ((boolean) role.getClass().getMethod("rigUrn", Position.class).invoke(role, BukkitAdapter.position(urne))) {
                     total++;
                 }
             }
