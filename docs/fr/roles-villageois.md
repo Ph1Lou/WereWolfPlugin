@@ -93,7 +93,7 @@ La première fourrure donne Résistance 0.5, chaque suivante 0.1 de plus. Dès l
 
 Quand un joueur est tué, il peut sacrifier 1 ♥ permanent dans les 30 secondes pour recevoir 4 pseudos, dont celui du tueur. Son aura devient alors Obscure.
 
-Il voit toujours le vrai rôle des morts, sauf si la mort est cachée.
+Il voit toujours le vrai rôle des morts, sauf si la mort est cachée : il sait alors seulement que quelqu'un est mort, et ne peut pas chercher le tueur.
 
 ## Chasseur
 

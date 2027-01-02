@@ -144,6 +144,15 @@ public class VillageInformationTest {
     }
 
     @WereWolfTest
+    public void leChamanNInterrogePasUneMortCachee(PartieTest partie, @Joue(SHAMAN) JoueurTest chaman, @Joue(WEREWOLF) JoueurTest loup,
+                                                   @Joue(VILLAGER) JoueurTest victime) {
+        victime.changerHonneur(-3);
+        loup.tue(victime);
+        chaman.attendreMessage("hidden_death");
+        verifier(!chaman.aRecuMessage("choice_message"), "Il peut interroger un mort dont la mort est cachée");
+    }
+
+    @WereWolfTest
     @Reglage(cle = ConfigBase.HIDE_COMPOSITION, valeur = 1)
     public void citoyen(PartieTest partie, @Joue(CITIZEN) JoueurTest citoyen) {
         partie.jour(3);

@@ -205,7 +205,7 @@ Rôle de traque/passif. `defaultAura=NEUTRAL`, `attribute=VILLAGER`. Timer `Time
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Information mineure
 
 `defaultAura=NEUTRAL`, `attribute=MINOR_INFORMATION`.
-`onFirstDeathEvent` (FinalDeathEvent, Shaman.java:53) : si vivant et ability enabled : si le mort est `HERMIT` ou `FEARFUL_WEREWOLF`, envoie `hidden_death` et retour. Si pas de `lastKiller`, retour. Sinon envoie un texte cliquable `/ww <command> <uuid du mort>`.
+`onFirstDeathEvent` (FinalDeathEvent, Shaman.java:53) : si vivant et ability enabled : si la mort est cachée (`HERMIT`, `FEARFUL_WEREWOLF`, villageois à -3 d'Honneur, mort effacée par l'Assassin), envoie `hidden_death` et retour. Si pas de `lastKiller`, retour. Sinon envoie un texte cliquable `/ww <command> <uuid du mort>`.
 `onAnnounceDeath` (HIGHEST ignoreCancelled, Shaman.java:84) : à sa propre mort, révèle son vrai rôle dans l'annonce.
 Commande `CommandShaman` (CommandShaman.java:32, `autoCompletion=false`, `byUuid`, `rejectIfAlreadyAffected`) : nécessite `health >= 2` et `game.getTimer() - 14 - target.deathTime <= 30` (mort récente, ≤30s après l'annonce +14). Récupère le `lastKiller` de la cible, `addAffectedPlayer`, déclenche `ShamanEvent`. **`removePlayerMaxHealth(2)`** (coûte 1 cœur de vie max), ajoute un `AuraModifier` DARK (1, false). Construit une liste de 4 noms mélangés : le tueur + 3 joueurs vivants aléatoires (non-tueur). Envoie la liste au Shaman qui doit deviner le tueur parmi eux.
 

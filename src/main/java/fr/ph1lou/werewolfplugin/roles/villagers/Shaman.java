@@ -6,6 +6,7 @@ import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
+import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -15,8 +16,10 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Assassin;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.event.EventHandler;
@@ -59,8 +62,7 @@ public class Shaman extends RoleImpl implements IAffectedPlayers {
 
         IPlayerWW playerWW = event.getPlayerWW();
 
-        if (playerWW.getRole().isKey(RoleBase.HERMIT)
-                || playerWW.getRole().isKey(RoleBase.FEARFUL_WEREWOLF)) {
+        if (this.isHiddenDeath(playerWW)) {
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.shaman.hidden_death");
             return;
         }
@@ -77,6 +79,17 @@ public class Shaman extends RoleImpl implements IAffectedPlayers {
         );
 
         this.getPlayerWW().sendMessage(textComponent);
+    }
+
+    /**
+     * Spec : il ne peut interroger que les morts annoncées.
+     */
+    private boolean isHiddenDeath(IPlayerWW playerWW) {
+        IRole role = playerWW.getRole();
+        return role.isKey(RoleBase.HERMIT)
+                || role.isKey(RoleBase.FEARFUL_WEREWOLF)
+                || role.isCamp(Camp.VILLAGER) && playerWW.getHonor() == -3
+                || Assassin.isAssassinated(game, playerWW);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
