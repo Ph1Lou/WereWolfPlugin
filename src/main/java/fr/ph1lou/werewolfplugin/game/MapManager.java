@@ -234,8 +234,6 @@ public class MapManager implements IMapManager {
 
     public void setWorld(boolean roofed) {
 
-        Main main = JavaPlugin.getPlugin(Main.class);
-
         world.setAutoSave(false);
         world.setWeatherDuration(0);
         world.setThundering(false);
@@ -252,13 +250,12 @@ public class MapManager implements IMapManager {
 
         if (roofed) {
             VersionUtils.getVersionUtils().findBiome(world)
-                    .thenAccept(location -> Bukkit.getScheduler()
-                            .scheduleSyncDelayedTask(main, () -> {
-                                // La recherche peut finir après l'arrêt de la partie : ne pas relancer une génération pour elle.
-                                if (!game.isState(StateGame.END)) {
-                                    this.generatePlatform(world, location.getBlockX(), location.getBlockZ());
-                                }
-                            }));
+                    .thenAccept(location -> BukkitUtils.scheduleSyncDelayedTask(game, () -> {
+                        // La recherche peut finir après l'arrêt de la partie : ne pas relancer une génération pour elle.
+                        if (!game.isState(StateGame.END)) {
+                            this.generatePlatform(world, location.getBlockX(), location.getBlockZ());
+                        }
+                    }));
         } else {
             this.generatePlatform(world, world.getSpawnLocation().getBlockX(), world.getSpawnLocation().getBlockZ());
         }
