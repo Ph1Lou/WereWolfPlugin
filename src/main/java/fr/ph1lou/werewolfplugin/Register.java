@@ -20,6 +20,8 @@ import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
+import fr.ph1lou.werewolfplugin.addons.AddonValidator;
 import fr.ph1lou.werewolfplugin.utils.ReflectionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
@@ -53,6 +55,7 @@ public class Register implements IRegisterManager {
     private final Set<Wrapper<ILover, Lover>> lovers = new HashSet<>();
     private final Set<Wrapper<Event, StatisticsEvent>> statisticsEvents = new HashSet<>();
     private final Map<String, JavaPlugin> addons = new HashMap<>();
+    private final AddonValidator validator = new AddonValidator();
 
     public Register(Main main) {
         INSTANCE = this;
@@ -70,7 +73,8 @@ public class Register implements IRegisterManager {
 
         String mainPrefix = Main.KEY.split("\\.")[0];
 
-        for (Plugin plugin : plugins) {
+        // Un module illisible ne doit pas empêcher l'enregistrement des autres.
+        plugins.forEach(plugin -> AddonGuard.get().run(plugin.getClass(), "scan", () -> {
 
             ModuleWerewolf moduleWerewolf = plugin.getClass().getAnnotation(ModuleWerewolf.class);
 
@@ -80,15 +84,16 @@ public class Register implements IRegisterManager {
 
                 if (!plugin.equals(main) && prefix.equals(mainPrefix)) {
                     Bukkit.getLogger().severe(String.format("Addon keys %s can't start with '%s'", moduleWerewolf.key(), mainPrefix));
-                    continue;
+                    return;
                 }
 
                 if (this.modules.stream().anyMatch(javaPluginModuleWerewolfWrapper -> javaPluginModuleWerewolfWrapper.getAddonKey().split("\\.")[0]
                         .equals(prefix))) {
                     Bukkit.getLogger().warning(String.format("An addon key already starts with %s", prefix));
-                    continue;
+                    return;
                 }
 
+                AddonGuard.get().setAddonName(plugin.getClass(), plugin.getName());
                 this.addons.put(moduleWerewolf.key(), (JavaPlugin) plugin);
                 this.modules.add(new Wrapper<>(JavaPlugin.class,
                         moduleWerewolf,
@@ -105,7 +110,17 @@ public class Register implements IRegisterManager {
                             prefix);
                 }
             }
-        }
+        }));
+
+        this.modules.stream()
+                .filter(module -> !module.getAddonKey().equals(Main.KEY))
+                .forEach(module -> this.warnAuthor(this.addons.get(module.getAddonKey()), module.getMetaDatas()));
+    }
+
+    private void warnAuthor(JavaPlugin addon, ModuleWerewolf module) {
+        AddonGuard.get().run(addon.getClass(), "check", () -> AddonValidator.check(this, module)
+                .forEach(problem -> Bukkit.getLogger().warning(String.format("[WereWolfPlugin] Addon %s: %s",
+                        addon.getName(), problem))));
     }
 
     /**
@@ -131,6 +146,13 @@ public class Register implements IRegisterManager {
                             if (clazz.getAnnotation(DisableAutoLoad.class).isDisable()) {
                                 return;
                             }
+                        }
+
+                        String refusal = AddonGuard.get().isAddon(clazz) ? this.validator.refuse(clazz) : null;
+                        if (refusal != null) {
+                            Bukkit.getLogger().severe(String.format("[WereWolfPlugin] Addon %s: %s is ignored. %s",
+                                    plugin.getName(), clazz.getName(), refusal));
+                            return;
                         }
 
                         if (clazz.getAnnotation(Role.class) != null) {

@@ -20,6 +20,8 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
+import fr.ph1lou.werewolfplugin.addons.RoleFactory;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.villagers.Villager;
 import org.bukkit.Bukkit;
@@ -28,7 +30,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.ItemStack;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -50,19 +51,25 @@ public class RoleDuration extends ListenerWerewolf {
     private void roleAnnouncement(IPlayerWW playerWW) {
 
         IRole iRole = playerWW.getRole();
+        AddonGuard guard = AddonGuard.get();
         Sound.EXPLODE.play(playerWW);
-        playerWW.sendMessageWithKey("werewolf.description.description_message",
-                Formatter.format("&description&", iRole.getDescription()));
+        // Une erreur dans un rôle ne doit priver ni ce joueur du reste, ni les suivants de leur annonce.
+        guard.run(iRole.getClass(), "getDescription", () -> playerWW.sendMessageWithKey("werewolf.description.description_message",
+                Formatter.format("&description&", iRole.getDescription())));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.announcement.review_role");
 
-        iRole.recoverPotionEffects();
-        iRole.recoverPower();
+        guard.run(iRole.getClass(), "recoverPotionEffects", iRole::recoverPotionEffects);
+        guard.run(iRole.getClass(), "recoverPower", iRole::recoverPower);
 
         if (this.getGame().getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) return;
 
         for (ItemStack i : getGame().getStuffs().getStuffRole(iRole.getKey())) {
             playerWW.addItem(i);
         }
+    }
+
+    private void registerRole(IRole role) {
+        AddonGuard.get().run(role.getClass(), "register", () -> BukkitUtils.registerListener(role));
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -96,17 +103,8 @@ public class RoleDuration extends ListenerWerewolf {
         while (!playerWWS.isEmpty()) {
             IPlayerWW playerWW = playerWWS.remove(0);
             Wrapper<IRole, Role> roleRegister = config.remove(0);
-            IRole role;
-            try {
-                role = roleRegister.getClazz().getConstructor(WereWolfAPI.class,
-                        IPlayerWW.class).newInstance(game,
-                        playerWW);
-            } catch (IllegalAccessException | InstantiationException | InvocationTargetException |
-                     NoSuchMethodException exception) {
-                exception.printStackTrace();
-                role = new Villager(game, playerWW);
-            }
-            BukkitUtils.registerListener(role);
+            IRole role = RoleFactory.create(roleRegister, game, playerWW).orElseGet(() -> new Villager(game, playerWW));
+            this.registerRole(role);
             playerWW.setRole(role);
             Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
         }
@@ -140,18 +138,9 @@ public class RoleDuration extends ListenerWerewolf {
 
                         game.getPlayersWW()
                                 .forEach(playerWW -> {
-                                    IRole role;
-                                    try {
-                                        role = roleRegister.getClazz().getConstructor(WereWolfAPI.class,
-                                                        IPlayerWW.class)
-                                                .newInstance(game,
-                                                        playerWW);
-                                    } catch (InstantiationException | InvocationTargetException |
-                                             IllegalAccessException | NoSuchMethodException exception) {
-                                        exception.printStackTrace();
-                                        role = new Villager(game, playerWW);
-                                    }
-                                    BukkitUtils.registerListener(role);
+                                    IRole role = RoleFactory.create(roleRegister, game, playerWW)
+                                            .orElseGet(() -> new Villager(game, playerWW));
+                                    this.registerRole(role);
                                     playerWW.setRole(role);
                                     Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
                                 });
