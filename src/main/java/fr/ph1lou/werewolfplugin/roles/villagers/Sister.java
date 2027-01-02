@@ -21,7 +21,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
@@ -45,7 +45,7 @@ import java.util.List;
                 step = 2,
                 item = UniversalMaterial.GRAY_WOOL) },
         requireDouble = true)
-public class Sister extends RoleImpl implements IAffectedPlayers {
+public class Sister extends RoleImpl implements IAffectedPlayersList {
 
     final List<IPlayerWW> killerWWS = new ArrayList<>();
 
@@ -189,21 +189,6 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
         Bukkit.getPluginManager().callEvent(new SisterDeathEvent(playerWW,
                 new HashSet<>(), this.getPlayerWW().getLastKiller().isPresent() ? this.getPlayerWW().getLastKiller().get() : null));
 
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        killerWWS.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        killerWWS.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        killerWWS.clear();
     }
 
     @Override

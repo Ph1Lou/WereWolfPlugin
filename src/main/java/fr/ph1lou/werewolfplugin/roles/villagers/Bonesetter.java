@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -17,7 +18,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.Bukkit;
@@ -44,7 +45,7 @@ import java.util.List;
                         defaultValue = 1, meetUpValue = 1, step = 1, item = UniversalMaterial.GOLDEN_APPLE),
                 @IntValue(key = IntValueBase.BONESETTER_BONUS_HEALTH,
                         defaultValue = 2, meetUpValue = 2, step = 1, item = UniversalMaterial.APPLE)})
-public class Bonesetter extends RoleImpl implements IAffectedPlayers, ILimitedUse {
+public class Bonesetter extends RoleImpl implements IAffectedPlayersList, ILimitedUse {
     private final List<IPlayerWW> affectedPlayers = new ArrayList<>();
     private final List<IPlayerWW> alreadyUsed = new ArrayList<>();
     private int use = 0;
@@ -98,9 +99,8 @@ public class Bonesetter extends RoleImpl implements IAffectedPlayers, ILimitedUs
     }
 
     @EventHandler
+    @RequireOwner("getPlayer")
     public void onConsume(PlayerItemConsumeEvent event) {
-        if (!event.getPlayer().getUniqueId().equals(getPlayerUUID())) return;
-
         if (event.getItem().getType().equals(Material.GOLDEN_APPLE)) {
             getPlayerWW().addPlayerHealth(game.getConfig().getValue(IntValueBase.BONESETTER_BONUS_HEALTH));
         }
@@ -114,17 +114,7 @@ public class Bonesetter extends RoleImpl implements IAffectedPlayers, ILimitedUs
     }
 
     @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayers.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return this.affectedPlayers;
     }
 

@@ -19,7 +19,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.protector.command",
         roleKeys = RoleBase.PROTECTOR,
@@ -39,14 +39,7 @@ public class CommandProtector implements IParameterizedCommandRole {
 
         ((IPower) protector).setPower(false);
 
-        ProtectionEvent protectionEvent = new ProtectionEvent(playerWW, playerWW1);
-
-        Bukkit.getPluginManager().callEvent(protectionEvent);
-
-        if (protectionEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new ProtectionEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) protector).clearAffectedPlayer();
         ((IAffectedPlayers) protector).addAffectedPlayer(playerWW1);

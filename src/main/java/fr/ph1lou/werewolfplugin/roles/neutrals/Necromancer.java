@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -23,10 +24,11 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -46,7 +48,7 @@ import java.util.UUID;
         sharpnessDiamondModifier = 1,
         configValues = { @IntValue(key = IntValueBase.NECROMANCER_DISTANCE,
                 defaultValue = 20, meetUpValue = 20, step = 5, item = UniversalMaterial.BLACK_WOOL) })
-public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlayers {
+public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlayersList {
 
     @Nullable
     private IPlayerWW playerWW;
@@ -94,13 +96,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
         NecromancerResurrectionEvent necromancerResurrectionEvent =
                 new NecromancerResurrectionEvent(this.getPlayerWW(), event.getPlayerWW());
 
-        Bukkit.getPluginManager().callEvent(necromancerResurrectionEvent);
-
-        if (necromancerResurrectionEvent.isCancelled()) {
-            this.getPlayerWW()
-                    .sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(necromancerResurrectionEvent, this.getPlayerWW())) return;
 
         this.playerWW = event.getPlayerWW();
 
@@ -211,11 +207,8 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
     }
 
     @EventHandler(priority = EventPriority.HIGH)
+    @RequireOwner("getTargetUUID")
     public void onNameTagUpdate(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getTargetUUID().equals(getPlayerUUID())) {
-            return;
-        }
 
         game.getPlayerWW(event.getPlayerUUID()).ifPresent(iPlayerWW -> {
             if (this.getAffectedPlayers().contains(iPlayerWW)) {
@@ -268,22 +261,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.markedPlayers.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.markedPlayers.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.markedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return this.markedPlayers;
     }
 }

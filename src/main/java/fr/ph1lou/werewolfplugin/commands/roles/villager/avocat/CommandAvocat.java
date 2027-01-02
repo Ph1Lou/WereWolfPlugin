@@ -13,8 +13,8 @@ import fr.ph1lou.werewolfapi.events.roles.avocat.AvocatDefendEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Avocat;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.avocat.command",
         roleKeys = RoleBase.AVOCAT,
@@ -39,13 +39,7 @@ public class CommandAvocat implements IParameterizedCommandRole {
             return;
         }
 
-        AvocatDefendEvent event = new AvocatDefendEvent(playerWW, target);
-        Bukkit.getPluginManager().callEvent(event);
-
-        if (event.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new AvocatDefendEvent(playerWW, target), playerWW)) return;
 
         avocat.defend(target);
 

@@ -16,8 +16,8 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Guard;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.guard.command",
         roleKeys = RoleBase.GUARD,
@@ -41,14 +41,7 @@ public class CommandGuard implements IParameterizedCommandRole {
 
         guard.setPower(false);
 
-        GuardEvent guardEvent = new GuardEvent(playerWW, playerWW1);
-
-        Bukkit.getPluginManager().callEvent(guardEvent);
-
-        if (guardEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new GuardEvent(playerWW, playerWW1), playerWW)) return;
 
         guard.addAffectedPlayer(playerWW1);
         playerWW1.getRole().addAuraModifier(new AuraModifier(playerWW.getRole().getKey(),

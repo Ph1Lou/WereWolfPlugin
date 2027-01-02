@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -44,11 +45,8 @@ public class HowlingWerewolf extends RoleWereWolf {
     }
 
     @EventHandler
+    @RequireOwner
     public void onRequestHowling(WereWolfCanHowlingEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (this.power >= 3) {
             return;
@@ -59,11 +57,8 @@ public class HowlingWerewolf extends RoleWereWolf {
     }
 
     @EventHandler(ignoreCancelled = true)
+    @RequireOwner("getTargetWW")
     public void onHowling(WereWolfHowlingEvent event) {
-
-        if (!event.getTargetWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) {
             return;

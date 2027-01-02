@@ -15,7 +15,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 
 @RoleCommand(key = "werewolf.roles.barbarian.command",
         roleKeys = RoleBase.BARBARIAN,
@@ -36,14 +36,7 @@ public class CommandBarbarian implements IParameterizedCommandRole {
 
         ((IPower) barbarian).setPower(false);
 
-        BarbarianEvent barbarianEvent = new BarbarianEvent(playerWW, playerWW1);
-
-        Bukkit.getPluginManager().callEvent(barbarianEvent);
-
-        if (barbarianEvent.isCancelled()) {
-            playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(new BarbarianEvent(playerWW, playerWW1), playerWW)) return;
 
         ((IAffectedPlayers) barbarian).addAffectedPlayer(playerWW1);
 

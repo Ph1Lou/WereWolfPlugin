@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -23,6 +24,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -86,9 +88,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
     @EventHandler(priority = EventPriority.HIGH)
     @RequireAlive
+    @RequireOwner("getPlayerUUID")
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
-
-        if (!event.getPlayerUUID().equals(getPlayerUUID())) return;
 
         if (this.power) return;
 
@@ -99,11 +100,8 @@ public class VillageIdiot extends RoleImpl implements IPower {
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
+    @RequireOwner
     public void onSecondDeathEvent(SecondDeathEvent event) {
-
-        if (!event.getPlayerWW().equals(this.getPlayerWW())) {
-            return;
-        }
 
         Optional<IPlayerWW> killerWW = this.getPlayerWW().getLastKiller();
 
@@ -119,12 +117,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
         VillageIdiotEvent villageIdiotEvent =
                 new VillageIdiotEvent(this.getPlayerWW(), killerWW.get());
-        Bukkit.getPluginManager().callEvent(villageIdiotEvent);
-
-        if (villageIdiotEvent.isCancelled()) {
-            this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
-            return;
-        }
+        if (!EventUtils.callCancellable(villageIdiotEvent, this.getPlayerWW())) return;
         this.game.resurrection(getPlayerWW());
         Player player = Bukkit.getPlayer(getPlayerUUID());
         if (player != null) {

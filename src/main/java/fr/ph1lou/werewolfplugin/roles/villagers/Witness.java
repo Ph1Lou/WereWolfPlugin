@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -20,7 +21,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -42,7 +43,7 @@ import java.util.stream.Collectors;
                 defaultValue = 4, meetUpValue = 4, step = 2, item = UniversalMaterial.RED_DYE),
                 @IntValue(key = IntValueBase.WITNESS_CULPRIT_REDUCTION,
                         defaultValue = 30, meetUpValue = 30, step = 5, item = UniversalMaterial.SHIELD)})
-public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
+public class Witness extends RoleImpl implements IAffectedPlayersList, IPower {
 
     public Witness(WereWolfAPI main, IPlayerWW playerWW) {
         super(main, playerWW);
@@ -73,21 +74,6 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
     @Override
     public void recoverPower() {
 
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayer.add(iPlayerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW iPlayerWW) {
-        this.affectedPlayer.remove(iPlayerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
@@ -159,9 +145,8 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
     }
 
     @EventHandler
+    @RequireOwner
     public void onStealEvent(StealEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         if (power) {
             getPlayerWW().sendMessageWithKey(Prefix.BLUE, "werewolf.roles.witness.reveal_culprit", Formatter.format("&player&", getAffectedPlayers().get(0).getName()));

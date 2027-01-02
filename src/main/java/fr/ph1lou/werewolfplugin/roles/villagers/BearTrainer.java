@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
+import fr.ph1lou.werewolfapi.annotations.RequireOwner;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -87,9 +88,8 @@ public class BearTrainer extends RoleImpl {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
+    @RequireOwner
     public void onGrowl(GrowlEvent event) {
-
-        if (!event.getPlayerWW().equals(getPlayerWW())) return;
 
         if (event.getPlayerWWS().isEmpty()) {
             this.removeAuraModifier(this.getKey());
