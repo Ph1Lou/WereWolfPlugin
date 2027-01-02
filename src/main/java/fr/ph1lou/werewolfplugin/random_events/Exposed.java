@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
@@ -9,7 +10,6 @@ import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.ExposedHelper;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -31,7 +31,7 @@ public class Exposed extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onRepartition(RepartitionEvent event) {
         WereWolfAPI game = this.getGame();
 

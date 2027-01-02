@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -12,6 +13,7 @@ import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -22,6 +24,7 @@ import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorDefinitiveMasterEvent
 import fr.ph1lou.werewolfapi.events.roles.servitor.ServitorMasterChosenEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -31,9 +34,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -78,7 +78,7 @@ public class Servitor extends RoleImpl implements IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     @RequirePower
@@ -90,7 +90,7 @@ public class Servitor extends RoleImpl implements IPower {
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
 
         ServitorMasterChosenEvent event1 = new ServitorMasterChosenEvent(getPlayerWW(), Utils.autoSelect(game, getPlayerWW()));
-        Bukkit.getPluginManager().callEvent(event1);
+        GameEvents.call(event1);
 
         if (event1.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -103,7 +103,7 @@ public class Servitor extends RoleImpl implements IPower {
                 Formatter.player(master.getName()));
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
     public void onSecondDeathEvent(SecondDeathEvent event) {
@@ -131,7 +131,7 @@ public class Servitor extends RoleImpl implements IPower {
         ServitorDefinitiveMasterEvent servitorDefinitiveMasterEvent = new ServitorDefinitiveMasterEvent(getPlayerWW(), master);
 
 
-        Bukkit.getPluginManager().callEvent(servitorDefinitiveMasterEvent);
+        GameEvents.call(servitorDefinitiveMasterEvent);
 
         if (servitorDefinitiveMasterEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -182,7 +182,7 @@ public class Servitor extends RoleImpl implements IPower {
     }
 
     /** Spec : Strength 0.5 près de son maître. */
-    @EventHandler
+    @GameEventHandler
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.STRENGTH, this.getKey())) return;

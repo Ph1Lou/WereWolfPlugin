@@ -15,6 +15,7 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.analyst.AnalystEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -70,7 +71,7 @@ public class CommandAnalystSee implements IParameterizedCommandRole {
         AnalystEvent analystEvent = new AnalystEvent(playerWW, playerWW1,
                 activeEffects.stream().anyMatch(effects::contains));
 
-        Bukkit.getPluginManager().callEvent(analystEvent);
+        GameEvents.call(analystEvent);
 
         if (analystEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

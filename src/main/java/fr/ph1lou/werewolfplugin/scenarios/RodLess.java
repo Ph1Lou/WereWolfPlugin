@@ -1,11 +1,11 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
@@ -17,7 +17,7 @@ public class RodLess extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onCraft(PrepareItemCraftEvent event) {
 
         CraftingInventory inv = event.getInventory();

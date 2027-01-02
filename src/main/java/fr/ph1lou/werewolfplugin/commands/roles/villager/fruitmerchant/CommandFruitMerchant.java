@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantCommandEven
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.FruitMerchantRecoverInformationEvent;
 import fr.ph1lou.werewolfapi.events.roles.fruitmerchant.GoldenCount;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -52,7 +53,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
 
         FruitMerchantCommandEvent fruitMerchantCommandEvent = new FruitMerchantCommandEvent(playerWW, players);
 
-        Bukkit.getPluginManager().callEvent(fruitMerchantCommandEvent);
+        GameEvents.call(fruitMerchantCommandEvent);
 
         if (fruitMerchantCommandEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -82,7 +83,7 @@ public class CommandFruitMerchant implements IParameterizedCommandRole {
                 fruitMerchant.clearAffectedPlayer();
                 FruitMerchantRecoverInformationEvent fruitMerchantRecoverInformationEvent = new FruitMerchantRecoverInformationEvent(playerWW, goldenCountMap);
 
-                Bukkit.getPluginManager().callEvent(fruitMerchantRecoverInformationEvent);
+                GameEvents.call(fruitMerchantRecoverInformationEvent);
 
                 if (fruitMerchantRecoverInformationEvent.isCancelled()) {
                     playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.timers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -8,7 +9,6 @@ import fr.ph1lou.werewolfapi.events.game.timers.BorderStartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 @Timer(key = TimerBase.BORDER_BEGIN,
         defaultValue = 60 * 60,
@@ -21,7 +21,7 @@ public class BorderBegin extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBorderStart(BorderStartEvent event) {
         Bukkit.getOnlinePlayers()
                 .forEach(player -> {

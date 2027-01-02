@@ -1,11 +1,13 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UpdateCompositionReason;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
@@ -16,12 +18,10 @@ import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.events.random_events.NotAllWerewolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.Register;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.List;
 import java.util.Objects;
@@ -34,12 +34,12 @@ public class NotAllWereWolfs extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onRoles(RepartitionEvent event) {
 
         NotAllWerewolfEvent notAllWerewolfEvent = new NotAllWerewolfEvent();
 
-        Bukkit.getPluginManager().callEvent(notAllWerewolfEvent);
+        GameEvents.call(notAllWerewolfEvent);
 
         if (notAllWerewolfEvent.isCancelled()) {
             return;
@@ -54,27 +54,27 @@ public class NotAllWereWolfs extends ListenerWerewolf {
         defaultWereWolfs.forEach(r -> this.getGame().getConfig().addOneRole(RoleBase.WEREWOLF));
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onDeathAnnounce(AnnouncementDeathEvent event) {
         if (!this.isDefaultWereWolf(event.getRole())) return;
 
         event.setRole(RoleBase.WEREWOLF);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onAnnounceDeath(FinalDeathEvent event) {
         if (!this.isDefaultWereWolf(event.getPlayerWW())) return;
         this.getGame().getConfig().removeOneRole(RoleBase.WEREWOLF);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         if (!this.isDefaultWereWolf(event.getKey())) return;
         if (event.getReason() != UpdateCompositionReason.DEATH) return;
         event.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
         IPlayerWW playerWW = this.getGame().getPlayerWW(event.getPlayerUUID()).orElse(null);
 

@@ -1,12 +1,12 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.PlayerWW;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.projectiles.ProjectileSource;
@@ -19,7 +19,7 @@ public class DamagesListener implements Listener {
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPlayerDamageByPlayer(EntityDamageByEntityEvent event) {
 
         if (!game.isState(StateGame.GAME)) {

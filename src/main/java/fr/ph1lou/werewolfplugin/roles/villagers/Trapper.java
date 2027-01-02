@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -19,7 +20,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -69,7 +69,7 @@ public class Trapper extends RoleImpl implements IAffectedPlayers, IPower {
         return (this.affectedPlayer);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -93,7 +93,7 @@ public class Trapper extends RoleImpl implements IAffectedPlayers, IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarRequest(ActionBarEvent event) {
 
         if (!getPlayerUUID().equals(event.getPlayerUUID())) return;

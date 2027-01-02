@@ -3,11 +3,11 @@ package fr.ph1lou.werewolfplugin.game;
 import fr.ph1lou.werewolfapi.game.IListenersManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.configs.Honor;
 import fr.ph1lou.werewolfplugin.listeners.*;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
 import java.lang.reflect.InvocationTargetException;
@@ -74,19 +74,19 @@ public class ListenersManager implements IListenersManager {
 
     public void delete() {
 
-        listeners.forEach(HandlerList::unregisterAll);
+        listeners.forEach(GameEvents::unregister);
 
-        game.getPlayersWW().forEach(player -> HandlerList.unregisterAll(player.getRole()));
+        game.getPlayersWW().forEach(player -> GameEvents.unregister(player.getRole()));
 
-        game.getLoversManager().getLovers().forEach(HandlerList::unregisterAll);
+        game.getLoversManager().getLovers().forEach(GameEvents::unregister);
 
-        listenersTimers.values().forEach(HandlerList::unregisterAll);
+        listenersTimers.values().forEach(GameEvents::unregister);
 
-        listenersScenarios.values().forEach(HandlerList::unregisterAll);
+        listenersScenarios.values().forEach(GameEvents::unregister);
 
-        listenersConfigurations.values().forEach(HandlerList::unregisterAll);
+        listenersConfigurations.values().forEach(GameEvents::unregister);
 
-        listenersRandomEvents.values().forEach(HandlerList::unregisterAll);
+        listenersRandomEvents.values().forEach(GameEvents::unregister);
     }
 
 

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -17,6 +18,7 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.roles.charmer.CharmedDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.charmer.CharmerGetEffectDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -26,8 +28,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.roles.lovers.FakeLoverCharmer;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,7 +90,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onCharmedDeath(FinalDeathEvent event) {
         if (!event.getPlayerWW().equals(this.playerWW)) {
@@ -104,7 +104,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
         CharmedDeathEvent charmedDeathEvent = new CharmedDeathEvent(this.getPlayerWW(),
                 this.playerWW,
                 this.game.getConfig().getTimerValue(TimerBase.CHARMER_COUNTDOWN) > 0);
-        Bukkit.getPluginManager().callEvent(charmedDeathEvent);
+        GameEvents.call(charmedDeathEvent);
 
         if (!charmedDeathEvent.isCancelled()) {
             if (charmedDeathEvent.isBeforeCountDown()) {
@@ -114,7 +114,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDead(LoverDeathEvent event) {
 
 
@@ -125,7 +125,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
 
         CharmerGetEffectDeathEvent effectDeath = new CharmerGetEffectDeathEvent(this.getPlayerWW(), event.getLover());
 
-        Bukkit.getPluginManager().callEvent(effectDeath);
+        GameEvents.call(effectDeath);
 
         if (effectDeath.isCancelled() || !this.isAbilityEnabled()) {
             this.getPlayerWW()
@@ -141,7 +141,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
                 "werewolf.roles.charmer.lover_death");
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onCharmerDeath(FinalDeathEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) {
             return;
@@ -176,7 +176,7 @@ public class Charmer extends RoleNeutral implements IPower, IAffectedPlayers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDurationEnd(RevealLoversEvent event) {
 
         if (this.playerWW == null) {

@@ -7,7 +7,7 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.UpdateStuffEvent;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -56,6 +56,6 @@ public class CommandLootDeath implements ICommand {
             player.getInventory().setItem(i, oldItems[i]);
         }
 
-        Bukkit.getPluginManager().callEvent(new UpdateStuffEvent());
+        GameEvents.call(new UpdateStuffEvent());
     }
 }

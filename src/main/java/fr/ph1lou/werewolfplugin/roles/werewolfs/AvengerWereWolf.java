@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -11,13 +12,12 @@ import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.avenger_werewolf.DeathAvengerListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 
@@ -42,7 +42,7 @@ public class AvengerWereWolf extends RoleWereWolf {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onFinalDeath(FinalDeathEvent event) {
@@ -53,7 +53,7 @@ public class AvengerWereWolf extends RoleWereWolf {
 
         DeathAvengerListEvent event1 = new DeathAvengerListEvent(this.getPlayerWW(), event.getPlayerWW());
 
-        Bukkit.getPluginManager().callEvent(event1);
+        GameEvents.call(event1);
 
         if (event1.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

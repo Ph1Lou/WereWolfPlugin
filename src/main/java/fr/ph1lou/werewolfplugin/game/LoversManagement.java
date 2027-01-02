@@ -15,6 +15,7 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealNormalLoversEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.ILoverManager;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -114,15 +115,15 @@ public class LoversManagement implements ILoverManager {
                 .forEach(lovers -> {
                     BukkitUtils
                             .registerListener(lovers);
-                    lovers.getLovers().forEach(playerWW -> Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW)));
+                    lovers.getLovers().forEach(playerWW -> GameEvents.call(new UpdateNameTagEvent(playerWW)));
 
                     if (lovers.isKey(LoverBase.CURSED_LOVER)) {
-                        Bukkit.getPluginManager().callEvent(new RevealCursedLoversEvent(new HashSet<>(lovers.getLovers())));
+                        GameEvents.call(new RevealCursedLoversEvent(new HashSet<>(lovers.getLovers())));
                     } else {
-                        Bukkit.getPluginManager().callEvent(new RevealNormalLoversEvent(new HashSet<>(lovers.getLovers())));
+                        GameEvents.call(new RevealNormalLoversEvent(new HashSet<>(lovers.getLovers())));
                     }
                 });
-        Bukkit.getPluginManager().callEvent(new RevealLoversEvent(this.lovers));
+        GameEvents.call(new RevealLoversEvent(this.lovers));
         this.game.checkVictory();
     }
 
@@ -187,7 +188,7 @@ public class LoversManagement implements ILoverManager {
                 cupid.addAffectedPlayer(playerWW2);
                 cupid.addAffectedPlayer(playerWW1);
                 cupid.setPower(false);
-                Bukkit.getPluginManager().callEvent(new CupidLoversEvent(cupidWW, Sets.newHashSet(cupid.getAffectedPlayers())));
+                GameEvents.call(new CupidLoversEvent(cupidWW, Sets.newHashSet(cupid.getAffectedPlayers())));
                 cupidWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.cupid.designation_perform",
                         Formatter.format("&player1&", playerWW2.getName()),
                         Formatter.format("&player2&", playerWW1.getName()));

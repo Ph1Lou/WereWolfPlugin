@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenChangeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
@@ -31,8 +32,6 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -118,7 +117,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     public void recoverPower() {
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -157,7 +156,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
                 Formatter.format("&role3&", game.translate(three.get(2))));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onVoteEnd(VoteEndEvent event) {
@@ -180,7 +179,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
         }, delay);
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @GameEventHandler(priority = HandlerPriority.NORMAL)
     @RequireAbility
     @RequireAlive
     public void onVoteResult(VoteResultEvent event) {
@@ -190,7 +189,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
 
         if (this.redirectTarget != null) {
             CitizenChangeVoteEvent changeVoteEvent = new CitizenChangeVoteEvent(this.getPlayerWW(), this.redirectTarget);
-            Bukkit.getPluginManager().callEvent(changeVoteEvent);
+            GameEvents.call(changeVoteEvent);
 
             if (changeVoteEvent.isCancelled()) {
                 this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -215,7 +214,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
         return see;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVoteCast(UrnVoteCastEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (event.getOffice() != null) {
@@ -224,19 +223,19 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote1Start(UrnVote1StartEvent event) {
         currentUrnSession = 1;
         scheduleUrnVoteInfo(1);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote2Start(UrnVote2StartEvent event) {
         currentUrnSession = 2;
         scheduleUrnVoteInfo(2);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote3Start(UrnVote3StartEvent event) {
         currentUrnSession = 3;
         scheduleUrnVoteInfo(3);
@@ -271,7 +270,7 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
         }, duration * 20L);
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     @RequireAbility
     @RequireAlive
     public void onRumor(RumorsWriteEvent event) {

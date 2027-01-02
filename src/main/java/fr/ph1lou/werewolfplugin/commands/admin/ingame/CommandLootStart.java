@@ -7,7 +7,7 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.UpdateStuffEvent;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
-import org.bukkit.Bukkit;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -51,6 +51,6 @@ public class CommandLootStart implements ICommand {
         player.sendMessage(game.translate(Prefix.GREEN, "werewolf.commands.admin.stuff_start.perform"));
         player.setGameMode(GameMode.ADVENTURE);
 
-        Bukkit.getPluginManager().callEvent(new UpdateStuffEvent());
+        GameEvents.call(new UpdateStuffEvent());
     }
 }

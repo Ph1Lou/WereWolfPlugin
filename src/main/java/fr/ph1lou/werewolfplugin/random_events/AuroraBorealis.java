@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -12,7 +13,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,14 +37,14 @@ public class AuroraBorealis extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFirstUrnVote(UrnVote1StartEvent event) {
         WereWolfAPI game = this.getGame();
         long delay = (game.getConfig().getTimerValue(TimerBase.URN_VOTE_DURATION) + 2) * 20L;
         BukkitUtils.scheduleSyncDelayedTask(game, this::trigger, delay);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFirstClassicVote(VoteResultEvent event) {
         BukkitUtils.scheduleSyncDelayedTask(this.getGame(), this::trigger, 40L);
     }

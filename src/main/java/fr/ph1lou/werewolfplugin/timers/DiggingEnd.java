@@ -1,8 +1,10 @@
 package fr.ph1lou.werewolfplugin.timers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.timers.DiggingEndEvent;
@@ -13,8 +15,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ExperienceOrb;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
 
 @Timer(key = TimerBase.DIGGING,
@@ -28,7 +28,7 @@ public class DiggingEnd extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDiggingEnd(DiggingEndEvent event) {
         Bukkit.getOnlinePlayers()
                 .forEach(player -> {
@@ -37,7 +37,7 @@ public class DiggingEnd extends ListenerWerewolf {
                 });
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     private void onBlockBreak(BlockBreakEvent event) {
 
         if (this.getGame().getConfig().getTimerValue(TimerBase.DIGGING) >= 0) {

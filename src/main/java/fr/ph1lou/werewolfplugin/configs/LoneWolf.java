@@ -2,18 +2,18 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.configs.LoneWolfEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,7 +29,7 @@ public class LoneWolf extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWereWolfList(WereWolfListEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -41,7 +41,7 @@ public class LoneWolf extends ListenerWerewolf {
         this.threshold = (int) Math.round(initialCount * ratio);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.MONITOR, ignoreCancelled = true)
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (this.threshold < 0) return;
@@ -70,7 +70,7 @@ public class LoneWolf extends ListenerWerewolf {
 
         LoneWolfEvent event = new LoneWolfEvent(role.getPlayerWW());
 
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) return;
 

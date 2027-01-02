@@ -10,6 +10,7 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.librarian.LibrarianRequestEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
@@ -18,7 +19,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.librarian.command",
         roleKeys = RoleBase.LIBRARIAN,
@@ -39,7 +39,7 @@ public class CommandLibrarian implements IParameterizedCommandRole {
 
         ((ILimitedUse) librarian).setUse(((ILimitedUse) librarian).getUse() + 1);
         LibrarianRequestEvent librarianRequestEvent = new LibrarianRequestEvent(playerWW, playerWW1);
-        Bukkit.getPluginManager().callEvent(librarianRequestEvent);
+        GameEvents.call(librarianRequestEvent);
 
         if (librarianRequestEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

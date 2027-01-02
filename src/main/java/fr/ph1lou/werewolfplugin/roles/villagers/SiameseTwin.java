@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -22,7 +23,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -60,7 +60,7 @@ public class SiameseTwin extends RoleImpl {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfList(WereWolfListEvent event) {
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.siamese_twin.siamese_twin_list",
                 Formatter.format("&list&", this.getBrother()));

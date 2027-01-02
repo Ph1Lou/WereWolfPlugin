@@ -8,10 +8,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.VoteStatus;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenSeeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.villagers.Citizen;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.citizen.command_1",
         roleKeys = RoleBase.CITIZEN,
@@ -30,7 +30,7 @@ public class CommandCitizenSeeVote implements IParameterizedCommandRole {
         }
         citizen.usePower(Citizen.POWER_SEE_VOTE);
         CitizenSeeVoteEvent seeVoteEvent = new CitizenSeeVoteEvent(playerWW);
-        Bukkit.getPluginManager().callEvent(seeVoteEvent);
+        GameEvents.call(seeVoteEvent);
         if (seeVoteEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
             return;

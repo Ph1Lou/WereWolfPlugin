@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -30,6 +32,7 @@ import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -45,8 +48,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -116,7 +117,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         super(api, playerWW);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSwapEvent(SwapEvent event) {
         if (event.getPlayerWW1().equals(this.cupidWW)) {
             this.cupidWW = event.getPlayerWW2();
@@ -137,7 +138,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onLoverReveal(RevealLoversEvent event) {
 
@@ -171,7 +172,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 Formatter.format("&role2&", lovers.size() == 2 ? game.translate(lovers.get(1).getRole().getKey()) : ""));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     @RequireAlive
     @RequirePower
     public void onLoverKilled(FinalDeathEvent event) {
@@ -191,7 +192,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         // membres détachés. Aucune annonce → le nom du Rival n'est pas divulgué.
         lover.dissolve();
 
-        Bukkit.getPluginManager().callEvent(new RivalLoverEvent(this.getPlayerWW(), dead));
+        GameEvents.call(new RivalLoverEvent(this.getPlayerWW(), dead));
 
         killed = true;
         power = false;
@@ -211,7 +212,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 .anyMatch(role -> ((IAffectedPlayers) role).getAffectedPlayers().contains(lover));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDeath(LoverDeathEvent event) {
 
         String loverKey = event.getLover().getKey();
@@ -220,7 +221,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAmnesiacLoverDeath(AmnesiacLoverDeathEvent event) {
         applyPenalty(null);
     }
@@ -246,10 +247,10 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 (long) game.getConfig().getValue(IntValueBase.RIVAL_REGEN_COUNT) * regenIntervalTicks + 100L);
 
         this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.rival.penalty");
-        Bukkit.getPluginManager().callEvent(new RivalLoverDeathEvent(this.getPlayerWW(), new ArrayList<>()));
+        GameEvents.call(new RivalLoverDeathEvent(this.getPlayerWW(), new ArrayList<>()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSteal(StealEvent event) {
         if (!event.getPlayerWW().equals(cupidWW)) return;
         cupidWW = event.getPlayerWW();
@@ -349,7 +350,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         isolationEnd = game.getTimer() + game.getConfig().getTimerValue(TimerBase.RIVAL_ISOLATE_DURATION);
         isolateUse++;
 
-        Bukkit.getPluginManager().callEvent(new ActionableStoryEvent(this.getPlayerWW(), "werewolf.roles.rival.isoler"));
+        GameEvents.call(new ActionableStoryEvent(this.getPlayerWW(), "werewolf.roles.rival.isoler"));
 
         if (inRange >= 2) {
             this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.rival.isolate_both",
@@ -401,7 +402,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
                 Formatter.number(choice));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDon(DonEvent event) {
 
         if (isolatedLover == null) return;
@@ -419,7 +420,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onDamage(EntityDamageByEntityEvent event) {
 
@@ -442,7 +443,7 @@ public class Rival extends RoleNeutral implements IPower, ILimitedUse {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onActionBarRequest(ActionBarEvent event) {

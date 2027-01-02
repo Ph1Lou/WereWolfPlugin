@@ -14,10 +14,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.spy.SpyChoseEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.villagers.Spy;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.spy.command",
         roleKeys = RoleBase.SPY,
@@ -52,7 +52,7 @@ public class CommandSpy implements IParameterizedCommandRole {
         for (IPlayerWW target : new ArrayList<>(targets)) {
 
             SpyChoseEvent spyChoseEvent = new SpyChoseEvent(playerWW, target);
-            Bukkit.getPluginManager().callEvent(spyChoseEvent);
+            GameEvents.call(spyChoseEvent);
 
             if (spyChoseEvent.isCancelled()) {
                 playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

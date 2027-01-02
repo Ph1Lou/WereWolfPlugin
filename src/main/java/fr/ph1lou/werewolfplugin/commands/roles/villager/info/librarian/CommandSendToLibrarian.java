@@ -6,11 +6,11 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.ICommand;
 import fr.ph1lou.werewolfapi.events.roles.librarian.LibrarianGiveBackEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfplugin.roles.villagers.Librarian;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -56,7 +56,7 @@ public class CommandSendToLibrarian implements ICommand {
                                     roles.getPlayerWW(),
                                     sb2.toString());
 
-                    Bukkit.getPluginManager().callEvent(librarianGiveBackEvent);
+                    GameEvents.call(librarianGiveBackEvent);
 
                     if (librarianGiveBackEvent.isCancelled()) {
                         playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

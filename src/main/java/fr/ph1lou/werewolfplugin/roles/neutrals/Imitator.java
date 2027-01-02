@@ -1,11 +1,13 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
@@ -16,8 +18,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 @Role(key = RoleBase.IMITATOR,
@@ -45,7 +45,7 @@ public class Imitator extends RoleNeutral {
                 .build();
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     @RequireAbility
     @RequireAlive
     public void onFirstDeathEvent(FirstDeathEvent event) {
@@ -57,7 +57,7 @@ public class Imitator extends RoleNeutral {
         return ((GameManager) game).getDayNumber() < (game.getConfig().isMeetUp() ? 6 : 12);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
         if (!this.hasStrength()) {
             this.disableAbilitiesRole();

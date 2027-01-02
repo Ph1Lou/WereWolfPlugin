@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.specials;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -18,6 +19,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.auramancer.AuramancerChangeAuraEvent;
 import fr.ph1lou.werewolfapi.events.roles.auramancer.AuramancerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IAuraModifier;
@@ -26,9 +28,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.listeners.DeathListener;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -131,7 +131,7 @@ public class Auramancer extends RoleImpl {
 
         super.addAuraModifier(new AuraModifier(this.getKey(), auraModifier.getAura(), 1, false));
 
-        Bukkit.getPluginManager().callEvent(new AuramancerChangeAuraEvent(this.getPlayerWW(), this.getAura()));
+        GameEvents.call(new AuramancerChangeAuraEvent(this.getPlayerWW(), this.getAura()));
 
         getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.auramancer.aura_change",
                 Formatter.format("&aura&", game.translate(this.getAura().getKey())));
@@ -159,7 +159,7 @@ public class Auramancer extends RoleImpl {
         return super.isNeutral() || (this.getAura() == Aura.DARK && !super.isWereWolf());
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onFirstDeathEvent(FirstDeathEvent event) {
@@ -183,7 +183,7 @@ public class Auramancer extends RoleImpl {
                     this.addAuraModifier(new AuraModifier(this.getKey(), Aura.DARK, 1, false));
                 }
 
-                Bukkit.getPluginManager().callEvent(new AuramancerChangeAuraEvent(this.getPlayerWW(), this.getAura()));
+                GameEvents.call(new AuramancerChangeAuraEvent(this.getPlayerWW(), this.getAura()));
                 getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.auramancer.aura_kill",
                         Formatter.format("&aura_dead&", game.translate(auraDead.getKey())),
                         Formatter.format("&aura_new&", game.translate(this.getAura().getKey())));
@@ -204,8 +204,8 @@ public class Auramancer extends RoleImpl {
 
                 Aura auraVictim = playerWW.getRole().getAura();
 
-                Bukkit.getPluginManager().callEvent(new AuramancerEvent(getPlayerWW(), playerWW, auraVictim));
-                Bukkit.getPluginManager().callEvent(new AuramancerEvent(getPlayerWW(), killerWW, auraKiller));
+                GameEvents.call(new AuramancerEvent(getPlayerWW(), playerWW, auraVictim));
+                GameEvents.call(new AuramancerEvent(getPlayerWW(), killerWW, auraKiller));
 
                 this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.auramancer.aura_sense",
                         Formatter.format("&auraVictim&", game.translate(auraVictim.getKey())),
@@ -214,7 +214,7 @@ public class Auramancer extends RoleImpl {
         });
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onPlayerDamage(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -254,7 +254,7 @@ public class Auramancer extends RoleImpl {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onFinalDeath(FinalDeathEvent event) {
 

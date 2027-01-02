@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -11,7 +12,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -27,7 +27,7 @@ public class Timber extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBreak(BlockBreakEvent event) {
 
         if (this.getGame().getConfig().getTimerValue(TimerBase.PVP) <= 0) {

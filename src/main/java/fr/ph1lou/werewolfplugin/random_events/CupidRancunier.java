@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -16,7 +17,6 @@ import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.event.EventHandler;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,17 +36,17 @@ public class CupidRancunier extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
         this.day = event.getNumber();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoverDeath(LoverDeathEvent event) {
         onCoupleDeath(new ArrayList<>(event.getLover().getLovers()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAmnesiacLoverDeath(AmnesiacLoverDeathEvent event) {
         onCoupleDeath(Arrays.asList(event.getPlayerWW1(), event.getPlayerWW2()));
     }

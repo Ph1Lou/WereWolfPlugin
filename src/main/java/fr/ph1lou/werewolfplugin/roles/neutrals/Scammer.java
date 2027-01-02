@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
@@ -16,6 +17,7 @@ import fr.ph1lou.werewolfapi.events.random_events.SwapEvent;
 import fr.ph1lou.werewolfapi.events.roles.scammer.ScamEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -29,8 +31,6 @@ import fr.ph1lou.werewolfplugin.roles.werewolfs.WereWolf;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -106,7 +106,7 @@ public class Scammer extends RoleNeutral implements IAffectedPlayers, IPower {
                 .forEach(iPlayerWW -> {
                     int value = this.affectedPlayer.getOrDefault(iPlayerWW, 0);
                     if (value == 100) {
-                        Bukkit.getPluginManager().callEvent(new ScamEvent(getPlayerWW(), iPlayerWW));
+                        GameEvents.call(new ScamEvent(getPlayerWW(), iPlayerWW));
                         return;
                     }
                     this.affectedPlayer.put(iPlayerWW, value + 1);
@@ -114,7 +114,7 @@ public class Scammer extends RoleNeutral implements IAffectedPlayers, IPower {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onScam(ScamEvent event) {
 
         if (event.isCancelled()) {
@@ -132,9 +132,9 @@ public class Scammer extends RoleNeutral implements IAffectedPlayers, IPower {
         IPlayerWW target = event.getTargetWW();
         IRole targetRole = target.getRole();
         targetRole.setPlayerWW(this.getPlayerWW());
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
         getPlayerWW().setRole(targetRole);
-        Bukkit.getPluginManager().callEvent(new SwapEvent(this.getPlayerWW(), target));
+        GameEvents.call(new SwapEvent(this.getPlayerWW(), target));
         IRole newRole;
         if (targetRole.isWereWolf()) {
             newRole = new WereWolf(game, target);
@@ -154,7 +154,7 @@ public class Scammer extends RoleNeutral implements IAffectedPlayers, IPower {
         if (this.isInfected()) {
             targetRole.setInfected();
         } else if (targetRole.isWereWolf()) {
-            Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(getPlayerWW()));
+            GameEvents.call(new NewWereWolfEvent(getPlayerWW()));
         }
         if (this.isSolitary()) {
             targetRole.setSolitary(true);

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -13,6 +14,7 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.Day;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -24,6 +26,7 @@ import fr.ph1lou.werewolfapi.events.roles.InvisibleEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispRecoverRoleEvent;
 import fr.ph1lou.werewolfapi.events.roles.will_o_the_wisp.WillOTheWispTeleportEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -43,8 +46,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -254,7 +255,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         return location;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
         this.canRevealRole = true;
     }
@@ -262,7 +263,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     /**
      * Spec : une fois par nuit, un clic droit sur un joueur en étant invisible donne son rôle.
      */
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onRightClickPlayer(PlayerInteractEntityEvent event) {
@@ -281,7 +282,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
                 target,
                 target.getRole().getDisplayRole());
 
-        Bukkit.getPluginManager().callEvent(event1);
+        GameEvents.call(event1);
 
         if (event1.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -293,7 +294,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
                 Formatter.role(game.translate(event1.getRoleKey())));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onInteraction(EntityDamageByEntityEvent event) {
 
@@ -327,7 +328,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         damagedPlayer.setFireTicks(8 * 20);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     private void onPlayerDamage(EntityDamageEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -343,7 +344,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onInteractWithFeather(PlayerInteractEvent playerInteractEvent) {
 
 
@@ -374,7 +375,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         }, game.getConfig().getTimerValue(TimerBase.WILL_O_THE_WISP_COOLDOWN_TP) * 20L);
 
         WillOTheWispTeleportEvent willOTheWispTeleportEvent = new WillOTheWispTeleportEvent(this.getPlayerWW(), this.getUse());
-        Bukkit.getPluginManager().callEvent(willOTheWispTeleportEvent);
+        GameEvents.call(willOTheWispTeleportEvent);
         this.setUse(this.getUse() + 1);
 
         if (willOTheWispTeleportEvent.isCancelled()) {
@@ -390,7 +391,7 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
         this.getPlayerWW().teleport(destination);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onCloseInvent(InventoryCloseEvent event) {
 
         Player player = (Player) event.getPlayer();
@@ -454,8 +455,8 @@ public class WillOTheWisp extends RoleNeutral implements IInvisible, ILimitedUse
 
     private void updateInvisibility(boolean invisible) {
         this.setInvisible(invisible);
-        Bukkit.getPluginManager().callEvent(new InvisibleEvent(this.getPlayerWW(), invisible));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new InvisibleEvent(this.getPlayerWW(), invisible));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
     }
 
     @Override

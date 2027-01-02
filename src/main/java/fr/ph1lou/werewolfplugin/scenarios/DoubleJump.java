@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -11,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
@@ -28,7 +28,7 @@ public class DoubleJump extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onDamage(EntityDamageEvent event) {
         Entity entity = event.getEntity();
 
@@ -47,7 +47,7 @@ public class DoubleJump extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPlayerToggleFlight(PlayerToggleFlightEvent event) {
 
         Player player = event.getPlayer();
@@ -72,7 +72,7 @@ public class DoubleJump extends ListenerWerewolf {
         }, 20L);
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
         Location location = player.getLocation();

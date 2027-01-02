@@ -2,12 +2,14 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -17,14 +19,12 @@ import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatPrefixEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,7 +45,7 @@ public class WerewolfChat extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onNight(NightEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -63,7 +63,7 @@ public class WerewolfChat extends ListenerWerewolf {
                 .filter(playerWW -> playerWW.isState(StatePlayer.ALIVE))
                 .filter(playerWW -> {
                     WereWolfCanSpeakInChatEvent wereWolfCanSpeakInChatEvent = new WereWolfCanSpeakInChatEvent(playerWW);
-                    Bukkit.getPluginManager().callEvent(wereWolfCanSpeakInChatEvent);
+                    GameEvents.call(wereWolfCanSpeakInChatEvent);
                     return wereWolfCanSpeakInChatEvent.canSpeak();
                 })
                 .forEach(this::openWereWolfChat);
@@ -72,21 +72,21 @@ public class WerewolfChat extends ListenerWerewolf {
                 game.getConfig().getTimerValue(TimerBase.WEREWOLF_CHAT_DURATION) * 20L);
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.LOWEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.LOWEST)
     public void onWerewolfChat(WereWolfChatEvent event){
         if(!event.getTargetWW().getRole().isWereWolf()){
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(ignoreCancelled = true, priority = EventPriority.HIGHEST)
+    @GameEventHandler(ignoreCancelled = true, priority = HandlerPriority.HIGHEST)
     public void onWWChat(WereWolfChatEvent event) {
 
         if (!event.getTargetWW().getRole().isAbilityEnabled()) return;
 
         WereWolfChatPrefixEvent event1 = new WereWolfChatPrefixEvent(event.getPlayerWW(), event.getTargetWW());
 
-        Bukkit.getPluginManager().callEvent(event1);
+        GameEvents.call(event1);
 
         List<Formatter> formatters = new ArrayList<>(event1.getFormatters());
         formatters.add(Formatter.format("&message&", event.getMessage()));
@@ -94,7 +94,7 @@ public class WerewolfChat extends ListenerWerewolf {
         event.getTargetWW().sendMessageWithKey(event1.getPrefix(), formatters.toArray(new Formatter[0]));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onChatSpeak(WereWolfCanSpeakInChatEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();

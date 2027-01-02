@@ -2,7 +2,9 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
@@ -10,10 +12,9 @@ import fr.ph1lou.werewolfapi.events.game.game_cycle.UpdateCompositionEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.AnnouncementDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.SHOW_ROLE_TO_DEATH, defaultValue = true,
         meetUpValue = true,
@@ -24,17 +25,17 @@ public class ShowDeathRole extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onAnnounceDeath(AnnouncementDeathEvent event) {
         event.setFormat("werewolf.announcement.death_message_with_role");
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         event.setCancelled(false);
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -57,7 +58,7 @@ public class ShowDeathRole extends ListenerWerewolf {
     @Override
     public void register(boolean isActive) {
         super.register(isActive);
-        Bukkit.getOnlinePlayers().forEach(player -> Bukkit.getPluginManager().callEvent(
+        Bukkit.getOnlinePlayers().forEach(player -> GameEvents.call(
                 new UpdateNameTagEvent(player)));
     }
 

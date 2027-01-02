@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -26,7 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -77,7 +77,7 @@ public class Hunter extends RoleImpl implements IPower {
         return Math.min(1, Math.round(level * 100) / 100.0);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeathEvent(FinalDeathEvent event) {
         IPlayerWW playerWW = event.getPlayerWW();
@@ -102,7 +102,7 @@ public class Hunter extends RoleImpl implements IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onPlayerdamage(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -126,7 +126,7 @@ public class Hunter extends RoleImpl implements IPower {
         event.setDamage(event.getDamage() * (1 + (game.getConfig().getStrengthRate() / 100f) * getStrengthLevel()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfKillEvent(WereWolfKillEvent event) {
         if (event.getVictimWW().equals(getPlayerWW())) {
             event.setCancelled(true);

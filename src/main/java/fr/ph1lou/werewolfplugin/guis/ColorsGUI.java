@@ -6,11 +6,11 @@ import fr.minuskube.inv.content.InventoryContents;
 import fr.minuskube.inv.content.InventoryProvider;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -93,7 +93,7 @@ public class ColorsGUI implements InventoryProvider {
                 game.getPlayerWW(player.getUniqueId()).ifPresent(playerWW1 -> {
                     iPlayerWWS.forEach(iPlayerWW -> {
                         playerWW1.removePastille(iPlayerWW);
-                        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+                        GameEvents.call(new UpdateNameTagEvent(player));
                     });
                 });
                 ChoiceGui.getInventory(player).open(player);
@@ -112,7 +112,7 @@ public class ColorsGUI implements InventoryProvider {
                                 } else {
                                     playerWW1.setColor(iPlayerWW, chatColor);
                                 }
-                                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+                                GameEvents.call(new UpdateNameTagEvent(player));
                             });
                         });
                         ChoiceGui.getInventory(player).open(player);

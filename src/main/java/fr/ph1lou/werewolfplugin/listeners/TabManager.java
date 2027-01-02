@@ -1,6 +1,8 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
@@ -11,6 +13,7 @@ import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestSeeWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IInvisible;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -18,8 +21,6 @@ import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -112,7 +113,7 @@ public class TabManager implements Listener {
 
         UpdateModeratorNameTagEvent UpdateModeratorNameTagEvent = new UpdateModeratorNameTagEvent(uuid);
 
-        Bukkit.getPluginManager().callEvent(UpdateModeratorNameTagEvent);
+        GameEvents.call(UpdateModeratorNameTagEvent);
 
         players.forEach(player1 -> set(player, player1,
                 UpdateModeratorNameTagEvent,
@@ -123,7 +124,7 @@ public class TabManager implements Listener {
 
         UpdatePlayerNameTagEvent updatePlayerNameTagEvent = new UpdatePlayerNameTagEvent(player.getUniqueId(), target.getUniqueId(), prefix);
 
-        Bukkit.getPluginManager().callEvent(updatePlayerNameTagEvent);
+        GameEvents.call(updatePlayerNameTagEvent);
 
         Scoreboard scoreboard = target.getScoreboard();
         Team team = scoreboard.getTeam(player.getName());
@@ -141,7 +142,7 @@ public class TabManager implements Listener {
 
             game.getPlayerWW(target.getUniqueId()).ifPresent(targetWW -> {
                 RequestSeeWereWolfListEvent requestSeeWereWolfListEvent = new RequestSeeWereWolfListEvent(targetWW);
-                Bukkit.getPluginManager().callEvent(requestSeeWereWolfListEvent);
+                GameEvents.call(requestSeeWereWolfListEvent);
 
                 game.getPlayerWW(player.getUniqueId())
                         .ifPresent(playerWW -> {
@@ -154,7 +155,7 @@ public class TabManager implements Listener {
                             }
                             if (requestSeeWereWolfListEvent.isAccept()) {
                                 AppearInWereWolfListEvent appearInWereWolfListEvent = new AppearInWereWolfListEvent(targetWW, playerWW);
-                                Bukkit.getPluginManager().callEvent(appearInWereWolfListEvent);
+                                GameEvents.call(appearInWereWolfListEvent);
                                 if (appearInWereWolfListEvent.isAppear()) {
                                     if (game.getConfig().isConfigActive(ConfigBase.RED_NAME_TAG)
                                             && !targetWW.hasColor(playerWW)) {
@@ -182,7 +183,7 @@ public class TabManager implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public final void onModeratorScoreBoard(UpdateModeratorNameTagEvent event) {
 
         if(!game.isState(StateGame.GAME)){
@@ -216,7 +217,7 @@ public class TabManager implements Listener {
         event.setSuffix(suffix.toString());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNameTagUpdate(UpdateNameTagEvent event) {
         Player player = Bukkit.getPlayer(event.getUUID());
 
@@ -225,7 +226,7 @@ public class TabManager implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
 
         game.getPlayerWW(event.getPlayerUUID())
@@ -239,22 +240,22 @@ public class TabManager implements Listener {
                 });
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onQuit(PlayerQuitEvent event) {
         this.unregisterPlayer(event.getPlayer());
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onJoin(PlayerJoinEvent event) {
         this.registerPlayer(event.getPlayer());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onStop(StopEvent event) {
         Bukkit.getOnlinePlayers().forEach(this::registerPlayer);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onUpdate(UpdatePlayerNameTagEvent event) {
 
         StringBuilder sb = new StringBuilder(event.getSuffix());

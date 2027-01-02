@@ -1,9 +1,11 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IBuildingsManager;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
@@ -15,8 +17,6 @@ import fr.ph1lou.werewolfplugin.roles.werewolfs.MesquinWereWolf;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -31,7 +31,7 @@ public class UrnVoteListener implements Listener {
         this.manager = game.getBuildingsManager();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onJukeboxInteract(PlayerInteractEvent event) {
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
             return;
@@ -93,7 +93,7 @@ public class UrnVoteListener implements Listener {
     }
 
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onUrnVote1Start(UrnVote1StartEvent event) {
         manager.revealBuildings();
     }

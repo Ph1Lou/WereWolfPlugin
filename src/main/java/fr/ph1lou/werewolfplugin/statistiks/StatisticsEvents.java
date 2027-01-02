@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.statistiks;
 
 import com.google.common.collect.Sets;
 import com.google.common.primitives.Primitives;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.SpyEvent;
 import fr.ph1lou.werewolfapi.annotations.TellableStoryEvent;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsEvent;
@@ -10,19 +11,20 @@ import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsExtraInt;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsPlayer;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsTarget;
 import fr.ph1lou.werewolfapi.annotations.statistics.StatisticsTargets;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.actionablestory.ActionableStoryEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StartEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StopEvent;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.WinEvent;
 import fr.ph1lou.werewolfapi.events.game.spy.SpyInfoEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfapi.statistics.impl.RegisteredAction;
 import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.event.Event;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
@@ -110,10 +112,10 @@ public class StatisticsEvents implements Listener {
                                                     .setSpyEvent(spyEvent));
 
                                     if (tellableStory && playerWW != null) {
-                                        Bukkit.getPluginManager().callEvent(new ActionableStoryEvent(playerWW, statisticsEvent.key()));
+                                        GameEvents.call(new ActionableStoryEvent(playerWW, statisticsEvent.key()));
                                     }
                                     if (spyEvent && playerWW != null && targetsWW != null && !targetsWW.isEmpty()) {
-                                        targetsWW.forEach(target -> Bukkit.getPluginManager().callEvent(new SpyInfoEvent(playerWW, target, statisticsEvent.key())));
+                                        targetsWW.forEach(target -> GameEvents.call(new SpyInfoEvent(playerWW, target, statisticsEvent.key())));
                                     }
 
                                     if (eventClass.getClazz().isAssignableFrom(WinEvent.class)) {
@@ -128,12 +130,12 @@ public class StatisticsEvents implements Listener {
                 });
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.MONITOR, ignoreCancelled = true)
     public void onGameStart(StartEvent event) {
         this.currentGameReview = new GameReview(main.getWereWolfAPI(), serverUUID);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.MONITOR, ignoreCancelled = true)
     public void onGameStop(StopEvent event) {
 
         if (this.currentGameReview != null) {

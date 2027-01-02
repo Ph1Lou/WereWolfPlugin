@@ -1,8 +1,10 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -12,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.random_events.NightAssemblyEndEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -19,8 +22,6 @@ import fr.ph1lou.werewolfplugin.Main;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
@@ -51,7 +52,7 @@ public class NightAssembly extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
         WereWolfAPI game = this.getGame();
 
@@ -83,11 +84,11 @@ public class NightAssembly extends ListenerWerewolf {
             if (game.isState(StateGame.END) || !assemblyActive) return;
             Set<IPlayerWW> voterWWs = new HashSet<>();
             voters.forEach(uuid -> game.getPlayerWW(uuid).ifPresent(voterWWs::add));
-            Bukkit.getPluginManager().callEvent(new NightAssemblyEndEvent(voterWWs));
+            GameEvents.call(new NightAssemblyEndEvent(voterWWs));
         }, ASSEMBLY_DURATION * 20L);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onAssemblyEnd(NightAssemblyEndEvent event) {
         if (!assemblyActive) return;
         assemblyActive = false;
@@ -151,7 +152,7 @@ public class NightAssembly extends ListenerWerewolf {
                 (int) Math.min(800, location.distance(target)));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         // La faiblesse dure jusqu'à la fin de l'épisode, donc jusqu'au jour suivant
@@ -176,7 +177,7 @@ public class NightAssembly extends ListenerWerewolf {
         mostTargeted = null;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBar(ActionBarEvent event) {
         if (!arrowActive) return;
         if (mostTargeted == null) return;

@@ -7,10 +7,10 @@ import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.events.roles.disloyal_werewolf.DisloyalHarmEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.DisloyalWerewolf;
-import org.bukkit.Bukkit;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -39,7 +39,7 @@ public class CommandDisloyalNuire implements IParameterizedCommandRole {
         }
 
         DisloyalHarmEvent event = new DisloyalHarmEvent(self, targets);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

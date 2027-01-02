@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.villagers;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -15,14 +16,13 @@ import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -101,7 +101,7 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onLoverKilledByRival(RivalLoverEvent event) {
         if (this.affectedPlayer.remove(event.getTargetWW())) {
@@ -112,7 +112,7 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
     /**
      * Spec : l'amoureux qui survit au Rival gagne toujours avec son Cupidon.
      */
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDetectVictoryWithSurvivor(WinConditionsCheckEvent event) {
 
@@ -121,7 +121,7 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
         if (this.affectedPlayer.stream().noneMatch(playerWW -> playerWW.isState(StatePlayer.ALIVE))) return;
 
         AroundLoverEvent winners = new AroundLoverEvent(new HashSet<>(Collections.singleton(this.getPlayerWW())));
-        Bukkit.getPluginManager().callEvent(winners);
+        GameEvents.call(winners);
 
         if (winners.getPlayerWWS().containsAll(game.getAlivePlayersWW())) {
             event.setWin();
@@ -129,7 +129,7 @@ public class Cupid extends RoleImpl implements IAffectedPlayers, IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onAroundLoverEvent(AroundLoverEvent event) {
 

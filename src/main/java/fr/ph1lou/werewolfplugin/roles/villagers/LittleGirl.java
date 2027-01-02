@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -19,6 +20,7 @@ import fr.ph1lou.werewolfapi.events.roles.InvisibleEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfChatEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfHowlingEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -31,7 +33,6 @@ import org.bukkit.Location;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.javatuples.Pair;
@@ -52,7 +53,7 @@ public class LittleGirl extends RoleImpl implements IInvisible {
         super(api, playerWW);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onNight(NightEvent event) {
 
@@ -60,7 +61,7 @@ public class LittleGirl extends RoleImpl implements IInvisible {
                 Prefix.YELLOW, "werewolf.roles.little_girl.remove_armor");
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfHowling(WereWolfHowlingEvent event) {
 
         if (!event.getTargetWW().equals(this.getPlayerWW())) {
@@ -84,7 +85,7 @@ public class LittleGirl extends RoleImpl implements IInvisible {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         if (!this.isInvisible()) return;
@@ -97,14 +98,14 @@ public class LittleGirl extends RoleImpl implements IInvisible {
 
         this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.INVISIBILITY, this.getKey(), 0));
 
-        Bukkit.getPluginManager().callEvent(
+        GameEvents.call(
                 new InvisibleEvent(this.getPlayerWW(),
                         false));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.little_girl.visible");
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDayWillCome(DayWillComeEvent event) {
 
@@ -181,7 +182,7 @@ public class LittleGirl extends RoleImpl implements IInvisible {
         this.invisible = invisible;
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onCloseInvent(InventoryCloseEvent event) {
 
         Player player = (Player) event.getPlayer();
@@ -214,8 +215,8 @@ public class LittleGirl extends RoleImpl implements IInvisible {
 
                 }
                 this.setInvisible(true);
-                Bukkit.getPluginManager().callEvent(new InvisibleEvent(this.getPlayerWW(), true));
-                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+                GameEvents.call(new InvisibleEvent(this.getPlayerWW(), true));
+                GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
             }
         } else if (this.isInvisible()) {
             player.sendMessage(game.translate(
@@ -225,13 +226,13 @@ public class LittleGirl extends RoleImpl implements IInvisible {
             }
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.INVISIBILITY, this.getKey(), 0));
             this.setInvisible(false);
-            Bukkit.getPluginManager().callEvent(
+            GameEvents.call(
                     new InvisibleEvent(this.getPlayerWW(), false));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+            GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWWChatLittleGirl(WereWolfChatEvent event) {
 
         if (!this.getPlayerWW().equals(event.getTargetWW())) return;
@@ -249,9 +250,9 @@ public class LittleGirl extends RoleImpl implements IInvisible {
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.INVISIBILITY, this.getKey(), 0));
 
             setInvisible(false);
-            Bukkit.getPluginManager().callEvent(
+            GameEvents.call(
                     new InvisibleEvent(this.getPlayerWW(), false));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+            GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
         }
     }
 }

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -11,9 +12,8 @@ import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.WereWolfCanSpeakInChatEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -30,7 +30,7 @@ public class MisanthropeSister extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfList(WereWolfListEvent event) {
         WereWolfAPI game = this.getGame();
         List<IPlayerWW> sisters = game.getAlivePlayersWW()
@@ -51,7 +51,7 @@ public class MisanthropeSister extends ListenerWerewolf {
 
         MysanthropeSisterEvent mysanthropeSisterEvent = new MysanthropeSisterEvent(this.sisterWW);
 
-        Bukkit.getPluginManager().callEvent(mysanthropeSisterEvent);
+        GameEvents.call(mysanthropeSisterEvent);
 
         if (mysanthropeSisterEvent.isCancelled()) {
             return;
@@ -59,17 +59,17 @@ public class MisanthropeSister extends ListenerWerewolf {
 
         this.sisterWW.sendMessageWithKey(Prefix.BLUE, "werewolf.random_events.sister_misanthrope.message");
         this.sisterWW.getRole().setInfected();
-        Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(this.sisterWW));
+        GameEvents.call(new NewWereWolfEvent(this.sisterWW));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfChat(WereWolfCanSpeakInChatEvent event) {
         if (event.getPlayerWW().equals(this.sisterWW)) {
             event.setCanSpeak(false);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onRequestWerewolfList(AppearInWereWolfListEvent event) {
         if (event.getTargetWW().equals(this.sisterWW)) {
             event.setAppear(false);

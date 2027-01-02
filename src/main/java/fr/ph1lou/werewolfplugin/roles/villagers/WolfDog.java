@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -8,6 +9,7 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -28,8 +30,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 @Role(key = RoleBase.WOLF_DOG,
@@ -78,7 +78,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
         return super.isWereWolf() || this.transformed;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWereWolfList(WereWolfListEvent event) {
 
         if (this.power) {
@@ -88,7 +88,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
     }
 
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onWerewolfWHat(WereWolfChatEvent event) {
 
         if (!event.getTargetWW().equals(this.getPlayerWW())) {
@@ -99,7 +99,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
         event.setCancelled(!super.isWereWolf());
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onNightForWereWolf(NightEvent event) {
 
         if (!super.isWereWolf() && this.transformed) {
@@ -111,7 +111,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onDayForWereWolf(DayEvent event) {
 
         if (!this.transformed) {
@@ -120,7 +120,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onChatSpeak(WereWolfCanSpeakInChatEvent event) {
 
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
@@ -129,7 +129,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onAppearInWereWolfList(AppearInWereWolfListEvent event) {
 
         if (!getPlayerWW().equals(event.getTargetWW())) return;
@@ -139,7 +139,7 @@ public class WolfDog extends RoleImpl implements ITransformed, IPower {
         event.setAppear(!this.transformed || super.isWereWolf());
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onRequestSeeWereWolfListEvent(RequestSeeWereWolfListEvent event) {
 
         if (!getPlayerWW().equals(event.getPlayerWW())) return;

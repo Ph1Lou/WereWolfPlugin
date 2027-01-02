@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
@@ -7,6 +8,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.buildings.IBuildingsManager;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.GriGriSpawnEvent;
@@ -21,8 +23,6 @@ import org.bukkit.Material;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Chest;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -85,7 +85,7 @@ public class GriGriImmunity extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onGriGriSpawn(GriGriSpawnEvent event) {
         if (!isRegister()) return;
         placeGriGri();
@@ -94,7 +94,7 @@ public class GriGriImmunity extends ListenerWerewolf {
     /**
      * Avant le premier vote les bureaux sont encore cachés : le grigri attend qu'ils apparaissent.
      */
-    @EventHandler
+    @GameEventHandler
     public void onUrnVote1Start(UrnVote1StartEvent event) {
         if (!isRegister()) return;
         if (!waitingForOffices) return;
@@ -130,7 +130,7 @@ public class GriGriImmunity extends ListenerWerewolf {
         Bukkit.broadcastMessage(game.translate(Prefix.YELLOW, "werewolf.random_events.gri_gri_immunity.appeared"));
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onUrnVoteResult(UrnVoteResultEvent event) {
         if (!isRegister()) return;
         if (!placed) return;

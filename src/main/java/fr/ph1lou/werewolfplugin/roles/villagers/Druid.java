@@ -1,5 +1,8 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
@@ -24,11 +27,8 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -71,7 +71,7 @@ public class Druid extends RoleImpl implements IPower {
         return game.getConfig().isMeetUp() ? 2 : 5;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -84,7 +84,7 @@ public class Druid extends RoleImpl implements IPower {
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.druid.day");
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onAppleEat(PlayerItemConsumeEvent event) {
 
         Player player = event.getPlayer();
@@ -123,7 +123,7 @@ public class Druid extends RoleImpl implements IPower {
 
         DruidUsePowerEvent druidUsePowerEvent = new DruidUsePowerEvent(this.getPlayerWW(), playerWWS.size(), playerWWS);
 
-        Bukkit.getPluginManager().callEvent(druidUsePowerEvent);
+        GameEvents.call(druidUsePowerEvent);
 
         if (druidUsePowerEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

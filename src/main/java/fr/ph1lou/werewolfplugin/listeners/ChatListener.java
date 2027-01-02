@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.enums.Sound;
@@ -13,7 +14,6 @@ import fr.ph1lou.werewolfplugin.statistiks.StatistiksUtils;
 import fr.ph1lou.werewolfplugin.utils.Contributor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
@@ -32,7 +32,7 @@ public class ChatListener implements Listener {
         this.contributors = StatistiksUtils.getContributors();
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     private void onCommand(PlayerCommandPreprocessEvent event) {
 
         Player player = event.getPlayer();
@@ -92,7 +92,7 @@ public class ChatListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onChat(AsyncPlayerChatEvent event) {
 
         Player player = event.getPlayer();
@@ -197,7 +197,7 @@ public class ChatListener implements Listener {
         return returnMessage.toString();
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onChatWW(WereWolfSiteChatEvent event) {
 
         game.getModerationManager().getModerators().stream()

@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
@@ -7,8 +9,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
 import java.text.DecimalFormat;
@@ -22,7 +22,7 @@ public class ActionBarListener implements Listener {
     }
 
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onActionBarEvent(ActionBarEvent event) {
 
         if (game.isState(StateGame.LOBBY)) return;
@@ -40,7 +40,7 @@ public class ActionBarListener implements Listener {
                 Formatter.format("&height&", (int) Math.floor(player.getLocation().getY()))));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarEventLobby(ActionBarEvent event) {
 
         if (!game.isState(StateGame.LOBBY)) return;

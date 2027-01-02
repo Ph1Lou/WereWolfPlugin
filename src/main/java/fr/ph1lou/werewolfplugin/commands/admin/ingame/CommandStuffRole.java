@@ -7,8 +7,8 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.UpdateStuffEvent;
 import fr.ph1lou.werewolfapi.game.IStuffManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -60,6 +60,6 @@ public class CommandStuffRole implements ICommand {
             player.setGameMode(GameMode.SURVIVAL);
         }
 
-        Bukkit.getPluginManager().callEvent(new UpdateStuffEvent());
+        GameEvents.call(new UpdateStuffEvent());
     }
 }

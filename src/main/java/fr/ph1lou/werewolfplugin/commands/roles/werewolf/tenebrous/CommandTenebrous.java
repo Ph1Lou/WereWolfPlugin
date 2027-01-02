@@ -12,11 +12,11 @@ import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.roles.tenebrous_werewolf.TenebrousEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.TenebrousWerewolf;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
 import java.util.List;
@@ -46,7 +46,7 @@ public class CommandTenebrous implements IParameterizedCommandRole {
                 .collect(Collectors.toList());
 
         TenebrousEvent event = new TenebrousEvent(playerWW, affectedPlayers);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

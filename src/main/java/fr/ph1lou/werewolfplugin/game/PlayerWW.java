@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.honor.HonorChangeEvent;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -501,7 +502,7 @@ public class PlayerWW implements IPlayerWW {
     public void setRole(IRole role) {
         this.role = role;
         this.role.setPlayerWW(this);
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this));
+        GameEvents.call(new UpdateNameTagEvent(this));
     }
 
     @Override
@@ -856,7 +857,7 @@ public class PlayerWW implements IPlayerWW {
 
         if (oldHonor != this.honor) {
             HonorChangeEvent event = new HonorChangeEvent(this, oldHonor);
-            Bukkit.getPluginManager().callEvent(event);
+            GameEvents.call(event);
             if (event.isCancelled()) {
                 this.honor = oldHonor;
             }

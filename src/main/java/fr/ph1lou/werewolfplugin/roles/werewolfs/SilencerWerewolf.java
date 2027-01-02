@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
@@ -28,8 +30,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.buildings.UrnVoteManager;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -84,7 +84,7 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
     }
 
     /** Pas de condition « vivant » : un joueur muselé doit retrouver la parole même si le Museleur est mort. */
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         if (this.everyOtherDay.skip(game, event.getNumber())) return;
@@ -174,7 +174,7 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
         this.clearAffectedPlayer();
 
         SilencerMuzzleEvent event = new SilencerMuzzleEvent(this.getPlayerWW(), player);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -186,7 +186,7 @@ public class SilencerWerewolf extends RoleWereWolf implements IPower, IAffectedP
                 Formatter.player(player.getName()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBar(ActionBarEvent event) {
 
         if (this.target == null || !event.getPlayerUUID().equals(this.getPlayerUUID())) return;

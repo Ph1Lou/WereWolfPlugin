@@ -8,12 +8,12 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.Day;
 import fr.ph1lou.werewolfapi.events.roles.astronomer.TrackEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
 
 import java.util.Collections;
 import java.util.List;
@@ -52,7 +52,7 @@ public class CommandAstronomer implements IParameterizedCommandRole {
 
         TrackEvent trackEvent = new TrackEvent(playerWW, playerWW1);
         ((IPower) astronomer).setPower(false);
-        Bukkit.getPluginManager().callEvent(trackEvent);
+        GameEvents.call(trackEvent);
 
         if (trackEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

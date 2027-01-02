@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -7,6 +8,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
@@ -18,9 +20,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 
@@ -60,7 +60,7 @@ public class BigBadWerewolf extends RoleWereWolf implements IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onDeath(FinalDeathEvent event) {
 
@@ -80,7 +80,7 @@ public class BigBadWerewolf extends RoleWereWolf implements IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -96,7 +96,7 @@ public class BigBadWerewolf extends RoleWereWolf implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @GameEventHandler(priority = HandlerPriority.NORMAL)
     public void onStrengthRate(RequestStrengthRateEvent event) {
         if (strengthLevel != 1) return;
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;

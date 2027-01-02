@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -14,6 +15,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalEnchantment;
@@ -28,6 +30,7 @@ import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.UpdatePlayerNameTagEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -44,8 +47,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -156,7 +157,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onInventoryClick(CraftItemEvent event) {
 
         if (event.getSlotType() != InventoryType.SlotType.RESULT) {
@@ -208,7 +209,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -288,7 +289,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         this.refreshTab();
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onHit(EntityDamageByEntityEvent event) {
@@ -322,7 +323,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         if (this.progress.getOrDefault(target, 0) <= 100) return;
 
         EnchantedEvent event = new EnchantedEvent(this.getPlayerWW(), target);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) return;
 
@@ -333,7 +334,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         this.applyTierEffects();
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
         if (!this.hasOwnFlute) return;
         if (!event.getTargetUUID().equals(this.getPlayerUUID())) return;
@@ -358,7 +359,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         targets.addAll(this.affectedPlayer);
         targets.forEach(p -> {
             if (p.isState(StatePlayer.ALIVE)) {
-                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(p));
+                GameEvents.call(new UpdateNameTagEvent(p));
             }
         });
     }
@@ -416,7 +417,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
             this.getPlayerWW().addPotionModifier(PotionModifier.add(UniversalPotionEffectType.RESISTANCE, this.getKey()));
             if (!this.all) {
                 this.all = true;
-                Bukkit.getPluginManager().callEvent(new AllPlayerEnchantedEvent(this.getPlayerWW()));
+                GameEvents.call(new AllPlayerEnchantedEvent(this.getPlayerWW()));
             }
         } else {
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
@@ -424,7 +425,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onRequestStrengthRate(RequestStrengthRateEvent event) {
@@ -453,7 +454,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
                 < game.getConfig().getValue(IntValueBase.FLUTE_PLAYER_DISTANCE);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onInventoryClick(InventoryClickEvent event) {
 
         if (!this.hasOwnFlute) {
@@ -474,7 +475,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDrop(PlayerDropItemEvent event) {
 
         if (!this.hasOwnFlute) {
@@ -490,7 +491,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onInteraction(PlayerInteractAtEntityEvent event) {
 
         if (HandUtils.isOffHand(event)) {
@@ -529,7 +530,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
             return;
         }
 
-        Bukkit.getPluginManager().callEvent(new GiveFluteEvent(clickedPlayerWW, this.getPlayerWW()));
+        GameEvents.call(new GiveFluteEvent(clickedPlayerWW, this.getPlayerWW()));
         this.pendingNotify.add(clickedPlayerWW);
         this.power = false;
         this.fluteInStore--;
@@ -538,7 +539,7 @@ public class FlutePlayer extends RoleNeutral implements IPower, IAffectedPlayers
                 Formatter.number(this.fluteInStore));
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onFinalDeath(FinalDeathEvent event) {
 
         if (event.getPlayerWW().equals(this.getPlayerWW())) {

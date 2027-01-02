@@ -1,19 +1,19 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestStrengthRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PotionSplashEvent;
@@ -32,7 +32,7 @@ public class PatchPotions implements Listener {
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPatchPotion(EntityDamageByEntityEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -51,7 +51,7 @@ public class PatchPotions implements Listener {
 
             RequestStrengthRateEvent requestStrengthRateEvent = new RequestStrengthRateEvent(damagerWW,
                     game.getConfig().getStrengthRate());
-            Bukkit.getPluginManager().callEvent(requestStrengthRateEvent);
+            GameEvents.call(requestStrengthRateEvent);
 
             if (damager.getActivePotionEffects().stream()
                         .filter(potionEffect -> potionEffect.getType().equals(UniversalPotionEffectType.STRENGTH.getPotionEffectType())).map(PotionEffect::getAmplifier).findFirst().orElse(-1) == 0) {
@@ -67,7 +67,7 @@ public class PatchPotions implements Listener {
             if (playerWW != null) {
                 RequestResistanceRateEvent requestResistanceRateEvent = new RequestResistanceRateEvent(playerWW,
                         game.getConfig().getResistanceRate());
-                Bukkit.getPluginManager().callEvent(requestResistanceRateEvent);
+                GameEvents.call(requestResistanceRateEvent);
                 resistanceRate = requestResistanceRateEvent.getResistanceRate();
             }
 
@@ -79,7 +79,7 @@ public class PatchPotions implements Listener {
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onEffectGet(PotionSplashEvent event) {
 
         event.getAffectedEntities().stream()
@@ -101,7 +101,7 @@ public class PatchPotions implements Listener {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     public void onDrinkPotionEvent(PlayerItemConsumeEvent event) {
 
         Player player = event.getPlayer();

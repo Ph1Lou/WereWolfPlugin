@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.buildings;
 
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Ronin;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -216,7 +217,7 @@ public class UrnVoteManager implements IUrnVoteManager {
         // honor change is applied by Honor#onAbstentionistList (villagers only).
         Set<IPlayerWW> participants = new HashSet<>(votedAgainst);
         participants.addAll(votedBlankOnce);
-        Bukkit.getPluginManager().callEvent(new AbsentionistListVoteEvent(game.getAlivePlayersWW()
+        GameEvents.call(new AbsentionistListVoteEvent(game.getAlivePlayersWW()
                 .stream()
                 .filter(playerWW -> !participants.contains(playerWW))
                 .collect(Collectors.toList())));
@@ -270,7 +271,7 @@ public class UrnVoteManager implements IUrnVoteManager {
         }
 
         UrnVoteResultEvent resultEvent = new UrnVoteResultEvent(winner, max, sessionNumber, totals);
-        Bukkit.getPluginManager().callEvent(resultEvent);
+        GameEvents.call(resultEvent);
 
         if (resultEvent.isCancelled()) {
             return;
@@ -356,6 +357,6 @@ public class UrnVoteManager implements IUrnVoteManager {
 
     public void fireCastEvent(IPlayerWW voter, IPlayerWW target, boolean blank, IVoteOffice office) {
         UrnVoteCastEvent event = new UrnVoteCastEvent(voter, target, blank, session, office);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
     }
 }

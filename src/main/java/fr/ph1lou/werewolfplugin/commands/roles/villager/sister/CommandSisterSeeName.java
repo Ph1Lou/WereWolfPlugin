@@ -6,10 +6,10 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.ICommandRole;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterSeeNameEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
-import org.bukkit.Bukkit;
 
 import java.util.UUID;
 
@@ -35,7 +35,7 @@ public class CommandSisterSeeName implements ICommandRole {
 
         SisterSeeNameEvent sisterSeeNameEvent = new SisterSeeNameEvent(playerWW, killerWW);
 
-        Bukkit.getPluginManager().callEvent(sisterSeeNameEvent);
+        GameEvents.call(sisterSeeNameEvent);
 
         if (sisterSeeNameEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

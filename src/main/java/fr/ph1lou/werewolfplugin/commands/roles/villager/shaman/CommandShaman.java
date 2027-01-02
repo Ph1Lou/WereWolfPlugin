@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.commands.roles.villager.shaman;
 
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
@@ -16,7 +17,6 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
-import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -54,7 +54,7 @@ public class CommandShaman implements IParameterizedCommandRole {
 
         ShamanEvent shamanEvent = new ShamanEvent(playerWW, playerWW1);
 
-        Bukkit.getPluginManager().callEvent(shamanEvent);
+        GameEvents.call(shamanEvent);
 
         if (shamanEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

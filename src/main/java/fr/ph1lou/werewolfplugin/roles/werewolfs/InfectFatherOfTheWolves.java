@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -17,6 +18,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.infect_father_of_the_wolves.CorruptionCompleteEvent;
 import fr.ph1lou.werewolfapi.events.roles.infect_father_of_the_wolves.InfectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
@@ -26,10 +28,7 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
@@ -147,7 +146,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
                 this.corruption.put(p.getUUID(), current);
 
                 if (hasPower() && previous < CORRUPTION_THRESHOLD && current >= CORRUPTION_THRESHOLD) {
-                    Bukkit.getPluginManager().callEvent(new CorruptionCompleteEvent(this.getPlayerWW(), p));
+                    GameEvents.call(new CorruptionCompleteEvent(this.getPlayerWW(), p));
                 }
             }
         }
@@ -164,10 +163,10 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
                 }
             }
         }
-        toRefresh.forEach(target -> Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(target)));
+        toRefresh.forEach(target -> GameEvents.call(new UpdateNameTagEvent(target)));
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     @RequireAbility
     @RequireAlive
     public void onUpdatePlayerNameTag(UpdatePlayerNameTagEvent event) {
@@ -185,7 +184,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
         event.setSuffix(event.getSuffix() + " " + color + pct + "%");
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireAbility
     @RequireAlive
     public void onCorruptionComplete(CorruptionCompleteEvent event) {
@@ -215,7 +214,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
 
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -274,7 +273,7 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
         InfectionEvent infectionEvent =
                 new InfectionEvent(this.getPlayerWW(),
                         getPlayerWW());
-        Bukkit.getPluginManager().callEvent(infectionEvent);
+        GameEvents.call(infectionEvent);
         setPower(false);
 
         if (!infectionEvent.isCancelled()) {

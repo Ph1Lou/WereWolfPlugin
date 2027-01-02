@@ -9,6 +9,7 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.buildings.SanctuaryVisitEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -250,7 +251,7 @@ public class BuildingsManager implements IBuildingsManager {
         progress.put(index, 0);
 
         SanctuaryVisitEvent event = new SanctuaryVisitEvent(playerWW, sanctuary.getDyeColor());
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         playerWW.addItem(fr.ph1lou.werewolfapi.enums.UniversalMaterial.GOLDEN_APPLE.getStack());
         playerWW.sendMessageWithKey(fr.ph1lou.werewolfapi.basekeys.Prefix.GREEN,

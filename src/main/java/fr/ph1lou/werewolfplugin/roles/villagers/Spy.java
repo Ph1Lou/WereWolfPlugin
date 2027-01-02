@@ -1,5 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -30,8 +32,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
@@ -102,12 +102,12 @@ public class Spy extends RoleImpl implements IAffectedPlayers, IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionableStory(ActionableStoryEvent event) {
         this.spied.computeIfPresent(event.getPlayer(), (playerWW, count) -> count + 1);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -149,7 +149,7 @@ public class Spy extends RoleImpl implements IAffectedPlayers, IPower {
         for (Map.Entry<IPlayerWW, Integer> result : results.entrySet()) {
 
             SpyResultEvent spyResultEvent = new SpyResultEvent(this.getPlayerWW(), result.getKey(), result.getValue());
-            Bukkit.getPluginManager().callEvent(spyResultEvent);
+            GameEvents.call(spyResultEvent);
 
             cancelled |= spyResultEvent.isCancelled();
             action |= spyResultEvent.getActionsNumber() > 0;

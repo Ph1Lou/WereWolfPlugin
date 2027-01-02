@@ -6,11 +6,11 @@ import fr.ph1lou.werewolfapi.commands.ICommand;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.game.game_cycle.StartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.save.ConfigurationLoader;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
-import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.entity.Player;
@@ -48,6 +48,6 @@ public class CommandStart implements ICommand {
         ((GameManager) game).setState(StateGame.TRANSPORTATION);
         ConfigurationLoader.saveConfig(game, "saveCurrent");
         StuffLoader.saveStuff(game, "saveCurrent");
-        Bukkit.getPluginManager().callEvent(new StartEvent(game));
+        GameEvents.call(new StartEvent(game));
     }
 }

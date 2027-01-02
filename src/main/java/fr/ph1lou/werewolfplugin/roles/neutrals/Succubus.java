@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -12,6 +13,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -23,6 +25,7 @@ import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.events.roles.succubus.CharmEvent;
 import fr.ph1lou.werewolfapi.events.roles.succubus.SuccubusResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
@@ -32,8 +35,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -163,7 +164,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
 
             CharmEvent charmEvent = new CharmEvent(this.getPlayerWW()
                     , charmedWW);
-            Bukkit.getPluginManager().callEvent(charmEvent);
+            GameEvents.call(charmEvent);
 
             setProgress(0f);
             setPower(false);
@@ -184,7 +185,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
 
@@ -199,7 +200,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.succubus.charming_message");
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
@@ -217,7 +218,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         SuccubusResurrectionEvent succubusResurrectionEvent =
                 new SuccubusResurrectionEvent(this.getPlayerWW(), targetWW);
 
-        Bukkit.getPluginManager().callEvent(succubusResurrectionEvent);
+        GameEvents.call(succubusResurrectionEvent);
 
         if (succubusResurrectionEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -238,7 +239,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         game.resurrection(getPlayerWW());
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDetectVictoryWitchCharmed(WinConditionsCheckEvent event) {
 
@@ -279,7 +280,7 @@ public class Succubus extends RoleNeutral implements IProgress, IAffectedPlayers
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onLover(AroundLoverEvent event) {
 

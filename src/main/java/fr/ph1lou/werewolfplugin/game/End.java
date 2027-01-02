@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
 import fr.ph1lou.werewolfapi.events.lovers.AroundLoverEvent;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.ICamp;
@@ -79,7 +80,7 @@ public class End {
                     Set<IPlayerWW> lovers = new HashSet<>(lover.getLovers());
 
                     AroundLoverEvent event = new AroundLoverEvent(lovers);
-                    Bukkit.getPluginManager().callEvent(event);
+                    GameEvents.call(event);
 
                     if (event.getPlayerWWS().size() == iRolesAlive.size()) {
                         return lover.getKey();
@@ -96,7 +97,7 @@ public class End {
         }
 
         WinConditionsCheckEvent winConditionsCheckEvent = new WinConditionsCheckEvent();
-        Bukkit.getPluginManager().callEvent(winConditionsCheckEvent);
+        GameEvents.call(winConditionsCheckEvent);
 
         if (winConditionsCheckEvent.isWin()) {
             String winnerTeam = winConditionsCheckEvent.getVictoryTeam();
@@ -136,7 +137,7 @@ public class End {
 
         Map<UUID, String> reviewNames = StatsHoverText.buildReviewNames(game);
 
-        Bukkit.getPluginManager().callEvent(new WinEvent(winner,
+        GameEvents.call(new WinEvent(winner,
                 new HashSet<>(game.getAlivePlayersWW())));
 
         game.setState(StateGame.END);
@@ -165,7 +166,7 @@ public class End {
             });
 
             EndPlayerMessageEvent endPlayerMessageEvent = new EndPlayerMessageEvent(playerWW1, sb);
-            Bukkit.getPluginManager().callEvent(endPlayerMessageEvent);
+            GameEvents.call(endPlayerMessageEvent);
 
             String revealMessage = sb.toString();
             String hover = StatsHoverText.build(game, playerWW1, review, reviewNames);

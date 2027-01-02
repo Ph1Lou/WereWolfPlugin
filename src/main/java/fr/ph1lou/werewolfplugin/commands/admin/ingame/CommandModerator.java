@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.permissions.ModeratorEvent;
 import fr.ph1lou.werewolfapi.game.IModerationManager;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.game.GameManager;
@@ -46,8 +47,8 @@ public class CommandModerator implements IParameterizedCommand {
             if (game.isState(StateGame.LOBBY)) {
                 ((GameManager) game).finalJoin(moderator);
             }
-            Bukkit.getPluginManager().callEvent(new ModeratorEvent(argUUID, false));
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(moderator));
+            GameEvents.call(new ModeratorEvent(argUUID, false));
+            GameEvents.call(new UpdateNameTagEvent(moderator));
             return;
         }
 
@@ -68,7 +69,7 @@ public class CommandModerator implements IParameterizedCommand {
         moderationManager.addModerator(argUUID);
         Bukkit.broadcastMessage(game.translate(Prefix.GREEN, "werewolf.commands.admin.moderator.add",
                 Formatter.player(moderator.getName())));
-        Bukkit.getPluginManager().callEvent(new ModeratorEvent(argUUID, true));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(moderator));
+        GameEvents.call(new ModeratorEvent(argUUID, true));
+        GameEvents.call(new UpdateNameTagEvent(moderator));
     }
 }

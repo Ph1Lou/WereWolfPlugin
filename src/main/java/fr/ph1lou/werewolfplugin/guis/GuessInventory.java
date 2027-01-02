@@ -11,6 +11,7 @@ import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.guess.GuessEvent;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IGuesser;
@@ -18,7 +19,6 @@ import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.InventoryUtils;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -132,7 +132,7 @@ public class GuessInventory implements InventoryProvider {
 
                                         role.resolveGuess(key, targetWW);
 
-                                        Bukkit.getPluginManager().callEvent(new GuessEvent(iPlayerWW, targetWW, key));
+                                        GameEvents.call(new GuessEvent(iPlayerWW, targetWW, key));
                                     }
                                 });
                                 player.closeInventory();

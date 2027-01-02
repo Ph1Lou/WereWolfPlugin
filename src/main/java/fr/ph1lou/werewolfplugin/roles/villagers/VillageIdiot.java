@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -18,6 +20,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.village_idiot.VillageIdiotEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -25,8 +28,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
@@ -68,7 +69,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
         return this.power;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onVote(VoteEvent event) {
         if (this.hasPower()) {
@@ -84,7 +85,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
         this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.village_idiot.vote");
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireAlive
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
 
@@ -96,7 +97,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
     }
 
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     @RequireAbility
     @RequirePower
     public void onSecondDeathEvent(SecondDeathEvent event) {
@@ -119,7 +120,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
 
         VillageIdiotEvent villageIdiotEvent =
                 new VillageIdiotEvent(this.getPlayerWW(), killerWW.get());
-        Bukkit.getPluginManager().callEvent(villageIdiotEvent);
+        GameEvents.call(villageIdiotEvent);
 
         if (villageIdiotEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -128,7 +129,7 @@ public class VillageIdiot extends RoleImpl implements IPower {
         this.game.resurrection(getPlayerWW());
         Player player = Bukkit.getPlayer(getPlayerUUID());
         if (player != null) {
-            Bukkit.getPluginManager().callEvent(
+            GameEvents.call(
                     new UpdateNameTagEvent(player));
         }
         this.getPlayerWW().removePlayerMaxHealth(this.game.getConfig().getValue(IntValueBase.VILLAGE_IDIOT_HEALTH_PENALTY));

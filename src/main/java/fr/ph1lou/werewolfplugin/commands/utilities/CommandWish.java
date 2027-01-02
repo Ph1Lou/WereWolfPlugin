@@ -7,9 +7,9 @@ import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.occultist.WishChangeEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 @PlayerCommand(key = "werewolf.commands.player.wish.command",
@@ -38,7 +38,7 @@ public class CommandWish implements ICommand {
         }
         WishChangeEvent wishChangeEvent = new WishChangeEvent(playerWW,
                 builder.toString());
-        Bukkit.getPluginManager().callEvent(wishChangeEvent);
+        GameEvents.call(wishChangeEvent);
         if (wishChangeEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.check.cancel");
         } else {

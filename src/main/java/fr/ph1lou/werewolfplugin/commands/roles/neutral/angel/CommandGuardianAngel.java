@@ -9,10 +9,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.AngelForm;
 import fr.ph1lou.werewolfapi.events.roles.angel.AngelChoiceEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Angel;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.angel.command_1",
         roleKeys = RoleBase.ANGEL,
@@ -30,7 +30,7 @@ public class CommandGuardianAngel implements IParameterizedCommandRole {
             return;
         }
 
-        Bukkit.getPluginManager().callEvent(new AngelChoiceEvent(playerWW, AngelForm.GUARDIAN_ANGEL));
+        GameEvents.call(new AngelChoiceEvent(playerWW, AngelForm.GUARDIAN_ANGEL));
         angel.setChoice(AngelForm.GUARDIAN_ANGEL);
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.angel.angle_choice_click",
                 Formatter.format("&form&", game.translate(RoleBase.GUARDIAN_ANGEL)),

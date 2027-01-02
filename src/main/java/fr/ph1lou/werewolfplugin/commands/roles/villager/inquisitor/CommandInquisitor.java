@@ -9,10 +9,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.inquisitor.InquisitorEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 
 import fr.ph1lou.werewolfplugin.roles.villagers.Inquisitor;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.inquisitor.command", roleKeys = {"werewolf.roles.inquisitor.display"},
         argNumbers = 1,
@@ -32,7 +32,7 @@ public class CommandInquisitor implements IParameterizedCommandRole {
 
         InquisitorEvent inquisitorEvent = new InquisitorEvent(playerWW, targetWW);
 
-        Bukkit.getPluginManager().callEvent(inquisitorEvent);
+        GameEvents.call(inquisitorEvent);
 
         if(inquisitorEvent.isCancelled()){
             playerWW.sendMessageWithKey(Prefix.ORANGE, "werewolf.check.cancel");

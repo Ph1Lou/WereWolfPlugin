@@ -1,17 +1,17 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.basekeys.EventBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.random_events.IncompleteListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestSeeWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,12 +29,12 @@ public class IncompleteList extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onWerewolfList(WereWolfListEvent event) {
 
         IncompleteListEvent incompleteListEvent = new IncompleteListEvent();
 
-        Bukkit.getPluginManager().callEvent(incompleteListEvent);
+        GameEvents.call(incompleteListEvent);
 
         if (incompleteListEvent.isCancelled()) {
             return;
@@ -43,7 +43,7 @@ public class IncompleteList extends ListenerWerewolf {
         for (IPlayerWW playerWW1 : this.getGame().getPlayersWW()) {
 
             RequestSeeWereWolfListEvent requestSeeWereWolfListEvent = new RequestSeeWereWolfListEvent(playerWW1);
-            Bukkit.getPluginManager().callEvent(requestSeeWereWolfListEvent);
+            GameEvents.call(requestSeeWereWolfListEvent);
 
             if (requestSeeWereWolfListEvent.isAccept()) {
 
@@ -53,7 +53,7 @@ public class IncompleteList extends ListenerWerewolf {
 
                     AppearInWereWolfListEvent appearInWereWolfListEvent =
                             new AppearInWereWolfListEvent(playerWW1, playerWW2);
-                    Bukkit.getPluginManager().callEvent(appearInWereWolfListEvent);
+                    GameEvents.call(appearInWereWolfListEvent);
 
                     if (appearInWereWolfListEvent.isAppear()) {
                         this.forgetWerewolves.get(playerWW1).add(playerWW2);
@@ -72,7 +72,7 @@ public class IncompleteList extends ListenerWerewolf {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onAppearInWerewolfListEvent(AppearInWereWolfListEvent event) {
 
         if (this.forgetWerewolves.containsKey(event.getPlayerWW()) &&

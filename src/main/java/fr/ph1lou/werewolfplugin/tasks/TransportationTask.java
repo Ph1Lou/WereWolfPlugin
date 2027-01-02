@@ -1,11 +1,13 @@
 package fr.ph1lou.werewolfplugin.tasks;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -19,8 +21,6 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -54,7 +54,7 @@ public class TransportationTask implements Listener {
 
             if (this.game.isState(StateGame.END)) {
                 kill(0);
-                HandlerList.unregisterAll(this);
+                GameEvents.unregister(this);
                 return;
             }
 
@@ -79,13 +79,13 @@ public class TransportationTask implements Listener {
 
             if (this.game.isState(StateGame.END)) {
                 kill(1);
-                HandlerList.unregisterAll(this);
+                GameEvents.unregister(this);
                 return;
             }
 
             if (i.get() == this.game.getPlayersCount()) {
                 kill(1);
-                HandlerList.unregisterAll(this);
+                GameEvents.unregister(this);
                 step2(main);
                 return;
             }
@@ -165,7 +165,7 @@ public class TransportationTask implements Listener {
         this.game.setState(StateGame.START);
         GameTask start = new GameTask(this.game);
         start.runTaskTimer(JavaPlugin.getPlugin(Main.class), 0, 20);
-        BukkitUtils.scheduleSyncDelayedTask(game, () -> Bukkit.getPluginManager().callEvent(new DayEvent(1)), 20);
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> GameEvents.call(new DayEvent(1)), 20);
     }
 
     private void teleportPlayer(int i) {
@@ -240,7 +240,7 @@ public class TransportationTask implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBar(ActionBarEvent event) {
         event.getActionBar().append(this.actionBar);
     }

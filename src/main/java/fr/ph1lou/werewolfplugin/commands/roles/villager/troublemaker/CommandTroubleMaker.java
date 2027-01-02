@@ -10,11 +10,11 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.trouble_maker.TroubleMakerSwitchEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Troublemaker;
-import org.bukkit.Bukkit;
 
 /**
  * {@code /lg switch [Pseudo1] [Pseudo2]} : échange les rôles des deux joueurs
@@ -59,7 +59,7 @@ public class CommandTroubleMaker implements IParameterizedCommandRole {
 
         TroubleMakerSwitchEvent switchEvent =
                 new TroubleMakerSwitchEvent(playerWW, playerWW1, playerWW2);
-        Bukkit.getPluginManager().callEvent(switchEvent);
+        GameEvents.call(switchEvent);
 
         if (switchEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

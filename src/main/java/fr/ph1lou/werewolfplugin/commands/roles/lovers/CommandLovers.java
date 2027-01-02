@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.lovers.DonEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.lovers.AmnesiacLover;
@@ -96,7 +97,7 @@ public class CommandLovers implements IParameterizedCommand {
 
                         if (playerWW1.getMaxHealth() - playerCouple.getHealth() >= don) {
                             DonEvent donEvent = new DonEvent(playerWW, playerWW1, heart);
-                            Bukkit.getPluginManager().callEvent(donEvent);
+                            GameEvents.call(donEvent);
 
                             if (!donEvent.isCancelled()) {
                                 playerCouple.setHealth(playerCouple.getHealth() + don);
@@ -144,7 +145,7 @@ public class CommandLovers implements IParameterizedCommand {
                     if (playerWW1.getMaxHealth() - playerCouple.getHealth() >= don) {
 
                         DonEvent donEvent = new DonEvent(playerWW, playerWW1, heart);
-                        Bukkit.getPluginManager().callEvent(donEvent);
+                        GameEvents.call(donEvent);
 
                         if (!donEvent.isCancelled()) {
                             playerCouple.setHealth(playerCouple.getHealth() + don);

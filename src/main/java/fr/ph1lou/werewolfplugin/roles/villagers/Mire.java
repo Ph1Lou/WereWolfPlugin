@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -7,6 +8,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -15,6 +17,7 @@ import fr.ph1lou.werewolfapi.events.roles.mire.MireEatGappleEvent;
 import fr.ph1lou.werewolfapi.events.roles.mire.MireNearbyPlayerUnderThreeHeartEvent;
 import fr.ph1lou.werewolfapi.events.roles.mire.MireUnderThreeHeartsEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -23,8 +26,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.jetbrains.annotations.NotNull;
@@ -61,7 +62,7 @@ public class Mire extends RoleImpl {
                 .build();
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void playerDamage(EntityDamageEvent event) {
 
         if (!(event.getEntity() instanceof Player)) return;
@@ -86,7 +87,7 @@ public class Mire extends RoleImpl {
 
             MireUnderThreeHeartsEvent event1 = new MireUnderThreeHeartsEvent(this.getPlayerWW());
 
-            Bukkit.getPluginManager().callEvent(event1);
+            GameEvents.call(event1);
 
             if (!event1.isCancelled()) {
                 playerWW.addPlayerAbsorptionHealth(2);
@@ -99,7 +100,7 @@ public class Mire extends RoleImpl {
 
             MireNearbyPlayerUnderThreeHeartEvent event1 = new MireNearbyPlayerUnderThreeHeartEvent(this.getPlayerWW(), playerWW);
 
-            Bukkit.getPluginManager().callEvent(event1);
+            GameEvents.call(event1);
 
             if (!event1.isCancelled()) {
                 getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.mire.warning_death",
@@ -111,7 +112,7 @@ public class Mire extends RoleImpl {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void eatGoldenApple(PlayerItemConsumeEvent event) {
         if (!event.getItem().getType().equals(Material.GOLDEN_APPLE)) return;
 
@@ -134,7 +135,7 @@ public class Mire extends RoleImpl {
             IPlayerWW playerWW = playerWWS.get(0);
             MireEatGappleEvent event1 = new MireEatGappleEvent(this.getPlayerWW(), playerWW);
 
-            Bukkit.getPluginManager().callEvent(event1);
+            GameEvents.call(event1);
 
             if (!event1.isCancelled()) {
                 getPlayerWW().sendMessageWithKey(Prefix.ORANGE, "werewolf.roles.mire.min_health",

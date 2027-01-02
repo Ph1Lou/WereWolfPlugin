@@ -2,14 +2,14 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.LoverBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.utils.WinConditionsCheckEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.VICTORY_LOVERS))
 public class VictoryLovers extends ListenerWerewolf {
@@ -18,7 +18,7 @@ public class VictoryLovers extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @GameEventHandler(priority = HandlerPriority.LOW)
     public void onDetectVictoryCancel(WinConditionsCheckEvent event) {
 
         if (event.isWin()) return;

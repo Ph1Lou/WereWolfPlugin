@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.utils.GroupUtils;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
@@ -39,8 +40,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -137,14 +136,14 @@ public class Ronin extends RoleNeutral implements IPower {
                 PotionModifier.remove(UniversalPotionEffectType.SPEED, getKey(), 0));
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onHonorChange(HonorChangeEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW()) && !syncing) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onSwap(SwapEvent event) {
         if (!event.getPlayerWW1().equals(this.getPlayerWW()) && !event.getPlayerWW2().equals(this.getPlayerWW())) {
             return;
@@ -158,7 +157,7 @@ public class Ronin extends RoleNeutral implements IPower {
         syncing = false;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onFinalDeath(FinalDeathEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             endHemorrhage();
@@ -188,28 +187,28 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onVoteResult(VoteResultEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             applyHonorChange(HonorSource.VOTED);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onVote(VoteEvent event) {
         if (event.getPlayerWW().equals(this.getPlayerWW())) {
             applyHonorChange(HonorSource.VOTING);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onAbstention(AbsentionistListVoteEvent event) {
         if (event.getAbstentionistList().contains(this.getPlayerWW())) {
             applyHonorChange(HonorSource.ABSTENTION);
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSanctuaryVisit(SanctuaryVisitEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         this.visitedSanctuaries.add(event.getColor());
@@ -224,7 +223,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -438,7 +437,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onDamage(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
         Player entityPlayer = (Player) event.getEntity();
@@ -472,7 +471,7 @@ public class Ronin extends RoleNeutral implements IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequireAlive
     public void onActionBar(ActionBarEvent event) {
         if (!this.getPlayerWW().getUUID().equals(event.getPlayerUUID())) return;

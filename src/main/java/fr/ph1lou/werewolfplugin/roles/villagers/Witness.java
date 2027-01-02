@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequirePower;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -25,8 +27,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 
@@ -105,7 +105,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
         return this.power;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfListEvent(WereWolfListEvent event) {
 
         List<IPlayerWW> wolves = game.getAlivePlayersWW()
@@ -123,7 +123,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeathEvent(FinalDeathEvent event) {
 
@@ -143,7 +143,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
         getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.witness.culprit_death");
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTargetIsStolen(StealEvent event) {
         IPlayerWW player = event.getTargetWW();
         IPlayerWW thief = event.getPlayerWW();
@@ -158,7 +158,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
         getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.witness.change", Formatter.format("&player&", thief.getName()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onStealEvent(StealEvent event) {
 
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
@@ -170,7 +170,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     @RequirePower
     public void onSwap(SwapEvent event) {
         if (getPlayerWW().isState(StatePlayer.DEATH)) return;
@@ -196,7 +196,7 @@ public class Witness extends RoleImpl implements IAffectedPlayers, IPower {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequirePower
     public void onPlayerDamage(EntityDamageByEntityEvent event) {
 

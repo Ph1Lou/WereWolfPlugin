@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalJoinEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.ResurrectionEvent;
 import fr.ph1lou.werewolfapi.game.*;
 import fr.ph1lou.werewolfapi.lovers.ILoverManager;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -90,7 +91,7 @@ public class GameManager implements WereWolfAPI {
         StuffLoader.loadStuff(this, "saveCurrent");
         this.gameName = this.translate("werewolf.score_board.default_game_name");
         ConfigurationLoader.loadConfig(this, "saveCurrent");
-        Bukkit.getPluginManager().callEvent(new LoadEvent(this));
+        GameEvents.call(new LoadEvent(this));
         LobbyTask start = new LobbyTask(this);
         start.runTaskTimer(main, 0, 20);
     }
@@ -128,8 +129,8 @@ public class GameManager implements WereWolfAPI {
         IPlayerWW playerWW = new PlayerWW(this, player);
 
         this.playersWW.put(uuid, playerWW);
-        Bukkit.getPluginManager().callEvent(new FinalJoinEvent(playerWW));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+        GameEvents.call(new FinalJoinEvent(playerWW));
+        GameEvents.call(new UpdateNameTagEvent(player));
         player.addPotionEffect(new PotionEffect(UniversalPotionEffectType.SATURATION.getPotionEffectType(), Integer.MAX_VALUE, 0, false, false));
         player.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());
 
@@ -162,8 +163,8 @@ public class GameManager implements WereWolfAPI {
         this.playerSize++;
 
         this.stuff.getStartLoot().forEach(inventory::addItem);
-        Bukkit.getPluginManager().callEvent(new FinalJoinEvent(playerWW));
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+        GameEvents.call(new FinalJoinEvent(playerWW));
+        GameEvents.call(new UpdateNameTagEvent(player));
         this.mapManager.transportation(playerWW, 0);
     }
 
@@ -211,7 +212,7 @@ public class GameManager implements WereWolfAPI {
 
         if (!this.main.getWereWolfAPI().equals(this)) return;
 
-        Bukkit.getPluginManager().callEvent(new StopEvent(this));
+        GameEvents.call(new StopEvent(this));
 
         this.listenersManager.delete();
 
@@ -322,12 +323,12 @@ public class GameManager implements WereWolfAPI {
 
     @Override
     public void resurrection(IPlayerWW playerWW) {
-        Bukkit.getPluginManager().callEvent(new ResurrectionEvent(playerWW));
+        GameEvents.call(new ResurrectionEvent(playerWW));
     }
 
     @Override
     public void death(IPlayerWW playerWW) {
-        Bukkit.getPluginManager().callEvent(new FinalDeathEvent(playerWW,
+        GameEvents.call(new FinalDeathEvent(playerWW,
                 new HashSet<>(playerWW.getLastMinutesDamagedPlayer())));
     }
 

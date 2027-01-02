@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
@@ -12,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.gravedigger.CreateGravediggerClueEvent;
 import fr.ph1lou.werewolfapi.events.roles.gravedigger.TriggerGravediggerClueEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -22,8 +25,6 @@ import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -120,7 +121,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
     /**
      * Une traque par épisode (un épisode = deux cycles, il commence aux jours impairs).
      */
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
         if (event.getNumber() % 2 == 1 && this.getPlayerWW().isState(StatePlayer.ALIVE)) {
             this.setPower(true);
@@ -141,7 +142,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
         return true;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @GameEventHandler(priority = HandlerPriority.MONITOR)
     public void onFinalDeathEvent(FinalDeathEvent event) {
 
         IPlayerWW dead = event.getPlayerWW();
@@ -161,7 +162,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
 
         CreateGravediggerClueEvent clueEvent = new CreateGravediggerClueEvent(this.getPlayerWW(), dead,
                 deathLocation.clone(), new LinkedHashSet<>(lastCrossed), dead.getRole().getKey());
-        Bukkit.getPluginManager().callEvent(clueEvent);
+        GameEvents.call(clueEvent);
 
         if (clueEvent.isCancelled()) return;
 
@@ -269,7 +270,7 @@ public class Gravedigger extends RoleImpl implements IAffectedPlayers, IPower {
 
         TriggerGravediggerClueEvent clueEvent = new TriggerGravediggerClueEvent(this.getPlayerWW(),
                 corpse.dead, state, corpse.location, corpse.lastCrossed.size(), names, roleKey);
-        Bukkit.getPluginManager().callEvent(clueEvent);
+        GameEvents.call(clueEvent);
 
         if (clueEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

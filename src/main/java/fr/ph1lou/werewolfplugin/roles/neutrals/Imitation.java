@@ -1,13 +1,16 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -15,10 +18,6 @@ import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import net.md_5.bungee.api.chat.ClickEvent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,7 +51,7 @@ public class Imitation implements Listener {
         return IMITATIONS.get(role);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onFirstDeathEvent(FirstDeathEvent event) {
 
         IPlayerWW victimWW = event.getPlayerWW();
@@ -113,7 +112,7 @@ public class Imitation implements Listener {
         if (oldRole.isInfected()) {
             newRole.setInfected();
         } else if (newRole.isWereWolf()) {
-            Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(playerWW));
+            GameEvents.call(new NewWereWolfEvent(playerWW));
         }
 
         // Il garde sa condition de victoire.
@@ -123,7 +122,7 @@ public class Imitation implements Listener {
                 Formatter.role(this.game.translate(newRole.getKey())));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thief.details");
 
-        Bukkit.getPluginManager().callEvent(new StealEvent(playerWW, victimWW, newRole.getKey()));
+        GameEvents.call(new StealEvent(playerWW, victimWW, newRole.getKey()));
 
         newRole.removeTemporaryAuras();
 
@@ -140,7 +139,7 @@ public class Imitation implements Listener {
 
         this.bonusHealth = Math.max(0, playerWW.getMaxHealth() - healthBefore);
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+        GameEvents.call(new UpdateNameTagEvent(playerWW));
 
         if (!victimWW.isState(StatePlayer.DEATH)) {
             this.game.death(victimWW);
@@ -155,7 +154,7 @@ public class Imitation implements Listener {
 
         IPlayerWW playerWW = oldRole.getPlayerWW();
 
-        HandlerList.unregisterAll((Listener) oldRole);
+        GameEvents.unregister((Listener) oldRole);
         oldRole.disableAbilities();
         playerWW.clearPotionEffects(oldRole.getKey());
         playerWW.clearPotionEffects(RoleBase.WEREWOLF);

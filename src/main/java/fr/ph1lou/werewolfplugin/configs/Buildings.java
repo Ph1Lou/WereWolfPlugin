@@ -2,16 +2,16 @@ package fr.ph1lou.werewolfplugin.configs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.timers.RepartitionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 @Configuration(config = @ConfigurationBasic(key = ConfigBase.BUILDINGS,
         defaultValue = true, meetUpValue = true,
@@ -44,7 +44,7 @@ public class Buildings extends ListenerWerewolf {
         super(game);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onRepartition(RepartitionEvent event) {
         ((GameManager) getGame()).getBuildingsManager().generate();
     }

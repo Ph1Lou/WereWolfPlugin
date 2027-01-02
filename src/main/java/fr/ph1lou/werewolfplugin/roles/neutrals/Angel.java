@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.neutrals;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -28,6 +29,7 @@ import fr.ph1lou.werewolfapi.events.roles.angel.AngelTargetEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.AutoAngelEvent;
 import fr.ph1lou.werewolfapi.events.roles.angel.FallenAngelTargetDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -42,7 +44,6 @@ import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.javatuples.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -263,7 +264,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         this.getPlayerWW().sendMessage(pair.getValue1());
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onAutoAngel(AutoAngelEvent event) {
 
@@ -280,7 +281,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
                         Formatter.format("&form&", game.translate(RoleBase.GUARDIAN_ANGEL)));
                 setChoice(AngelForm.GUARDIAN_ANGEL);
             }
-            Bukkit.getPluginManager().callEvent(new AngelChoiceEvent(this.getPlayerWW(), getChoice()));
+            GameEvents.call(new AngelChoiceEvent(this.getPlayerWW(), getChoice()));
         }
 
         IPlayerWW targetWW = Utils.autoSelect(game, getPlayerWW());
@@ -300,13 +301,13 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         }
         this.getPlayerWW().sendSound(Sound.PORTAL_TRIGGER);
 
-        Bukkit.getPluginManager().callEvent(
+        GameEvents.call(
                 new AngelTargetEvent(this.getPlayerWW(), targetWW));
 
         game.checkVictory();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEndPlayerMessage(EndPlayerMessageEvent event) {
 
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
@@ -322,7 +323,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onFinalDeath(FinalDeathEvent event) {
 
@@ -332,14 +333,14 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
         if (!this.getPlayerWW().isState(StatePlayer.ALIVE)) return;
 
-        Bukkit.getPluginManager().callEvent(new AngelTargetDeathEvent(this.getPlayerWW(),
+        GameEvents.call(new AngelTargetDeathEvent(this.getPlayerWW(),
                 playerWW));
         if (isChoice(AngelForm.FALLEN_ANGEL)) {
 
             if (event.getLastStrikers().contains(this.getPlayerWW()) ||
                 (playerWW.getLastKiller().isPresent() &&
                  this.getPlayerWW().equals(playerWW.getLastKiller().get()))) {
-                Bukkit.getPluginManager().callEvent(
+                GameEvents.call(
                         new FallenAngelTargetDeathEvent(this.getPlayerWW(), playerWW));
                 this.getPlayerWW().addPlayerMaxHealth(6);
                 this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.fallen_angel.deadly_target");
@@ -361,7 +362,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarRequest(ActionBarEvent event) {
 
         if (!getPlayerUUID().equals(event.getPlayerUUID())) return;
@@ -405,7 +406,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         return Aura.LIGHT;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLover(AroundLoverEvent event) {
 
         if (!choice.equals(AngelForm.GUARDIAN_ANGEL)) return;
@@ -427,7 +428,7 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDetectVictoryWithProtege(WinConditionsCheckEvent event) {
 
         if (event.isWin()) return;

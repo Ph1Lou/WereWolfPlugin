@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.lovers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.Sound;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -7,13 +8,12 @@ import fr.ph1lou.werewolfapi.events.ActionBarEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.lovers.ILover;
 import fr.ph1lou.werewolfapi.lovers.impl.LoverBaseImpl;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.HandlerList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +58,7 @@ public abstract class AbstractLover extends LoverBaseImpl implements ILover {
         playerWW.sendSound(Sound.SHEEP_SHEAR);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onActionBarGameLoverEvent(ActionBarEvent event) {
 
         if (!this.game.isState(StateGame.GAME)) return;
@@ -108,7 +108,7 @@ public abstract class AbstractLover extends LoverBaseImpl implements ILover {
         if (this.death) return;
         this.death = true;
         new ArrayList<>(this.lovers).forEach(playerWW -> playerWW.removeLover(this));
-        HandlerList.unregisterAll(this);
+        GameEvents.unregister(this);
         this.game.getLoversManager().removeLover(this);
     }
 }

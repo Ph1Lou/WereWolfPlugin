@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.timers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
@@ -8,7 +9,6 @@ import fr.ph1lou.werewolfapi.events.game.timers.PVPEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 
 @Timer(key = TimerBase.PVP,
         defaultValue = 25 * 60,
@@ -22,7 +22,7 @@ public class Pvp extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onPvp(PVPEvent event) {
         this.getGame().getMapManager().getWorld().setPVP(true);
         Bukkit.getOnlinePlayers()

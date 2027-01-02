@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -10,6 +11,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -25,6 +27,7 @@ import fr.ph1lou.werewolfapi.events.roles.remulusremus.MotherDeathEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -37,8 +40,6 @@ import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -137,12 +138,12 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         return affectedPlayers;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfList(WereWolfListEvent event) {
         initialize();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -169,7 +170,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
                         getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.romulus_remus.killed_brother_strength");
                         if (!romulus) {
                             if (!super.isWereWolf()) {
-                                Bukkit.getPluginManager().callEvent(new NewWereWolfEvent(getPlayerWW()));
+                                GameEvents.call(new NewWereWolfEvent(getPlayerWW()));
                             }
                         }
                     }
@@ -182,7 +183,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, getKey(), 0));
             getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.romulus_remus.mother_dead");
 
-            Bukkit.getPluginManager().callEvent(new MotherDeathEvent(getMother().orElse(null), playerWW.getLastKiller().orElse(null)));
+            GameEvents.call(new MotherDeathEvent(getMother().orElse(null), playerWW.getLastKiller().orElse(null)));
         }
     }
 
@@ -273,7 +274,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onNight(NightEvent event) {
 
         if (!this.transformed) {
@@ -288,7 +289,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
     }
 
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onActionBarRequest(ActionBarEvent event) {
 
@@ -324,7 +325,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
                 .append(Utils.updateArrow(player, brother.getLocation()));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDetectVictoryWithFamily(WinConditionsCheckEvent event) {
 
@@ -346,7 +347,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAppearInWerewolfList(AppearInWereWolfListEvent event) {
 
         if (!event.getTargetWW().equals(this.getPlayerWW()) &&
@@ -411,7 +412,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, getKey(), 0));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSwap(SwapEvent event) {
         if (!isInitialized) return;
 
@@ -444,7 +445,7 @@ public class RomulusRemus extends RoleImpl implements IAffectedPlayers, ITransfo
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFamilyIsStolen(StealEvent event) {
 
         IPlayerWW playerWW = event.getTargetWW();

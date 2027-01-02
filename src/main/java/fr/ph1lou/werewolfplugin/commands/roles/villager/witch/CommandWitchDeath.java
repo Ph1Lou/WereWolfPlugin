@@ -10,10 +10,10 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.witch.WitchCurseEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfplugin.roles.villagers.Witch;
-import org.bukkit.Bukkit;
 
 import java.util.Optional;
 
@@ -56,7 +56,7 @@ public class CommandWitchDeath implements IParameterizedCommandRole {
         IPlayerWW killer = killerOpt.get();
 
         WitchCurseEvent witchCurseEvent = new WitchCurseEvent(playerWW, killer);
-        Bukkit.getPluginManager().callEvent(witchCurseEvent);
+        GameEvents.call(witchCurseEvent);
 
         if (witchCurseEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
@@ -17,6 +19,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
 import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.roles.sister.SisterDeathEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -27,9 +30,6 @@ import fr.ph1lou.werewolfapi.utils.Utils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfList(WereWolfListEvent event) {
         this.getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.sister.sisters_list",
                 Formatter.format("&list&", this.getSister()));
@@ -131,7 +131,7 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onSisterDeathReveal(SisterDeathEvent event) {
 
@@ -174,19 +174,19 @@ public class Sister extends RoleImpl implements IAffectedPlayers {
         killerWWS.add(sisterWW.getLastKiller().orElse(null));
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onSisterDeathRevealEnd(SisterDeathEvent event) {
         if (event.getAllSisters().isEmpty()) event.setCancelled(true);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSisterDeath(FinalDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
 
         if (!playerWW.equals(getPlayerWW())) return;
 
-        Bukkit.getPluginManager().callEvent(new SisterDeathEvent(playerWW,
+        GameEvents.call(new SisterDeathEvent(playerWW,
                 new HashSet<>(), this.getPlayerWW().getLastKiller().isPresent() ? this.getPlayerWW().getLastKiller().get() : null));
 
     }

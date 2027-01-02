@@ -1,5 +1,8 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -36,8 +39,6 @@ import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
@@ -63,7 +64,7 @@ public class DeathListener implements Listener {
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPlayerDeath(PlayerDeathEvent event) {
 
         Player player = event.getEntity();
@@ -101,25 +102,25 @@ public class DeathListener implements Listener {
                 IPlayerWW killerWW = game.getPlayerWW(killerUUID).orElse(null);
                 playerWW.addKiller(killerWW);
 
-                Bukkit.getPluginManager().callEvent(new PlayerWWKillEvent(killerWW, playerWW));
+                GameEvents.call(new PlayerWWKillEvent(killerWW, playerWW));
 
                 if (killerWW != null) {
                     killerWW.addOneKill(playerWW);
                 }
             } else {
                 playerWW.addKiller(null);
-                Bukkit.getPluginManager().callEvent(new PlayerWWKillEvent(null, playerWW));
+                GameEvents.call(new PlayerWWKillEvent(null, playerWW));
             }
 
             BukkitUtils.scheduleSyncDelayedTask(game, () -> {
                 FirstDeathEvent firstDeathEvent = new FirstDeathEvent(playerWW,
                         new HashSet<>(playerWW.getLastMinutesDamagedPlayer()));
-                Bukkit.getPluginManager().callEvent(firstDeathEvent);
+                GameEvents.call(firstDeathEvent);
             }, DeathTimings.FIRST * 20L);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onFirstDeath(FirstDeathEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -127,32 +128,32 @@ public class DeathListener implements Listener {
         if (!playerWW.isState(StatePlayer.JUDGEMENT)) return;
 
         SecondDeathEvent secondDeathEvent = new SecondDeathEvent(playerWW, event.getLastStrikers());
-        Bukkit.getPluginManager().callEvent(secondDeathEvent);
+        GameEvents.call(secondDeathEvent);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             if (event.getPlayerWW().isState(StatePlayer.JUDGEMENT)) {
 
                 ThirdDeathEvent thirdDeathEvent = new ThirdDeathEvent(event.getPlayerWW(), event.getLastStrikers());
-                Bukkit.getPluginManager().callEvent(thirdDeathEvent);
+                GameEvents.call(thirdDeathEvent);
             }
         }, (DeathTimings.THIRD - DeathTimings.FIRST) * 20L);
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onThirdDeath(ThirdDeathEvent event) {
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
             if (event.getPlayerWW().isState(StatePlayer.JUDGEMENT)) {
-                Bukkit.getPluginManager().callEvent(new FinalDeathEvent(event.getPlayerWW(), event.getLastStrikers()));
+                GameEvents.call(new FinalDeathEvent(event.getPlayerWW(), event.getLastStrikers()));
             }
         }, (DeathTimings.FINAL - DeathTimings.THIRD) * 20L);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onFinalDeath(FinalDeathEvent event) {
 
         PlayerWW playerWW = (PlayerWW) event.getPlayerWW();
@@ -179,7 +180,7 @@ public class DeathListener implements Listener {
 
         for (IPlayerWW playerWW1 : game.getPlayersWW()) {
             AnnouncementDeathEvent announcementDeathEvent = new AnnouncementDeathEvent(playerWW, playerWW1, "werewolf.announcement.death_message");
-            Bukkit.getPluginManager().callEvent(announcementDeathEvent);
+            GameEvents.call(announcementDeathEvent);
 
             if (!announcementDeathEvent.isCancelled()) {
                 deathAnnounced = true;
@@ -215,7 +216,7 @@ public class DeathListener implements Listener {
         Bukkit.getConsoleSender().sendMessage(this.sendOriginalDeathMessage(playerWW));
 
         UpdateCompositionEvent updateCompositionReason = new UpdateCompositionEvent(playerWW, playerWW.getDeathRole(), UpdateCompositionReason.DEATH, -1);
-        Bukkit.getPluginManager().callEvent(updateCompositionReason);
+        GameEvents.call(updateCompositionReason);
 
         if (!updateCompositionReason.isCancelled()) {
             game.getConfig().removeOneRole(playerWW.getDeathRole());
@@ -229,7 +230,7 @@ public class DeathListener implements Listener {
                 playerWW.getDeathLocation()
         );
 
-        Bukkit.getPluginManager().callEvent(deathItemsEvent);
+        GameEvents.call(deathItemsEvent);
 
         if (!deathItemsEvent.isCancelled()) {
             deathItemsEvent.getItems().forEach(itemStack -> world.dropItem(deathItemsEvent.getLocation(), itemStack));
@@ -245,7 +246,7 @@ public class DeathListener implements Listener {
                     !game.getModerationManager().isStaff(player.getUniqueId())) {
                 player.kickPlayer(game.translate(Prefix.RED, "werewolf.check.spectator_disabled"));
             }
-            Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(player));
+            GameEvents.call(new UpdateNameTagEvent(player));
         }
         BukkitUtils.scheduleSyncDelayedTask(game, game::checkVictory);
     }
@@ -275,7 +276,7 @@ public class DeathListener implements Listener {
                 + game.translate("werewolf.utils.bar");
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST, ignoreCancelled = true)
     public void onResurrection(ResurrectionEvent event) {
 
         IPlayerWW playerWW = event.getPlayerWW();
@@ -294,11 +295,11 @@ public class DeathListener implements Listener {
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.announcement.resurrection");
         game.getMapManager().transportation(playerWW, Math.random() * Math.PI * 2);
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+        GameEvents.call(new UpdateNameTagEvent(playerWW));
         BukkitUtils.scheduleSyncDelayedTask(game, game::checkVictory);
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onPlayerRespawn(PlayerRespawnEvent event) {
 
         Player player = event.getPlayer();

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -10,6 +11,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
@@ -29,8 +31,6 @@ import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.projectiles.ProjectileSource;
 import org.jetbrains.annotations.NotNull;
@@ -78,7 +78,7 @@ public class Barbarian extends RoleNeutral implements IPower, IAffectedPlayers {
 
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     @RequirePower
@@ -106,14 +106,14 @@ public class Barbarian extends RoleNeutral implements IPower, IAffectedPlayers {
         getPlayerWW().sendMessage(hideMessage);
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onCompositionUpdate(UpdateCompositionEvent event) {
         if (event.getPlayerWW().equals(this.playerWW)) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     @RequireAbility
     @RequireAlive
     public void onMaskedDeathAnnouncement(AnnouncementDeathEvent event) {
@@ -127,7 +127,7 @@ public class Barbarian extends RoleNeutral implements IPower, IAffectedPlayers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     public void onPlayerDamageByPlayer(EntityDamageByEntityEvent event) {
 

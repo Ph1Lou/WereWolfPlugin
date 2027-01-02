@@ -7,9 +7,9 @@ import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.events.roles.illusionist.IllusionistActivatePowerEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfplugin.roles.villagers.Illusionist;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.illusionist.command",
         roleKeys = RoleBase.ILLUSIONIST,
@@ -25,7 +25,7 @@ public class CommandIllusionist implements IParameterizedCommandRole {
         illusionist.setPower(false);
 
         IllusionistActivatePowerEvent event = new IllusionistActivatePowerEvent(playerWW);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

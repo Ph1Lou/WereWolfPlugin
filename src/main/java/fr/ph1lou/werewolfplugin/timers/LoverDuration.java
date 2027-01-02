@@ -1,22 +1,21 @@
 package fr.ph1lou.werewolfplugin.timers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.TrollLoverEvent;
 import fr.ph1lou.werewolfapi.events.lovers.LoversRepartitionEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.lovers.ILover;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.game.LoversManagement;
 import fr.ph1lou.werewolfplugin.roles.lovers.FakeLover;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,20 +33,20 @@ public class LoverDuration extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onLover(LoversRepartitionEvent event) {
         if (this.getGame().getConfig().isConfigActive(ConfigBase.TROLL_LOVER)) {
-            Bukkit.getPluginManager().callEvent(new TrollLoverEvent());
+            GameEvents.call(new TrollLoverEvent());
             event.setCancelled(true);
         }
     }
 
-    @EventHandler(ignoreCancelled = true)
+    @GameEventHandler(ignoreCancelled = true)
     public void onLoverRepartition(LoversRepartitionEvent event) {
         ((LoversManagement) this.getGame().getLoversManager()).repartition();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTrollLover(TrollLoverEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -78,7 +77,7 @@ public class LoverDuration extends ListenerWerewolf {
         loverAPIS.forEach(iLover -> ((FakeLover) iLover).announceLovers());
 
         BukkitUtils.scheduleSyncDelayedTask(game, () -> {
-            loverAPIS.forEach(HandlerList::unregisterAll);
+            loverAPIS.forEach(GameEvents::unregister);
             game.getPlayersWW()
                     .forEach(playerWW -> {
                         playerWW
@@ -86,7 +85,7 @@ public class LoverDuration extends ListenerWerewolf {
                         loverAPIS.forEach(((IPlayerWW) playerWW)::removeLover);
                     });
             game.getConfig().setConfig(ConfigBase.TROLL_LOVER, false);
-            Bukkit.getPluginManager().callEvent(new LoversRepartitionEvent());
+            GameEvents.call(new LoversRepartitionEvent());
         }, 1200L);
     }
 }

@@ -1,12 +1,14 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -15,6 +17,7 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.guard.GuardResurrectionEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -23,9 +26,6 @@ import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -54,7 +54,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         this.last = playerWW;
     }
 
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOWEST, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         if (!this.powerFinal) {
@@ -71,7 +71,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
 
         GuardResurrectionEvent guardResurrectionEvent = new GuardResurrectionEvent(this.getPlayerWW(), this.last);
 
-        Bukkit.getPluginManager().callEvent(guardResurrectionEvent);
+        GameEvents.call(guardResurrectionEvent);
 
         if (guardResurrectionEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -110,7 +110,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         return (this.affectedPlayer);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onDay(DayEvent event) {
 
         if (this.last != null) {
@@ -158,7 +158,7 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
     }
 
     /** Spec : Resistance 0.5 après avoir sauvé son protégé. */
-    @EventHandler
+    @GameEventHandler
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;

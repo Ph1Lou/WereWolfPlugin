@@ -8,11 +8,11 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.events.UpdateNameTagEvent;
 import fr.ph1lou.werewolfapi.events.roles.wolf_dog.WolfDogChooseWereWolfForm;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.interfaces.ITransformed;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.wolf_dog.command",
         roleKeys = RoleBase.WOLF_DOG,
@@ -26,7 +26,7 @@ public class CommandWolfDog implements IParameterizedCommandRole {
         IRole wolfDog = playerWW.getRole();
         ((IPower) wolfDog).setPower(false);
         WolfDogChooseWereWolfForm event = new WolfDogChooseWereWolfForm(playerWW);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
 
         if (event.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -37,7 +37,7 @@ public class CommandWolfDog implements IParameterizedCommandRole {
 
         playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.wolf_dog.perform");
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
+        GameEvents.call(new UpdateNameTagEvent(playerWW));
 
         game.checkVictory();
     }

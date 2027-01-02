@@ -2,6 +2,7 @@ package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
 import fr.ph1lou.werewolfapi.annotations.Configuration;
 import fr.ph1lou.werewolfapi.annotations.ConfigurationBasic;
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
@@ -17,6 +18,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.NightEvent;
 import fr.ph1lou.werewolfapi.events.roles.falsifier_werewolf.NewDisplayRole;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -26,8 +28,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -62,7 +62,7 @@ public class FalsifierWereWolf extends RoleWereWolf implements IPower {
      * Spec : 2 rôles sont proposés 1 minute avant le milieu de chaque épisode.
      * Un épisode dure deux jours, son milieu est donc la fin de la nuit d'un jour impair.
      */
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
 
         if (event.getNumber() % 2 == 0 && game.getConfig().isConfigActive(ConfigBase.FALSIFIER_WEREWOLF_EVERY_OTHER_DAY)) {
@@ -104,7 +104,7 @@ public class FalsifierWereWolf extends RoleWereWolf implements IPower {
                         game.translate(key))));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     public void onDay(DayEvent event) {
 
@@ -143,7 +143,7 @@ public class FalsifierWereWolf extends RoleWereWolf implements IPower {
         if (role == null) return;
 
         NewDisplayRole newDisplayRole = new NewDisplayRole(this.getPlayerWW(), role.getKey(), role.getCamp().getKey());
-        Bukkit.getPluginManager().callEvent(newDisplayRole);
+        GameEvents.call(newDisplayRole);
 
         if (newDisplayRole.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

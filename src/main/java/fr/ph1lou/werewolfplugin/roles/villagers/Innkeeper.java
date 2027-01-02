@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -22,6 +23,7 @@ import fr.ph1lou.werewolfapi.events.roles.innkeeper.ClientKillEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperHostEvent;
 import fr.ph1lou.werewolfapi.events.roles.innkeeper.InnkeeperInfoMeetEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -30,8 +32,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -83,7 +83,7 @@ public class Innkeeper extends RoleImpl implements IPower {
         this.availableRooms = game.getConfig().getValue(IntValueBase.INNKEEPER_AVAILABLE_ROOMS);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onKill(FinalDeathEvent event) {
@@ -103,7 +103,7 @@ public class Innkeeper extends RoleImpl implements IPower {
                         role = "pve";
                     }
                     ClientDeathEvent clientDeathEvent = new ClientDeathEvent(getPlayerWW(), clientData.playerWW, role);
-                    Bukkit.getPluginManager().callEvent(clientDeathEvent);
+                    GameEvents.call(clientDeathEvent);
                     if (!clientDeathEvent.isCancelled()) {
                         this.addAuraModifier(new AuraModifier(this.getKey(), Aura.DARK, 1, false));
                         getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.innkeeper.dead",
@@ -119,7 +119,7 @@ public class Innkeeper extends RoleImpl implements IPower {
                     if (clientDatas.stream()
                             .anyMatch(clientData -> clientData.playerWW.equals(killer))) {
                         ClientKillEvent clientKillEvent = new ClientKillEvent(getPlayerWW(), killer);
-                        Bukkit.getPluginManager().callEvent(clientKillEvent);
+                        GameEvents.call(clientKillEvent);
                         if (!clientKillEvent.isCancelled()) {
                             this.addAuraModifier(new AuraModifier(this.getKey(), Aura.DARK, 1, false));
                             getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.innkeeper.kill");
@@ -135,7 +135,7 @@ public class Innkeeper extends RoleImpl implements IPower {
         this.power = false;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         if (!this.isAbilityEnabled() || !this.getPlayerWW().isState(StatePlayer.ALIVE)) {
@@ -149,7 +149,7 @@ public class Innkeeper extends RoleImpl implements IPower {
         clientDatas.clear();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
         power = false;
 
@@ -176,7 +176,7 @@ public class Innkeeper extends RoleImpl implements IPower {
         }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 0, 20 * 5)); // thread principal : lit les positions et modifie seenPlayers
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onRightClick(PlayerInteractAtEntityEvent event) {
 
         if (!this.isAbilityEnabled()) {
@@ -228,8 +228,7 @@ public class Innkeeper extends RoleImpl implements IPower {
                         playerWWS.get(0),
                         playerWWS.size());
                 clientData.watching = false;
-                Bukkit.getPluginManager()
-                        .callEvent(innkeeperInfoMeetEvent);
+                GameEvents.call(innkeeperInfoMeetEvent);
                 if (!innkeeperInfoMeetEvent.isCancelled()) {
                     getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.innkeeper.seen_players",
                             Formatter.number(playerWWS.size()), Formatter.player(playerWWS.get(0)
@@ -245,8 +244,7 @@ public class Innkeeper extends RoleImpl implements IPower {
             getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.roles.innkeeper.already");
         } else if (clientDatas.size() < availableRooms) {
             InnkeeperHostEvent hostEvent = new InnkeeperHostEvent(getPlayerWW(), playerWW);
-            Bukkit.getPluginManager()
-                    .callEvent(hostEvent);
+            GameEvents.call(hostEvent);
             if (!hostEvent.isCancelled()) {
                 clientDatas.add(new ClientData(playerWW));
                 getPlayerWW().sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.innkeeper.add_client",

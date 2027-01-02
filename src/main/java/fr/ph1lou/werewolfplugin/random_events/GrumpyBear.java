@@ -1,13 +1,13 @@
 package fr.ph1lou.werewolfplugin.random_events;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.roles.bear_trainer.GrowlEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,7 +31,7 @@ public class GrumpyBear extends ListenerWerewolf {
         this.oneMore = game.getRandom().nextBoolean();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
         if (event.getNumber() % 2 == 1) {
             this.oneMore = this.getGame().getRandom().nextBoolean();
@@ -41,7 +41,7 @@ public class GrumpyBear extends ListenerWerewolf {
     /**
      * Priorité HIGH : avant que le Montreur d'Ours (HIGHEST) n'affiche les grognements.
      */
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     public void onGrowl(GrowlEvent event) {
 
         WereWolfAPI game = this.getGame();

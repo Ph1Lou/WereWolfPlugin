@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.neutrals;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
@@ -9,6 +10,7 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
@@ -21,6 +23,7 @@ import fr.ph1lou.werewolfapi.events.roles.thug.ThugRecoverGoldenAppleEvent;
 import fr.ph1lou.werewolfapi.events.roles.thug.ThugRevealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -30,10 +33,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -99,10 +99,10 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
             this.getPlayerWW().addPotionModifier(PotionModifier.remove(UniversalPotionEffectType.RESISTANCE, this.getKey(), 0));
         }
         this.maskedPlayers.keySet().forEach(masked ->
-                Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(masked)));
+                GameEvents.call(new UpdateNameTagEvent(masked)));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onPlayerDeath(FinalDeathEvent event) {
@@ -132,7 +132,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
                     if (game.getRandom().nextInt(100) < probability) {
                         ThugRevealEvent thugRevealEvent = new ThugRevealEvent(playerWW);
 
-                        Bukkit.getPluginManager().callEvent(thugRevealEvent);
+                        GameEvents.call(thugRevealEvent);
 
                         if (!thugRevealEvent.isCancelled()) {
                             this.deathPlayerWithRoleRevealed = event.getPlayerWW();
@@ -141,7 +141,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
                 });
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @GameEventHandler(priority = HandlerPriority.HIGH)
     public void onAnnouncement(AnnouncementDeathEvent event) {
 
         if (event.getPlayerWW().equals(this.deathPlayerWithRoleRevealed)) {
@@ -149,7 +149,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onPlayerDeath(DeathItemsEvent event) {
@@ -176,7 +176,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
                 event.getPlayerWW(),
                 total / 2);
 
-        Bukkit.getPluginManager().callEvent(thugRecoverGoldenAppleEvent);
+        GameEvents.call(thugRecoverGoldenAppleEvent);
 
         if (thugRecoverGoldenAppleEvent.isCancelled()) {
             return;
@@ -231,7 +231,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
     public void addAffectedPlayer(IPlayerWW playerWW) {
         this.maskedPlayers.put(playerWW, game.getTimer() + MASK_DURATION);
         BukkitUtils.scheduleSyncDelayedTask(game,
-                () -> Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW)),
+                () -> GameEvents.call(new UpdateNameTagEvent(playerWW)),
                 (MASK_DURATION + 1) * 20L);
     }
 
@@ -250,7 +250,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
         return new ArrayList<>(this.maskedPlayers.keySet());
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onUpdateNameTag(UpdatePlayerNameTagEvent event) {
@@ -274,7 +274,7 @@ public class Thug extends RoleNeutral implements IPower, IAffectedPlayers {
         return 50;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
 
         if (!event.getPlayerWW().equals(this.getPlayerWW()) || !this.hasPower2()) return;

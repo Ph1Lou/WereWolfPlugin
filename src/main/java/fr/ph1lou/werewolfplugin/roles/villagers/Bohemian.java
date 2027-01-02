@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -18,7 +19,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -50,7 +50,7 @@ public class Bohemian extends RoleImpl implements IPower {
     }
 
 
-    @EventHandler
+    @GameEventHandler
     @RequireAlive
     @RequireAbility
     public void onDay(DayEvent event) {
@@ -58,7 +58,7 @@ public class Bohemian extends RoleImpl implements IPower {
                 Formatter.number(this.getPlayerWW().getHonor()));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onSpyInfo(SpyInfoEvent event) {
         IPlayerWW target = event.getTargetWW();
         this.targetCounts.merge(target.getUUID(), 1, Integer::sum);

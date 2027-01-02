@@ -1,24 +1,24 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.SecondDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.elder.ElderResurrectionEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.RequestResistanceRateEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
 import org.jetbrains.annotations.NotNull;
@@ -72,7 +72,7 @@ public class Elder extends RoleImpl implements IPower {
                 .add(UniversalPotionEffectType.RESISTANCE, this.getKey()));
     }
 
-    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.LOW, ignoreCancelled = true)
     public void onSecondDeathEvent(SecondDeathEvent event) {
 
         if (!event.getPlayerWW().equals(getPlayerWW())) return;
@@ -91,7 +91,7 @@ public class Elder extends RoleImpl implements IPower {
                                 && killerWW.get()
                                 .getRole().isCamp(Camp.VILLAGER));
 
-        Bukkit.getPluginManager().callEvent(elderResurrectionEvent);
+        GameEvents.call(elderResurrectionEvent);
         setPower(false);
 
         if (elderResurrectionEvent.isCancelled()) {
@@ -122,7 +122,7 @@ public class Elder extends RoleImpl implements IPower {
     }
 
     /** Spec : Resistance 0.5 tant qu'il a sa seconde vie. */
-    @EventHandler
+    @GameEventHandler
     public void onRequestResistanceRate(RequestResistanceRateEvent event) {
         if (!event.getPlayerWW().equals(this.getPlayerWW())) return;
         if (!PartialEffects.isOnlySource(this.getPlayerWW(), UniversalPotionEffectType.RESISTANCE, this.getKey())) return;

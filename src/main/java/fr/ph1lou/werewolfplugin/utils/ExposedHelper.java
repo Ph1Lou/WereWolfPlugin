@@ -3,6 +3,7 @@ package fr.ph1lou.werewolfplugin.utils;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import fr.ph1lou.werewolfapi.events.random_events.ExposedEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
@@ -63,7 +64,7 @@ public final class ExposedHelper {
 
         ExposedEvent exposedEvent = new ExposedEvent(playerWW, players);
 
-        Bukkit.getPluginManager().callEvent(exposedEvent);
+        GameEvents.call(exposedEvent);
 
         if (exposedEvent.isCancelled()) {
             return false;

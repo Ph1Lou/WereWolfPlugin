@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
@@ -11,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ExperienceOrb;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.inventory.ItemStack;
@@ -25,7 +25,7 @@ public class CutClean extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onBlockBreak(BlockBreakEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -58,7 +58,7 @@ public class CutClean extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEntityDeath(EntityDeathEvent event) {
 
         List<ItemStack> loots = event.getDrops();

@@ -1,18 +1,18 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.game.utils.GoldenAppleParticleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.game.GameManager;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntitySpawnEvent;
@@ -37,7 +37,7 @@ public class SmallFeaturesListener implements Listener {
         this.game = (GameManager) game;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBarrierEditionInventoryMode(InventoryCreativeEvent event) {
 
         if (event.getClickedInventory() == null) {
@@ -74,7 +74,7 @@ public class SmallFeaturesListener implements Listener {
 
 
 
-    @EventHandler
+    @GameEventHandler
     public void onDrinkMilk(PlayerInteractEvent event) {
 
         Action action = event.getAction();
@@ -87,7 +87,7 @@ public class SmallFeaturesListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onCraft(PrepareItemCraftEvent event) {
 
         CraftingInventory inv = event.getInventory();
@@ -101,7 +101,7 @@ public class SmallFeaturesListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onAppleEat(PlayerItemConsumeEvent event) {
 
         Player player = event.getPlayer();
@@ -135,7 +135,7 @@ public class SmallFeaturesListener implements Listener {
                 GoldenAppleParticleEvent goldenAppleParticleEvent =
                         new GoldenAppleParticleEvent(playerWW);
 
-                Bukkit.getPluginManager().callEvent(goldenAppleParticleEvent);
+                GameEvents.call(goldenAppleParticleEvent);
 
                 if (!goldenAppleParticleEvent.isCancelled()) {
                     this.addGoldenPotionEffectsWithParticles(player);
@@ -166,19 +166,19 @@ public class SmallFeaturesListener implements Listener {
                 GOLDEN_APPLE));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void WeatherChangeEvent(WeatherChangeEvent event) {
         event.setCancelled(true);
         event.getWorld().setWeatherDuration(0);
         event.getWorld().setThundering(false);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void initWorld(WorldInitEvent event) {
         event.getWorld().setKeepSpawnInMemory(false); //for avoid crash when map change
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLoad(EntitySpawnEvent event){
         if(game.isState(StateGame.LOBBY)){
             event.setCancelled(true);

@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.IntValue;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.IntValueBase;
@@ -11,7 +12,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EntityType;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
@@ -33,7 +33,7 @@ public class VanillaPlus extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     private void onGravelBreak(BlockBreakEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -54,7 +54,7 @@ public class VanillaPlus extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onLeaveDecay(LeavesDecayEvent event) {
 
         WereWolfAPI game = this.getGame();
@@ -66,7 +66,7 @@ public class VanillaPlus extends ListenerWerewolf {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onEnderManDeath(EntityDeathEvent event) {
 
         if (!event.getEntity().getType().equals(EntityType.ENDERMAN)) return;

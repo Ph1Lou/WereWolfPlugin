@@ -1,6 +1,5 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
-import org.bukkit.Bukkit;
 import fr.ph1lou.werewolfapi.events.roles.mesquin_werewolf.MesquinRigUrnEvent;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
@@ -8,6 +7,7 @@ import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
@@ -55,7 +55,7 @@ public class MesquinWereWolf extends RoleWereWolf implements ILimitedUse {
         }
         riggedUrns.add(urnLocation);
         use++;
-        Bukkit.getPluginManager().callEvent(new MesquinRigUrnEvent(this.getPlayerWW()));
+        GameEvents.call(new MesquinRigUrnEvent(this.getPlayerWW()));
         return true;
     }
 

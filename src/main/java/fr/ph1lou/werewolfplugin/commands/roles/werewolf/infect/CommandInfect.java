@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.commands.roles.werewolf.infect;
 
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import fr.ph1lou.werewolfapi.annotations.Params;
 import fr.ph1lou.werewolfapi.annotations.PlayerArg;
@@ -18,7 +19,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.werewolfs.InfectFatherOfTheWolves;
-import org.bukkit.Bukkit;
 
 import java.util.Optional;
 
@@ -66,7 +66,7 @@ public class CommandInfect implements IParameterizedCommandRole {
         ((IPower) infect).setPower(false);
 
         InfectionEvent infectionEvent = new InfectionEvent(playerWW, playerWW1);
-        Bukkit.getPluginManager().callEvent(infectionEvent);
+        GameEvents.call(infectionEvent);
 
         if (infectionEvent.isCancelled()) {
             if (!infectionEvent.isInformInfectionCancelledMessage()) return; //ne prévient dans le cas d'une erreur
@@ -83,7 +83,7 @@ public class CommandInfect implements IParameterizedCommandRole {
 
         if (!playerWW1.getRole().isWereWolf()) { //si déjà loup
             playerWW1.getRole().setInfected(); //pour qu'il sois actualisé en tant que loup
-            Bukkit.getPluginManager().callEvent(
+            GameEvents.call(
                     new NewWereWolfEvent(playerWW1));
         }
 

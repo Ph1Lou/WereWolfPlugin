@@ -1,10 +1,12 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.enums.UniversalParticle;
@@ -16,8 +18,6 @@ import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
@@ -52,14 +52,14 @@ public class Occultist extends Villager {
         super(api, playerWW);
     }
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    @GameEventHandler(priority = HandlerPriority.LOWEST)
     public void onAnnouncementOriginal(AnnouncementDeathEvent event) {
         if (!event.getTargetPlayer().equals(this.getPlayerWW())) return;
         if (!this.isAbilityEnabled()) return;
         this.originalRoles.put(event.getPlayerWW().getUUID(), event.getRole());
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.HIGH, ignoreCancelled = true)
     @RequireAbility
     public void onAnnouncement(AnnouncementDeathEvent event) {
 
@@ -80,7 +80,7 @@ public class Occultist extends Villager {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @GameEventHandler(priority = HandlerPriority.MONITOR)
     public void onFinalDeath(FinalDeathEvent event) {
         event.getPlayerWW().getLastKiller()
                 .filter(killer -> !killer.equals(event.getPlayerWW()))

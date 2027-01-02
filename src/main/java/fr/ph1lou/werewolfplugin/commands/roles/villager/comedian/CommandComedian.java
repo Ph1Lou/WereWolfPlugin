@@ -10,13 +10,13 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.ComedianMask;
 import fr.ph1lou.werewolfapi.events.roles.comedian.UseMaskEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfplugin.roles.villagers.Comedian;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.comedian.command",
         roleKeys = RoleBase.COMEDIAN,
@@ -44,7 +44,7 @@ public class CommandComedian implements IParameterizedCommandRole {
         ((Comedian) comedian).addMask(ComedianMask.values()[i]);
 
         UseMaskEvent useMaskEvent = new UseMaskEvent(playerWW, i);
-        Bukkit.getPluginManager().callEvent(useMaskEvent);
+        GameEvents.call(useMaskEvent);
 
         if (useMaskEvent.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");

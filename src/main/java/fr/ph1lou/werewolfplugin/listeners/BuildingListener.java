@@ -1,9 +1,9 @@
 package fr.ph1lou.werewolfplugin.listeners;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import org.bukkit.block.Block;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -16,7 +16,7 @@ public class BuildingListener implements Listener {
         this.game = game;
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBlockBreak(BlockBreakEvent event) {
         if (game.getState() != StateGame.GAME) {
             return;
@@ -27,7 +27,7 @@ public class BuildingListener implements Listener {
         }
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onBlockPlace(BlockPlaceEvent event) {
         if (game.getState() != StateGame.GAME) {
             return;

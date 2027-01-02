@@ -1,16 +1,16 @@
 package fr.ph1lou.werewolfplugin.scenarios;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Scenario;
 import fr.ph1lou.werewolfapi.basekeys.ScenarioBase;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 @Scenario(key = ScenarioBase.COMPASS_MIDDLE, defaultValue = true, meetUpValue = true,
@@ -21,7 +21,7 @@ public class CompassMiddle extends ListenerWerewolf {
         super(main);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent event) {
 
         if (event.getNumber() != 1) return;
@@ -33,7 +33,7 @@ public class CompassMiddle extends ListenerWerewolf {
     }
 
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @GameEventHandler(priority = HandlerPriority.HIGHEST)
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         player.setCompassTarget(player
@@ -58,7 +58,7 @@ public class CompassMiddle extends ListenerWerewolf {
         } else if (isRegister()) {
 
             register = false;
-            HandlerList.unregisterAll(this);
+            GameEvents.unregister(this);
             Bukkit.getOnlinePlayers()
                     .forEach(player -> game.getPlayerWW(player.getUniqueId())
                             .ifPresent(playerWW -> player.setCompassTarget(playerWW.getSpawn())));

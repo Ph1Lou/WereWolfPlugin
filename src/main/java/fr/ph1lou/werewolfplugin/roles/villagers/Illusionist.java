@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.RequireAbility;
 import fr.ph1lou.werewolfapi.annotations.RequireAlive;
 import fr.ph1lou.werewolfapi.annotations.Role;
@@ -16,6 +17,7 @@ import fr.ph1lou.werewolfapi.events.roles.illusionist.IllusionistAddPlayerOnWere
 import fr.ph1lou.werewolfapi.events.roles.illusionist.IllusionistGetNamesEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.AppearInWereWolfListEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
@@ -24,8 +26,6 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
-import org.bukkit.Bukkit;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -61,7 +61,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onFinalDeathEvent(FinalDeathEvent event) {
@@ -90,7 +90,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
         IllusionistAddPlayerOnWerewolfListEvent illusionistAddPlayerOnWerewolfListEvent =
                 new IllusionistAddPlayerOnWerewolfListEvent(this.getPlayerWW(), playerWW);
 
-        Bukkit.getPluginManager().callEvent(illusionistAddPlayerOnWerewolfListEvent);
+        GameEvents.call(illusionistAddPlayerOnWerewolfListEvent);
 
         if (illusionistAddPlayerOnWerewolfListEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -99,7 +99,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
 
         this.addAffectedPlayer(playerWW);
 
-        Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(this.getPlayerWW()));
+        GameEvents.call(new UpdateNameTagEvent(this.getPlayerWW()));
 
         this.game.getAlivePlayersWW().stream()
                 .filter(playerWW1 -> playerWW1.getRole().isWereWolf())
@@ -136,7 +136,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
             IllusionistGetNamesEvent illusionistGetNamesEvent =
                     new IllusionistGetNamesEvent(this.getPlayerWW(), new HashSet<>(finalPlayersWW));
 
-            Bukkit.getPluginManager().callEvent(illusionistGetNamesEvent);
+            GameEvents.call(illusionistGetNamesEvent);
 
             if (illusionistGetNamesEvent.isCancelled()) {
                 this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -150,7 +150,7 @@ public class Illusionist extends RoleImpl implements IPower, IAffectedPlayers {
         }, 20 * 60L);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onWerewolfListRequest(AppearInWereWolfListEvent event) {
 
         if (event.getTargetWW().equals(this.playerWW)) {

@@ -6,12 +6,12 @@ import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.StateGame;
 import fr.ph1lou.werewolfapi.game.IConfiguration;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.game.Configuration;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.scoreboards.ScoreBoard;
-import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.event.Event;
@@ -161,7 +161,7 @@ public class GameTask extends BukkitRunnable {
                         if (game.getConfig().getTimerValue(timerRegister.key()) == 0) {
                             try {
                                 if (!timerRegister.onZero().equals(Event.class)) {
-                                    Bukkit.getPluginManager().callEvent(
+                                    GameEvents.call(
                                             timerRegister.onZero().getConstructor()
                                                     .newInstance()
                                     );

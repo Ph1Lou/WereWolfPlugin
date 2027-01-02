@@ -1,6 +1,7 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.enums.Camp;
 import java.util.stream.Stream;
 import fr.ph1lou.werewolfapi.annotations.Configuration;
@@ -28,6 +29,7 @@ import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRevealEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
@@ -35,10 +37,8 @@ import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
@@ -97,7 +97,7 @@ public class Twin extends RoleImpl {
                 .build();
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onTwinReveal(AutoTwinEvent event) {
 
         this.twinList = game.getPlayersWW()
@@ -108,7 +108,7 @@ public class Twin extends RoleImpl {
 
         TwinRevealEvent twinRevealEvent = new TwinRevealEvent(this.getPlayerWW(), new HashSet<>(this.twinList));
 
-        Bukkit.getPluginManager().callEvent(twinRevealEvent);
+        GameEvents.call(twinRevealEvent);
 
         if (twinRevealEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -126,7 +126,7 @@ public class Twin extends RoleImpl {
     public void recoverPower() {
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onTwinDeath(FinalDeathEvent event) {
@@ -153,7 +153,7 @@ public class Twin extends RoleImpl {
         }.runTaskLater(JavaPlugin.getPlugin(Main.class), 6000);
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onTwinRageDamage(EntityDamageByEntityEvent event) {
@@ -176,7 +176,7 @@ public class Twin extends RoleImpl {
         return game.getConfig().isMeetUp() ? 2 : 6;
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onDay(DayEvent event) {
@@ -244,7 +244,7 @@ public class Twin extends RoleImpl {
         TwinCampEvent twinCampEvent = new TwinCampEvent(this.getPlayerWW(), targetWW,
                 camps.get(game.getRandom().nextInt(camps.size())));
 
-        Bukkit.getPluginManager().callEvent(twinCampEvent);
+        GameEvents.call(twinCampEvent);
 
         if (twinCampEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -260,7 +260,7 @@ public class Twin extends RoleImpl {
 
         TwinRoleEvent twinRoleEvent = new TwinRoleEvent(this.getPlayerWW(), targetWW);
 
-        Bukkit.getPluginManager().callEvent(twinRoleEvent);
+        GameEvents.call(twinRoleEvent);
 
         if (twinRoleEvent.isCancelled()) {
             this.getPlayerWW().sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
@@ -272,7 +272,7 @@ public class Twin extends RoleImpl {
                 Formatter.role(game.translate(twinRoleEvent.getTargetWW().getRole().getDisplayRole())));
     }
 
-    @EventHandler
+    @GameEventHandler
     @RequireAbility
     @RequireAlive
     public void onGoldenAppleEat(PlayerItemConsumeEvent event) {

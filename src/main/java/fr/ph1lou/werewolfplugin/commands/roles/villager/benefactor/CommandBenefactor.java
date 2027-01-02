@@ -10,11 +10,11 @@ import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.roles.benefactor.BenefactorGiveHeartEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.platform.GameEvents;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Benefactor;
-import org.bukkit.Bukkit;
 
 @RoleCommand(key = "werewolf.roles.benefactor.command",
         roleKeys = RoleBase.BENEFACTOR,
@@ -44,7 +44,7 @@ public class CommandBenefactor implements IParameterizedCommandRole {
         IPlayerWW targetWW = ctx.player(0);
 
         BenefactorGiveHeartEvent event = new BenefactorGiveHeartEvent(playerWW, targetWW);
-        Bukkit.getPluginManager().callEvent(event);
+        GameEvents.call(event);
         if (event.isCancelled()) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.check.cancel");
             return;

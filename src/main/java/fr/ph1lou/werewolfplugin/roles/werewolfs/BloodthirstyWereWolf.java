@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.werewolfs;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.annotations.Timer;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
@@ -7,6 +8,7 @@ import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.basekeys.TimerBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
 import fr.ph1lou.werewolfapi.enums.Category;
+import fr.ph1lou.werewolfapi.enums.HandlerPriority;
 import fr.ph1lou.werewolfapi.enums.RoleAttribute;
 import fr.ph1lou.werewolfapi.enums.StatePlayer;
 import fr.ph1lou.werewolfapi.events.game.life_cycle.FinalDeathEvent;
@@ -24,8 +26,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -153,7 +153,7 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
     /**
      * Une plaie = un coup reçu d'une entité (mêlée ou projectile).
      */
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @GameEventHandler(priority = HandlerPriority.MONITOR, ignoreCancelled = true)
     public void onWound(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player)) return;
         if (event.getFinalDamage() <= 0) return;
@@ -232,7 +232,7 @@ public class BloodthirstyWereWolf extends RoleWereWolf implements IAffectedPlaye
         }
     }
 
-    @EventHandler(priority = EventPriority.NORMAL)
+    @GameEventHandler(priority = HandlerPriority.NORMAL)
     public void onPlayerFinalDeath(FinalDeathEvent event) {
 
         if (!event.getPlayerWW().equals(this.trackedPlayerWW)) {

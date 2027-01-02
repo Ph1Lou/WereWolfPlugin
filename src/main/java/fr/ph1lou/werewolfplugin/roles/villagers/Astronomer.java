@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.roles.villagers;
 
+import fr.ph1lou.werewolfapi.annotations.GameEventHandler;
 import fr.ph1lou.werewolfapi.annotations.Role;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.enums.Aura;
@@ -18,7 +19,6 @@ import fr.ph1lou.werewolfapi.utils.Utils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -113,12 +113,12 @@ public class Astronomer extends RoleImpl implements IAffectedPlayers, IPower {
         Utils.sendParticleArrow(this.playerLocation, player, Utils.getAngle(this.playerLocation, this.targetLocation), 800);
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onDay(DayEvent dayEvent) {
         this.addAuraModifier(new AuraModifier(this.getKey(), Aura.DARK, 1, false));
     }
 
-    @EventHandler
+    @GameEventHandler
     public void onNight(NightEvent event) {
         this.addAuraModifier(new AuraModifier(this.getKey(), Aura.LIGHT, 1, false));
     }
