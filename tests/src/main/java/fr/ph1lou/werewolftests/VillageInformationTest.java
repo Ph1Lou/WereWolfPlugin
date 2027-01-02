@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.events.game.timers.WereWolfListEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinRoleEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.TwinCampEvent;
 import fr.ph1lou.werewolfapi.events.roles.twin.AutoTwinEvent;
@@ -352,6 +353,14 @@ public class VillageInformationTest {
         loup.tue(victime);
         soeur.commande("command_name", loup.uuid());
         verifier(loup.est(partie.attendre(SisterSeeNameEvent.class).getTargetWW()), "Mauvais assassin");
+    }
+
+    @WereWolfTest
+    @Reglage(cle = "werewolf.roles.sister.timers.sister_list", valeur = 8)
+    public void lesSoeursSeDecouvrentApresLaListeDesLoups(PartieTest partie, @Joue(SISTER) JoueurTest premiere, @Joue(SISTER) JoueurTest seconde,
+                                                          @Joue(WEREWOLF) JoueurTest loup) {
+        verifier(premiere.attendreMessage("sisters_list").contains(seconde.nom()), "Elle n'apprend pas qui est sa Soeur");
+        verifier(!partie.recus(WereWolfListEvent.class).isEmpty(), "Les Soeurs se découvrent avant la liste des Loups");
     }
 
     @WereWolfTest

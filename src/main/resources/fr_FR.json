@@ -191,6 +191,10 @@
         "end_message": "de l'assassin de §b&player&§f",
         "reveal_killer_name": "Votre soeur a été tué par §b&player&",
         "reveal_killer_role": "Votre soeur a été tué par un §b&role&",
+        "timer": "Dans &timer&, vous obtenez le pseudo de vos Soeurs.",
+        "timers": {
+          "sister_list": "Durée pour la révélation des Soeurs (§b&timer&§r)"
+        },
         "sisters_list": "Liste de vos Soeurs : §b&list&\n",
         "sisters": "Soeurs : §b&list&",
         "configurations": {

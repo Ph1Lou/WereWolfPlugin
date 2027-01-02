@@ -191,6 +191,10 @@
         "end_message": "del asesino de §b&player&§f",
         "reveal_killer_name": "Tu hermana ha muerto a manos de §b&player&§f",
         "reveal_killer_role": "El asesino de tu hermana tiene el rol §b&role&§f",
+        "timer": "En &timer& obtendrás el nombre de tus hermanas.",
+        "timers": {
+          "sister_list": "Revelación de las Hermanas (§b&timer&§f)"
+        },
         "sisters_list": "Lista de tus hermanas: §b&list&§f\n",
         "sisters": "Hermanas: §b&list&§f",
         "configurations": {

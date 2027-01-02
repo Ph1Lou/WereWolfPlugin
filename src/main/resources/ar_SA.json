@@ -191,6 +191,10 @@
         "end_message": "لقاتل §b&player&§f",
         "reveal_killer_name": "قُتلت أختك على يد §b&player&§f",
         "reveal_killer_role": "دور قاتل أختك هو §b&role&§f",
+        "timer": "بعد &timer& ستعرفين أسماء أخواتك.",
+        "timers": {
+          "sister_list": "كشف الأخوات (§b&timer&§f)"
+        },
         "sisters_list": "قائمة أخواتك: §b&list&§f\n",
         "sisters": "الأخوات: §b&list&§f",
         "configurations": {

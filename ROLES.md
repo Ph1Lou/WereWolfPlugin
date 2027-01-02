@@ -817,7 +817,7 @@ Réglage `servitor_every_other_day` (actif par défaut) : le rôle agit un jour 
 - **Camp :** Villageois · **Aura :** Neutre · **Attribut :** Villageois
 
 `attribute=VILLAGER`, `requireDouble=true`. IntValue `IntValueBase.SISTER_DISTANCE` (défaut 20, meetUp 20, pas 2). `IAffectedPlayers` = `killerWWS` (tueurs mémorisés).
-`onWerewolfList` (Sister.java:85) : à la liste des loups, envoie la liste des sœurs (`getSister`).
+Timer `SISTER_LIST` (défaut 1800s après les rôles, meetUp 300s) → `AutoSisterEvent` → `onSisterList` envoie la liste des sœurs (`getSister`).
 `second()` (Sister.java:104) : si vivante et qu'une autre `SISTER` vivante est à < `SISTER_DISTANCE`, ajoute RESISTANCE (durée 100, niveau 0). Effet de proximité entre sœurs.
 `onSisterDeath` (FinalDeathEvent, Sister.java:181) : à sa propre mort, déclenche `SisterDeathEvent` (avec son `lastKiller` ou null).
 `onSisterDeathReveal` (SisterDeathEvent, Sister.java:132) : si non annulé et vivante, s'ajoute à `allSisters`, envoie un choix cliquable : voir le **nom** du tueur (`/ww <command_name> <uuid|pve>`) OU voir le **rôle** du tueur (`/ww <command_role> <uuid|pve>`). Ajoute le `lastKiller` de la sœur morte à `killerWWS`.

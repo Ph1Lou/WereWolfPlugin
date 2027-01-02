@@ -191,6 +191,10 @@
         "end_message": "убийцы игрока §b&player&§f",
         "reveal_killer_name": "Вашу сестру убил игрок §b&player&§f",
         "reveal_killer_role": "Роль убийцы вашей сестры — §b&role&§f",
+        "timer": "Через &timer& вы узнаете имена своих сестёр.",
+        "timers": {
+          "sister_list": "Раскрытие Сестёр (§b&timer&§f)"
+        },
         "sisters_list": "Список ваших сестёр: §b&list&§f\n",
         "sisters": "Сёстры: §b&list&§f",
         "configurations": {

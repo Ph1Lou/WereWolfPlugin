@@ -191,6 +191,10 @@
         "end_message": "（杀死 §b&player&§f 的凶手）",
         "reveal_killer_name": "你的姐妹被 §b&player&§f 杀死",
         "reveal_killer_role": "杀害你姐妹的凶手，角色是 §b&role&§f",
+        "timer": "你将在 &timer& 后得知姐妹的名字。",
+        "timers": {
+          "sister_list": "姐妹公布（§b&timer&§f）"
+        },
         "sisters_list": "你的姐妹名单：§b&list&§f\n",
         "sisters": "姐妹：§b&list&§f",
         "configurations": {

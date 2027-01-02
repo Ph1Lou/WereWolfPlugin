@@ -191,6 +191,10 @@
         "end_message": "of §b&player&§f's killer",
         "reveal_killer_name": "Your sister has been slain by §b&player&",
         "reveal_killer_role": "Your sister was slain by a §b&role&",
+        "timer": "In &timer& you get the nickname of your Sisters.",
+        "timers": {
+          "sister_list": "Sisters revelation time (§b&timer&§r)"
+        },
         "sisters_list": "List of your sisters : §b&list&\n",
         "sisters": "Sisters : §b&list&",
         "configurations": {

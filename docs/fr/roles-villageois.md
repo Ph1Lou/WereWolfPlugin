@@ -371,7 +371,7 @@ Si son maître le tue, il ressuscite, une seule fois. Il garde ensuite ce maîtr
 
 *Aura Lumineuse*
 
-À moins de 20 blocs d'une autre Sœur, elle a Résistance I. Les Sœurs se découvrent avec la liste des Loups. Quand l'une meurt, chaque survivante choisit de connaître soit le pseudo, soit le rôle du tueur.
+À moins de 20 blocs d'une autre Sœur, elle a Résistance I. Les Sœurs se découvrent après 50 minutes de jeu. Quand l'une meurt, chaque survivante choisit de connaître soit le pseudo, soit le rôle du tueur.
 
 ## Sorcière
 
