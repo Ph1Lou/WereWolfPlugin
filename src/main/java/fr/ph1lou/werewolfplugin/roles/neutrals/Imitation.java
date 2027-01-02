@@ -14,7 +14,6 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
-import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import net.md_5.bungee.api.chat.ClickEvent;
 import org.bukkit.Bukkit;
@@ -22,8 +21,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
-
-import java.util.Map;
 
 /**
  * Le pouvoir de l'Imitateur. Il survit à ses changements de rôle : à chaque meurtre,
@@ -40,7 +37,6 @@ public class Imitation extends ListenerWerewolf {
     Imitation(WereWolfAPI game, IRole imitator) {
         super(game);
         this.role = imitator;
-        ((GameManager) game).getImitations().put(imitator, this);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -61,6 +57,10 @@ public class Imitation extends ListenerWerewolf {
                 ClickEvent.Action.RUN_COMMAND));
     }
 
+    public boolean isPowerOf(IPlayerWW playerWW) {
+        return playerWW.getRole().equals(this.role);
+    }
+
     /**
      * Spec : il choisit dans les 10 secondes qui suivent la mort de sa victime.
      */
@@ -68,7 +68,7 @@ public class Imitation extends ListenerWerewolf {
 
         IPlayerWW playerWW = this.role.getPlayerWW();
 
-        return playerWW.getRole().equals(this.role)
+        return this.isPowerOf(playerWW)
                 && !victimWW.equals(playerWW)
                 && !victimWW.isState(StatePlayer.ALIVE)
                 && !victimWW.getRole().isKey(RoleBase.IMITATOR)
@@ -89,17 +89,12 @@ public class Imitation extends ListenerWerewolf {
         this.leave(oldRole);
 
         this.role = newRole;
-        Map<IRole, Imitation> imitations = ((GameManager) this.getGame()).getImitations();
-        imitations.remove(oldRole);
-        imitations.put(newRole, this);
         playerWW.setRole(newRole);
         BukkitUtils.registerListener(newRole);
 
         if (!this.imitating) {
             this.imitating = true;
             playerWW.addDeathRole(oldRole.getKey());
-            // L'Imitateur ne reçoit plus les événements : le pouvoir les écoute à sa place.
-            this.register(true);
         }
 
         if (oldRole.isInfected()) {

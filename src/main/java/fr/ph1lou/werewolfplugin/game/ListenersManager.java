@@ -81,20 +81,7 @@ public class ListenersManager implements IListenersManager {
 
         listeners.forEach(HandlerList::unregisterAll);
 
-        game.getPlayersWW().forEach(player -> HandlerList.unregisterAll(player.getRole()));
-
-        game.getLoversManager().getLovers().forEach(HandlerList::unregisterAll);
-
-        listenersTimers.values().forEach(HandlerList::unregisterAll);
-
-        listenersScenarios.values().forEach(HandlerList::unregisterAll);
-
-        listenersConfigurations.values().forEach(HandlerList::unregisterAll);
-
-        listenersRandomEvents.values().forEach(HandlerList::unregisterAll);
-
-        // Ceux qui ne sont dans aucune de ces listes : pouvoir de l'Imitateur, faux couples du troll...
-        // Un seul oubli garderait toute la partie en mémoire, et il réagirait encore aux parties suivantes.
+        // Rôles, couples, scénarios, configurations, minuteurs et événements aléatoires.
         HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
                 .stream()
                 .map(RegisteredListener::getListener)
