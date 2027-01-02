@@ -23,7 +23,7 @@ Total : **99 rôles** répartis en 3 camps.
 
 Rôle à deux commandes distinctes. Timer imbriqué `ANALYSE_DURATION` (défaut 1800s, meetUp 360s, `decrementAfterRole=true`) — bloque le premier pouvoir tant qu'il n'a pas atteint 0 (CommandAnalystSee.java:43).
 
-Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY, ABSORPTION} et déclenche `AnalystEvent(hasEffect)` (TellableStoryEvent). Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
+Pouvoir "voir" (`/ww command_see <joueur>`, `requiredLimitedUse=5` donc 5 utilisations max) : refusé tant que `ANALYSE_DURATION>0`. Soumis à un cooldown d'un cycle jour (`DAY_DURATION`) via un flag `coolDownDisabledPower` réarmé par tâche différée (CommandAnalystSee.java:51-59). Incrémente `use`. Filtre les `PotionModifier` additifs de la cible sur {STRENGTH, RESISTANCE, WEAKNESS, SPEED, INVISIBILITY, ABSORPTION} et déclenche `AnalystEvent(hasEffect)`. Ajoute la cible aux `affectedPlayers`. Indique seulement si la cible possède au moins un de ces effets (CommandAnalystSee.java:64-86).
 
 Pouvoir "analyser" (`/ww command_analyse <joueur>`, `requiredPower=true`) : la cible doit déjà avoir été "vue" (présente dans affectedPlayers, CommandAnalystAnalyse.java:39). Consomme le power (`setPower(false)`). Déclenche `AnalystExtraDetailsEvent` contenant les types d'effets qu'avait la cible au moment de l'observation, envoyés nom par nom à l'analyste (CommandAnalystAnalyse.java:46-64). La cible est notifiée (message `call_back` / `call_back_no_villager` selon son camp). L'analyste reçoit une aura DARK temporaire (`addAuraModifier`, CommandAnalystAnalyse.java:73).
 
@@ -1643,7 +1643,7 @@ Pouvoir principal — tuer un membre du couple : `onLoverKilled` (FinalDeathEven
 Commandes (4) :
 - `/ww <p1> <p2> <p3>` analyser (CommandAnalyser, cooldown `ANALYSE_COOLDOWN=15min`, Rival.java:62) : compte combien des 3 sont dans le couple.
 - `/ww <p1> <p2>` deviner (CommandDeviner, cooldown `DEVINER_COOLDOWN=30min`, one-shot) : si les deux sont exactement les membres du couple → `guessed=true`.
-- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé. `ActionableStoryEvent`.
+- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé.
 - `/ww <1-4>` bonus (CommandBonus, Rival.java:328) : requiert `killed`. Choix unique parmi : (1) 25 pommes dorées, (2) Speed II permanent, (3) Strength permanent, (4) Regeneration I permanent.
 
 `onDamage` (Rival.java:387) : si `guessed`, réduit de 30 % (`DAMAGE_REDUCTION`) les dégâts reçus d'un membre du couple.
