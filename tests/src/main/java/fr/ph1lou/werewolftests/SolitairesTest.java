@@ -1,5 +1,8 @@
 package fr.ph1lou.werewolftests;
 
+import fr.ph1lou.werewolfapi.basekeys.ConfigBase;
+import fr.ph1lou.werewolfapi.events.buildings.UrnVote1StartEvent;
+import fr.ph1lou.werewolfapi.events.roles.pyromane.PyromaneTrapEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import java.util.Optional;
 import org.bukkit.inventory.ItemStack;
@@ -284,6 +287,23 @@ public class SolitairesTest {
         pyromane.commande("ignite_command");
         premier.attendreVieMax(16);
         second.attendreVieMax(16);
+    }
+
+    @WereWolfTest
+    @Reglage(cle = ConfigBase.URN_VOTE, valeur = 1)
+    @Reglage(cle = ConfigBase.BUILDINGS, valeur = 1)
+    public void pyromanePiegeUnBatiment(PartieTest partie, @Joue(PYROMANE) JoueurTest pyromane, @Joue(WEREWOLF) JoueurTest loup) {
+        partie.jour(3);
+        pyromane.commande("burn_command");
+        pyromane.attendreMessage("not_in_building");
+
+        partie.declencher(new UrnVote1StartEvent()); // les bureaux de vote sont cachés avant le premier vote
+        IVoteOffice bureau = partie.surServeur(() -> partie.jeu().getBuildingsManager().getVoteOffices().get(0));
+        partie.faire(() -> pyromane.joueurWW().teleport(bureau.getUrnLocation().clone().add(0.5, 1, 0.5)));
+        partie.attendre("l'arrivée du Pyromane", () -> pyromane.joueurWW().getLocation().distance(bureau.getUrnLocation()) < 3);
+        pyromane.commande("burn_command");
+        pyromane.attendreMessage("burn_pending");
+        verifier(partie.attendre(PyromaneTrapEvent.class).getBuilding().equals(bureau), "Mauvais bâtiment piégé");
     }
 
     @WereWolfTest

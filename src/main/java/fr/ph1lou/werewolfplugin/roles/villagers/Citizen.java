@@ -14,6 +14,7 @@ import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEndEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.random_events.RumorsWriteEvent;
+import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenCancelVoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenChangeVoteEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
@@ -25,6 +26,7 @@ import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import net.md_5.bungee.api.chat.ClickEvent;
@@ -288,6 +290,8 @@ public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
     }
 
     public void cancelVotes(IVoteOffice office, int session) {
+        if (!EventUtils.callCancellable(new CitizenCancelVoteEvent(this.getPlayerWW(), session), this.getPlayerWW())) return;
+
         office.resetSession();
         this.canceledSessions.add(session);
         this.getPlayerWW().sendMessageWithKey(Prefix.GREEN, "werewolf.roles.citizen.urn_cancel_perform");

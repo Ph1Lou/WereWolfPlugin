@@ -1641,10 +1641,10 @@ Pouvoir principal — tuer un membre du couple : `onLoverKilled` (FinalDeathEven
 `onLoverDeath`/`onAmnesiacLoverDeath` (Rival.java:180,189) : si le couple meurt naturellement (pas par le Rival), `applyPenalty()` (Rival.java:194) : `power=false`, `-10 PV max` (`PENALTY_HEALTH`), puis régénération de `+2 PV max` toutes les `REGEN_INTERVAL_TICKS=5min` pendant 5 intervalles. `RivalLoverDeathEvent`.
 
 Commandes (4) :
-- `/ww <p1> <p2> <p3>` analyser (CommandAnalyser, cooldown `ANALYSE_COOLDOWN=15min`, Rival.java:62) : compte combien des 3 sont dans le couple.
-- `/ww <p1> <p2>` deviner (CommandDeviner, cooldown `DEVINER_COOLDOWN=30min`, one-shot) : si les deux sont exactement les membres du couple → `guessed=true`.
-- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé.
-- `/ww <1-4>` bonus (CommandBonus, Rival.java:328) : requiert `killed`. Choix unique parmi : (1) 25 pommes dorées, (2) Speed II permanent, (3) Strength permanent, (4) Regeneration I permanent.
+- `/ww <p1> <p2> <p3>` analyser (CommandAnalyser, cooldown `ANALYSE_COOLDOWN=15min`, Rival.java:62) : compte combien des 3 sont dans le couple. `RivalAnalyseEvent`.
+- `/ww <p1> <p2>` deviner (CommandDeviner, cooldown `DEVINER_COOLDOWN=30min`, one-shot) : si les deux sont exactement les membres du couple → `guessed=true`. `RivalGuessEvent`.
+- `/ww` isoler (CommandIsoler, `requiredLimitedUse=2`, Rival.java:278) : requiert `guessed`. Isole le membre du couple le plus proche (≤`ISOLATE_RANGE=15` blocs) pendant `ISOLATE_DURATION=3min`. Pendant l'isolement, `onDon` (Rival.java:369) annule tout `DonEvent` impliquant l'isolé. `RivalIsolateEvent`.
+- `/ww <1-4>` bonus (CommandBonus, Rival.java:328) : requiert `killed`. Choix unique parmi : (1) 25 pommes dorées, (2) Speed II permanent, (3) Strength permanent, (4) Regeneration I permanent. `RivalBonusEvent`.
 
 `onDamage` (Rival.java:387) : si `guessed`, réduit de 30 % (`DAMAGE_REDUCTION`) les dégâts reçus d'un membre du couple.
 

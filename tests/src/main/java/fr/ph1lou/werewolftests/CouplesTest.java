@@ -8,6 +8,11 @@ import fr.ph1lou.werewolfapi.events.lovers.RevealAmnesiacLoversEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealCursedLoversEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealLoversEvent;
 import fr.ph1lou.werewolfapi.events.lovers.RevealNormalLoversEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalAnalyseEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalBonusEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalGuessEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalIsolateEvent;
+import fr.ph1lou.werewolfapi.events.roles.rival.RivalLoverDeathEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolftestkit.Joue;
 import fr.ph1lou.werewolftestkit.JoueurTest;
@@ -158,9 +163,13 @@ public class CouplesTest {
         rival.commande("isoler_command");
         rival.attendreMessage("isolate_need_guess");
 
+        partie.modifier(RivalAnalyseEvent.class, event -> event.setCancelled(event.getTargets().contains(cupidon.joueurWW())));
+        rival.commande("analyser_command", premier, loup, cupidon);
+        rival.attendreMessage("werewolf.check.cancel"); // annulée, l'analyse ne fait pas attendre la suivante
         rival.commande("analyser_command", premier, loup, second);
         String analyse = rival.attendreMessage("analyse_result");
         verifier(analyse.contains(" 2 "), "Il y a deux amoureux parmi les trois : " + analyse);
+        verifier(partie.attendre(RivalAnalyseEvent.class, event -> !event.isCancelled()).getCount() == 2, "L'analyse enregistrée est fausse");
         rival.commande("analyser_command", premier, loup, cupidon);
         rival.attendreMessage("cooldown");
 
@@ -168,6 +177,8 @@ public class CouplesTest {
         rival.attendreMessage("deviner_fail");
         rival.commande("deviner_command", second, premier);
         rival.attendreMessage("deviner_success");
+        List<RivalGuessEvent> essais = partie.recus(RivalGuessEvent.class);
+        verifier(essais.size() == 2 && !essais.get(0).isCorrect() && essais.get(1).isCorrect(), "Les deux essais ne sont pas enregistrés");
         premier.blesser(rival, 10);
         double degats = partie.attendre(EntityDamageByEntityEvent.class, coup -> coup.getDamager().getName().equals(premier.nom())).getDamage();
         verifier(Math.abs(degats - 7) < 0.01, "Dégâts d'un amoureux deviné : " + degats + " au lieu de 7");
@@ -175,6 +186,7 @@ public class CouplesTest {
         rival.placerPresDe(premier, 5);
         rival.commande("isoler_command");
         rival.attendreMessage("isolate_perform");
+        verifier(premier.est(partie.attendre(RivalIsolateEvent.class).getTargetWW()), "Mauvais amoureux isolé");
         second.fixerVie(4);
         premier.commande(COUPLE + "command", 50);
         verifier(partie.attendre(DonEvent.class).isCancelled() && second.vie() == 4, "Un amoureux isolé donne encore de la vie");
@@ -185,6 +197,8 @@ public class CouplesTest {
         rival.recoit(STRENGTH);
         rival.commande("bonus_command", 1);
         rival.attendreMessage("bonus_already");
+        List<RivalBonusEvent> bonus = partie.recus(RivalBonusEvent.class);
+        verifier(bonus.size() == 1 && bonus.get(0).getChoice() == 3, "Le bonus enregistré n'est pas la Force");
     }
 
     @WereWolfTest
@@ -196,6 +210,7 @@ public class CouplesTest {
         loup.tue(premier);
         second.attendreMort();
         rival.attendreVieMax(10);
+        verifier(partie.attendre(RivalLoverDeathEvent.class).getTargets().size() == 2, "Les deux amoureux morts ne sont pas enregistrés");
         rival.attendreVieMax(12); // 1 cœur rendu à chaque intervalle
     }
 }

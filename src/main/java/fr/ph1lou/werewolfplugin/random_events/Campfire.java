@@ -6,9 +6,11 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.buildings.IVoteOffice;
 import fr.ph1lou.werewolfapi.enums.UniversalMaterial;
 import fr.ph1lou.werewolfapi.events.buildings.UrnVote3StartEvent;
+import fr.ph1lou.werewolfapi.events.random_events.CampfireEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfapi.utils.HandUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
@@ -64,6 +66,9 @@ public class Campfire extends ListenerWerewolf {
         World world = game.getMapManager().getWorld();
         if (world == null) return;
 
+        this.triggered = true;
+        if (!EventUtils.callCancellable(new CampfireEvent())) return;
+
         double angle = game.getRandom().nextDouble() * 2 * Math.PI;
         double distance = Math.sqrt(game.getRandom().nextDouble()) * RADIUS;
         int x = (int) Math.round(Math.cos(angle) * distance);
@@ -97,8 +102,6 @@ public class Campfire extends ListenerWerewolf {
         Bukkit.broadcastMessage(game.translate(Prefix.ORANGE, "werewolf.random_events.campfire.message",
                 Formatter.format("&x&", fire.getBlockX()),
                 Formatter.format("&z&", fire.getBlockZ())));
-
-        this.triggered = true;
     }
 
     @EventHandler(ignoreCancelled = true)

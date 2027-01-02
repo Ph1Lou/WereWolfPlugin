@@ -12,6 +12,7 @@ import fr.ph1lou.werewolfapi.events.game.vote.VoteBeginEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteEndEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteResultEvent;
 import fr.ph1lou.werewolfapi.events.game.vote.VoteStartEvent;
+import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenCancelVoteEvent;
 import fr.ph1lou.werewolfapi.events.roles.citizen.CitizenChangeVoteEvent;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolftestkit.Joue;
@@ -251,6 +252,7 @@ public class VotesTest {
         partie.attendre("l'arrivée du Citoyen", () -> citoyen.joueurWW().getLocation().distance(bureau.getUrnLocation()) < 12);
         citoyen.commande("annuler_command");
         citoyen.attendreMessage("urn_cancel_perform");
+        verifier(partie.attendre(CitizenCancelVoteEvent.class).getSession() == 1, "L'annulation est enregistrée pour un autre vote");
         verifier(partie.surServeur(() -> bureau.getVotesCast() == 0 && bureau.getVotesAgainst().isEmpty()), "Les votes du bureau sont gardés");
         citoyen.commande("annuler_command");
         citoyen.attendreMessage("urn_already_canceled");

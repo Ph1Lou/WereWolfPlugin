@@ -7,9 +7,11 @@ import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.basekeys.RoleBase;
 import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
+import fr.ph1lou.werewolfapi.events.roles.detective.DetectiveGuessEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.roles.villagers.Detective;
 
 @RoleCommand(key = "werewolf.roles.detective.command_guess",
@@ -29,9 +31,13 @@ public class CommandDetectiveGuess implements IParameterizedCommandRole {
         }
 
         String color = ctx.string(0);
+        boolean correct = detective.isSameColorCode(color);
+
+        if (!EventUtils.callCancellable(new DetectiveGuessEvent(playerWW, correct), playerWW)) return;
+
         detective.clearGuess();
 
-        if (detective.isSameColorCode(color)) {
+        if (correct) {
             playerWW.sendMessageWithKey(Prefix.GREEN, "werewolf.roles.detective.guess_correct",
                     Formatter.format("&code&", game.translate("werewolf.roles.detective.color_" + color)));
         } else {

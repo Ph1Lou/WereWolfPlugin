@@ -2,10 +2,12 @@ package fr.ph1lou.werewolfplugin.random_events;
 
 import fr.ph1lou.werewolfapi.annotations.RandomEvent;
 import fr.ph1lou.werewolfapi.events.game.day_cycle.DayEvent;
+import fr.ph1lou.werewolfapi.events.random_events.GrumpyBearEvent;
 import fr.ph1lou.werewolfapi.events.roles.bear_trainer.GrowlEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfapi.utils.EventUtils;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 
@@ -52,10 +54,10 @@ public class GrumpyBear extends ListenerWerewolf {
                     .filter(playerWW -> !growled.contains(playerWW))
                     .filter(playerWW -> !playerWW.equals(event.getPlayerWW()))
                     .collect(Collectors.toList());
-            if (!others.isEmpty()) {
+            if (!others.isEmpty() && EventUtils.callCancellable(new GrumpyBearEvent(event.getPlayerWW(), 1))) {
                 growled.add(others.get(game.getRandom().nextInt(others.size())));
             }
-        } else if (!growled.isEmpty()) {
+        } else if (!growled.isEmpty() && EventUtils.callCancellable(new GrumpyBearEvent(event.getPlayerWW(), -1))) {
             List<IPlayerWW> current = new ArrayList<>(growled);
             growled.remove(current.get(game.getRandom().nextInt(current.size())));
         }
