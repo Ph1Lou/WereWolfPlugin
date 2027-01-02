@@ -264,10 +264,10 @@ public class VillageInformationTest {
     public void mire(PartieTest partie, @Joue(MIRE) JoueurTest mire, @Joue(WEREWOLF) JoueurTest loup, @Joue(VILLAGER) JoueurTest blesse) {
         blesse.placerPresDe(mire, 10);
         blesse.fixerVie(6);
-        loup.blesser(blesse, 2);
+        loup.blesser(blesse, 4); // assez fort pour passer sous 3 cœurs même s'il s'est un peu régénéré
         verifier(blesse.est(partie.attendre(MireNearbyPlayerUnderThreeHeartEvent.class).getTargetWW()), "Mauvais blessé");
         mire.fixerVie(6);
-        loup.blesser(mire, 2);
+        loup.blesser(mire, 4);
         partie.attendre(MireUnderThreeHeartsEvent.class);
     }
 
