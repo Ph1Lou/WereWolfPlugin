@@ -318,7 +318,7 @@ public class Elections extends ListenerWerewolf {
     }
 
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onVote(VoteEvent event) {
 
         this.getMayor().ifPresent(playerWW -> {
