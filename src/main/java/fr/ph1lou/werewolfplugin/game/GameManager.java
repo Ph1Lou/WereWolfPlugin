@@ -19,6 +19,7 @@ import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
 import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfplugin.addons.AddonGuard;
 import fr.ph1lou.werewolfplugin.buildings.BuildingsManager;
 import fr.ph1lou.werewolfplugin.effects.PlayerEffects;
 import fr.ph1lou.werewolfplugin.save.ConfigurationLoader;
@@ -224,6 +225,8 @@ public class GameManager implements WereWolfAPI {
         this.boards.clear();
 
         this.cleanSchedules();
+
+        AddonGuard.get().reset();
 
         this.main.createGame();
 
