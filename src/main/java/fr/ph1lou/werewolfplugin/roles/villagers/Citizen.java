@@ -20,7 +20,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.registers.IRegisterManager;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPowers;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.role.utils.Powers;
@@ -57,7 +57,7 @@ import java.util.stream.Collectors;
                 meetUpValue = 30,
                 step = 5),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.CITIZEN_EVERY_OTHER_DAY, defaultValue = true)))
-public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
+public class Citizen extends RoleImpl implements IAffectedPlayersList, IPowers {
 
     private final EveryOtherDay everyOtherDay = new EveryOtherDay(ConfigBase.CITIZEN_EVERY_OTHER_DAY);
 
@@ -92,21 +92,6 @@ public class Citizen extends RoleImpl implements IAffectedPlayers, IPowers {
     @Override
     public Powers getPowers() {
         return powers;
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

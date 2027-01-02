@@ -27,7 +27,7 @@ import fr.ph1lou.werewolfapi.player.impl.AuraModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
@@ -49,7 +49,7 @@ import java.util.List;
         configValues = {
                 @IntValue(key = IntValueBase.FOX_SMELL_NUMBER, defaultValue = 3, meetUpValue = 3, step = 1, item = UniversalMaterial.CARROT),
                 @IntValue(key = IntValueBase.FOX_DISTANCE, defaultValue = 15, meetUpValue = 15, step = 5, item = UniversalMaterial.ORANGE_WOOL) })
-public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPlayers, IPower {
+public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPlayersList, IPower {
 
     private final HalfSpeed halfSpeed = new HalfSpeed();
 
@@ -72,21 +72,6 @@ public class Fox extends RoleImpl implements IProgress, ILimitedUse, IAffectedPl
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

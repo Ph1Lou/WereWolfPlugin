@@ -20,7 +20,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWereWolf;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IPower;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
@@ -49,7 +49,7 @@ import java.util.stream.Collectors;
                         meetUpValue = 20,
                         step = 5,
                         item = UniversalMaterial.COMPASS)})
-public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPlayers, IPower {
+public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPlayersList, IPower {
 
     private static final double CORRUPTION_THRESHOLD = 100.0;
 
@@ -71,21 +71,6 @@ public class InfectFatherOfTheWolves extends RoleWereWolf implements IAffectedPl
     @Override
     public boolean hasPower() {
         return (this.power);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

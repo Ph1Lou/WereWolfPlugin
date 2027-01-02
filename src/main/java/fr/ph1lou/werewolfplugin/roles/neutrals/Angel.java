@@ -33,6 +33,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
 import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.Utils;
@@ -64,7 +65,7 @@ import java.util.List;
                 onZero = AutoAngelEvent.class),
         configurations = @Configuration(config = @ConfigurationBasic(key = ConfigBase.SWEET_ANGEL))
 )
-public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse {
+public class Angel extends RoleNeutral implements IAffectedPlayersList, ILimitedUse {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private int use = 0;
@@ -82,21 +83,6 @@ public class Angel extends RoleNeutral implements IAffectedPlayers, ILimitedUse 
     @Override
     public void setUse(int use) {
         this.use = use;
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

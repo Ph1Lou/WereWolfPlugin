@@ -12,7 +12,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.ILimitedUse;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import org.bukkit.Bukkit;
@@ -25,7 +25,7 @@ import java.util.List;
 @Role(key = RoleBase.LIBRARIAN,
         category = Category.VILLAGER,
         attribute = RoleAttribute.MINOR_INFORMATION)
-public class Librarian extends RoleImpl implements ILimitedUse, IAffectedPlayers {
+public class Librarian extends RoleImpl implements ILimitedUse, IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private final List<String> storage = new ArrayList<>();
@@ -33,21 +33,6 @@ public class Librarian extends RoleImpl implements ILimitedUse, IAffectedPlayers
 
     public Librarian(WereWolfAPI api, IPlayerWW playerWW) {
         super(api, playerWW);
-    }
-
-    @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override

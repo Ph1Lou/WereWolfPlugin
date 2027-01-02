@@ -23,7 +23,7 @@ import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleNeutral;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.interfaces.IProgress;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
@@ -47,7 +47,7 @@ import java.util.UUID;
         sharpnessDiamondModifier = 1,
         configValues = { @IntValue(key = IntValueBase.NECROMANCER_DISTANCE,
                 defaultValue = 20, meetUpValue = 20, step = 5, item = UniversalMaterial.BLACK_WOOL) })
-public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlayers {
+public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlayersList {
 
     @Nullable
     private IPlayerWW playerWW;
@@ -263,22 +263,7 @@ public class Necromancer extends RoleNeutral implements IProgress, IAffectedPlay
     }
 
     @Override
-    public void addAffectedPlayer(IPlayerWW playerWW) {
-        this.markedPlayers.add(playerWW);
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.markedPlayers.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.markedPlayers.clear();
-    }
-
-    @Override
-    public List<? extends IPlayerWW> getAffectedPlayers() {
+    public List<IPlayerWW> getAffectedPlayers() {
         return this.markedPlayers;
     }
 }

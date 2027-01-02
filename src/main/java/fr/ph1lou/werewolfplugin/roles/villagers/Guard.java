@@ -20,7 +20,7 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleWithLimitedSelectionDuration;
-import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayers;
+import fr.ph1lou.werewolfapi.role.interfaces.IAffectedPlayersList;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
 import fr.ph1lou.werewolfapi.utils.EventUtils;
 import fr.ph1lou.werewolfplugin.utils.PartialEffects;
@@ -35,7 +35,7 @@ import java.util.List;
         defaultAura = Aura.NEUTRAL,
         auraDescriptionSpecialUseCase = "werewolf.roles.guard.aura",
         attribute = RoleAttribute.VILLAGER)
-public class Guard extends RoleWithLimitedSelectionDuration implements IAffectedPlayers {
+public class Guard extends RoleWithLimitedSelectionDuration implements IAffectedPlayersList {
 
     private final List<IPlayerWW> affectedPlayer = new ArrayList<>();
     private IPlayerWW last;
@@ -88,16 +88,6 @@ public class Guard extends RoleWithLimitedSelectionDuration implements IAffected
         event.setCancelled(true);
 
         this.powerFinal = false;
-    }
-
-    @Override
-    public void removeAffectedPlayer(IPlayerWW playerWW) {
-        this.affectedPlayer.remove(playerWW);
-    }
-
-    @Override
-    public void clearAffectedPlayer() {
-        this.affectedPlayer.clear();
     }
 
     @Override
