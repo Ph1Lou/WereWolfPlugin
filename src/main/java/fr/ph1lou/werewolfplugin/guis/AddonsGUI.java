@@ -13,7 +13,6 @@ import fr.ph1lou.werewolfapi.platform.menu.MenuProvider;
 import fr.ph1lou.werewolfapi.utils.ItemBuilder;
 import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Arrays;
 import java.util.List;
@@ -38,7 +37,7 @@ public class AddonsGUI implements MenuProvider {
         int i = 1;
 
 
-        for (Wrapper<JavaPlugin, ModuleWerewolf> addon : main.getRegisterManager().getModulesRegister()) {
+        for (Wrapper<?, ModuleWerewolf> addon : main.getRegisterManager().getModulesRegister()) {
 
             List<String> lore = Arrays.stream(addon.getMetaDatas().loreKeys())
                     .map(game::translate).collect(Collectors.toList());

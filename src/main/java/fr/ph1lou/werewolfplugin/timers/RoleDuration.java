@@ -25,7 +25,6 @@ import fr.ph1lou.werewolfapi.utils.Wrapper;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.villagers.Villager;
-import org.bukkit.inventory.ItemStack;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -59,9 +58,7 @@ public class RoleDuration extends ListenerWerewolf {
 
         if (this.getGame().getConfig().isConfigActive(ConfigBase.TROLL_ROLE)) return;
 
-        for (ItemStack i : getGame().getStuffs().getStuffRole(iRole.getKey())) {
-            playerWW.addItem(i);
-        }
+        getGame().getStuffs().getStuffRole(iRole.getKey()).forEach(playerWW::addItem);
     }
 
     @GameEventHandler(ignoreCancelled = true)

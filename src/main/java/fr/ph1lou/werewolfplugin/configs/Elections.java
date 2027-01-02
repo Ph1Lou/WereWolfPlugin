@@ -37,8 +37,6 @@ import fr.ph1lou.werewolfapi.player.impl.PotionModifier;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.utils.Utils;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemStack;
 import fr.ph1lou.werewolfapi.enums.UniversalPotionEffectType;
 import org.jetbrains.annotations.Nullable;
 
@@ -234,7 +232,7 @@ public class Elections extends ListenerWerewolf {
                 }
 
                 if (this.getGame().getRandom().nextFloat() * 100 < 20) {
-                    playerWW.addItem(new ItemStack(Material.GOLDEN_APPLE));
+                    playerWW.addItem(UniversalMaterial.GOLDEN_APPLE.getStack());
                     GameEvents.call(new MayorExtraGoldenAppleEvent(playerWW));
                 }
             }

@@ -4,10 +4,10 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import fr.ph1lou.werewolfapi.basekeys.Prefix;
 import fr.ph1lou.werewolfapi.platform.ChatMessage;
+import fr.ph1lou.werewolfapi.platform.GameScheduler;
 import fr.ph1lou.werewolfapi.platform.GameServer;
 import fr.ph1lou.werewolfapi.statistics.impl.GameReview;
 import fr.ph1lou.werewolfplugin.Main;
-import org.bukkit.Bukkit;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
@@ -59,7 +59,7 @@ public class GamePublisher {
             return;
         }
 
-        Bukkit.getScheduler().runTaskAsynchronously(main, () -> send(main, gameReview, json, 1));
+        GameScheduler.runAsync(() -> send(main, gameReview, json, 1));
     }
 
     /**
@@ -117,8 +117,7 @@ public class GamePublisher {
             notPublished(gameReview, problem);
             return;
         }
-        Bukkit.getScheduler().runTaskLaterAsynchronously(main,
-                () -> send(main, gameReview, json, attempt + 1),
+        GameScheduler.runAsyncLater(() -> send(main, gameReview, json, attempt + 1),
                 RETRY_DELAY_TICKS);
     }
 
@@ -126,7 +125,7 @@ public class GamePublisher {
         if (!main.isEnabled()) {
             return;
         }
-        Bukkit.getScheduler().runTask(main, () -> {
+        GameScheduler.run(() -> {
             ChatMessage message = ChatMessage.openUrl(
                     main.getWereWolfAPI().translate(Prefix.ORANGE, "werewolf.statistics.message"),
                     url);
