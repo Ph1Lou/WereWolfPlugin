@@ -2815,6 +2815,10 @@
         }
       }
     },
+    "addons": {
+      "suspended": "L'addon §b&addon&§r rencontre des erreurs répétées : §b&element&§r est suspendu. Détails dans la console",
+      "command_error": "Une erreur est survenue pendant cette commande"
+    },
     "check": {
       "death": "Vous devez être en vie pour faire cela",
       "distance": "Vous devez être à moins de §b&number&§r blocs du joueur",
