@@ -85,6 +85,7 @@ public class NightAssembly extends ListenerWerewolf {
             voters.forEach(uuid -> game.getPlayerWW(uuid).ifPresent(voterWWs::add));
             Bukkit.getPluginManager().callEvent(new NightAssemblyEndEvent(voterWWs));
         }, ASSEMBLY_DURATION * 20L);
+        game.addScheduleId(assemblyTask.getTaskId());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

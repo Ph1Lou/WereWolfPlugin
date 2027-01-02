@@ -57,8 +57,13 @@ public class FastSmelting extends ListenerWerewolf {
             return;
         }
 
-        new BukkitRunnable() {
+        // Liée à la partie : sinon un four encore allumé à la fin garde en mémoire la partie et son monde supprimé.
+        this.getGame().addScheduleId(new BukkitRunnable() {
             public void run() {
+                // Lire l'état du four chargerait son chunk à chaque tick ; déchargé, il ne cuit pas.
+                if (!block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)) {
+                    return;
+                }
                 // L'état est une copie figée depuis la 1.12 : le relire à chaque tick, sinon update()
                 // remet en place l'ancien contenu du four.
                 BlockState state = block.getState();
@@ -80,6 +85,6 @@ public class FastSmelting extends ListenerWerewolf {
                 activeFurnaces.remove(block.getLocation());
                 this.cancel();
             }
-        }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 1L, 1L);
+        }.runTaskTimer(JavaPlugin.getPlugin(Main.class), 1L, 1L).getTaskId());
     }
 }

@@ -33,7 +33,7 @@ import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.impl.RoleImpl;
 import fr.ph1lou.werewolfapi.role.utils.DescriptionBuilder;
-import fr.ph1lou.werewolfplugin.Main;
+import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfplugin.utils.EveryOtherDay;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -42,8 +42,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -144,13 +142,11 @@ public class Twin extends RoleImpl {
         this.rageActive = true;
         this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED * 1.1f);
 
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                Twin.this.rageActive = false;
-                Twin.this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED);
-            }
-        }.runTaskLater(JavaPlugin.getPlugin(Main.class), 6000);
+        // Liée à la partie : sinon elle change la vitesse du joueur pendant la partie suivante.
+        BukkitUtils.scheduleSyncDelayedTask(game, () -> {
+            this.rageActive = false;
+            this.getPlayerWW().setWalkSpeed(DEFAULT_WALK_SPEED);
+        }, 6000);
     }
 
     @EventHandler
