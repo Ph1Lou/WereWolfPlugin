@@ -10,7 +10,6 @@ import fr.ph1lou.werewolfplugin.Main;
 import fr.ph1lou.werewolfplugin.Register;
 import fr.ph1lou.werewolfplugin.configs.Honor;
 import fr.ph1lou.werewolfplugin.listeners.*;
-import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.RegisteredListener;
@@ -94,9 +93,7 @@ public class ListenersManager implements IListenersManager {
 
         listenersRandomEvents.values().forEach(HandlerList::unregisterAll);
 
-        Imitation.clear();
-
-        // Ceux que la partie ne connaît plus : rôle d'un joueur retiré, faux couples du troll...
+        // Ceux qui ne sont dans aucune de ces listes : pouvoir de l'Imitateur, faux couples du troll...
         // Un seul oubli garderait toute la partie en mémoire, et il réagirait encore aux parties suivantes.
         HandlerList.getRegisteredListeners(JavaPlugin.getPlugin(Main.class))
                 .stream()

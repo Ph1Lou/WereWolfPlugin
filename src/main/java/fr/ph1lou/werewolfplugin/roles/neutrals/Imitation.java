@@ -8,11 +8,13 @@ import fr.ph1lou.werewolfapi.events.game.life_cycle.FirstDeathEvent;
 import fr.ph1lou.werewolfapi.events.roles.StealEvent;
 import fr.ph1lou.werewolfapi.events.werewolf.NewWereWolfEvent;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
+import fr.ph1lou.werewolfapi.listeners.impl.ListenerWerewolf;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
 import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.versions.VersionUtils;
+import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.utils.DeathTimings;
 import net.md_5.bungee.api.chat.ClickEvent;
 import org.bukkit.Bukkit;
@@ -20,24 +22,15 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
  * Le pouvoir de l'Imitateur. Il survit à ses changements de rôle : à chaque meurtre,
  * l'Imitateur peut abandonner le rôle qu'il imite pour celui de sa victime.
  */
-public class Imitation implements Listener {
+public class Imitation extends ListenerWerewolf {
 
-    /**
-     * Retrouve le pouvoir à partir du rôle imité. Vidé à la fin de la partie : une WeakHashMap ne libérerait rien,
-     * car le pouvoir garde lui-même une référence vers le rôle.
-     */
-    private static final Map<IRole, Imitation> IMITATIONS = new HashMap<>();
-
-    private final WereWolfAPI game;
     /** Le rôle joué en ce moment : l'Imitateur lui-même, puis les rôles imités. */
     private IRole role;
     private boolean imitating = false;
@@ -45,22 +38,9 @@ public class Imitation implements Listener {
     private double bonusHealth = 0;
 
     Imitation(WereWolfAPI game, IRole imitator) {
-        this.game = game;
+        super(game);
         this.role = imitator;
-        IMITATIONS.put(imitator, this);
-    }
-
-    @Nullable
-    public static Imitation of(IRole role) {
-        return IMITATIONS.get(role);
-    }
-
-    /**
-     * À appeler à la fin de la partie : le pouvoir n'est le rôle de personne, rien d'autre ne le désinscrit.
-     */
-    public static void clear() {
-        IMITATIONS.values().forEach(HandlerList::unregisterAll);
-        IMITATIONS.clear();
+        ((GameManager) game).getImitations().put(imitator, this);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -72,11 +52,11 @@ public class Imitation implements Listener {
         if (!this.canImitate(victimWW) || !playerWW.isState(StatePlayer.ALIVE) || !this.role.isAbilityEnabled()) return;
 
         playerWW.sendMessage(VersionUtils.getVersionUtils().createClickableText(
-                this.game.translate(Prefix.YELLOW, "werewolf.roles.imitator.offer",
+                this.getGame().translate(Prefix.YELLOW, "werewolf.roles.imitator.offer",
                         Formatter.player(victimWW.getName()),
                         Formatter.number(DeathTimings.FINAL)),
                 String.format("/ww %s %s",
-                        this.game.translate("werewolf.roles.imitator.command"),
+                        this.getGame().translate("werewolf.roles.imitator.command"),
                         victimWW.getUUID()),
                 ClickEvent.Action.RUN_COMMAND));
     }
@@ -93,7 +73,7 @@ public class Imitation implements Listener {
                 && !victimWW.isState(StatePlayer.ALIVE)
                 && !victimWW.getRole().isKey(RoleBase.IMITATOR)
                 && victimWW.getLastKiller().filter(playerWW::equals).isPresent()
-                && this.game.getTimer() - victimWW.getDeathTime() <= DeathTimings.FINAL;
+                && this.getGame().getTimer() - victimWW.getDeathTime() <= DeathTimings.FINAL;
     }
 
     public void imitate(IPlayerWW victimWW) {
@@ -109,8 +89,9 @@ public class Imitation implements Listener {
         this.leave(oldRole);
 
         this.role = newRole;
-        IMITATIONS.remove(oldRole);
-        IMITATIONS.put(newRole, this);
+        Map<IRole, Imitation> imitations = ((GameManager) this.getGame()).getImitations();
+        imitations.remove(oldRole);
+        imitations.put(newRole, this);
         playerWW.setRole(newRole);
         BukkitUtils.registerListener(newRole);
 
@@ -118,7 +99,7 @@ public class Imitation implements Listener {
             this.imitating = true;
             playerWW.addDeathRole(oldRole.getKey());
             // L'Imitateur ne reçoit plus les événements : le pouvoir les écoute à sa place.
-            BukkitUtils.registerListener(this);
+            this.register(true);
         }
 
         if (oldRole.isInfected()) {
@@ -131,7 +112,7 @@ public class Imitation implements Listener {
         newRole.setTransformedToNeutral(true);
 
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thief.realized_theft",
-                Formatter.role(this.game.translate(newRole.getKey())));
+                Formatter.role(this.getGame().translate(newRole.getKey())));
         playerWW.sendMessageWithKey(Prefix.YELLOW, "werewolf.roles.thief.details");
 
         Bukkit.getPluginManager().callEvent(new StealEvent(playerWW, victimWW, newRole.getKey()));
@@ -154,9 +135,9 @@ public class Imitation implements Listener {
         Bukkit.getPluginManager().callEvent(new UpdateNameTagEvent(playerWW));
 
         if (!victimWW.isState(StatePlayer.DEATH)) {
-            this.game.death(victimWW);
+            this.getGame().death(victimWW);
         }
-        this.game.checkVictory();
+        this.getGame().checkVictory();
     }
 
     /**

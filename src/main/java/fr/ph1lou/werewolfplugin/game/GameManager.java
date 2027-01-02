@@ -16,6 +16,7 @@ import fr.ph1lou.werewolfapi.game.*;
 import fr.ph1lou.werewolfapi.lovers.ILoverManager;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
 import fr.ph1lou.werewolfapi.player.utils.Formatter;
+import fr.ph1lou.werewolfapi.role.interfaces.IRole;
 import fr.ph1lou.werewolfapi.utils.BukkitUtils;
 import fr.ph1lou.werewolfapi.vote.IVoteManager;
 import fr.ph1lou.werewolfplugin.Main;
@@ -26,6 +27,7 @@ import fr.ph1lou.werewolfplugin.save.LanguageLoader;
 import fr.ph1lou.werewolfplugin.save.StuffLoader;
 import fr.ph1lou.werewolfplugin.scoreboards.ScoreBoard;
 import fr.ph1lou.werewolfplugin.tasks.LobbyTask;
+import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
 import fr.ph1lou.werewolfplugin.utils.UpdateChecker;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.bukkit.Bukkit;
@@ -70,6 +72,8 @@ public class GameManager implements WereWolfAPI {
     private int timer = 0;
     private int totalRoles = 0;
     private final List<Integer> scheduleId = new ArrayList<>();
+    /** Le pouvoir de chaque Imitateur, retrouvé à partir du rôle qu'il joue en ce moment. */
+    private final Map<IRole, Imitation> imitations = new HashMap<>();
 
     private GameManager(Main main) {
         this.main = main;
@@ -461,6 +465,10 @@ public class GameManager implements WereWolfAPI {
     @Override
     public IListenersManager getListenersManager() {
         return this.listenersManager;
+    }
+
+    public Map<IRole, Imitation> getImitations() {
+        return this.imitations;
     }
 
     @Override

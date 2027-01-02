@@ -8,6 +8,7 @@ import fr.ph1lou.werewolfapi.commands.CommandContext;
 import fr.ph1lou.werewolfapi.commands.IParameterizedCommandRole;
 import fr.ph1lou.werewolfapi.game.WereWolfAPI;
 import fr.ph1lou.werewolfapi.player.interfaces.IPlayerWW;
+import fr.ph1lou.werewolfplugin.game.GameManager;
 import fr.ph1lou.werewolfplugin.roles.neutrals.Imitation;
 
 /**
@@ -23,7 +24,7 @@ public class CommandImitator implements IParameterizedCommandRole {
     @Override
     public void execute(WereWolfAPI game, IPlayerWW playerWW, CommandContext ctx) {
 
-        Imitation imitation = Imitation.of(playerWW.getRole());
+        Imitation imitation = ((GameManager) game).getImitations().get(playerWW.getRole());
 
         if (imitation == null || !imitation.canImitate(ctx.player(0))) {
             playerWW.sendMessageWithKey(Prefix.RED, "werewolf.roles.imitator.cannot_imitate");
