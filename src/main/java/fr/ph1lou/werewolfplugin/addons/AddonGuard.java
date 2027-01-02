@@ -1,5 +1,6 @@
 package fr.ph1lou.werewolfplugin.addons;
 
+import fr.ph1lou.werewolfapi.addons.IAddonGuard;
 import org.bukkit.event.EventException;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.EventExecutor;
@@ -25,7 +26,7 @@ import java.util.regex.Pattern;
  *
  * <p>Le code du plugin officiel passe aussi par {@link #run}, mais n'est ni chronométré ni suspendu.</p>
  */
-public final class AddonGuard {
+public final class AddonGuard implements IAddonGuard {
 
     private static final long SECOND = 1_000_000_000L;
     private static final long MILLISECOND = 1_000_000L;
@@ -78,6 +79,7 @@ public final class AddonGuard {
         this.addonNames.put(mainClass.getClassLoader(), name);
     }
 
+    @Override
     public boolean isAddon(Class<?> clazz) {
         ClassLoader loader = clazz.getClassLoader();
         return loader != null && !this.trusted.contains(loader);
@@ -106,6 +108,7 @@ public final class AddonGuard {
         }
     }
 
+    @Override
     public EventExecutor guard(Listener listener, Method handler, EventExecutor executor) {
 
         if (!this.isAddon(listener.getClass())) {
@@ -123,6 +126,7 @@ public final class AddonGuard {
         };
     }
 
+    @Override
     public Runnable guard(Runnable task) {
 
         if (!this.isAddon(task.getClass())) {

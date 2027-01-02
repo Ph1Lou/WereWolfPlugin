@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
 @SuppressWarnings({ "unchecked" })
@@ -55,6 +56,8 @@ public class Register implements IRegisterManager {
     private final Set<Wrapper<ILover, Lover>> lovers = new HashSet<>();
     private final Set<Wrapper<Event, StatisticsEvent>> statisticsEvents = new HashSet<>();
     private final Map<String, JavaPlugin> addons = new HashMap<>();
+    // Module de chaque clé déjà cherchée. ConcurrentHashMap : le chat lit aussi la configuration, hors du fil du serveur.
+    private final Map<String, String> moduleKeys = new ConcurrentHashMap<>();
     private final AddonValidator validator = new AddonValidator();
 
     public Register(Main main) {
@@ -137,6 +140,7 @@ public class Register implements IRegisterManager {
 
     public void register(String packageName, ModuleWerewolf addon, Plugin plugin, String prefix) {
 
+        this.moduleKeys.clear();
         try {
             ReflectionUtils.findAllClasses(plugin, packageName)
                     .forEach(clazz -> {
@@ -345,6 +349,11 @@ public class Register implements IRegisterManager {
 
     @Override
     public Optional<String> getModuleKey(String key) {
+        // Appelé à chaque lecture de la configuration : ne parcourir toutes les annotations que la première fois.
+        String knownKey = key == null ? null : this.moduleKeys.get(key);
+        if (knownKey != null) {
+            return Optional.of(knownKey);
+        }
         String addonKey = this.checkRoles(key)
                 .orElseGet(() -> this.checkConfigurations(key)
                         .orElseGet(() -> this.checkTimers(key)
@@ -359,6 +368,7 @@ public class Register implements IRegisterManager {
         if (addonKey.isEmpty()) {
             return Optional.empty();
         }
+        this.moduleKeys.put(key, addonKey);
         return Optional.of(addonKey);
     }
 

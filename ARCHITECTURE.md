@@ -1657,10 +1657,10 @@ Paquet `addons/`. Une classe vient d'un addon si son chargeur de classes n'est n
   erreur est écrite, rien n'est mesuré ni suspendu. Code d'addon : erreur écrite une fois puis comptée, temps mesuré,
   suspension de la méthode après `errors_before_suspension` échecs d'affilée. Les compteurs (`EntryPoint`) sont remis à
   zéro par `GameManager.stopGame()`.
-- **Événements et tâches** : `BukkitUtils` (API) demande `GetWereWolfAPI.isIsolated(listener)` puis enveloppe chaque
-  méthode avec `isolate(...)`. On enveloppe l'`EventExecutor` **à l'enregistrement** : priorité, `ignoreCancelled`, ordre
-  et `HandlerList.unregisterAll(listener)` sont inchangés. Les écouteurs officiels gardent `registerEvents`.
-  `Main` implémente ces méthodes sans `@Override`, pour se compiler avec une API qui ne les a pas encore.
+- **Événements et tâches** : `Main` enregistre `AddonGuard` comme service Bukkit `IAddonGuard` (API). `BukkitUtils` le
+  charge, puis enveloppe avec `guard(...)` chaque méthode et chaque tâche d'un addon. On enveloppe l'`EventExecutor` **à
+  l'enregistrement** : priorité, `ignoreCancelled`, ordre et `HandlerList.unregisterAll(listener)` sont inchangés. Les
+  écouteurs officiels gardent `registerEvents`.
 - **`AddonValidator`** : `refuse(classe)` pendant le scan (classe impossible à créer, clé en double), puis
   `check(registre, module)` quand tous les modules sont connus (simples avertissements). Le plugin officiel n'y passe pas.
 - **Fin de partie** : `ListenersManager.delete()` retire aussi les écouteurs d'addon liés à cette partie
